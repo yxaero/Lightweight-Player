@@ -1,0 +1,81 @@
+{
+    "title":  "Selected Windows network files and flat submenu indicators",
+    "utc":  "2026-11-27T12:36:48.1367645Z",
+    "status":  "PASS",
+    "scope":  "Local Windows preview",
+    "machine":  "XPS Windows x64",
+    "os":  "10.0.26300.0",
+    "menuDpi":  168,
+    "release":  "F9355286166C97017CBC8F036AE1A6FA673DDA029B29C550242D8F049966F7F9",
+    "observer":  "F57666A6E7240C5CF035B4467FA7F14F27B32E78C55682F9FD6FEAEDE67822FD",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "package":  "02D0D1F69B25E3F0B8DB8714896A59BF0A6E0FA6B8E6F7A4C5EDDA4555FC51DE",
+    "bytes":  37912064,
+    "requirements":  [
+                         "NET-01 (selected Windows disk-share files)",
+                         "PLAY-06",
+                         "NAV-001",
+                         "UI-03"
+                     ],
+    "acceptance":  "tests/acceptance/PLAY-SELECTED-SHARE.md",
+    "acceptanceSha256":  "A75288FF79009D526A482483BF11C9FAD918815E30AA67F35E461197E7A46FC7",
+    "cases":  [
+                  {
+                      "id":  "SHARE-OPEN",
+                      "status":  "PASS",
+                      "evidence":  "playback-smb.json"
+                  },
+                  {
+                      "id":  "SHARE-RESPOND",
+                      "status":  "PASS",
+                      "evidence":  "playback-smb.json"
+                  },
+                  {
+                      "id":  "SHARE-SCOPE",
+                      "status":  "PASS",
+                      "evidence":  [
+                                       "playback-smb.json",
+                                       "native.json",
+                                       "REVIEW.md"
+                                   ]
+                  },
+                  {
+                      "id":  "MENU-FLAT",
+                      "status":  "PASS",
+                      "evidence":  "menu.json"
+                  },
+                  {
+                      "id":  "PACKAGE-QUOTED-UNC",
+                      "status":  "PASS",
+                      "evidence":  "package-smb.json"
+                  }
+              ],
+    "gates":  {
+                  "G0":  "PASS",
+                  "G1":  "BLOCKED",
+                  "G2":  "NOT_TESTED",
+                  "G3":  "BLOCKED"
+              },
+    "limits":  [
+                   "Real SMB playback and stalled-read tests used the Windows share on the same XPS. The owner NAS, its credentials and a second computer were not exercised.",
+                   "An offscreen Windows print omitted the selected arrow in one row. The live desktop showed the correct flat chevron.",
+                   "Project-wide G1 awaits isolated clipboard and external renderer debug/shutdown evidence. G3 still requires the outstanding project evidence and owner approval."
+               ],
+    "evidence":  [
+                     "baseline-smb.json",
+                     "local-regressions.json",
+                     "menu.json",
+                     "menu-before.json",
+                     "missing-file-feedback.png",
+                     "native.json",
+                     "native-static.json",
+                     "package.json",
+                     "package-smb.json",
+                     "playback-smb.json",
+                     "REVIEW.md",
+                     "stalled-smb-after.json",
+                     "stalled-smb-before.json",
+                     "submenu-before-after.png",
+                     "VERIFICATION.md"
+                 ]
+}

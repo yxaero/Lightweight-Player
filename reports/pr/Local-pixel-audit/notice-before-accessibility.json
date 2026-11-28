@@ -1,0 +1,58 @@
+{
+    "utc":  "2026-11-27T10:38:26.4590765Z",
+    "machine":  "XPS",
+    "release":  "429718FA142C837D73BF48D9BE5E00736CD30005BFDD587C31FCC40F4271653C",
+    "observer":  "5859232A16AC9CFA4D75E52D8B0622DB208646FA9F81452499042A2929F768BF",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "contract":  "278408074B4C4EFF4A78609518A35C8FA7770CA0DEEE000A96ACF24F81D7B289",
+    "harness":  "2EE36579887863FC616F39E0338670D8BC9E205F0668382DF9728081BEE163D9",
+    "surfaces":  {
+                     "shortcut-error":  {
+                                            "title":  "Keyboard shortcuts",
+                                            "text":  "Invalid shortcut JSON, duplicate key or excess nesting.",
+                                            "width":  805,
+                                            "height":  274,
+                                            "okId":  1,
+                                            "accessibleName":  "OK",
+                                            "role":  "ControlType.Pane",
+                                            "readonlyValueMatches":  false,
+                                            "dismissed":  "Enter",
+                                            "restoredForeground":  true,
+                                            "png":  "2C11044C2AAF57621524498C144319FFE53B7AA30B9215C493CE84CE2AB7E0B4"
+                                        },
+                     "codec-result":  {
+                                          "title":  "Update codecs",
+                                          "text":  "This file does not match the approved build. The installed component is unchanged.",
+                                          "width":  805,
+                                          "height":  309,
+                                          "okId":  1,
+                                          "accessibleName":  "OK",
+                                          "role":  "ControlType.Pane",
+                                          "readonlyValueMatches":  false,
+                                          "dismissed":  "Escape",
+                                          "restoredForeground":  true,
+                                          "png":  "CB68492C6AEEB5B3713EA4CB767BF119572D7A29A1CD4DAE63549B8836133624"
+                                      },
+                     "shortcut-ok":  {
+                                         "title":  "Keyboard shortcuts",
+                                         "text":  "Invalid shortcut JSON, duplicate key or excess nesting.",
+                                         "width":  805,
+                                         "height":  274,
+                                         "okId":  1,
+                                         "accessibleName":  "OK",
+                                         "role":  "ControlType.Pane",
+                                         "readonlyValueMatches":  false,
+                                         "dismissed":  "OK",
+                                         "restoredForeground":  true,
+                                         "png":  "2C11044C2AAF57621524498C144319FFE53B7AA30B9215C493CE84CE2AB7E0B4"
+                                     }
+                 },
+    "status":  "FAIL",
+    "dpi":  168,
+    "lastButton":  {
+                       "name":  "OK",
+                       "role":  "ControlType.Pane",
+                       "native":  "OK"
+                   },
+    "error":  "Accessible standard OK button missing (OK, ControlType.Pane) in shortcut-error. The notice text is unavailable through the read-only accessibility value in shortcut-error. Accessible standard OK button missing (OK, ControlType.Pane) in codec-result. The notice text is unavailable through the read-only accessibility value in codec-result. Accessible standard OK button missing (OK, ControlType.Pane) in shortcut-ok. The notice text is unavailable through the read-only accessibility value in shortcut-ok"
+}

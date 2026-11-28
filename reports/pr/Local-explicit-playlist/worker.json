@@ -1,0 +1,29 @@
+{
+  "issue": "LOCAL-001",
+  "requirements": ["PLAY-06", "UI-02"],
+  "scope": "Bounded asynchronous local file-set validation and navigation, with the existing ordinary folder scan and natural sort regressions.",
+  "layer": "L1",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0, local NTFS",
+  "toolchain": "Offline CMake 3.31.8 and LLVM-MinGW 20250826 UCRT, Clang 21.1.0",
+  "contract": "../../../tests/acceptance/LOCAL-EXPLICIT-PLAYLIST.md",
+  "contractSha256": "A78D7A191AFA11FE807C9A411E542676F66677672B3B429A0E4EDBD149C4FC1C",
+  "sourceSha256": {
+    "navigation.hpp": "E8EE77A9FC5436A34E995910900C6EEE1E9C5B4452C74A2064B12D0B2EEAF780",
+    "navigation.cpp": "925D664BCEB1A76CC0931BE7EE6DCBA3A758014A8DABAC67438F71FB008A79FC",
+    "navigation_names.cpp": "9019C437D55359E23BB5A7539D73BB177E924305CB37A35CCCDAED7DA670DE6F",
+    "test_player_folder_scan.cpp": "711189C823FD2ABFF647141F16622C7B2559238FFCD56009BC5E81AFCED49179"
+  },
+  "checks": [
+    {"configuration":"Release","status":"PASS","cases":["player_navigation_names","player_folder_scan"],"folderScanExeSha256":"C6830E6B71F8AA28D0811CFBFFA68F03530731FB6674CF3924AE1BF28DB33C5C","navigationNamesExeSha256":"A46C30F7975C4DCDDCA772256DD5BAA03C4C1CE2AB59423A560DF149E3B0974F","ctestLogSha256":"B80B17E3EECFB916C8556F164FCE4955164F4C21D2A16106BC735FDE48393399"},
+    {"configuration":"Debug AddressSanitizer","status":"PASS","cases":["player_navigation_names","player_folder_scan"],"folderScanExeSha256":"ACFE4048A94EA899BBADB83C96B5843C5DC939A50735501D7A7F75B98FB4BCE8","navigationNamesExeSha256":"05D45C8E4D5C31E4F4A1EC3DF8E76AC8A04A0C86794ECF53EAC8A734F900AB3B","ctestLogSha256":"C583E8C9919CAEC67E44D693583284694395C610F08F78379A18169CDA44803E"},
+    {"id":"static","status":"PASS","observed":"Pinned clang-format --dry-run --Werror and clang-tidy --warnings-as-errors=* on the changed navigation sources and generated filesystem test.","clangTidyLogSha256":"12776E0E9906904DA784ABD30967270A4DAE921706C568E0A402409E2A030424"}
+  ],
+  "observations": [
+    {"id":"LIST-OPEN/LIST-NAV","status":"PASS","observed":"An explicit sequence across two directories retained both same-basename sources, Unicode and punctuation, supplied order and canonical full paths. A selected proxy was accepted; existing automatic folder discovery continued to exclude it. Forward/backward transitions use a pending index and enforce both endpoints."},
+    {"id":"LIST-INPUT","status":"PASS","observed":"A mixed batch omitted a directory, unsupported M3U manifest, URL and UNC string while retaining all selected local media in order. Empty and no-eligible requests produced no new list. Exactly 4,096 inputs or a combined 524,288 UTF-16 path units were accepted. Each one-over request returned an error without any partial list."},
+    {"id":"LIST-REPLACE","status":"PASS","observed":"Activation validated a single file without enumerating its neighbors. A removed file failed while an unrelated same-basename entry stayed valid. Ten sequences interleaved explicit batch, selected entry and folder requests. The latest request identity and result stayed authoritative."},
+    {"id":"local-junction","status":"PASS","observed":"A real NTFS junction and its ancestors were rejected during folder enumeration and explicit activation."},
+    {"id":"file-and-directory-symbolic-links","status":"SKIPPED","observed":"Windows did not allow creation of those optional link fixtures on this runner."}
+  ],
+  "limits":"These fixtures verify filesystem identity, validation, ordering, memory bounds and cancellation. Media decoding, actual picker order, drag-and-drop dispatch, panel focus, playlist rendering, EOF semantics and input routing require their separate GUI observations."
+}

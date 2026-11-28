@@ -1,0 +1,50 @@
+{
+  "issue": "LOCAL-001",
+  "requirements": ["PLAY-06", "UI-02"],
+  "change": "Explicit local file sequences through picker, drop and command line, in-canvas playlist and navigation",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0, generated local files",
+  "toolchain": "CMake 3.31.8, LLVM-MinGW 20250826 UCRT with Clang 21.1.0",
+  "toolchainLockSha256": "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "frozenCriteria": "../../../tests/acceptance/LOCAL-EXPLICIT-PLAYLIST.md",
+  "criteriaSha256": "A78D7A191AFA11FE807C9A411E542676F66677672B3B429A0E4EDBD149C4FC1C",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "integratedResult": {
+    "layer": "L2",
+    "status": "PASS",
+    "launcherSha256": "50BA8AFD0BA5BED81DBA5594E644B63B5A26A17F97D4DAC49C0D40409889D950",
+    "presetObserverSha256": "8FA19C50E2C31420EE0FE2FCA33647BC8043A3B2BFD666120F561A1843EA88A9",
+    "receipt": "gui-integrated.json",
+    "sha256": "9E69DAE476352A09ACF012D39BDD2D02C37FD167395601E9B8D3C881D3E5BA7D",
+    "rawReceiptSha256": "8F94BFA61713E6A1819D1B9BF3E5BD7A099E77810EC328FA9D154F032AF1741B",
+    "cases": {"DROP-CALIBRATION":"PASS","LIST-OPEN":"PASS","LIST-PANEL":"PASS","LIST-NAV":"PASS","LIST-REPLACE":"PASS","LIST-INPUT":"PASS","LIST-PRESETS":"PASS"},
+    "observations": 124,
+    "pictureAndTitleConfirmations": 73,
+    "shellDropOrCalibrationActions": 15,
+    "maximumPictureWaitMs": 3198,
+    "sourceIntegrity": "Nine generated source digests and write times were unchanged. Both isolated preset routes passed with the identical pre-existing 6.5-second observation bound."
+  },
+  "nativeBuilds": {
+    "receipt": "../Local-resume/report.json",
+    "sha256": "8A5CD93005EDF940D2A4FF4420874004C31AFBA8CC85BA08A128606E22001548",
+    "configurations": [
+      {"name":"Release","launcherSha256":"5650D325A5DA1624C9C72B2FC479399E82380266D92207F5B5DDEE4D643A5E10","passed":27,"skipped":1,"failed":0,"ctestLogSha256":"89129FE0EFDA18322AC6CEA1241C4F4D27920D95A9FF28075E23E905F52FBC84"},
+      {"name":"Debug AddressSanitizer","launcherSha256":"31A212F886144F81DA83C5F717BD4B19741777C7E601B7B328E848DCAFED2DC9","passed":27,"skipped":1,"failed":0,"ctestLogSha256":"4D1E69E8790F6BF5E3D46B0F7E4595396D8453006563DDA03195F8E64D8673D2"}
+    ]
+  },
+  "componentEvidence": [
+    {"id":"navigation worker","layer":"L1","status":"PASS","receipt":"worker.json","sha256":"1D679894AD57AAE7E3DC418687FAFE25374929AED20AEBE27B43B6FDB1E16E3A","scope":"Release and ASan filesystem and ordering tests; directory junction tested, symbolic-link creation SKIPPED on this machine."},
+    {"id":"native panel","layer":"L2","status":"PASS","receipt":"panel.json","sha256":"B6E553DFC95887A03F324BE4F8C79E859976BDBEA70CB987DD4E42781EFA2917","scope":"Actual native UI Automation list/row/button names and SelectionPattern, independent playing/selected items, 44, 66 and 88 pixel rows at 96, 144 and 192 requested layout DPI."}
+  ],
+  "earlierPlayerRun": {
+    "receipt": "gui.json",
+    "sha256": "178CB7F1F6DEB461A31E67A0AA73B6F823633C7889BA3A840B394595306C43A3",
+    "launcherSha256": "5650D325A5DA1624C9C72B2FC479399E82380266D92207F5B5DDEE4D643A5E10",
+    "layer": "L2",
+    "cases": {"DROP-CALIBRATION":"PASS","LIST-OPEN":"PASS","LIST-PANEL":"PASS","LIST-NAV":"PASS","LIST-REPLACE":"PASS","LIST-INPUT":"PASS","LIST-PRESETS":"FAIL"},
+    "observations": "117 observations, including 66 title and physical-picture confirmations and 15 shell-drop or calibration actions. Generated source digests and last-write times stayed unchanged.",
+    "presetHistory": "A prior isolated run passed in both presets. In the later run the Editor held-Page-Down row was correct, but its expected picture and embedded title were absent after 6.5 seconds. The failing L2 case is retained in gui.json."
+  },
+  "observerCorrection": "A Windows PowerShell 5 helper wrote UTF-8 without a BOM and read it using the system default encoding. This changed a generated Greek filename into a nonexistent path in an early drop test. The helper now decodes explicit UTF-8. An independent OLE target checked actual CF_HDROP data, Unicode strings and order using DragQueryFileW before checking the player.",
+  "gates": {"G0":"PASS","G1":"BLOCKED","G1Reason":"The scoped integrated playlist tests passed. Isolated clipboard and external renderer diagnostics remain open in the broader preview.","G2":"NOT_TESTED","G3":"BLOCKED","G3Reason":"Distribution depends on approved runtime packaging and licensing, recipient testing and owner release approval."},
+  "scopeLimits": ["Physical touch and screen-reader interaction", "Physical multi-monitor DPI transitions", "Network or external playlist import, export and persistence", "Owner release and hardware acceptance"]
+}

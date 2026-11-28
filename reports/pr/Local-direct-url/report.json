@@ -1,0 +1,227 @@
+{
+  "issue": "NET-001",
+  "milestone": "M3 private local preview",
+  "requirements": [
+    "NET-01",
+    "NET-02",
+    "AC-12",
+    "AC-16",
+    "SEC-AC-01",
+    "PLAY-08",
+    "RESUME-PRIVACY"
+  ],
+  "scope": "Explicit Open URL for a direct, self-contained MP4 downloaded before playback, plus an NTFS concurrent saved-position correction found by the full native suite.",
+  "machine": "Dell XPS 13, Windows x64",
+  "windows": "10.0.26300.0",
+  "versionControl": "Working directory has no Git metadata. Binary, contract and toolchain identities below identify these runs.",
+  "gpuDriver": "Not collected in this generated network-file verification.",
+  "toolchain": "LLVM-MinGW Clang 21.1.0 (mingw-w64 headers), CMake 3.31.8, Ninja 1.13.1",
+  "toolchainLockSha256": "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "contractSha256": "389C8CF0F6E30ABD5EA26E44B09FEA52F582E408E4E8C0F29A4A3B6E97A30320",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "sources": {
+    "transport": "8AAD4F6D8BFBAE6B6768D54B337404E36C1671782684DC837788AFAAEF483E80",
+    "transportHeader": "18266BBD37F16DD027C70183FF8B6DBB2286DEDE3705558A9F3EA711C43B2557",
+    "transportTests": "4F51BD82AF10A5E2CAFF794487778DFDBC87C8499E5CB7A7ED1D83A06550AD9A",
+    "urlPanel": "410D0DA59327E85D4D9542038AE03D924148D446381F3E6F796DFBEEFCD8E18C",
+    "playerStateHeader": "BF2DCB439151123D6BEB11E39F835E6C0573107B57F8EF3083CD0898C47675A1",
+    "resumeStore": "E9DA1C5CF480365C397AC126ADB07651339BACE02426B81E0B6E5BAD66E3986C",
+    "resumeAtomicTest": "F0E17686A4AA697D18F600169610ED8C86A22051CD4A76255CD8ADDDF8BE312A",
+    "resumeTests": "9F3F954617B7D3C8BBDC3F8E21F85193EA0B2AEF77D316911784A318308D8A34"
+  },
+  "builds": [
+    {
+      "configuration": "release",
+      "playerSha256": "982EC1773802D89D131895729EA573E49F17A87BCF4B6B95FEC2B2A9CDF27619",
+      "resumeAtomicTestSha256": "FBEEDBE8AFD4E82DBACD9B1859465027F3809E8EDA2FE8021C4CF6094F7A87F6",
+      "nativeTestSha256": "1F8E5A2C6893AD2F45F3EA267F30409EA7E02A5A88753790C9B0A166BD887012",
+      "lastTestLogSha256": "6EF7281D9476F5635357FAD33EA17DDB87BC006C5B62B9B7768D780588B87D96",
+      "passed": 29,
+      "failed": 0,
+      "skipped": 1,
+      "skippedTest": "player_frame_clipboard_isolated"
+    },
+    {
+      "configuration": "asan",
+      "playerSha256": "47EADC662EA5DC90D99A26E64BC2FE02C12806F0348669B1F18873601BA8AE28",
+      "resumeAtomicTestSha256": "3CCB0A26DC4FCFDDD4DEB0AD865C6677E73C0430644A96AC2234580A6B1DCBF7",
+      "nativeTestSha256": "2FAA08F623C7BB3596B21F1AF53D56452741B1BB9E1C977584B260B2A2A1BB82",
+      "lastTestLogSha256": "4208B4D3A81476F4904A4AF23C9F0E698589FF4E91A9B2C4AA265CF4CCD9242A",
+      "passed": 29,
+      "failed": 0,
+      "skipped": 1,
+      "skippedTest": "player_frame_clipboard_isolated"
+    }
+  ],
+  "trust": {
+    "untrustedLoopback": "PASS",
+    "timestampUtc": "2026-11-26T15:10:13.0538859Z",
+    "receiptSha256": "DBC3DD0E85A504C7C4704F30403E2FF754380645060BAD77DE8CB4A2FE5BB2FE",
+    "runnerSha256": "0D97FF51DF334387850EFF235C3E9BD831A55454F8CF3A1E82FD2221262B3C06",
+    "connections": 1,
+    "applicationBytes": 0,
+    "stagedFilesAfter": 0,
+    "outcome": "WinHTTP secure-connection verification failure for a loopback server with a self-signed IP-matching certificate. System trust was unchanged.",
+    "trustedHttpsPlayback": "NOT_TESTED",
+    "trustedHttpsDowngradeRedirect": "NOT_TESTED"
+  },
+  "visiblePlayer": "gui.json",
+  "hiddenEngine": "engine.json",
+  "verificationLimits": [
+    "Trusted HTTPS playback and downgrade redirect without a suitable trusted local server.",
+    "Physical IME/touch and assistive technology, real clipboard paste, external or whole-process socket auditing.",
+    "Ranges, progressive playback, reconnect, live/adaptive streaming, network shares and institutional proxy configurations.",
+    "Owner hardware, clean-recipient install, codec/package licensing, G2 and G3 release approval."
+  ],
+  "gates": {
+    "G1": "BLOCKED",
+    "G1Reason": "Full interactive IME/paste, trusted HTTPS, and full-player D3D debug/live-object verification remain open.",
+    "G2": "NOT_TESTED",
+    "G3": "BLOCKED",
+    "G3Reason": "Release evidence and owner approval remain outstanding.",
+    "G0": "PASS",
+    "G0Reason": "Pinned formatter and compiler analysis clean on the final source, warnings-as-errors build and applicable L1 passed on final Release and ASan."
+  },
+  "localRegression": {
+    "status": "PASS",
+    "cases": [
+      "CAPTION-KEYBOARD",
+      "SIDECAR-RELOAD",
+      "SOURCE-INTEGRITY"
+    ],
+    "receiptSha256": "1EC4D3732B81CFF5267B29C4C317510F3790799E4B533DB5AAC29C08359C7062",
+    "isolatedObserverSha256": "05C1137323D5F078513CABD7BDA4BBEB56C8B77B8F79209E6CB90447519AAD48"
+  },
+  "priorVerification": {
+    "releasePlayerSha256": "D6BB2C6B76CF29402EA743928AC4D701681AFC42F55A5F98B2443B5CFEDD462D",
+    "asanPlayerSha256": "9D1C5D662DDA911D36214FEEFD7ED5EE1D4010650AE46738246E60202592C55A",
+    "visibleFinalBeforeLayoutAdjustment": "AA3A1865B2E58075D61EA80CFA52680DA99D013300014C95BC391852BCFDD9A4",
+    "releaseEngine": "8D14DBD625AA953CB04D611DFB123E5FD8D6BCD945CAE2E411AF32EE7D873D16",
+    "asanEngine": "1A0B6A9913B0DAE307DB7E862233BBEED60FD95021D288294BF40E35EDC86037",
+    "warningsBeforeLayoutAdjustment": "AA954ECFF002C0C163B645B22A0DF4BC0D0057E6F5D9B0CDE5D5A4801248C2F9",
+    "rebuildLog": "8AC659EB13EF9FAB57FA23295A2FFE9C4A648725794B28A80754E2046947343C",
+    "localRegression": {
+      "status": "PASS",
+      "cases": [
+        "CAPTION-KEYBOARD",
+        "SIDECAR-RELOAD",
+        "SOURCE-INTEGRITY"
+      ],
+      "receiptSha256": "1E2887CAE7A8576292E24446C8B8ED9D60DC5C7C33D3EE85126661410E1B251F",
+      "isolatedObserverSha256": "433202D04E1CDA88F6AC444A70DBE8947128CC9F5365F82665FDE523E3EAD2BB"
+    },
+    "beforeSettingsRepair": {
+      "release": "76E4B8912E9720E1FE28E6A3596C695FAFACE452280A3631AD49B5F7F7184460",
+      "asan": "67CFCBFD73E53496FAA11E2AD7A8EE6C9C43BF3E19BBE1801D54E7179627F068",
+      "localRegression": {
+        "status": "PASS",
+        "cases": [
+          "CAPTION-KEYBOARD",
+          "SIDECAR-RELOAD",
+          "SOURCE-INTEGRITY"
+        ],
+        "receiptSha256": "EB7F148C31C4BA90A4CF51849E49DAECACC9F3F034379B46088465A4CE48B582",
+        "isolatedObserverSha256": "16E51B5F1CEC716A30CE5CBD7C9AA17FE099E4B8014B92955088A038D4252619"
+      },
+      "visible": "6A2ABD1DE9122E8CA4D410C604DB627EA0C2035A875C145B9C69D4D4803AE995",
+      "hidden": "00625328A0AA2C8E0FBEAEED36FDCF3C9E0BF4F11C7E7FD2887AFD66DB2782C3"
+    }
+  },
+  "supplementalNative": {
+    "status": "PASS",
+    "focusedSuiteReceiptSha256": "9D8E1C51182DAEEDF049C80A7A54030ADF04FB2209E9F2E1A6FC5E3C5D2FC051",
+    "fixtureSha256": "2E4682161498499B1D815294CEA1808C65BEB629521CCAE588F199C2E8515E60",
+    "testBinarySha256": "F1DA89EACCA49CADC87EEE42CA43C251CDDFA5352FCB915B32D51F009A300A2A",
+    "zeroOwnedFilesAfter": true,
+    "unrelatedSentinelPreserved": true
+  },
+  "reproducibility": {
+    "status": "PASS",
+    "scope": "Two separate build directories on the same XPS with pinned offline inputs produced identical Release player executables.",
+    "sha256": "982EC1773802D89D131895729EA573E49F17A87BCF4B6B95FEC2B2A9CDF27619",
+    "separateBuildLogSha256": "6FA6588DAACA6CC7429577EAC9C670BC449F7D0576F9974434C9A214E600EE9D"
+  },
+  "parserFuzz": {
+    "status": "PASS",
+    "scope": "Deterministic generated MP4 mutations and generated URL inputs, Release flags, no network.",
+    "elapsedSeconds": 300.0817898,
+    "iterations": 6134658,
+    "admittedContainers": 2783643,
+    "rawLogSha256": "8B38AA8E5A66C1D341FCDE002DE3E772679ACAF3020C8244417BEA1FE5E4149F"
+  },
+  "sourceReview": {
+    "scope": "Independent reviewers checked initial submission, keyboard isolation, URL validation, WinHTTP completion and cancellation, generation checks before launch and publication, MOV-only renderer restrictions, metadata redaction, and staged-file ownership. Review found and corrected a deadline rounding edge, brand admission, entry guidance and premature download-complete messaging.",
+    "verdict": "Approve this direct-file local-preview scope. Normal exit times are measured. Renderer shutdown and local Windows filesystem operations have no hard end-to-end deadline.",
+    "releaseApproval": "BLOCKED"
+  },
+  "engineEvidenceSha256": "83B87416BD918707F264476776C59EE76E66DCC0D61A2E50623CF93113C1E729",
+  "staticAnalysis": {
+    "status": "PASS",
+    "formatterFiles": 14,
+    "compileConfigurations": 12,
+    "translationUnits": 9,
+    "projectHeaders": true,
+    "diagnostics": 0,
+    "logSha256": "19A3E2D6AB36356FB75167B6B1E0BFFE947F944B56EC4CEEBE92CD62296F1BC8",
+    "compileDbSha256": "72CDD99152F9023D34D7C8F98F612C8B0100B61FC437EC77C5340D57BBE1DB57",
+    "savedPositionRepair": {
+      "status": "PASS",
+      "formatFiles": 4,
+      "actualTuFlagCombinations": 5,
+      "diagnostics": 0,
+      "compileDbSha256": "450164451FC7621892D3A2EB5BDE187F95F1A5AF3F8849149E382405BA61500E",
+      "logSha256": "5ED95B0F91957A113809D7CF3A8D50A2649FAEB0175EED1C34B49470583CAF2B"
+    }
+  },
+  "concurrentSettingsObservation": {
+    "scope": "Existing independent-process saved-position writer test",
+    "initialFullASan": "FAIL",
+    "initialLogSha256": "FF7676C22067793B8659B8CC48332C5F41B901EA73CA7AAB55AB413362B09469",
+    "focusedRepeats": {
+      "passed": 4,
+      "failed": 1,
+      "logSha256": "96A410F98DEA590AA1A123FDB6E0081B53198C008E868120EA815856D2F0352E"
+    },
+    "error": "independent writer did not finish",
+    "hostSha256": "1A83BD00CDF47C3DA694FC33C8F17847B6701A18BAEA74C1F8AE113186870D57",
+    "priorPlayerBaseline": {
+      "passes": 6,
+      "failed": 4,
+      "runs": 10,
+      "testSha256": "A427080561B73DE230F947E3573A8EBFC23C7F7B30F6D98C110816B3FE67B9EA",
+      "receiptSha256": "6248D019C06B95EC1DD35A39FF6EA7ABCE4CC279A4C73848C0D9B4C1230D6A01"
+    },
+    "failingOperation": "MoveFileExW replace on a local NTFS destination with an existing read handle that shared deletion. Windows returned ERROR_ACCESS_DENIED with the expected settings epoch.",
+    "diagnosticSha256": "4D4FD0286A14341C30CAC4C665F01B35FC9326C2E1306E6BE1DEBEEF79607DFC",
+    "independentRegression": "resume-atomic.json",
+    "contractSha256": "ED00103DE0D15FA576F4281F48688E0E8062B51405B3D417BB0FE5F7F8CBEDE2",
+    "supplementalEvidenceSha256": "0373215324F1F28F3FBA5DF61B281BFE6875E2F5D4006B951B37F3C66BDB7B1A",
+    "sourceReview": "Independent source review approved the XPS/NTFS local-preview correction. Extended rename support on other filesystems and crash/power-loss durability require separate evidence.",
+    "finalOutcome": "With the corrected store, six independent reader-and-writer runs passed. Six pre-fix controls failed at the held-reader save.",
+    "finalGui": {
+      "cases": [
+        "RESUME-SETTINGS",
+        "SOURCE-INTEGRITY"
+      ],
+      "status": "PASS",
+      "isolatedObserverSha256": "05C1137323D5F078513CABD7BDA4BBEB56C8B77B8F79209E6CB90447519AAD48",
+      "receiptSha256": "557FBE1023D8F58DC22FE7692CECE31DFE5943065050220A06C74C65824A7B56"
+    },
+    "stress": {
+      "scope": "Original four-writer test after repair",
+      "releasePasses": 30,
+      "asanPasses": 30,
+      "failures": 0,
+      "evidence": "../Local-resume/writer-stress.json",
+      "sha256": "392979FEF4BC103D399677877B53AC26348CA3AFB06C84B056771D0B73602131"
+    }
+  },
+  "visibleEvidenceSha256": "6127FCFEAF62752C633B0ECE0D6B26677D6830E8067D5AF3CEDD6FB47F0F9958",
+  "installed": {
+    "status": "PASS",
+    "scope": "The project shortcut resolved to the verified installed Release player. Its sibling renderer matched the runtime lock.",
+    "playerSha256": "982EC1773802D89D131895729EA573E49F17A87BCF4B6B95FEC2B2A9CDF27619",
+    "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85"
+  },
+  "visibleRawSha256": "DDA1BA7A5399214F028997F6D462B67FA27C58E6408E6AB15715F73D9D612E9A"
+}

@@ -1,0 +1,336 @@
+{
+    "test":  "Local timeline preview, independent Windows GUI",
+    "status":  "PASS",
+    "utc":  "2026-11-26T09:24:41.3995411Z",
+    "requirements":  [
+                         "PLAY-07",
+                         "KB-019",
+                         "SONY-AC-02 generated subset"
+                     ],
+    "acceptance":  "../../../tests/acceptance/LOCAL-SEEK-PREVIEW.md",
+    "layer":  "L2",
+    "windows":  "10.0.26300.0",
+    "configuration":  "Release",
+    "playerSha256":  "5E8011F8BA4A6DE47817B7E44A3556B7B75FCBD65C42B9B6068FC2F81A933583",
+    "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "ffmpegSha256":  "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+    "ordinaryReceiptSha256":  "B645CEFCC641C05E7E10E5B935FDF543DDF7EDE87438EDABA77D0F8FCC9DFC72",
+    "startupReceiptSha256":  "8CCE95AC5524819A0B94138552E9866927D8D19B081502871877CFFFA0E86407",
+    "driver":  {
+                   "path":  "../../../tests/native/Test-LocalSeekPreview.ps1",
+                   "sha256":  "1D717F716C94051335C15285D1B4DA5CAA41C484E94B6FFAF8C72C42F56E9CB1",
+                   "sharedInteropSha256":  "924A064C7D8C416D67E4AE76692F9EC43E5E88B36C4941CFF1CE0E2FA7E8D5F7",
+                   "interopSha256":  "936C9FF7061EBA9187C09467ABDF997C367992B0F694727EA20C498E6E6DFDE8"
+               },
+    "ordinaryCases":  [
+                          {
+                              "id":  "THUMB-HOVER",
+                              "status":  "PASS"
+                          },
+                          {
+                              "id":  "THUMB-SCRUB",
+                              "status":  "PASS"
+                          },
+                          {
+                              "id":  "THUMB-TOUCH",
+                              "status":  "PASS"
+                          },
+                          {
+                              "id":  "THUMB-LIFETIME",
+                              "status":  "PASS"
+                          },
+                          {
+                              "id":  "THUMB-COLOR-PQ",
+                              "status":  "PASS"
+                          },
+                          {
+                              "id":  "THUMB-COLOR-log",
+                              "status":  "PASS"
+                          },
+                          {
+                              "id":  "THUMB-PROXY-match",
+                              "status":  "PASS"
+                          },
+                          {
+                              "id":  "THUMB-PROXY-mismatch",
+                              "status":  "PASS"
+                          },
+                          {
+                              "id":  "THUMB-CLOSE",
+                              "status":  "PASS"
+                          },
+                          {
+                              "id":  "THUMB-SOURCE-INTEGRITY",
+                              "status":  "PASS"
+                          }
+                      ],
+    "visibleObservations":  [
+                                {
+                                    "sample":  "first-0.02",
+                                    "targetMs":  322,
+                                    "observedMs":  322,
+                                    "expectedColor":  "FF0000",
+                                    "observedColor":  "FF0900",
+                                    "pointerToObservedMs":  209
+                                },
+                                {
+                                    "sample":  "first-0.37",
+                                    "targetMs":  5910,
+                                    "observedMs":  5910,
+                                    "expectedColor":  "00FF00",
+                                    "observedColor":  "00D300",
+                                    "pointerToObservedMs":  209
+                                },
+                                {
+                                    "sample":  "first-0.63",
+                                    "targetMs":  10090,
+                                    "observedMs":  10090,
+                                    "expectedColor":  "0000FF",
+                                    "observedColor":  "0003FF",
+                                    "pointerToObservedMs":  231
+                                },
+                                {
+                                    "sample":  "first-0.98",
+                                    "targetMs":  15678,
+                                    "observedMs":  15678,
+                                    "expectedColor":  "FFFF00",
+                                    "observedColor":  "FFEE00",
+                                    "pointerToObservedMs":  191
+                                },
+                                {
+                                    "sample":  "repeat-0.37",
+                                    "targetMs":  5910,
+                                    "observedMs":  5910,
+                                    "expectedColor":  "00FF00",
+                                    "observedColor":  "00D300",
+                                    "pointerToObservedMs":  33
+                                },
+                                {
+                                    "sample":  "repeat-0.63",
+                                    "targetMs":  10090,
+                                    "observedMs":  10090,
+                                    "expectedColor":  "0000FF",
+                                    "observedColor":  "0003FF",
+                                    "pointerToObservedMs":  8
+                                },
+                                {
+                                    "sample":  "repeat-0.37",
+                                    "targetMs":  5910,
+                                    "observedMs":  5910,
+                                    "expectedColor":  "00FF00",
+                                    "observedColor":  "00D300",
+                                    "pointerToObservedMs":  32
+                                },
+                                {
+                                    "sample":  "latest-drag",
+                                    "targetMs":  9769,
+                                    "observedMs":  9769,
+                                    "expectedColor":  "0000FF",
+                                    "observedColor":  "0003FF",
+                                    "pointerToObservedMs":  131
+                                },
+                                {
+                                    "sample":  "hover-while-playing",
+                                    "targetMs":  5910,
+                                    "observedMs":  5910,
+                                    "expectedColor":  "00FF00",
+                                    "observedColor":  "00D300",
+                                    "pointerToObservedMs":  29
+                                },
+                                {
+                                    "sample":  "touch-held",
+                                    "targetMs":  10251,
+                                    "observedMs":  10251,
+                                    "expectedColor":  "0000FF",
+                                    "observedColor":  "0003FF",
+                                    "pointerToObservedMs":  218
+                                },
+                                {
+                                    "sample":  "touch-release",
+                                    "targetMs":  13759,
+                                    "observedMs":  13759,
+                                    "expectedColor":  "FFFF00",
+                                    "observedColor":  "FFEE00",
+                                    "pointerToObservedMs":  185
+                                },
+                                {
+                                    "sample":  "new-source",
+                                    "targetMs":  10090,
+                                    "observedMs":  10090,
+                                    "expectedColor":  "FF8000",
+                                    "observedColor":  "FF7C00",
+                                    "pointerToObservedMs":  208
+                                },
+                                {
+                                    "sample":  "PQ-time-only",
+                                    "observedColor":  "171D22",
+                                    "cardHeightDIP":  50.285714285714285,
+                                    "caption":  "Preview at 00:06.070"
+                                },
+                                {
+                                    "sample":  "log-time-only",
+                                    "observedColor":  "171D22",
+                                    "cardHeightDIP":  50.285714285714285,
+                                    "caption":  "Preview at 00:06.070"
+                                },
+                                {
+                                    "sample":  "proxy-match",
+                                    "targetMs":  5910,
+                                    "observedMs":  5910,
+                                    "expectedColor":  "FF00FF",
+                                    "observedColor":  "FF19FF",
+                                    "pointerToObservedMs":  200
+                                },
+                                {
+                                    "sample":  "proxy-mismatch",
+                                    "targetMs":  5910,
+                                    "observedMs":  5910,
+                                    "expectedColor":  "00FF00",
+                                    "observedColor":  "00D300",
+                                    "pointerToObservedMs":  261
+                                }
+                            ],
+    "startupCases":  [
+                         {
+                             "id":  "THUMB-STARTUP-1",
+                             "status":  "PASS"
+                         },
+                         {
+                             "id":  "THUMB-STARTUP-2",
+                             "status":  "PASS"
+                         },
+                         {
+                             "id":  "THUMB-STARTUP-3",
+                             "status":  "PASS"
+                         },
+                         {
+                             "id":  "THUMB-STARTUP-4",
+                             "status":  "PASS"
+                         },
+                         {
+                             "id":  "THUMB-STARTUP-5",
+                             "status":  "PASS"
+                         },
+                         {
+                             "id":  "THUMB-STARTUP-6",
+                             "status":  "PASS"
+                         }
+                     ],
+    "separateLaunchObservations":  [
+                                       {
+                                           "sample":  "stationary-first-1",
+                                           "targetMs":  322,
+                                           "observedMs":  322,
+                                           "expectedColor":  "FF0000",
+                                           "observedColor":  "FF0900",
+                                           "pointerToObservedMs":  252
+                                       },
+                                       {
+                                           "sample":  "stationary-first-2",
+                                           "targetMs":  322,
+                                           "observedMs":  322,
+                                           "expectedColor":  "FF0000",
+                                           "observedColor":  "FF0900",
+                                           "pointerToObservedMs":  220
+                                       },
+                                       {
+                                           "sample":  "stationary-first-3",
+                                           "targetMs":  322,
+                                           "observedMs":  322,
+                                           "expectedColor":  "FF0000",
+                                           "observedColor":  "FF0900",
+                                           "pointerToObservedMs":  227
+                                       },
+                                       {
+                                           "sample":  "stationary-first-4",
+                                           "targetMs":  322,
+                                           "observedMs":  322,
+                                           "expectedColor":  "FF0000",
+                                           "observedColor":  "FF0900",
+                                           "pointerToObservedMs":  193
+                                       },
+                                       {
+                                           "sample":  "stationary-first-5",
+                                           "targetMs":  322,
+                                           "observedMs":  322,
+                                           "expectedColor":  "FF0000",
+                                           "observedColor":  "FF0900",
+                                           "pointerToObservedMs":  191
+                                       },
+                                       {
+                                           "sample":  "stationary-first-6",
+                                           "targetMs":  322,
+                                           "observedMs":  322,
+                                           "expectedColor":  "FF0000",
+                                           "observedColor":  "FF0900",
+                                           "pointerToObservedMs":  182
+                                       }
+                                   ],
+    "originalFrameCapture":  {
+                                 "width":  384,
+                                 "height":  216,
+                                 "observedColor":  "00D400",
+                                 "expectedColor":  "00FF00",
+                                 "sha256":  "7D372EDB811A6A525F640E7004139E4CFDACE694CC010898EAE144A8D26BB264"
+                             },
+    "observedRuntimeProcessesExited":  2,
+    "maximumSimultaneousRuntimeChildrenObserved":  2,
+    "fixtureSha256":  {
+                          "A":  "BDF62A392853F4A4B9847E02C89808B1CD7A83C73AE4CD56D289CC1D2D5F65FE",
+                          "audio":  "6CE97CFB56D55B3EC5A22583AD4EC42C21D3F0FC4FBDA823BB5F386EAEFBC33C",
+                          "B":  "F784A1A486E8A06476DF50168042EA653CCAF2FA00D49A534ABD1FE3D13927E1",
+                          "log":  "4CCD591990FCC2D9605FD9FA6EB3AE2C9B2D96160D0E7A9CB21E387CEC0C64FB",
+                          "log-metadata":  "136B5D2BE405FC383E927F3D57304D4FE950E9513B442442FD9F2ABCE51E30A5",
+                          "match":  "2D939C7DA3299F6C862794E9530DF1B34DB6C475D41CA7493B12F0753220116E",
+                          "match-proxy":  "985425CD545E54263CF16ABFECB4A17E0086A8685B8AD8F3DC3C5A1F0048C17B",
+                          "mismatch":  "B1A4FD7E8C8C412E55F2D1DF6ABB634CE6352D20D68CE00456A54CB3FD33D3E5",
+                          "mismatch-proxy":  "16986DC1088CC3D15BCB4F12BF9CBC3CAF7C5993ED24D71B3D7D3C9212F375CA",
+                          "PQ":  "E7ADF9B5CFF85D51E7365E0D8763D954CF9392F867582A92610A0D5A0A4C073A"
+                      },
+    "earlierAttempts":  [
+                            {
+                                "receiptSha256":  "AD14E9459BAD85DD929D7DA484A5AA7F493B4104383A93123ED1B9216BB72AF2",
+                                "observation":  "Observer sent contact index 1 to a one-slot injector. Windows rejected the first contact before dispatch.",
+                                "build":  "40D92CC570CAAFA440C94C49E6DC231DC68259ACF95B6BB4EC76D4EC138338B2",
+                                "failed":  1,
+                                "passed":  8
+                            },
+                            {
+                                "receiptSha256":  "08F2E8AD171394E29ED982CF2992A40C9381EBCB9D7E9F3D9126F8802968AE07",
+                                "observation":  "Touch passed after correcting the contact index. Four later mouse groups could not show the card after touch. The observer subsequently used real device-class mouse movement.",
+                                "build":  "40D92CC570CAAFA440C94C49E6DC231DC68259ACF95B6BB4EC76D4EC138338B2",
+                                "failed":  4,
+                                "passed":  5
+                            },
+                            {
+                                "observation":  "First stationary hover showed its clock and background for the entire 8-second observation. Other groups, including touch-to-mouse transition, succeeded.",
+                                "receiptSha256":  "563906758289914D1D240BF7520164AA9A37D588934C03570A094532272A2EBC",
+                                "build":  "3A115B463AC929CDEFE831518C90BC504FF37B356D4B84AA5C9A746F64DEFA49",
+                                "passed":  9,
+                                "failed":  1
+                            },
+                            {
+                                "receiptSha256":  "30557878D0595D295037582430CD7037B88E2676423F7870946F65F73839856F",
+                                "build":  "20C4DD891793FBAB5A15097C0D38E1FBF13EC854DF083736088FC46F171CAE43",
+                                "failed":  0,
+                                "passed":  10
+                            },
+                            {
+                                "receiptSha256":  "C37773EDE25509AEED975B6A2A28E6E82AA9D216654C3DAC6124A894EE9B923D",
+                                "build":  "20C4DD891793FBAB5A15097C0D38E1FBF13EC854DF083736088FC46F171CAE43",
+                                "failed":  0,
+                                "passed":  6
+                            }
+                        ],
+    "timings":  {
+                    "firstRequestMedianMs":  209,
+                    "repeatRequestMedianMs":  32,
+                    "context":  "Four first targets and three repeated targets in one paused 16-second 384x216 SDR H.264 color control. Latencies run from pointer movement to successful observation of target clock and matching displayed color, including observer polling. Repeated targets were chosen after successful first requests."
+                },
+    "scope":  [
+                  "Each generated source contains four distinct four-second color regions. The observer samples an owned main-picture pixel and a separate owned thumbnail pixel, with source identity from the generated title and target time from the visible card HWND caption. Measurements establish target-region identity.",
+                  "Tagged SDR, PQ and identified Sony S-Log controls were verified with the pinned ffprobe. Compact time-only cards were measured on PQ and S-Log. MP4 metadata and distinct original/proxy colors establish the proxy selection and same-name mismatch fallback. The 384x216 clean capture matches the original.",
+                  "Windows-injected one-contact drag exercises holding, cancellation, release and switching back to a mouse. Physical touch, live camera, real-card metadata variability, display fidelity, power measurements and general latency guarantees need other checks.",
+                  "The close case holds the actual verified runtime process handles for a playing source and an outstanding thumbnail request. Both exited. Source SHA-256 and last-write times matched after the tests."
+              ]
+}

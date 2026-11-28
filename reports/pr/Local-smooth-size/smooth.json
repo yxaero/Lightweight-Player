@@ -1,0 +1,518 @@
+{
+    "utc":  "2026-11-27T10:13:34.4617902Z",
+    "machine":  "XPS",
+    "os":  "10.0.26300.0",
+    "release":  "373982B37070BBF504470E1D992875BA20674602D013113699965ECC6FD8DA76",
+    "observer":  "FDC5D5AC53682A7352004A97CA1180154A0FACE1CEC30C7BA68488E6C36C5E23",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "baseline":  false,
+    "status":  "PASS",
+    "cases":  {
+                  "editableDigits":  "PASS",
+                  "checkmark":  "PASS",
+                  "empty":  "PASS",
+                  "dockEdge":  "PASS",
+                  "passiveSpeed":  "PASS",
+                  "menu":  "PASS",
+                  "independentFraming":  "PASS",
+                  "systemModes":  "PASS",
+                  "sizing":  "PASS"
+              },
+    "measurements":  [
+                         {
+                             "sample":  "check-normal",
+                             "client":  [
+                                            1200,
+                                            675
+                                        ],
+                             "checkmark":  {
+                                               "IntermediatePixels":  38,
+                                               "Levels":  10,
+                                               "DarkPixels":  74,
+                                               "LightPixels":  243,
+                                               "Width":  32,
+                                               "Height":  32
+                                           }
+                         },
+                         {
+                             "sample":  "check-wide",
+                             "client":  [
+                                            1512,
+                                            850
+                                        ],
+                             "checkmark":  {
+                                               "IntermediatePixels":  38,
+                                               "Levels":  10,
+                                               "DarkPixels":  74,
+                                               "LightPixels":  243,
+                                               "Width":  32,
+                                               "Height":  32
+                                           }
+                         },
+                         {
+                             "sample":  "check-restored",
+                             "client":  [
+                                            1200,
+                                            675
+                                        ],
+                             "checkmark":  {
+                                               "IntermediatePixels":  38,
+                                               "Levels":  10,
+                                               "DarkPixels":  74,
+                                               "LightPixels":  243,
+                                               "Width":  32,
+                                               "Height":  32
+                                           }
+                         },
+                         {
+                             "sample":  "empty",
+                             "key":  1,
+                             "expected":  [
+                                              1680,
+                                              945
+                                          ],
+                             "client":  [
+                                            1680,
+                                            945
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "empty",
+                             "key":  2,
+                             "expected":  [
+                                              1104,
+                                              621
+                                          ],
+                             "client":  [
+                                            1104,
+                                            621
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "empty",
+                             "key":  5,
+                             "expected":  [
+                                              2560,
+                                              1440
+                                          ],
+                             "client":  [
+                                            2560,
+                                            1440
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "empty",
+                             "key":  1,
+                             "expected":  [
+                                              1680,
+                                              945
+                                          ],
+                             "client":  [
+                                            1680,
+                                            945
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "dock-normal",
+                             "client":  [
+                                            1280,
+                                            720
+                                        ],
+                             "dock":  [
+                                          756,
+                                          112
+                                      ],
+                             "curve":  {
+                                           "IntermediatePixels":  42,
+                                           "Levels":  18,
+                                           "DarkPixels":  1886,
+                                           "LightPixels":  135,
+                                           "Width":  47,
+                                           "Height":  47
+                                       }
+                         },
+                         {
+                             "sample":  "dock-wide",
+                             "client":  [
+                                            1600,
+                                            899
+                                        ],
+                             "dock":  [
+                                          756,
+                                          112
+                                      ],
+                             "curve":  {
+                                           "IntermediatePixels":  43,
+                                           "Levels":  20,
+                                           "DarkPixels":  1886,
+                                           "LightPixels":  135,
+                                           "Width":  47,
+                                           "Height":  47
+                                       }
+                         },
+                         {
+                             "sample":  "dock-restored",
+                             "client":  [
+                                            1280,
+                                            720
+                                        ],
+                             "dock":  [
+                                          756,
+                                          112
+                                      ],
+                             "curve":  {
+                                           "IntermediatePixels":  42,
+                                           "Levels":  18,
+                                           "DarkPixels":  1886,
+                                           "LightPixels":  135,
+                                           "Width":  47,
+                                           "Height":  47
+                                       }
+                         },
+                         {
+                             "sample":  "passive speed",
+                             "client":  [
+                                            1280,
+                                            720
+                                        ],
+                             "badge":  [
+                                           91,
+                                           38
+                                       ],
+                             "curve":  {
+                                           "IntermediatePixels":  28,
+                                           "Levels":  11,
+                                           "DarkPixels":  303,
+                                           "LightPixels":  45,
+                                           "Width":  22,
+                                           "Height":  22
+                                       }
+                         },
+                         {
+                             "sample":  "landscape",
+                             "key":  1,
+                             "expected":  [
+                                              1152,
+                                              648
+                                          ],
+                             "client":  [
+                                            1152,
+                                            648
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "landscape",
+                             "key":  2,
+                             "expected":  [
+                                              1104,
+                                              621
+                                          ],
+                             "client":  [
+                                            1104,
+                                            621
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "landscape",
+                             "key":  3,
+                             "expected":  [
+                                              1728,
+                                              972
+                                          ],
+                             "client":  [
+                                            1728,
+                                            972
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "landscape",
+                             "key":  4,
+                             "expected":  [
+                                              2304,
+                                              1296
+                                          ],
+                             "client":  [
+                                            2304,
+                                            1296
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "landscape",
+                             "key":  5,
+                             "expected":  [
+                                              2560,
+                                              1440
+                                          ],
+                             "client":  [
+                                            2560,
+                                            1440
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "landscape",
+                             "key":  1,
+                             "expected":  [
+                                              1152,
+                                              648
+                                          ],
+                             "client":  [
+                                            1152,
+                                            648
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "fitted corners",
+                             "actual":  [
+                                            16717824,
+                                            4095,
+                                            16773376,
+                                            16721919
+                                        ],
+                             "expected":  [
+                                              16711680,
+                                              255,
+                                              16776960,
+                                              16711935
+                                          ]
+                         },
+                         {
+                             "sample":  "existing native content framing",
+                             "key":  1,
+                             "expected":  [
+                                              1152,
+                                              648
+                                          ],
+                             "client":  [
+                                            1152,
+                                            648
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "restore from maximized",
+                             "key":  1,
+                             "expected":  [
+                                              1152,
+                                              648
+                                          ],
+                             "client":  [
+                                            1152,
+                                            648
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "restore from fullscreen",
+                             "key":  3,
+                             "expected":  [
+                                              1728,
+                                              972
+                                          ],
+                             "client":  [
+                                            1728,
+                                            972
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "portrait",
+                             "key":  1,
+                             "expected":  [
+                                              1280,
+                                              1440
+                                          ],
+                             "client":  [
+                                            1280,
+                                            1440
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "portrait",
+                             "key":  2,
+                             "expected":  [
+                                              640,
+                                              720
+                                          ],
+                             "client":  [
+                                            640,
+                                            720
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "portrait",
+                             "key":  3,
+                             "expected":  [
+                                              1348,
+                                              1516
+                                          ],
+                             "client":  [
+                                            1348,
+                                            1516
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "portrait",
+                             "key":  5,
+                             "expected":  [
+                                              1348,
+                                              1516
+                                          ],
+                             "client":  [
+                                            1348,
+                                            1516
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "portrait",
+                             "key":  1,
+                             "expected":  [
+                                              1280,
+                                              1440
+                                          ],
+                             "client":  [
+                                            1280,
+                                            1440
+                                        ],
+                             "work":  [
+                                          2560,
+                                          1516
+                                      ],
+                             "maximized":  false
+                         },
+                         {
+                             "sample":  "fitted corners",
+                             "actual":  [
+                                            16717824,
+                                            4095,
+                                            16773120,
+                                            16721919
+                                        ],
+                             "expected":  [
+                                              16711680,
+                                              255,
+                                              16776960,
+                                              16711935
+                                          ]
+                         }
+                     ],
+    "acceptance":  "0C0B16CDD096946737E64F67F5010572493175D9DEF00A2E8FA259EDDB2382CC",
+    "harness":  "D1A652123E9CAE014F10F70061F4E8A1EBEC7A1443F0C66650870969F01EDD4F",
+    "pixels":  "1A4FB31650E127836693ACCC42DEC205CA22EC1F4F20894248334C6AFA2936DB",
+    "fixtures":  {
+                     "Land":  "E1ABCCF1D3287D134195B9E6DB97C6D27D2677F6C0479B38507FAECFBA7CD31E",
+                     "Tall":  "230C4F1A95A58B94832D2E8A9048EE478A09BC2EEC0C29CBA433A7673CC88B37"
+                 },
+    "images":  {
+                   "check-normal":  "D9FC92CF3A57218693BA930826DEF776EFA0A65F8DDB3FAF6C22BBBC84F46A60",
+                   "url":  "7D146BB7FA7B655C487AB1C2BBFC0394A6A674B79BC00E54D04701D76860EDBA",
+                   "check-wide":  "D9FC92CF3A57218693BA930826DEF776EFA0A65F8DDB3FAF6C22BBBC84F46A60",
+                   "check-restored":  "D9FC92CF3A57218693BA930826DEF776EFA0A65F8DDB3FAF6C22BBBC84F46A60",
+                   "dock-normal":  "0176CB7CC6ABA80A8CAAD8F267003296342B8C49CAAE0FAAA6810B969DF7877D",
+                   "playback":  "4C55B75896977034905B7DC71521F1950DC7DE9BC4BFA2C32A3F88AD6ABB5582",
+                   "dock-wide":  "BC39BDC858388E2525A4B9CEBE38D976D8FD1351376E547344804234B6249607",
+                   "dock-restored":  "0176CB7CC6ABA80A8CAAD8F267003296342B8C49CAAE0FAAA6810B969DF7877D",
+                   "rate-corner":  "CF88A3C220DED37BB6D161B926FE04547FF1502EA09033F384FF2BDA403A1244"
+               },
+    "dpi":  168,
+    "landscapeCornerRgb":  [
+                               16717824,
+                               4095,
+                               16773376,
+                               16721919
+                           ],
+    "menuEntries":  [
+                        "Regular window (100%)\t1",
+                        "Half-size window (50%)\t2",
+                        "Larger window (150%)\t3",
+                        "Double-size window (200%)\t4",
+                        "Fit window to screen\t5"
+                    ],
+    "portraitCornerRgb":  [
+                              16717824,
+                              4095,
+                              16773120,
+                              16721919
+                          ]
+}

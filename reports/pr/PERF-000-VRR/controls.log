@@ -1,0 +1,78 @@
+Generated VRR receipt controls and native CTest results.
+wrapper 2584287FEAF2BCB43EED733191CB545F1A7AC9947845221BC444C57BCAFA79E2
+tests EB0F5D8C3A15E2DB2DD3677B400A7B12632FA009BA512DF60F20FB8DD3D0C4A2
+PASS matched plausible receipts | submission=True comparison=True preserved=True
+PASS matched 64-bit number | submission=True comparison=True preserved=True
+PASS synchronized alternate clock origin | submission=True comparison=True preserved=True
+PASS matched alternate flip effect | submission=True comparison=True preserved=True
+PASS wrong native exit | submission=False comparison=False preserved=True
+PASS wrong policy | submission=False comparison=False preserved=True
+PASS wrong swap effect | submission=False comparison=False preserved=True
+PASS wrong interval | submission=False comparison=False preserved=True
+PASS wrong present flag | submission=False comparison=False preserved=True
+PASS missing flag | submission=False comparison=False preserved=True
+PASS ineligible negotiated flags | submission=False comparison=False preserved=True
+PASS string flag | submission=False comparison=False preserved=True
+PASS absent driver support | submission=False comparison=False preserved=True
+PASS malformed windowed | submission=False comparison=False preserved=True
+PASS null tuple | submission=False comparison=False preserved=True
+PASS array policy | submission=False comparison=False preserved=True
+PASS array result status | submission=False comparison=False preserved=True
+PASS partial present count | submission=False comparison=False preserved=True
+PASS partial blits | submission=False comparison=False preserved=True
+PASS string blits | submission=False comparison=False preserved=True
+PASS occlusion | submission=False comparison=False preserved=True
+PASS absent occlusion evidence | submission=False comparison=False preserved=True
+PASS nonzero presentation code | submission=False comparison=False preserved=True
+PASS missing presentation code | submission=False comparison=False preserved=True
+PASS empty output device | submission=False comparison=False preserved=True
+PASS missing output device | submission=False comparison=False preserved=True
+PASS unknown output adapter | submission=False comparison=False preserved=True
+PASS no qpc frequency | submission=False comparison=False preserved=True
+PASS zero qpc frequency | submission=False comparison=False preserved=True
+PASS invalid qpc frequency | submission=False comparison=False preserved=True
+PASS missing qpc array | submission=False comparison=False preserved=True
+PASS truncated qpc array | submission=False comparison=False preserved=True
+PASS repeated qpc | submission=False comparison=False preserved=True
+PASS reversed qpc | submission=False comparison=False preserved=True
+PASS string qpc | submission=False comparison=False preserved=True
+PASS double qpc | submission=False comparison=False preserved=True
+PASS missing pts | submission=False comparison=False preserved=True
+PASS incomplete timestamps | submission=False comparison=False preserved=True
+PASS string timestamps | submission=False comparison=False preserved=True
+PASS same endpoints different middle pts | submission=False comparison=False preserved=True
+PASS shared reversed pts | submission=False comparison=False preserved=True
+PASS shared repeated pts | submission=False comparison=False preserved=True
+PASS failed synchronized run | submission=True comparison=False preserved=True
+PASS missing synchronized receipt | submission=True comparison=False preserved=True
+PASS reversed synchronized qpc | submission=True comparison=False preserved=True
+PASS disagreeing baseline pts | submission=True comparison=False preserved=True
+PASS different output | submission=True comparison=False preserved=True
+PASS different output LUID | submission=True comparison=False preserved=True
+PASS different source rect | submission=True comparison=False preserved=True
+PASS different destination rect | submission=True comparison=False preserved=True
+PASS different dimensions | submission=True comparison=False preserved=True
+PASS string geometry | submission=True comparison=False preserved=True
+PASS empty matching rectangles | submission=True comparison=False preserved=True
+PASS missing matching display mode | submission=True comparison=False preserved=True
+PASS mismatched desktop refresh | submission=True comparison=False preserved=True
+PASS different processor format | submission=True comparison=False preserved=True
+PASS missing processor format | submission=True comparison=False preserved=True
+PASS different output format | submission=True comparison=False preserved=True
+PASS different input color | submission=True comparison=False preserved=True
+PASS different output color | submission=True comparison=False preserved=True
+PASS different QPC frequencies | submission=True comparison=False preserved=True
+release 1/6 Test #1: probe_core .......................   Passed    0.01 sec
+release 2/6 Test #2: vpl_help .........................   Passed    0.31 sec
+release 3/6 Test #3: mf_help ..........................   Passed    0.01 sec
+release 4/6 Test #4: vpl_invalid_mode .................   Passed    0.12 sec
+release 5/6 Test #5: probe_help .......................   Passed    0.02 sec
+release 6/6 Test #6: bad_dimensions ...................   Passed    0.01 sec
+release 100% tests passed, 0 tests failed out of 6
+asan 1/6 Test #1: probe_core .......................   Passed    0.01 sec
+asan 2/6 Test #2: vpl_help .........................   Passed    0.65 sec
+asan 3/6 Test #3: mf_help ..........................   Passed    0.02 sec
+asan 4/6 Test #4: vpl_invalid_mode .................   Passed    0.23 sec
+asan 5/6 Test #5: probe_help .......................   Passed    0.02 sec
+asan 6/6 Test #6: bad_dimensions ...................   Passed    0.02 sec
+asan 100% tests passed, 0 tests failed out of 6

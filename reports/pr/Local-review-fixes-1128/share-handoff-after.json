@@ -1,0 +1,22 @@
+{
+    "utc":  "2026-11-28T06:09:14.8138364Z",
+    "windows":  "10.0.26300.0",
+    "release":  "6D79B3074987E9D954DD7E9F035C5001538DF9D31237FFD1467091B844A5DF95",
+    "observer":  "BB3F40D248B5CBA1349F8DBD9573253DCB7807594A520DF40FF6518FF87F358A",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "holdMs":  2500,
+    "cases":  [
+                  {
+                      "id":  "SHARE-NEXT",
+                      "status":  "PASS",
+                      "observation":  {
+                                          "replacementPlayedWhileHeld":  false,
+                                          "runtimesWhileHeld":  1,
+                                          "releasedAtMs":  2860,
+                                          "playedAfterDropMs":  3159,
+                                          "deferredPathExercised":  true
+                                      }
+                  }
+              ],
+    "status":  "PASS"
+}

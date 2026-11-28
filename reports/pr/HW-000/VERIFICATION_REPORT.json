@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "change": "HW-000 private metadata collector",
+  "requirements": [
+    "DEC-02 (source inventory prerequisite)"
+  ],
+  "build": {
+    "commit": null,
+    "buildId": "sha256:B46CFA05D5560F796623E5E651E05CCE2451C530953368FA093FFAEC0E570C1E",
+    "compiler": null,
+    "windowsSdk": null,
+    "depsManifestHash": "9FC84F19DA1A6BCACADC4C77759EB5CE3E91E5608E1C9877C860E854E0E8F4B2"
+  },
+  "machine": {
+    "id": "windows-collection-runner",
+    "osBuild": "26300.9974",
+    "gpu": null,
+    "driver": null,
+    "adapterLuid": null,
+    "runtime": "Windows PowerShell 5.1.26100.9818"
+  },
+  "gates": {
+    "G0": "NOT_TESTED",
+    "G1": "NOT_TESTED",
+    "G2": "BLOCKED",
+    "G3": "NOT_TESTED"
+  },
+  "results": [
+    {
+      "test": "synthetic-avc-inventory",
+      "requirements": [
+        "DEC-02"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "synthetic controls",
+      "expected": "Known synthetic AVC, 4:2:2 10-bit, rate, color and audio fields, unchanged SHA-256 and unknown camera mode",
+      "actual": "All corresponding assertions completed",
+      "log": "collection.log"
+    },
+    {
+      "test": "multiple-clips-and-streams",
+      "requirements": [
+        "DEC-02"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "synthetic controls",
+      "expected": "Distinct opaque IDs, both video tracks recorded and manual selection flagged",
+      "actual": "All corresponding assertions completed",
+      "log": "collection.log"
+    },
+    {
+      "test": "invalid-later-clip",
+      "requirements": [
+        "DEC-02"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "synthetic controls",
+      "expected": "Batch rejected with affected sample ID and no partial inventory",
+      "actual": "All corresponding assertions completed",
+      "log": "collection.log"
+    },
+    {
+      "test": "missing-input",
+      "requirements": [
+        "DEC-02"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "synthetic controls",
+      "expected": "Missing selected input identified and no output created",
+      "actual": "All corresponding assertions completed",
+      "log": "collection.log"
+    },
+    {
+      "test": "tool-pin-mismatch",
+      "requirements": [
+        "DEC-02"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "synthetic controls",
+      "expected": "Mismatched executable digest rejected before probing",
+      "actual": "All corresponding assertions completed",
+      "log": "collection.log"
+    },
+    {
+      "test": "repository-output",
+      "requirements": [
+        "DEC-02"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "synthetic controls",
+      "expected": "Repository destination rejected before probing",
+      "actual": "All corresponding assertions completed",
+      "log": "collection.log"
+    },
+    {
+      "test": "HW-AC-00",
+      "requirements": [
+        "DEC-02"
+      ],
+      "status": "NOT_TESTED",
+      "layer": "L3",
+      "sampleId": null,
+      "expected": "Owner-reviewed classification with independent reference",
+      "log": null,
+      "reason": "Formal owner acceptance has not run. Real-clip evidence stays private."
+    }
+  ],
+  "protectedAcceptanceChanges": [
+    "New pre-implementation HW-AC-00 case written and approved by the independent reviewer"
+  ],
+  "fallbacks": [
+    "Probe errors terminate collection. Multiple video streams require explicit owner selection."
+  ],
+  "knownIssues": [
+    "No Git commit is available in this workspace. The recorded collector hash identifies the script.",
+    "The M0 sample matrix and device probes remain incomplete."
+  ],
+  "reviewVerdict": "APPROVE",
+  "reviewScope": "Independent Codex reviewer approved the HW-000 collector at the recorded build digest after checking the six log results, file digests, acceptance case and revised owner instructions. Private L3 evidence was outside this review.",
+  "ownerApproval": null
+}

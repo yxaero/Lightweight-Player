@@ -1,0 +1,92 @@
+{
+    "title":  "Local preview handoff corrections",
+    "date":  "2026-11-27",
+    "machine":  "XPS, Windows x64",
+    "release":  "D5EDA9E1113C761D2121B8FF6E844F2736C6E1D89E0CE7C7E28D1BB8A8886DF5",
+    "disposableObserver":  "612AB52C00C2E5755B5AF76B5827B6DFB2DDEBABF5F72F0C5A8AF48E49E020B4",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "sourceTree":  "fixes/",
+    "acceptance":  "tests/acceptance/LOCAL-HANDOFF-CORRECTIONS.md",
+    "acceptanceSha256":  "16C8EDDE0F99F73037A5F57157ACCF6A47611177AE12569DB5DA3AE0EAD3A427",
+    "cases":  [
+                  {
+                      "id":  "HC-INSTALL",
+                      "status":  "PASS",
+                      "evidence":  "installer.json"
+                  },
+                  {
+                      "id":  "HC-SIGNAL",
+                      "status":  "PASS",
+                      "evidence":  "signals.json"
+                  },
+                  {
+                      "id":  "HC-AUDIO",
+                      "status":  "PASS",
+                      "evidence":  "signals.json"
+                  },
+                  {
+                      "id":  "HC-PRIVATE",
+                      "status":  "PASS",
+                      "evidence":  "privacy.json"
+                  },
+                  {
+                      "id":  "HC-SCRUB",
+                      "status":  "PASS",
+                      "evidence":  "scrub.json"
+                  },
+                  {
+                      "id":  "HC-HINT",
+                      "status":  "PASS",
+                      "evidence":  "scrub.json and independent source review",
+                      "limits":  "Windows reduced-motion and high-contrast branches were reviewed in source. These system display settings were left at their existing values."
+                  }
+              ],
+    "activation":  {
+                       "status":  "PASS",
+                       "method":  "Corrected versioned local installer and root project shortcut",
+                       "previousPlayerRetainedSha256":  "C67F88ACAE04422B70E61B47715F20CBCB9103134A18731EA79246A363832B46",
+                       "olderLauncherPrivateCopySha256":  "028F81BB5BC36DC6792BB4BE4E887286033CAA0E6774306290BD820CB5BC3124",
+                       "shortcutSha256":  "A33893D0798F2E38482F717BA67803A948D74BBEC3EDC1ECDF91E54993CFF901",
+                       "shellLaunch":  {
+                                           "status":  "PASS",
+                                           "playerSha256":  "D5EDA9E1113C761D2121B8FF6E844F2736C6E1D89E0CE7C7E28D1BB8A8886DF5",
+                                           "shortcutSha256":  "A33893D0798F2E38482F717BA67803A948D74BBEC3EDC1ECDF91E54993CFF901",
+                                           "entry":  "Project shortcut launched through Windows Shell",
+                                           "newProcessImageMatched":  true,
+                                           "newWindowDetected":  true,
+                                           "normalClose":  true,
+                                           "exitCode":  0,
+                                           "previousAttempt":  "The window opened and closed. The first observer did not retain a process handle for a reliable exit status."
+                                       },
+                       "privateActivationReceiptSha256":  "0DC4A560EFDCF9BDC298EB1AE01A1E60A3462FA5AC4800FECB12B277FBB280EF"
+                   },
+    "gates":  {
+                  "G0":  {
+                             "status":  "PASS",
+                             "scope":  "Cumulative native fixes in this local candidate",
+                             "evidence":  "native.json"
+                         },
+                  "G1":  {
+                             "status":  "BLOCKED",
+                             "reason":  "External D3D11 debug layer, DXGI shutdown evidence and an isolated Windows clipboard session are outstanding; detailed broader regression outcomes are in regressions.json."
+                         },
+                  "G2":  {
+                             "status":  "NOT_TESTED",
+                             "scope":  "Milestone acceptance"
+                         },
+                  "G3":  {
+                             "status":  "BLOCKED",
+                             "reason":  "Distribution and owner release approval remain open."
+                         }
+              },
+    "independentReview":  "APPROVE for scoped local preview corrections",
+    "records":  {
+                    "native.json":  "4DD7400096738AAFDD26B2CB44D11D07125EBE6667F93C2A3379697EA7C412C1",
+                    "signals.json":  "EA0DEAA07F28CB09CA924EE23FCED188436B56C07A4588DE6EF03220D9A448A9",
+                    "scrub.json":  "2E04018F4A899BCB539777C5D2AAD51C3176F9E6DBACA480D8C8A9E2B6BDC534",
+                    "installer.json":  "DE2CEF820CF576FDA908C54BA445993E9D3CD7FC88DB40D1331806004561E6A4",
+                    "privacy.json":  "071C94334283756248B5A8D2B89847E7F9C0248948E0A5C28F749D41D8309CCC",
+                    "regressions.json":  "98804B752F83E140E0FD997235773B54E9CE6EF91BDC77FAB83C2655BF9BBB0D",
+                    "REVIEW.md":  "336D9399BDBA6D539A66324FE1D04FE7DE12800DAEBC351215F66BD646DEFAC8"
+                }
+}

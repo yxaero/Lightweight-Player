@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-26",
+  "issue": "NAV-001",
+  "scope": "Windows local preview, same-directory navigation and saved shortcut compatibility",
+  "requirements": ["PLAY-06", "KB-034"],
+  "contract": "../../../tests/acceptance/LOCAL-FOLDER-NAV.md",
+  "contractSha256": "07F9C0EF758DE32764BF579005DD444F62849C34B50DFD8BB94C7FE1E04A3D63",
+  "independentReview": "Approved the local acceptance contract before implementation. Reviewed the final scanner, registry, interface and evidence with no blocking finding in this slice. Owner milestone approval remains open.",
+  "runner": "Windows x64 10.0.26300.0, Dell XPS",
+  "toolchain": "Clang 21.1.0, LLVM-MinGW 20250826 UCRT, CMake 3.31.8",
+  "nativeToolLockSha256": "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "verifiedInstalledPlayerSha256": "AEA20CB46FE4FE9FE4539E3FB47170F821527DD85F98C87E7DD8DEF5BF2264D1",
+  "verifiedInstalledRuntimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "fixtureGeneratorSha256": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+  "cleanReleaseRebuild": {
+    "status": "PASS", "sameMachine": true, "freshBuildDirectory": true, "identicalToInstalledPlayer": true,
+    "launcherSha256": "AEA20CB46FE4FE9FE4539E3FB47170F821527DD85F98C87E7DD8DEF5BF2264D1",
+    "buildAndTestLogSha256": "23122F0B0A6AE8B34A234D7A980B156B48C857A05E7953C4CCF72279D8D4C10A",
+    "scope": "Player executable. The separately pinned stock codec binary was reused."
+  },
+  "builds": [
+    {
+      "configuration": "Release",
+      "launcherSha256": "AEA20CB46FE4FE9FE4539E3FB47170F821527DD85F98C87E7DD8DEF5BF2264D1",
+      "ctest": {"passed": 18, "failed": 0, "skipped": 1},
+      "ctestLogSha256": "258FF64170BBC51FE782C74F2C2201DA9B9FA6FE2B81E9BD8A93C9809C556C23"
+    },
+    {
+      "configuration": "Debug AddressSanitizer",
+      "launcherSha256": "DD3609EA19367D158B419ED39FD1F2063035136AC7A4015B6DE7802EED28529A",
+      "ctest": {"passed": 18, "failed": 0, "skipped": 1},
+      "ctestLogSha256": "0939F7E179D197D5E5AF47A6E3BC42E640B0A823952A2BEBF93956B0C9E571C2"
+    }
+  ],
+  "nativeChecks": [
+    {"case": "player_navigation_names", "criteria": ["NAV-ORDER", "NAV-FILTER"], "status": "PASS", "layer": "L1", "evidence": "Both CTest logs. Numeric runs beyond integer range, deterministic case/padding ties, 20 media suffixes, proxy near-matches, Unicode and seeded ordering checks."},
+    {"case": "player_folder_scan", "criteria": ["NAV-ASYNC", "NAV-BOUND", "NAV-FILTER"], "status": "PASS", "layer": "L2", "evidence": "Both CTest logs. Read-only scan, selected/ancestor NTFS junctions, UNC rejection, missing entry, 4097 eligible files, 30 cancel-and-replace cycles.", "focusedReceiptSha256": "44F405A7891A087E72FFDF75A0999FB6D4C41F028E49560BCB3A174156580F17"},
+    {"case": "player_shortcut_profiles", "criteria": ["NAV-COMMAND"], "status": "PASS", "layer": "L1", "evidence": "Both CTest logs. Old explicit bindings, strict import conflicts, restore defaults, exact 256-command and 64-KiB limits."},
+    {"case": "asan_shortcut_mutations", "status": "PASS", "layer": "L1", "seed": 20261126, "seconds": 300, "profiles": 1775670, "modes": ["strict import", "existing settings"], "executableSha256": "A20F2F78728F6960EEF1AF04E29B7AC8BAA17C9A84047E23119DFE712C3BD96D"},
+    {"case": "clang-format and clang-tidy", "status": "PASS", "evidence": "Pinned format check and clang-tidy with warnings as errors on the changed player and native test translation units."},
+    {"case": "symbolic file and directory link fixtures", "status": "SKIPPED", "evidence": "Windows denied creation of these link types on this account. NTFS directory junction coverage ran."},
+    {"case": "player_frame_clipboard_isolated", "status": "BLOCKED", "evidence": "CTest skip code 77. CreateWindowStation returned Windows error 5 in both builds."}
+  ],
+  "releaseGui": {
+    "status": "PASS", "layer": "L2", "passed": 6, "failed": 0, "verifiedTitleAndPictureObservations": 27,
+    "details": "gui.json", "privateReceiptSha256": "D40286C20EC25CEC1BE47A4D231AC5A2CB547EFCE2E562537C5F656D37E57532"
+  },
+  "debugAsanGui": {
+    "status": "PASS", "layer": "L2", "passed": 6, "failed": 0, "verifiedTitleAndPictureObservations": 27,
+    "environment": "halt_on_error=1",
+    "privateReceiptSha256": "952374D564202CECB782D12642ED5574B23C509164A218C15C38FC33A0CCB479"
+  },
+  "releaseEndurance": {
+    "status": "PASS", "layer": "L2", "switches": 100, "distinctGeneratedClips": 4,
+    "observedChildrenExited": 100, "playerExited": true, "sourceIntegrity": "PASS",
+    "inputToConfirmedTitleAndPictureMs": {"median": 424, "p95": 654, "maximum": 994, "includesObserverPolling": true},
+    "privateReceiptSha256": "8440966A17FEB7146C00F0DEFCA7FD9CCC52000AE17FE9BCE1A8A08CB80361BB"
+  },
+  "shutdownObserverInitialRuns": [
+    {"status": "FAIL", "passed": 11, "failed": 2, "failedOrdinals": [9,13], "privateReceiptSha256": "CD05BD2BAC871CC43B30C6D03C22DC2117E66EAA94B3FB7AA86D14FE8F54A931"},
+    {"status": "FAIL", "passed": 12, "failed": 1, "failedOrdinals": [6], "privateReceiptSha256": "0A04D674D2FF4B95A4DB64A1093C7AACB3B58834516CD1DBF4951A1313B4884D"}
+  ],
+  "shutdownRegression": {
+    "criteria": ["CLOSE-01","CLOSE-02","CLOSE-03"], "layer": "L2", "status": "PASS", "passed": 13, "failed": 0,
+    "startupPatternUnavailablePolls": 4, "maximumParentExitMs": 155, "maximumChildExitMs": 143,
+    "observerSha256": "793373F3EE9A72D4776E9099FAC04F190383C18A0C51431E2A320EE058544964",
+    "privateReceiptSha256": "662B2BAA5991F8A33EA1CA0A31176B72472F1D6397E462D3F95DC15A3672C55F",
+    "testChange": "Independent reviewer approved polling for the required UIA range pattern within the original startup deadline. The first two runs had 3 failures before any close request. The final run kept all existing source identity, playback progression, process lifetime and close deadlines."
+  },
+  "gates": {
+    "G0": "PASS",
+    "G1": "BLOCKED",
+    "G1Reason": "External renderer D3D11 debug-layer and shutdown live-object evidence outstanding. The isolated clipboard test also needs access to create a window station.",
+    "G2": "NOT_TESTED",
+    "G3": "BLOCKED",
+    "G3Reason": "Reproducible codec distribution package, clean recipient verification and owner approval outstanding."
+  }
+}

@@ -1,0 +1,178 @@
+{
+    "scope":  "Full UI linked against disposable Windows settings resolver",
+    "machine":  "XPS, Windows x64",
+    "runs":  [
+                 {
+                     "launcherComparison":  "0E75237338227DB3C133612721DA08B0CEBBC9F28B7B53C18A0EEA486B343C8F",
+                     "observer":  "7492458CBEFA0598F762CAFC18101DBB5DFB7E2FFCDE6286E0381564A6B6E529",
+                     "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                     "criteria":  "ED00103DE0D15FA576F4281F48688E0E8062B51405B3D417BB0FE5F7F8CBEDE2",
+                     "rawReceipt":  "AA6CC049B03FC3EDDEC8480936B43A2160E7B201C402C8C38A13595221ABCE3B",
+                     "status":  "PASS",
+                     "samples":  [
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  170
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  false
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "beforeExitPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  1,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525,
+                                         "observationMs":  259
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  219
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  201
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     }
+                                 ],
+                     "sourceIntegrity":  "PASS"
+                 },
+                 {
+                     "launcherComparison":  "0E75237338227DB3C133612721DA08B0CEBBC9F28B7B53C18A0EEA486B343C8F",
+                     "observer":  "7492458CBEFA0598F762CAFC18101DBB5DFB7E2FFCDE6286E0381564A6B6E529",
+                     "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                     "criteria":  "ED00103DE0D15FA576F4281F48688E0E8062B51405B3D417BB0FE5F7F8CBEDE2",
+                     "rawReceipt":  "88673C8F84DA2B3D81A481C899DDEB7E28340F3F99CE3B004E7AA91C8A33AB14",
+                     "status":  "PASS",
+                     "samples":  [
+                                     {
+                                         "openingPicture":  2,
+                                         "pts":  "0.840000",
+                                         "rail":  0,
+                                         "observationMs":  71
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  false
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "beforeExitPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  1,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525,
+                                         "observationMs":  221
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  210
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  2,
+                                         "pts":  "0.840000",
+                                         "rail":  0,
+                                         "observationMs":  658
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     }
+                                 ],
+                     "sourceIntegrity":  "PASS"
+                 },
+                 {
+                     "launcherComparison":  "0E75237338227DB3C133612721DA08B0CEBBC9F28B7B53C18A0EEA486B343C8F",
+                     "observer":  "7492458CBEFA0598F762CAFC18101DBB5DFB7E2FFCDE6286E0381564A6B6E529",
+                     "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                     "criteria":  "ED00103DE0D15FA576F4281F48688E0E8062B51405B3D417BB0FE5F7F8CBEDE2",
+                     "rawReceipt":  "7EDC41EFB309F1DFA19DF0AAC9FCDA6008B17765A0AF3D1799AE10867A1CAFB5",
+                     "status":  "FAIL",
+                     "samples":  [
+                                     {
+                                         "openingPicture":  2,
+                                         "pts":  "0.840000",
+                                         "rail":  0,
+                                         "observationMs":  44
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  false
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "beforeExitPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525
+                                     }
+                                 ],
+                     "sourceIntegrity":  "PASS"
+                 }
+             ]
+}

@@ -1,0 +1,31 @@
+{
+  "issue": "UI-002",
+  "date": "2026-11-26",
+  "requirements": ["UI-03","PLAY-10","AC-09"],
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "compiler": "Clang 21.1.0, LLVM-MinGW 20250826 UCRT, CMake 3.31.8",
+  "acceptance": "../../../tests/acceptance/LOCAL-WINDOW-ASPECT.md",
+  "acceptanceSha256": "370E039E5EF6C77E43678091C756465FDEA577D38D3FAA0C880E5BDE1B61159E",
+  "toolchainLockSha256": "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "builds": [
+    {"configuration":"Release","sha256":"CF582F38CFDF2A9D8A364366D6E3338234CB26CB46587D0DF5565EE5111E4196","ctestPassed":23,"ctestSkipped":1,"ctestFailed":0,"ctestLogSha256":"3CD983298D2FFAB0694299F79568F5093F63825248CB1B10F440FB2742AD43AA"},
+    {"configuration":"Debug AddressSanitizer","sha256":"D72D52E4BC111A218EB3C8A574B81F2B5A405577AB2A0FE6646DB954B694F2B7","ctestPassed":23,"ctestSkipped":1,"ctestFailed":0,"ctestLogSha256":"454200D20CFC08B44AEA9A3C1CE7E2D5AAF810B8AB29360266FAB5BFF763A4FB"}
+  ],
+  "tests": [
+    {"id":"G0","status":"PASS","evidence":"Pinned clang-format --dry-run --Werror on six changed native files and clang-tidy --warnings-as-errors=* on all four changed translation units. Both CTest runs passed the sizing and touch-layout tests. The isolated clipboard check skipped."},
+    {"id":"ASPECT-DEFAULT/DRAG/BOUNDS","layer":"L1","status":"PASS","evidence":"Geometry, mixed-axis and repeated drags, work-area limits, DPI, negative origins and extreme ratios. Four intentional geometry mutations failed.","mutationReceiptSha256":"26AF54C2EBD34340AE082B6E78E34B9146270CB826330FAD371C2F54F04911F5","roundingControlReceiptSha256":"A81CCE42754C98FEB227D832F259FFBDEF5A1BFA5969D02A3FBE4AD406CF5794"},
+    {"id":"ASPECT-OPEN native property","layer":"L2","status":"PASS","scope":"Pinned stock runtime without a presentation window. The three successive format changes reported 320x180, 320x240, 180x320. The null renderer applied rotation differently to the mixed SAR+rotation fixture; actual window results use the ordinary renderer.","geometryReceiptSha256":"E39DBFA76F29D3F6BCDF82D1744478133D4A5E4E477EB0A41939945450AE4C7B","formatChangeReceiptSha256":"F23F4D26370DD679CD7D6DF5A4A991CA7CFF3CC40CFD06CABC304EA1C6129E09"},
+    {"id":"ASPECT negative control","layer":"L2","status":"PASS","previousPlayerSha256":"E236B58F168999E4C4DA50AE46718F6DE62BFFE16192C7AC2438C084C436EFB2","observation":"The old empty window opened at 1680x980. After an edge drag it stayed at 1642x980 through five video replacements; seven geometry cases failed as expected.","receiptSha256":"24F1F8012DFE1A0BEB7ED1D85F236DE59FF4AE8A43D42EAA9E1C7702B83C3A3C"},
+    {"id":"ASPECT all groups","configuration":"Release","layer":"L2","status":"PASS","groupsPassed":16,"displayedSourceShapes":6,"realEdgeAndCornerDrags":20,"firstVisibleClient":[1680,945],"singleMonitorWorkArea":[2560,1516],"dpi":168,"details":"gui.json","detailsSha256":"F4DFA890A89C43B4BE1D9DDD0AF188C9AA14B08338BDB18723E8DA16B0B0F425","receiptSha256":"8F9B0D4EC2D23072D929D8EA535D13D408A5C5AA1F5D551093CEB97710C155C6"},
+    {"id":"ASPECT outermost perimeter","configuration":"Release","layer":"L2","status":"PASS","groupsPassed":20,"openedSources":7,"offGridResizes":4,"sideColorComparisons":132,"sourceRasterDownscale":[2560,1920],"rotatedAnamorphicViewport":[1091,1454],"resizedStandardViewport":[1386,1039],"receiptSha256":"C69019FF585B9E1A6B7C6AAA36F12A2F89C3C87D1CBA32821B9BA32F0D90D8B5"},
+    {"id":"ASPECT all groups","configuration":"Debug AddressSanitizer","layer":"L2","status":"PASS","groupsPassed":16,"receiptSha256":"0E56AD3AA8927190369932FA8BB3B99F0E7192AD2420084888AB1D556D8D084D"},
+    {"id":"Existing integrated playback controls","configuration":"Release","layer":"L2","status":"PASS","groupsPassed":16,"scope":"Codec button, speed, shuttle, frame steps, PNG capture, subtitle rendering, timing and font replacement.","receiptSha256":"2917FA075F79D6B6BD1B882A2988E41922177A1E85FF955AD5642D5FC93B8DB5"}
+  ],
+  "gates": {"G0":"PASS","G1":"BLOCKED","G1Reason":"External D3D11 debug-layer and renderer lifetime evidence and the isolated clipboard check remain outstanding","G2":"NOT_TESTED","G3":"BLOCKED","G3Reason":"Reproducible codec distribution package, clean-recipient checks and owner approval remain outstanding"},
+  "perimeterAcceptance": "../../../tests/acceptance/LOCAL-WINDOW-ASPECT-OUTER-PIXELS.md",
+  "perimeterAcceptanceSha256": "A19183FC7A38BDC5B92BF70E3F07D29B26FE804CC944247BFEE9E1EFA7A4A75C",
+  "developmentBuild": {"release":"8221B2E934B3D648A7300EB44E23350A59D06E002EBC1203B7E2A15514AA4F0E","asan":"E81459B7D83A90938386D388D49203BB564CC03829CA00EE80D1F45560FBE97A","observation":"16 groups passed on both builds, plus 16 existing Release controls. Expanded outermost-pixel checks found a black bottom row at 1091x1455 when opening a rotated anamorphic clip and at 1386x1040 after dragging a 4:3 clip. All inset-1 side midpoints retained picture color.","releaseReceiptSha256":"41F2AE83391B1403D29B01807801796A205B441D0CF48DB76B76CAF0196700D4","asanReceiptSha256":"87CCD44C19B4990B1848B4BE821207A18BA467148DC7D9D901B8C7C29AADCB1E","olderControlsReceiptSha256":"68DD1D4C492575CFDC9E4BDAF4274342BFF8A4856CC565492633E2EA836CE808","firstPerimeterReceiptSha256":"14202D66652C0B59B66EF91FF55BFF6E343409A4D1814A43326F05957A962BD7","resizedPerimeterReceiptSha256":"2857293C7CA3573AA4BDF54FE75607429619EEE35846652F4D058014688E953C","pinnedGeometryReceiptSha256":"DC0C8C86CC489977CA79DF331A73234B8F81E22CE9369824BE37D5E7AF448FA5"},
+  "review": {"verdict":"APPROVE","scope":"Local Windows window sizing and restored-window edge coverage","checks":"Rehashed positives and known failures; 44 side-midpoint color comparisons at each of physical insets 0, 1 and 2, maximum absolute channel error 26/255. Twenty drag anchors remained fixed."},
+  "installed": {"status":"PASS","scope":"Reopened the project shortcut definition and rehashed launcher and bundled runtime after activation.","launcherSha256":"CF582F38CFDF2A9D8A364366D6E3338234CB26CB46587D0DF5565EE5111E4196","runtimeSha256":"3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85"}
+}

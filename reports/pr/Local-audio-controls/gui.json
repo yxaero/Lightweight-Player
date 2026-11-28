@@ -1,0 +1,161 @@
+{
+  "issue": "LOCAL-001",
+  "requirement": "PLAY-08",
+  "contract": "../../../tests/acceptance/LOCAL-AUDIO-TRACKS.md",
+  "contractSha256": "0433492309E3674AAE35F3A809177EE855DDA18DE88FF53A611677D5C6926DB5",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "configuration": "Release, normal local player",
+  "launcherSha256": "D3CF14C2825AB1C23F1150763ABFDFA2FDBC58B9F1F6A33C27041099A166BB6D",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "review": {
+    "controlPath": "PASS",
+    "physicalOutput": "BLOCKED",
+    "reason": "The local default WASAPI output did not advance sufficiently for real-time track or A/V offset verification. The normal GUI and separate PCM-file controls verify the applied track and offset on this build."
+  },
+  "cases": [
+    {
+      "id": "AUDIO-TRACK",
+      "status": "PASS",
+      "layer": "L2",
+      "labels": [
+        "Track 1 · eng · Amber tone",
+        "Track 2 · deu · Violet tone"
+      ],
+      "selectedRuntimeIds": [
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "actions": [
+        "default",
+        "menu second",
+        "menu first",
+        "Shift+M held across six key-down messages",
+        "Shift+M wrap"
+      ],
+      "playback": "The same first picture remained paused, with the seek rail at zero."
+    },
+    {
+      "id": "AUDIO-DELAY",
+      "status": "PASS",
+      "layer": "L2",
+      "observedMilliseconds": [
+        100,
+        0,
+        -100,
+        0,
+        -100,
+        0,
+        300,
+        0
+      ],
+      "actions": [
+        "keyboard later",
+        "menu earlier",
+        "menu earlier",
+        "menu later",
+        "keyboard earlier",
+        "menu reset",
+        "rapid +100 +100 -100 +100 +100",
+        "keyboard reset"
+      ],
+      "preserved": [
+        "selected first stream",
+        "subtitle offset",
+        "mute state",
+        "paused first picture"
+      ]
+    },
+    {
+      "id": "AUDIO-SOURCE",
+      "status": "PASS",
+      "layer": "L2",
+      "observed": "The new audio-only source displayed only Green tone, track 1, with zero delay and cycling unavailable. Applying +100 ms worked. Replacing it with video-only and closing removed audio state and disabled both cycling and delay."
+    },
+    {
+      "id": "AUDIO-OUTPUT",
+      "layer": "L2, L3",
+      "defaultClock": "FAIL",
+      "physicalSignalAndSync": "BLOCKED",
+      "observation": "The pinned runtime with the ordinary default WASAPI device advanced from 0.000 to 0.032 s in 12.5 s. Physical track output and A/V timing could not be measured.",
+      "defaultOutputReceiptSha256": "BD02CFC4C1599C0C83603DD341C1371B2A394375119E3ADA3724DCC7312ED13D",
+      "pcmControl": "PASS",
+      "pcmControlReceiptSha256": "3EF960A50B335F0C350E585EAD40648591CBB5FD979B741A69B13FE5AD3B200C",
+      "pcmObservation": "Separate native playback selected IDs 1 and 2, read back +100 ms, reset to zero and rendered each selected stream to its own PCM file. An independent decode counted 440 and 880 positive crossings per second respectively. Offset readback is distinct from physical sync measurement."
+    }
+  ],
+  "candidateGui": {
+    "receiptSha256": "F737D9204A0D8BB118229F916559C6428418D014BB05FF6FB0D55197E5DB9827",
+    "observerSha256": "9DB8DACCEE62255F58FDED9DD7A44D631D25B598BFFBB276EA10FD18D4593220",
+    "sourceHashes": [
+      "AC392BB377B51A766EE37EE4B88A2A56EF3DE3C7257DA15FFB1DF99AE7279F20",
+      "562B8C665B1A7D28460151297E55C2533DB3AADB54AECE630ECBF92242C267B6",
+      "7FC5816FF2F5411063D1CC66B7F21C771C0B1914BCB741D66E688CA368373DBA"
+    ],
+    "independentInputHz": [
+      440,
+      880,
+      660
+    ],
+    "initialSourceCase": "The first observer waited for the Matroska container title on audio-only replacement. The pinned player exposes its selected stream title, Green tone, as media-title."
+  },
+  "previousBuild": {
+    "launcherSha256": "AEE72DBD2DFAE7C44CEADD597D2E7CC2CB70D0D7630A36993DF93A437202161E",
+    "receiptSha256": "F879B22D72B0AA46FD8BB8B454D6912F9807EC0EDD2631C01FB0E4AB37D690C0",
+    "observed": "The generated dual-track movie opened. Its ordinary menu had no Audio submenu."
+  },
+  "sourceRetest": {
+    "receiptSha256": "35CA2858CBD4C6CEF9CDF3A1F69F861B8F8C56F14EE3B0783E9CA0B892726757",
+    "observerSha256": "60B1722B591C40DD074033C3B348951EA94045D7C3C6C540F09AE2385C7AB7F4",
+    "sourceHashes": [
+      "69DF9A0E6BED22750499E7FC28B1CF40166767F5E66302D6D8A339509D051B2C",
+      "706AA6C6CF28A3182D07375F0438382EF391015EA3635515E47B20D157C5A4ED",
+      "7FC5816FF2F5411063D1CC66B7F21C771C0B1914BCB741D66E688CA368373DBA"
+    ],
+    "states": [
+      {
+        "stage": "replacement single stream",
+        "labels": [
+          "Track 1 · fra · Green tone"
+        ],
+        "selected": [
+          1
+        ],
+        "delayMs": 0,
+        "nextEnabled": false,
+        "delayEnabled": true
+      },
+      {
+        "stage": "audio-only offset",
+        "labels": [
+          "Track 1 · fra · Green tone"
+        ],
+        "selected": [
+          1
+        ],
+        "delayMs": 100,
+        "nextEnabled": false,
+        "delayEnabled": true
+      },
+      {
+        "stage": "video without audio",
+        "labels": [],
+        "selected": [],
+        "delayMs": null,
+        "nextEnabled": false,
+        "delayEnabled": false
+      },
+      {
+        "stage": "empty source",
+        "labels": [],
+        "selected": [],
+        "delayMs": null,
+        "nextEnabled": false,
+        "delayEnabled": false
+      }
+    ],
+    "sourceIntegrity": "PASS"
+  }
+}

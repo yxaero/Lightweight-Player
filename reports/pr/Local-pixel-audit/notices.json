@@ -1,0 +1,163 @@
+{
+    "utc":  "2026-11-27T11:12:05.6493831Z",
+    "machine":  "XPS",
+    "release":  "77A9ACA86A385B81CF721DF79DE67AF3A1D6675F6E63EB401BC1050E939253BD",
+    "observer":  "EC5C275332DB43E58212BAB285B7AF4D61B0DC8C7B17CBE34F03C59A39880608",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "contract":  "278408074B4C4EFF4A78609518A35C8FA7770CA0DEEE000A96ACF24F81D7B289",
+    "harness":  "86F198D3E65342A8E5D2D124C3209B61936F5DE657D7DA98F1C5D339B8EE5752",
+    "surfaces":  {
+                     "shortcut-error":  {
+                                            "title":  "Keyboard shortcuts",
+                                            "text":  "Invalid shortcut JSON, duplicate key or excess nesting.",
+                                            "width":  805,
+                                            "height":  274,
+                                            "okId":  1,
+                                            "buttonAccessibility":  {
+                                                                        "role":  50000,
+                                                                        "id":  1,
+                                                                        "okName":  true,
+                                                                        "invoke":  true,
+                                                                        "valueAvailable":  false,
+                                                                        "textAvailable":  false,
+                                                                        "matchesValue":  false,
+                                                                        "matchesText":  false,
+                                                                        "readOnly":  false,
+                                                                        "valid":  true
+                                                                    },
+                                            "bodyAccessibility":  {
+                                                                      "role":  50004,
+                                                                      "id":  4202,
+                                                                      "okName":  false,
+                                                                      "invoke":  false,
+                                                                      "valueAvailable":  true,
+                                                                      "textAvailable":  false,
+                                                                      "matchesValue":  true,
+                                                                      "matchesText":  false,
+                                                                      "readOnly":  true,
+                                                                      "valid":  true
+                                                                  },
+                                            "dismissed":  "Enter",
+                                            "restoredForeground":  true,
+                                            "png":  "C346B3776F70242C4A631D8D1439346BB6084E0F0B0CEFC4B2E50B4CC25BF73E"
+                                        },
+                     "codec-result":  {
+                                          "title":  "Update codecs",
+                                          "text":  "This file does not match the approved build. The installed component is unchanged.",
+                                          "width":  805,
+                                          "height":  309,
+                                          "okId":  1,
+                                          "buttonAccessibility":  {
+                                                                      "role":  50000,
+                                                                      "id":  1,
+                                                                      "okName":  true,
+                                                                      "invoke":  true,
+                                                                      "valueAvailable":  false,
+                                                                      "textAvailable":  false,
+                                                                      "matchesValue":  false,
+                                                                      "matchesText":  false,
+                                                                      "readOnly":  false,
+                                                                      "valid":  true
+                                                                  },
+                                          "bodyAccessibility":  {
+                                                                    "role":  50004,
+                                                                    "id":  4202,
+                                                                    "okName":  false,
+                                                                    "invoke":  false,
+                                                                    "valueAvailable":  true,
+                                                                    "textAvailable":  false,
+                                                                    "matchesValue":  true,
+                                                                    "matchesText":  false,
+                                                                    "readOnly":  true,
+                                                                    "valid":  true
+                                                                },
+                                          "dismissed":  "Escape",
+                                          "restoredForeground":  true,
+                                          "png":  "CB68492C6AEEB5B3713EA4CB767BF119572D7A29A1CD4DAE63549B8836133624"
+                                      },
+                     "shortcut-ok":  {
+                                         "title":  "Keyboard shortcuts",
+                                         "text":  "Invalid shortcut JSON, duplicate key or excess nesting.",
+                                         "width":  805,
+                                         "height":  274,
+                                         "okId":  1,
+                                         "buttonAccessibility":  {
+                                                                     "role":  50000,
+                                                                     "id":  1,
+                                                                     "okName":  true,
+                                                                     "invoke":  true,
+                                                                     "valueAvailable":  false,
+                                                                     "textAvailable":  false,
+                                                                     "matchesValue":  false,
+                                                                     "matchesText":  false,
+                                                                     "readOnly":  false,
+                                                                     "valid":  true
+                                                                 },
+                                         "bodyAccessibility":  {
+                                                                   "role":  50004,
+                                                                   "id":  4202,
+                                                                   "okName":  false,
+                                                                   "invoke":  false,
+                                                                   "valueAvailable":  true,
+                                                                   "textAvailable":  false,
+                                                                   "matchesValue":  true,
+                                                                   "matchesText":  false,
+                                                                   "readOnly":  true,
+                                                                   "valid":  true
+                                                               },
+                                         "dismissed":  "OK",
+                                         "restoredForeground":  true,
+                                         "png":  "2C11044C2AAF57621524498C144319FFE53B7AA30B9215C493CE84CE2AB7E0B4"
+                                     },
+                     "codec-invoke":  {
+                                          "title":  "Update codecs",
+                                          "text":  "This file does not match the approved build. The installed component is unchanged.",
+                                          "width":  805,
+                                          "height":  309,
+                                          "okId":  1,
+                                          "buttonAccessibility":  {
+                                                                      "role":  50000,
+                                                                      "id":  1,
+                                                                      "okName":  true,
+                                                                      "invoke":  true,
+                                                                      "valueAvailable":  false,
+                                                                      "textAvailable":  false,
+                                                                      "matchesValue":  false,
+                                                                      "matchesText":  false,
+                                                                      "readOnly":  false,
+                                                                      "valid":  true
+                                                                  },
+                                          "bodyAccessibility":  {
+                                                                    "role":  50004,
+                                                                    "id":  4202,
+                                                                    "okName":  false,
+                                                                    "invoke":  false,
+                                                                    "valueAvailable":  true,
+                                                                    "textAvailable":  false,
+                                                                    "matchesValue":  true,
+                                                                    "matchesText":  false,
+                                                                    "readOnly":  true,
+                                                                    "valid":  true
+                                                                },
+                                          "dismissed":  "Invoke",
+                                          "restoredForeground":  true,
+                                          "png":  "CB68492C6AEEB5B3713EA4CB767BF119572D7A29A1CD4DAE63549B8836133624"
+                                      }
+                 },
+    "status":  "PASS",
+    "accessibilitySource":  "74867A4740F97B4A986016069E26BF5628F643C09FC15C4E6A447DC410549DBC",
+    "accessibilityClient":  "FA8824E8A1D07221F70A546BA990AAB1CA8660922E707108E373AAA750590ACB",
+    "dpi":  168,
+    "stockButton":  {
+                        "role":  50000,
+                        "id":  2,
+                        "okName":  false,
+                        "invoke":  true,
+                        "valueAvailable":  false,
+                        "textAvailable":  false,
+                        "matchesValue":  false,
+                        "matchesText":  false,
+                        "readOnly":  false,
+                        "valid":  true
+                    }
+}

@@ -1,0 +1,24 @@
+{
+  "issue":"DIAG-001",
+  "requirements":["META-01","UI-02","KB-037"],
+  "runner":"Dell XPS, Windows x64 10.0.26300.0",
+  "toolchain":"Pinned LLVM-MinGW Clang 21.1.0 and CMake 3.31.8",
+  "runtimeSha256":"3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "criteriaSha256":"E00832C4C35A4F12F7C5E57075FE63CD20BE5A76B17C5470C8D9EB8627D04029",
+  "shortcutCriteriaSha256":"652968FC794287DA50D795A227930879B6D9A861398329F9417811291D1A4B63",
+  "builds":[
+    {"configuration":"Release","exe":"A01B4B7A8ECC5A82A8DCB310719792B05CBA7F6FBD2A69F834B6C7071B37EDDB","passed":27,"skipped":1,"failed":0,"ctestLog":"123105AFA61792B661EAE35187330BCCB10C7DAAF9BC31B9ADCFA2690040DBE5"},
+    {"configuration":"Debug AddressSanitizer","exe":"21948F4510109466E4DE97F18A3939409DDA89C8EB3A42AE19D2FEE4A4079F69","passed":27,"skipped":1,"failed":0,"ctestLog":"CEC98FDDEF135E8E128D7B171DD2FE334719E63776EB6037DADD367EC85B64D5"}
+  ],
+  "staticAnalysis":{"status":"PASS","scope":"Pinned clang-format and clang-tidy on the cumulative changed player and native test sources.","logSha256":"BFF0CD8C521083FAE2DF8F3DA0220C76A204F007E04532ADA497CEEF4B9097D7"},
+  "tests":[
+    {"id":"INFO-STATE","status":"PASS","scope":"Three engine snapshot runs, four generated media types and close.","receipt":"snapshot.json"},
+    {"id":"INFO-PANEL","status":"PASS","scope":"Native control selection, scroll, known and unknown fields, string sanitation and hidden updates.","receipt":"panel.json"},
+    {"id":"INFO-KEYS/MEDIA/PRESETS","status":"PASS","scope":"Visible isolated settings build and generated media. Software-injected foreground input.","receipt":"gui.json","sha256":"00E386C57C669FABB58284B9CB7F56F11CFC24815A656331822FE59723299DCC"},
+    {"id":"ASPECT","status":"PASS","scope":"16 default, open, resize, system state and source integrity cases on the matching isolated UI build.","rawSha256":"D9C69D9887131012B78A4A9A96F8B6E3FE5CAF58E7EC4EAB31DACB3C256FE0C8"},
+    {"id":"INSTALL","status":"PASS","scope":"Project shortcut resolved to the recorded Release hash; sibling runtime matched the lock."},
+    {"id":"COMBINED-BASELINE","status":"FAIL","scope":"All eight cases and 100 range loops passed on the A01B build. Final process exit exceeded the seven-second check.","receipt":"combined-baseline.json","sha256":"DCB745B087E191FC599D9CE765BFEBE4354A6978817265B931EFB4080CCCECCF"},
+    {"id":"COMBINED-REGRESSION","status":"PASS","scope":"All eight cases and 100 range loops passed on the build corresponding to the installed 5FCE release. All eight processes exited normally in 42 to 217 ms. The prior timeout remains unexplained.","receipt":"combined-regression.json","sha256":"AE18F6783B425A9CFA96897D997D5C4C638EF5B91E07DB040AC063A63534E93C"}
+  ],
+  "gates":{"G0":"PASS","G1":"BLOCKED","G1Reason":"Some renderer evidence and isolated system clipboard qualification remain outstanding.","G2":"NOT_TESTED","G3":"BLOCKED","G3Reason":"Signed runtime and recipient validation and owner approval remain outstanding."}
+}

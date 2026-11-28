@@ -1,0 +1,19 @@
+{
+  "issue": "LOCAL-001",
+  "requirement": "PLAY-08",
+  "acceptance": "../../../tests/acceptance/LOCAL-SEEK-HISTORY.md",
+  "acceptanceSha256": "12C74BC3CFFB1FF7255C29421AC66F26F83BD561DDB0ADF3BDC01CFEE163A694",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "compiler": "Clang 21.1.0, pinned LLVM-MinGW 20250826 UCRT; CMake 3.31.8",
+  "toolchainLockSha256": "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "builds": [
+    {"configuration":"Release","launcherSha256":"AEE72DBD2DFAE7C44CEADD597D2E7CC2CB70D0D7630A36993DF93A437202161E","passed":24,"skipped":1,"failed":0,"ctestLogSha256":"5DB67F4E3CFB4D98DBC97ED3F89886120EC8732515B78FE00B064DDC62F8DAFE"},
+    {"configuration":"Debug AddressSanitizer","launcherSha256":"B87BBE3D2693274FDD90944F94B217DB3CE6E4E8D6F293D8FB8CD1BCC1576928","passed":24,"skipped":1,"failed":0,"ctestLogSha256":"100833272142F80CC8712FFEB8C66732F8B030EB11058C2515B15666DA6E6C25"}
+  ],
+  "nativeHistory":{"status":"PASS","id":"HISTORY-BOUNDS","capacity":32,"overwriteTestCommits":80,"receiptSha256":"155143AF62596F6BE046FCB73CF7D2048BCCDE141414A71AE00014C5AD1C7A87"},
+  "gui":{"status":"PASS","groupsPassed":12,"receipt":"gui.json","sha256":"5493EC44FF939EAB2CA29C33D2E4C1762416F8F58720E7ABEFFABEBD2E00E412"},
+  "installed":{"status":"PASS","scope":"Matched the project shortcut, Release launcher and pinned runtime immediately after activation."},
+  "staticAnalysis":{"status":"PASS","toolchain":"clang-format --dry-run --Werror on eleven files, clang-tidy --warnings-as-errors=* on the six changed translation units"},
+  "gates":{"G0":"PASS","G1":"BLOCKED","G1Reason":"The isolated clipboard, remaining renderer shutdown checks and default audio device coverage are open.","G2":"NOT_TESTED","G3":"BLOCKED","G3Reason":"The final distribution decision and clean-machine acceptance remain open."}
+}

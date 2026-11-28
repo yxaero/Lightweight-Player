@@ -1,0 +1,386 @@
+{
+  "scope": "Independent XPS GUI verification of conditional byte-range recovery for a complete generated MP4.",
+  "utc": "2026-11-26T15:48:50.4261349Z",
+  "windows": "10.0.26300.0",
+  "releasePlayer": "2687CF4643113EF03A69113F5A39A3AB7CAF650148C4AA9B6FA344754CB055CB",
+  "isolatedPlayer": "D9150D3F2C67815454EC9BD58314898149DEC5DFE62C7C6239BD636801D99A12",
+  "renderer": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "fixture": {
+    "sha256": "B87FBB4B7A4FC5DAD3A282F6C2DF6D18B2D188FDA1C702514313742F02909863",
+    "length": 266040,
+    "referenceSha256": "E3AFB4F0FD41E935425C6485F56923563F711580CC7CE2D0C1264F41542F74AE",
+    "prefix": 65536
+  },
+  "contract": "BA9F239C88BB0D188BB6784D14AC05FD54CDEBBD2A856906102ACA4A8868697D",
+  "runner": {
+    "Test-LocalPresentedRange.ps1": "9A76CC90FEDAF7834696B9BCB071C687B74CAA989886ED7DB0D001057ACDCB58",
+    "RangeReviewWindows.cs": "B46F3140600664149877D8B47E92AD2E519750ECE09C23ACB03DA1F9901E5393",
+    "PlayerReviewWindows.cs": "18425E1154E258BF19B8A30E78EF0F4012AC2BDE1045EE237D0A2830CB5F8492",
+    "SeekPreviewWindows.cs": "936C9FF7061EBA9187C09467ABDF997C367992B0F694727EA20C498E6E6DFDE8",
+    "FolderNavigationMenu.cs": "68669E117E4321AAF3EAB9BE9ECD4A328353D06D56B042A5B0F7471ED4517DAA",
+    "DirectUrlCases.ps1": "8C7AA6A29C92F3A986B557EDA3841D8F5408849DE830373249B2345AB941B3B0",
+    "DirectUrlLoopback.cs": "239375EC144883C42045BF4C132636B59BA443BE1D966C87F7ECF9F73173D114",
+    "DirectUrlWindows.cs": "D49AEA24A25F6143E650FB22552BA1A45CA39CE8C1F3F6A9527D1D72371A26AB",
+    "CaptionGuidanceWindows.cs": "C9D29B190E594B7AED340283F431516B12CF9A492B38C4E4FE8E389616BE2B1E",
+    "InspectorWindows.cs": "FD2F0BC13CF45D04EF961524AD73F29505CAC8A644C8E04D8500AAE4B379A0B0",
+    "DirectUrlRecoveryCases.ps1": "4A71FA4037EB0B8955CBAAA78C1CFB334391C51D801E8F08E7E7366EB50602D4",
+    "DirectUrlRecoveryLoopback.cs": "B3EF4A6D716FB022E81FA673ABA5D1B20C9AB82C9EB95FC4D19D7F2183934FFE"
+  },
+  "finalReceipt": "8178490CEAA6F96C0E40502EBFFB7044962B7C80292F3DF5390F68461D92F5DB",
+  "cases": [
+    {
+      "id": "RECOVER-PLAY",
+      "status": "PASS"
+    },
+    {
+      "id": "RECOVER-REJECT",
+      "status": "PASS"
+    },
+    {
+      "id": "RECOVER-LIFETIME",
+      "status": "PASS"
+    },
+    {
+      "id": "RECOVER-TIME",
+      "status": "PASS"
+    },
+    {
+      "id": "SOURCE-INTEGRITY",
+      "status": "PASS"
+    }
+  ],
+  "observed": {
+    "firstAcceptedBytes": 65536,
+    "remainderServedBytes": 200504,
+    "backoffObservedMs": 359,
+    "exactTargetAndValidator": true,
+    "stagedSha256": "B87FBB4B7A4FC5DAD3A282F6C2DF6D18B2D188FDA1C702514313742F02909863",
+    "serverStoppedBeforeSeek": true,
+    "independentlyObservedFrame": 2,
+    "seekFrame": 17,
+    "seekPts": "7.480000",
+    "examinedChildCommandLines": 1,
+    "examinedDisposableProfileFiles": 0,
+    "statusDuringRecovery": "Reconnecting download…",
+    "rejectedReceipts": [
+      {
+        "generatedLabel": "weak.mp4",
+        "requests": 1
+      },
+      {
+        "generatedLabel": "changed.mp4",
+        "requests": 2
+      },
+      {
+        "generatedLabel": "wrong-start.mp4",
+        "requests": 2
+      },
+      {
+        "generatedLabel": "ignored.mp4",
+        "requests": 2
+      },
+      {
+        "generatedLabel": "redirect.mp4",
+        "requests": 2
+      }
+    ],
+    "lifetimeReceipts": [
+      {
+        "generatedLabel": "cancel.mp4",
+        "requests": 1,
+        "observedClosedFollowUp": false
+      },
+      {
+        "generatedLabel": "replace.mp4",
+        "requests": 2,
+        "observedClosedFollowUp": true
+      },
+      {
+        "generatedLabel": "close.mp4",
+        "requests": 2,
+        "observedClosedFollowUp": true
+      },
+      {
+        "generatedLabel": "exit.mp4",
+        "requests": 2,
+        "observedClosedFollowUp": true
+      }
+    ],
+    "sourceReadOnly": true,
+    "initialHeldMsBeforeInterruption": 5500,
+    "originalDeadlineObservedSeconds": 30.112044,
+    "totalGetsForCompletedFile": 2,
+    "conditionalSuffixGets": 1,
+    "noCredentialsCookiesOrReferer": true,
+    "controller": "Server withheld the final bytes until the panel remained responsive, then stopped before the later seek.",
+    "stagedSha256MatchesOriginal": true
+  },
+  "ordinaryExits": [
+    {
+      "ms": 43,
+      "exitCode": 0,
+      "withinSevenSeconds": true
+    },
+    {
+      "ms": 169,
+      "exitCode": 0,
+      "withinSevenSeconds": true
+    },
+    {
+      "ms": 48,
+      "exitCode": 0,
+      "withinSevenSeconds": true
+    },
+    {
+      "ms": 52,
+      "exitCode": 0,
+      "withinSevenSeconds": true
+    }
+  ],
+  "limitations": [
+    "Controlled IPv4 HTTP loopback on Windows; positive TLS and external network infrastructures need separate checks.",
+    "Generated media and synthetic UI input; no physical IME/touch or system clipboard exercise.",
+    "A loopback listener and reviewed child command line do not establish system-wide socket privacy."
+  ],
+  "status": "PASS",
+  "layer": "L2 ordinary Win32 player with disposable settings resolver, production engine and generated IPv4 HTTP loopback media.",
+  "priorRuns": {
+    "initial": {
+      "player": "73476B18D00B83E0E4A469D2582C16FEEA372850EB3E5B7BF7F813464496B852",
+      "receipt": "BB2A4A1C25673F1490B4A679137DF1C122F8AA54E9D70884D49CB288E947809F",
+      "cases": [
+        {
+          "id": "RECOVER-PLAY",
+          "status": "PASS"
+        },
+        {
+          "id": "RECOVER-REJECT",
+          "status": "PASS"
+        },
+        {
+          "id": "RECOVER-LIFETIME",
+          "status": "PASS"
+        },
+        {
+          "id": "RECOVER-TIME",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ]
+    },
+    "preProductionBaseline": {
+      "player": "982EC1773802D89D131895729EA573E49F17A87BCF4B6B95FEC2B2A9CDF27619",
+      "receipt": "F2BCD451E5A2E846FDF039F02C7018281F6DD00DFF119E9A5E3BF08B404DE777",
+      "cases": [
+        {
+          "id": "RECOVER-PLAY",
+          "status": "FAIL"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ],
+      "observedRequests": 0,
+      "sourceWait": "No initial request at the monitored server by the seven-second prefix observation. This run did not establish the old recovery behavior.",
+      "exitElapsedMs": 9633,
+      "exitCode": 0,
+      "followUp": {
+        "receiptSha256": "A959C8BCC764C803B7E3AA6FC37CD74A8DBAD57A854B7224C4B6D1CCBE8C92C3",
+        "observedInitialRequests": 1,
+        "stagedPrefix": 65536,
+        "followUpRequests": 0,
+        "expectedFailure": "No conditional GET after disconnection.",
+        "exitMs": 54,
+        "exitCode": 0
+      }
+    },
+    "beforeTransferCodingFixture": {
+      "releasePlayer": "A7AF839ADB43A81B38A57E953E624E2D9C3F9CC486A5817F3AF1D3CB327EDFD3",
+      "observer": "CA0B20968BB9F66D6F043255B906215F5AB7913B717808B7107E196F6EBD7EF8",
+      "reportHash": "F2BC9B46215CEFD3DA63B16D0926B6C566BD5BD45979DB36803944A998D8BD9A",
+      "combinedObservation": "All four recovery cases and source integrity passed. DIRECT-HTTP timed out closing the previous source during setup; its body did not run. DIRECT-REJECT timed out awaiting the first monitored error after its six input-only rejections. The server recorded zero requests for that case.",
+      "slowExit": [
+        {
+          "elapsedMs": 7009,
+          "windowRespondedToNull": true,
+          "followupElapsedMs": 12862,
+          "exitCode": 0
+        }
+      ],
+      "isolatedLegacyRetries": [
+        {
+          "receipt": "37948AABBF2A46B53C36994889147B14575AC5C7408637509A629FBDA64C0E6E",
+          "case": "DIRECT-HTTP",
+          "status": "PASS"
+        },
+        {
+          "receipt": "FF769511F641F00C5CC1AB6549FB2CE78A53516892E5E643D56702EA629653DD",
+          "case": "DIRECT-REJECT",
+          "status": "PASS"
+        }
+      ],
+      "localSmoke": {
+        "receipt": "9E5DF4371EC4CB7DDDD577E07494C4B52AC06D09BE0B8A7D5263D0E776EEE165",
+        "cases": [
+          {
+            "id": "HISTORY-SCRUB",
+            "status": "PASS"
+          },
+          {
+            "id": "PTS-PICTURE",
+            "status": "PASS"
+          },
+          {
+            "id": "SOURCE-INTEGRITY",
+            "status": "PASS"
+          }
+        ]
+      },
+      "combinedFailedCases": [
+        {
+          "id": "DIRECT-HTTP",
+          "status": "FAIL"
+        },
+        {
+          "id": "DIRECT-REJECT",
+          "status": "FAIL"
+        }
+      ]
+    }
+  },
+  "shippingReceipts": [
+    {
+      "checks": [
+        "RECOVER-PLAY",
+        "RECOVER-REJECT",
+        "RECOVER-LIFETIME",
+        "RECOVER-TIME",
+        "SOURCE-INTEGRITY"
+      ],
+      "status": "PASS",
+      "receiptSha256": "8178490CEAA6F96C0E40502EBFFB7044962B7C80292F3DF5390F68461D92F5DB",
+      "isolatedProfile": true,
+      "exitMs": [
+        43,
+        169,
+        48,
+        52
+      ]
+    },
+    {
+      "checks": [
+        "DIRECT-ENTRY",
+        "SOURCE-INTEGRITY"
+      ],
+      "status": "PASS",
+      "receiptSha256": "F305E748982BD7A3F01365402549D229D4F284A3184C4187B49C9F3A84A8E407",
+      "isolatedProfile": true,
+      "exitMs": [
+        165
+      ]
+    },
+    {
+      "checks": [
+        "DIRECT-HTTP",
+        "SOURCE-INTEGRITY"
+      ],
+      "status": "PASS",
+      "receiptSha256": "17150D50F212934ADD1D92BDA7362048290677C24D4BA1032E43DB27E4A0824F",
+      "isolatedProfile": true,
+      "exitMs": [
+        29
+      ]
+    },
+    {
+      "checks": [
+        "DIRECT-REJECT",
+        "SOURCE-INTEGRITY"
+      ],
+      "status": "PASS",
+      "receiptSha256": "C3E314472E021851458332BBF01097B8A8C865546FB5FE4F74493ECD3942BC7F",
+      "isolatedProfile": true,
+      "exitMs": [
+        110
+      ]
+    },
+    {
+      "checks": [
+        "DIRECT-REDIRECT",
+        "SOURCE-INTEGRITY"
+      ],
+      "status": "PASS",
+      "receiptSha256": "5DDC22894FC9F0F9837B72DC24EDB8F47EFEC8F40874B360DC43B2F1510687EC",
+      "isolatedProfile": true,
+      "exitMs": [
+        43
+      ]
+    },
+    {
+      "checks": [
+        "DIRECT-BOUNDS",
+        "SOURCE-INTEGRITY"
+      ],
+      "status": "PASS",
+      "receiptSha256": "9E9852DE821F7412CB9F79B8A4A48647A3EDB67CEFF63ED5F6BC18DF9045A904",
+      "isolatedProfile": true,
+      "exitMs": [
+        55
+      ]
+    },
+    {
+      "checks": [
+        "DIRECT-CANCEL",
+        "SOURCE-INTEGRITY"
+      ],
+      "status": "PASS",
+      "receiptSha256": "0C95083B11EAEBBC08C003555FDC40779B53F0FBD9B03D2A869531598D47B3B6",
+      "isolatedProfile": true,
+      "exitMs": [
+        99
+      ]
+    },
+    {
+      "checks": [
+        "DIRECT-PRIVACY",
+        "SOURCE-INTEGRITY"
+      ],
+      "status": "PASS",
+      "receiptSha256": "2733FAD12C65391AB03D2C13940B1C18A4CE13BD30C7DC37BE3C5850DC46EC17",
+      "isolatedProfile": true,
+      "exitMs": [
+        35,
+        107
+      ]
+    },
+    {
+      "checks": [
+        "HISTORY-SCRUB",
+        "PTS-PICTURE",
+        "SOURCE-INTEGRITY"
+      ],
+      "status": "PASS",
+      "receiptSha256": "F396DA234AF70A635D4A678BBC110A2294488B983F0335AA0E1D0575B380A5D7",
+      "isolatedProfile": true,
+      "exitMs": [
+        132,
+        144
+      ]
+    }
+  ],
+  "shippingSummary": {
+    "recoveryControls": 4,
+    "ordinaryDirectUrlControls": 7,
+    "localScrubAndPresentationControls": 2,
+    "sourceIntegrityRuns": 9,
+    "processExits": 14,
+    "exitMsRange": [
+      29,
+      169
+    ]
+  },
+  "localChecks": "The local file control exercised pointer seeking to two non-frame-aligned positions, frame marking and stepping, undo of a released scrub and preservation of the position after a canceled synthesized contact."
+}

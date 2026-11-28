@@ -1,0 +1,11 @@
+HW-002b generated-fixture verification
+Release CTest and Debug AddressSanitizer CTest: 9/9 in each configuration.
+Native pixel layout tests: NV12, P010, Y210 and Y216, including asymmetric component values, significant low bits in Y216 and a real padded system-memory IMF2DBuffer.
+Formatting and header-inclusive clang-tidy: changed native code passed with the pinned tools.
+Windows reader receipt controls: 38/38 expected outcomes. Cases include verified format changes, unverified changes, wrong source, surrogate frame identity, incomplete EOS, precision loss, declared and missing decoder identities, edited PTS and two different clock resolutions.
+MP4 edit timing controls: 42/42 expected outcomes, including negative and multiple edits, malformed boxes, wrong media scale, missing evidence and contradictory stored timing claims.
+Adapter discovery interpretation: 10/10 generated cases, including valid input and nine rejected mismatches.
+Reader verdict stress: 5263 generated cases in 300022 ms, seed 260216. All 880 expected PASS, 3101 expected FAIL and 1282 expected BLOCKED outcomes matched.
+Single-edit MP4 parser stress: 14276 generated inputs across 19 families in 300033 ms, seed 260421. All 2330 supported inputs returned the expected fields and all 11946 out-of-scope or malformed inputs were rejected.
+Prior clean build warning disposition and the project-wide debug-layer checks remain outstanding.
+Physical results, generated source hashes, machine data and private target receipts are held outside the repository for owner review.

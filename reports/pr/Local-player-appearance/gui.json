@@ -1,0 +1,227 @@
+{
+    "scope":  "Independent GUI observation of the local Windows player-owned appearance change",
+    "status":  "PASS",
+    "acceptanceFile":  "tests/acceptance/UI-LOCAL-CONSISTENCY.md",
+    "acceptanceSha256":  "D166D192B262CC2559C0DC403E008BDA66CF8306B7FC26040980B891942A8EDF",
+    "playerSha256":  "66DE79885F1CDCCC6CD100274EAA611AD9C0B4CD6BA277B7299CD726D9CD5FB5",
+    "observerSha256":  "7445888B5A2B903FBF494E27F0C9684AD39B76098B0B474B2BF766A9279DC47E",
+    "mediaRuntimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "run":  {
+                "paintUtc":  "2026-11-26T16:39:54.2528698Z",
+                "windows":  "10.0.26300.0",
+                "highContrast":  false,
+                "machine":  "XPS",
+                "dpi":  168,
+                "scalePercent":  175,
+                "inputUtc":  "2026-11-26T16:40:09.5740688Z",
+                "generatedVideoSha256":  "B4E1EF19167B57974F9615F4DCB84118BCFA5728F779D09CC967B22314749800"
+            },
+    "harness":  [
+                    {
+                        "file":  "tests/native/Test-PlayerSurfaceConsistency.ps1",
+                        "sha256":  "6115BF2D5DFC65519D522340F674E08C53408BAE5CA89ACD68BD80EFB0CC4F76"
+                    },
+                    {
+                        "file":  "tests/native/PlayerSurfaceWindows.cs",
+                        "sha256":  "E55B4E39F7FF9F3473DFCFD91ADAD5158B0D77E5033B2F953CBD9F7CC042237D"
+                    }
+                ],
+    "evidence":  {
+                     "baseline":  {
+                                      "playerSha256":  "93330380769341F3548782B9D3CDE87C5AE51082AB75208CA41FE2C3496DF660",
+                                      "observerSha256":  "06FB32C2374F019A767057349029FEB028EEB46E25B49E266A95CC488323E134",
+                                      "resultSha256":  "C0BB908EB985302A233ADA8A1C230A725D24E93D10692E44B864FE2E4BBF6BF6"
+                                  },
+                     "intermediateFindings":  [
+                                                  {
+                                                      "playerSha256":  "F4FD08FD95C27EC30F4C4AA8370356E9506B4C83581A960F7B264348C07BAB6A",
+                                                      "resultSha256":  "C3861EF00D00DC02F8D8A605CCFE9CAD49BF9D9F6C60BA3DFC39472E7E9D2510",
+                                                      "finding":  "Visual inspection of actual menu capture found a second submenu arrow. The shortcut list also retained a light scrollbar.",
+                                                      "menuImageSha256":  "AEB9D57AB5D658D812364FAEB3ADA413E9D37F98E8100C5E4B3D57298EE5D2AE",
+                                                      "status":  "FAIL"
+                                                  },
+                                                  {
+                                                      "playerSha256":  "7ACA28507597B7533A9FD2EE8C7A12C68F4B49D1E78D1F42FFECB81C07CBE166",
+                                                      "resultSha256":  "8060842763CB961E491C6C9AC6697864DDC15936C2970395EFD1B3B9559B99C3",
+                                                      "finding":  "Resizing with the URL card open raised the canvas over the address field. An independent native child hit test confirmed the visible overlap.",
+                                                      "status":  "FAIL"
+                                                  }
+                                              ],
+                     "finalPaint":  {
+                                        "status":  "PASS",
+                                        "resultSha256":  "FCC1D7D7A1B957CA3E1DEC0CF58E6693FBF82437ED5843EDC7FC028E50E5A07F",
+                                        "input":  "Window-scoped messages through the normal app handlers and native popup menu loop",
+                                        "observations":  {
+                                                             "resizeWhileOpen":  "The address, checkbox and all three actions remain the topmost child-panel targets.",
+                                                             "targetedMenuArrows":  true,
+                                                             "targetedMenuCommand":  "Down/Right/Escape/Down/Enter traversed native HMENU and activated Open URL"
+                                                         }
+                                    },
+                     "finalInteractive":  {
+                                              "status":  "PASS",
+                                              "resultSha256":  "5AD157A94FEDBB38F2BB3D4A494E6D4A022877EDEC4F94D8F1C7717D8FDD1638",
+                                              "input":  "Foreground-gated SendInput keyboard and pointer, Win32 menu-command dispatch, Windows-injected touch on the generated video seek rail",
+                                              "observations":  {
+                                                                   "urlEntryAndCancel":  "PASS",
+                                                                   "mouseMenuRowDip":  29.142857142857142,
+                                                                   "menuNavigation":  "PASS",
+                                                                   "camera":  "Opened chooser, measured paint, dismissed without selecting a device",
+                                                                   "dragNativeShortcutThumb":  "PASS",
+                                                                   "panelRoutes":  "PASS",
+                                                                   "generatedStreamCodecId":  "h264",
+                                                                   "touchMenuRowDip":  44,
+                                                                   "generatedFixture":  "B4E1EF19167B57974F9615F4DCB84118BCFA5728F779D09CC967B22314749800"
+                                                               }
+                                          }
+                 },
+    "criteria":  [
+                     {
+                         "id":  "VIS-URL",
+                         "status":  "PASS",
+                         "observation":  "Ctrl+U focused the address field. Open was disabled while empty. A generated address enabled the amber Open action. Early playback defaulted off, toggled via Tab and Space, then reset on reopening. Clear, Cancel and Escape worked. Clear is left-aligned and Open and Cancel are grouped right."
+                     },
+                     {
+                         "id":  "VIS-MENU",
+                         "status":  "PASS",
+                         "observation":  "The options menu, its Settings submenu, decoder, component maintenance and camera menus showed consistent dark rows. One visible chevron identifies each submenu. Disabled and selected rows, shortcut hints, and the current decoder were distinguishable. Pointer and arrow navigation, Enter dispatch and Escape worked. A generated AVC source displayed stream codec ID h264 in the decoder menu."
+                     },
+                     {
+                         "id":  "VIS-PANELS",
+                         "status":  "PASS",
+                         "observation":  "Playlist, compact information, detailed information, caption guide and shortcuts use the shared panel surfaces. The shortcut editor showed a dark native scrollbar. A pointer drag of the actual Win32 thumb advanced the native list top index. Search and cancel responded."
+                     },
+                     {
+                         "id":  "VIS-LAYOUT",
+                         "status":  "PASS",
+                         "observation":  "At 168 DPI the address, checkbox and three action buttons remained above the canvas after a resize to a requested 480-DIP player width. On reopening at compact size the label and all action bounds fit the card. Normal menu rows measured 29.14 DIP and rows after a Windows-injected touch measured 44 DIP. Source inspection confirmed the Windows high-contrast palette resolves system text, selection and disabled colors."
+                     }
+                 ],
+    "surfaceMeasurements":  {
+                                "method":  "Each captured, player-owned window was sampled on a three-pixel grid. A dark pixel has red, green and blue all below 96. Dark share supports visual comparison and is not a contrast-ratio measurement.",
+                                "samples":  [
+                                                {
+                                                    "surface":  "url",
+                                                    "widthPx":  798,
+                                                    "heightPx":  511,
+                                                    "baselineDarkFraction":  0.0074,
+                                                    "candidateDarkFraction":  0.9678
+                                                },
+                                                {
+                                                    "surface":  "url-checked",
+                                                    "widthPx":  798,
+                                                    "heightPx":  511,
+                                                    "baselineDarkFraction":  0.0085,
+                                                    "candidateDarkFraction":  0.9296
+                                                },
+                                                {
+                                                    "surface":  "url-compact",
+                                                    "widthPx":  798,
+                                                    "heightPx":  511,
+                                                    "baselineDarkFraction":  0.0085,
+                                                    "candidateDarkFraction":  0.9296
+                                                },
+                                                {
+                                                    "surface":  "menu",
+                                                    "widthPx":  620,
+                                                    "heightPx":  1007,
+                                                    "baselineDarkFraction":  0.0125,
+                                                    "candidateDarkFraction":  0.9641
+                                                },
+                                                {
+                                                    "surface":  "settings",
+                                                    "widthPx":  438,
+                                                    "heightPx":  175,
+                                                    "baselineDarkFraction":  null,
+                                                    "candidateDarkFraction":  0.9321
+                                                },
+                                                {
+                                                    "surface":  "menu-selection",
+                                                    "widthPx":  620,
+                                                    "heightPx":  1007,
+                                                    "baselineDarkFraction":  null,
+                                                    "candidateDarkFraction":  0.964
+                                                },
+                                                {
+                                                    "surface":  "decoder",
+                                                    "widthPx":  345,
+                                                    "heightPx":  277,
+                                                    "baselineDarkFraction":  0.0085,
+                                                    "candidateDarkFraction":  0.9458
+                                                },
+                                                {
+                                                    "surface":  "components",
+                                                    "widthPx":  699,
+                                                    "heightPx":  328,
+                                                    "baselineDarkFraction":  0.0053,
+                                                    "candidateDarkFraction":  0.9401
+                                                },
+                                                {
+                                                    "surface":  "camera",
+                                                    "widthPx":  345,
+                                                    "heightPx":  191,
+                                                    "baselineDarkFraction":  0.0078,
+                                                    "candidateDarkFraction":  0.952
+                                                },
+                                                {
+                                                    "surface":  "playlist",
+                                                    "widthPx":  651,
+                                                    "heightPx":  343,
+                                                    "baselineDarkFraction":  0.8577,
+                                                    "candidateDarkFraction":  0.9814
+                                                },
+                                                {
+                                                    "surface":  "info",
+                                                    "widthPx":  602,
+                                                    "heightPx":  207,
+                                                    "baselineDarkFraction":  0.8595,
+                                                    "candidateDarkFraction":  0.9637
+                                                },
+                                                {
+                                                    "surface":  "details",
+                                                    "widthPx":  805,
+                                                    "heightPx":  252,
+                                                    "baselineDarkFraction":  0.9358,
+                                                    "candidateDarkFraction":  0.9767
+                                                },
+                                                {
+                                                    "surface":  "captions",
+                                                    "widthPx":  805,
+                                                    "heightPx":  680,
+                                                    "baselineDarkFraction":  0.8628,
+                                                    "candidateDarkFraction":  0.9112
+                                                },
+                                                {
+                                                    "surface":  "shortcuts",
+                                                    "widthPx":  1141,
+                                                    "heightPx":  882,
+                                                    "baselineDarkFraction":  0.0338,
+                                                    "candidateDarkFraction":  0.9667
+                                                }
+                                            ]
+                            },
+    "screenshots":  [
+                        {
+                            "file":  "open-url.png",
+                            "sha256":  "72638C58A39EAE7EC3630E87F1680E579E56D96D9371BDCA3C1CAC6928B78237",
+                            "physicalWidth":  798,
+                            "physicalHeight":  511
+                        },
+                        {
+                            "file":  "options-menu.png",
+                            "sha256":  "077FDE42980D74F362DE45D89520DD5477EF4947CD5AA30D310C1D8DECC32FAB",
+                            "physicalWidth":  620,
+                            "physicalHeight":  1007
+                        }
+                    ],
+    "limits":  [
+                   {
+                       "status":  "NOT_TESTED",
+                       "item":  "Windows high-contrast appearance with an active system theme, a human screen-reader review and physical finger contact. The system high-contrast setting was off."
+                   },
+                   {
+                       "status":  "NOT_TESTED",
+                       "item":  "This appearance harness did not select hardware endpoints, start the camera, submit a URL, or exercise individual dynamic subtitle and audio track choices. Functional menu regressions are tracked separately."
+                   }
+               ],
+    "privacy":  "The disposable settings observer exercised production UI handlers. Window captures were limited to owned windows. The camera chooser produced aggregate pixel counts only. The generated example.invalid address was never submitted. Only the two named player-window PNGs are included."
+}

@@ -1,0 +1,90 @@
+{
+    "status":  "PASS",
+    "release":  "D9E5CAF1F7198BB9E19838A145952598134E0D7500F21C9945AA099884215A1C",
+    "observer":  "F2100CDF66B3C6AF298A23FCAF49F303F15BDC538425CC499E54C2CEC446D982",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "frameChecks":  {
+                        "utc":  "2026-11-27T12:49:57.5091536Z",
+                        "cases":  [
+                                      {
+                                          "id":  "STEP-SLOW",
+                                          "status":  "PASS"
+                                      },
+                                      {
+                                          "id":  "STEP-CANCEL",
+                                          "status":  "PASS"
+                                      },
+                                      {
+                                          "id":  "RANGE-MENU-EOS",
+                                          "status":  "PASS"
+                                      },
+                                      {
+                                          "id":  "SOURCE-INTEGRITY",
+                                          "status":  "PASS"
+                                      }
+                                  ],
+                        "fullPictureWrapsAtNormal":  2,
+                        "fullPictureWrapsAtPointTwo":  2,
+                        "measurements":  [
+                                             {
+                                                 "from":  0,
+                                                 "to":  1,
+                                                 "speed":  "0.05",
+                                                 "ms":  50,
+                                                 "deadlineMs":  2000
+                                             },
+                                             {
+                                                 "from":  1,
+                                                 "to":  2,
+                                                 "speed":  "0.05",
+                                                 "ms":  32,
+                                                 "deadlineMs":  2000
+                                             },
+                                             {
+                                                 "from":  2,
+                                                 "to":  3,
+                                                 "speed":  "0.05",
+                                                 "ms":  32,
+                                                 "deadlineMs":  2000
+                                             },
+                                             {
+                                                 "from":  3,
+                                                 "to":  2,
+                                                 "speed":  "0.05",
+                                                 "ms":  32,
+                                                 "deadlineMs":  2000
+                                             },
+                                             {
+                                                 "from":  2,
+                                                 "to":  1,
+                                                 "speed":  "0.05",
+                                                 "ms":  40,
+                                                 "deadlineMs":  2000
+                                             },
+                                             {
+                                                 "from":  0,
+                                                 "to":  1,
+                                                 "speed":  "1",
+                                                 "ms":  347,
+                                                 "deadlineMs":  7000
+                                             }
+                                         ],
+                        "sourceIntact":  true
+                    },
+    "appearance":  {
+                       "utc":  "2026-11-27T12:50:30.3060989Z",
+                       "dpi":  168,
+                       "harness":  "D1A652123E9CAE014F10F70061F4E8A1EBEC7A1443F0C66650870969F01EDD4F",
+                       "cases":  {
+                                     "editableDigits":  "PASS",
+                                     "checkmark":  "PASS",
+                                     "empty":  "PASS",
+                                     "dockEdge":  "PASS",
+                                     "passiveSpeed":  "PASS",
+                                     "menu":  "PASS",
+                                     "independentFraming":  "PASS",
+                                     "systemModes":  "PASS",
+                                     "sizing":  "PASS"
+                                 }
+                   }
+}

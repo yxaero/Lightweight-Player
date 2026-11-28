@@ -1,0 +1,90 @@
+{
+    "status":  "PASS",
+    "scope":  "Actual URL modeless dialog and owned shortcut modal compiled from the preview sources, exercised with synthetic text on a non-input Windows desktop under a generated parent. No player settings or private footage.",
+    "machine":  "XPS, Windows x64",
+    "os":  "10.0.26300.0",
+    "contractSha256":  "D166D192B262CC2559C0DC403E008BDA66CF8306B7FC26040980B891942A8EDF",
+    "checksPassed":  27,
+    "observations":  [
+                         "URL normal entry",
+                         "empty submit disabled",
+                         "native edit focus",
+                         "empty clear disabled",
+                         "typing only",
+                         "populated clear enabled",
+                         "tab order follows field, option and footer",
+                         "Clear leads, Open and Cancel trail",
+                         "native checked state",
+                         "canvas sibling initially covers card",
+                         "unchanged card bounds restore the URL above canvas",
+                         "resizing restores URL above canvas",
+                         "URL dismissed",
+                         "fresh URL state",
+                         "shortcut populated",
+                         "shortcut row height",
+                         "native scrollbar geometry",
+                         "scroll track uses field surface",
+                         "native thumb uses chrome palette",
+                         "native keyboard scrolls to last action",
+                         "native Home restores first action",
+                         "native wheel scrolls the action list",
+                         "native thumb-position dispatch",
+                         "native nonclient hit testing",
+                         "native search filter",
+                         "visible modal client",
+                         "shortcut cancel"
+                     ],
+    "nativeScrollbar":  {
+                            "trackPixel":  "field",
+                            "thumbPixel":  "muted",
+                            "wheel":  "WM_MOUSEWHEEL advanced LB_GETTOPINDEX",
+                            "keyboard":  "WM_KEYDOWN Home and End changed native selection and top index",
+                            "thumb":  "SB_THUMBPOSITION moved native top index and hit testing returned HTVSCROLL",
+                            "physicalPointerDrag":  "NOT_TESTED in this non-input desktop observation"
+                        },
+    "layout":  {
+                   "displayDpi":  168,
+                   "normalUrlPixels":  [
+                                           798,
+                                           508
+                                       ],
+                   "editorPixels":  [
+                                        1141,
+                                        882
+                                    ],
+                   "compactUrlPixels":  [
+                                            338,
+                                            292
+                                        ],
+                   "compactMethod":  "Passed a 360 by 355 layout rectangle at 96 DPI to the live URL panel. This is a logical geometry check on the actual 168-DPI host."
+               },
+    "highContrast":  {
+                         "status":  "NOT_TESTED",
+                         "reason":  "System high contrast was off. Source review confirmed native button rendering, native scrollbar painting and the system-color palette when high contrast is on."
+                     },
+    "formatter":  {
+                      "files":  7,
+                      "result":  "PASS",
+                      "tool":  "LLVM clang-format 21.1.0"
+                  },
+    "probeSourceSha256":  "2A6C343D737A48C7383F793DEB3D416D151E39DF011E8EE87D14018E8BB87E93",
+    "probeExeSha256":  "AB65953F8A03CFCD65574D79F1C7226AD3B2A18A1A2B67A353E4FBD16F630BD9",
+    "observationLogSha256":  "DFDB52C6FEB8A75B5498B8D36E2374BED3B6BCE8B3F18EEB0585241F9FACA145",
+    "renderedGeneratedForms":  {
+                                   "normalUrl":  "4F31FD61437E5D6E5E07890126E97AE5B05FFACACCE17CD5F3903B8BFACA703A",
+                                   "compactUrl":  "D92090AC61893AADF6F1474684BE55542CC7F5A75C67841C1263E1E209E5D918",
+                                   "shortcutEditor":  "076ED7F90E52C2A2BBDBEFE9D6D07057D50188D153B42B2FF330A80942DF37A5"
+                               },
+    "sourceSha256":  {
+                         "src/player/dialog_style.hpp":  "59569E191754EFCCD7EF373377F98E05D38C3CA56407729D4FCCF458E6C1B383",
+                         "src/player/vertical_scroll.hpp":  "68AF6A6B9869D4A3C12A0D43D55083E4E0E382AA5BA3605480DE5EBE53C19B38",
+                         "src/player/url_panel.hpp":  "CBC0BB34CCB258BA29EC21FCB8DF2871954BF33EDB0D72586781C5A28214E16E",
+                         "src/player/url_panel.cpp":  "A02CAF03C80443E07049FA9875A8B8E2BFCE9749FBCF174738292EBC5F5F3552",
+                         "src/player/shortcut_editor.cpp":  "64D893BAA17222B94EF814AF5B0310061717193E4BB9364F4F840F6A05D0D0B0",
+                         "src/player/url_dialog.h":  "9DB3A50FCAD477D9FD9F812C026314D55FDB55F348285A3F711A5BC26F3EA8C8",
+                         "src/player/shortcut_dialog.h":  "4401C40EE4A9CBC27B302E64D018130E9C7AD699735A8B03C78A22E684F1C2F3",
+                         "src/player/player.rc":  "B165F2D8132C8A251E2D5687AF6FF6698D1775DAC755A6495479255D64FDD6AB",
+                         "src/player/player_theme.cpp":  "6ED829C688B58A08950303BDF56C22D5AEE1F1FCC8DBB4D0D510401E3C6B0C82",
+                         "src/player/player_theme.hpp":  "F3CF903CD593E1BCB27AECB5F7CB8B3006333FBBF7C6EE34CD3B4435D5BC4F05"
+                     }
+}

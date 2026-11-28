@@ -1,0 +1,389 @@
+{
+    "utc":  "2026-11-27T14:50:19.6854510Z",
+    "windows":  "10.0.26300.0",
+    "release":  "7161A64DF1223F9E1C5DB9EC195CFEF3365056BDB3931CD3FBC14D548ADB542C",
+    "observer":  "3F34797A4A76E31B900056A74845C2FE76BBB1A659FADFFC30CEABBB882A7DBD",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "acceptance":  "41216F35D0083260FBA9810F90F4B8970F915B379983224B1B767CF3B9686497",
+    "harness":  "02A1F413F585FCEF5A480F95F66FDE0A998D9E37B67C45EF442E7B4664F4C396",
+    "inputHelper":  "161BE9DF5E4DC9B60DF5AAFF6307304DE9691C52FF1E79603D0DB83CF6D6CA6B",
+    "baseline":  false,
+    "cases":  [
+                  {
+                      "id":  "FS-EMPTY",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SEEK-EMPTY-MOUSE",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "FS-PLAYING",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SEEK-WIDE-MOUSE",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SEEK-WIDE-TOUCH",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SEEK-NARROW-MOUSE",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SEEK-NARROW-TOUCH",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SPEED-TOUCH",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SPEED-PORTRAIT",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SPEED-KEYBOARD",
+                      "status":  "PASS"
+                  }
+              ],
+    "observations":  {
+                         "fullscreenEmpty":  {
+                                                 "monitor":  [
+                                                                 2560,
+                                                                 1600
+                                                             ],
+                                                 "client":  [
+                                                                2560,
+                                                                1600
+                                                            ],
+                                                 "aligned":  true,
+                                                 "windowedCornerPreference":  2,
+                                                 "fullscreenCornerPreference":  1,
+                                                 "underlayVisibleAtCorners":  [
+                                                                                  0,
+                                                                                  0,
+                                                                                  0,
+                                                                                  0
+                                                                              ],
+                                                 "actualCornerHitBelongsToPlayer":  [
+                                                                                        true,
+                                                                                        true,
+                                                                                        true,
+                                                                                        true
+                                                                                    ],
+                                                 "restoredCornerPreference":  2
+                                             },
+                         "emptyMouseDock":  {
+                                                "clientWidth":  1440,
+                                                "clientHeight":  810,
+                                                "width":  980,
+                                                "height":  119,
+                                                "leftMargin":  230,
+                                                "rightMargin":  230,
+                                                "bottomMargin":  21
+                                            },
+                         "emptyMouse":  {
+                                            "dock":  [
+                                                         980,
+                                                         119
+                                                     ],
+                                            "hitMarginsPx":  [
+                                                                 21,
+                                                                 21
+                                                             ],
+                                            "paintedMarginsPx":  [
+                                                                     19,
+                                                                     18
+                                                                 ],
+                                            "hitHeight":  28,
+                                            "railBottom":  32
+                                        },
+                         "fullscreenPlaying":  {
+                                                   "monitor":  [
+                                                                   2560,
+                                                                   1600
+                                                               ],
+                                                   "client":  [
+                                                                  2560,
+                                                                  1600
+                                                              ],
+                                                   "aligned":  true,
+                                                   "windowedCornerPreference":  2,
+                                                   "fullscreenCornerPreference":  1,
+                                                   "underlayVisibleAtCorners":  [
+                                                                                    0,
+                                                                                    0,
+                                                                                    0,
+                                                                                    0
+                                                                                ],
+                                                   "actualCornerHitBelongsToPlayer":  [
+                                                                                          true,
+                                                                                          true,
+                                                                                          true,
+                                                                                          true
+                                                                                      ],
+                                                   "restoredCornerPreference":  2
+                                               },
+                         "wideMouseDock":  {
+                                               "clientWidth":  1440,
+                                               "clientHeight":  810,
+                                               "width":  980,
+                                               "height":  119,
+                                               "leftMargin":  230,
+                                               "rightMargin":  230,
+                                               "bottomMargin":  21
+                                           },
+                         "wideMouse":  {
+                                           "dock":  [
+                                                        980,
+                                                        119
+                                                    ],
+                                           "hitMarginsPx":  [
+                                                                21,
+                                                                21
+                                                            ],
+                                           "paintedMarginsPx":  [
+                                                                    18,
+                                                                    18
+                                                                ],
+                                           "hitHeight":  28,
+                                           "railBottom":  32
+                                       },
+                         "wideTouch":  {
+                                           "dock":  [
+                                                        980,
+                                                        196
+                                                    ],
+                                           "hitMarginsPx":  [
+                                                                21,
+                                                                21
+                                                            ],
+                                           "paintedMarginsPx":  [
+                                                                    36,
+                                                                    16
+                                                                ],
+                                           "hitHeight":  77,
+                                           "railBottom":  81
+                                       },
+                         "narrowMouseDock":  {
+                                                 "clientWidth":  840,
+                                                 "clientHeight":  630,
+                                                 "width":  798,
+                                                 "height":  119,
+                                                 "leftMargin":  21,
+                                                 "rightMargin":  21,
+                                                 "bottomMargin":  21
+                                             },
+                         "narrowMouse":  {
+                                             "dock":  [
+                                                          798,
+                                                          119
+                                                      ],
+                                             "hitMarginsPx":  [
+                                                                  21,
+                                                                  21
+                                                              ],
+                                             "paintedMarginsPx":  [
+                                                                      18,
+                                                                      18
+                                                                  ],
+                                             "hitHeight":  28,
+                                             "railBottom":  32
+                                         },
+                         "seekRoute":  {
+                                           "clientWidth":  840,
+                                           "clientHeight":  630,
+                                           "width":  798,
+                                           "height":  119,
+                                           "leftMargin":  21,
+                                           "rightMargin":  21,
+                                           "bottomMargin":  21
+                                       },
+                         "endPositionsPermille":  [
+                                                      25,
+                                                      965
+                                                  ],
+                         "narrowSeekEndDock":  {
+                                                   "clientWidth":  840,
+                                                   "clientHeight":  630,
+                                                   "width":  798,
+                                                   "height":  119,
+                                                   "leftMargin":  21,
+                                                   "rightMargin":  21,
+                                                   "bottomMargin":  21
+                                               },
+                         "narrowSeekEnd":  {
+                                               "dock":  [
+                                                            798,
+                                                            119
+                                                        ],
+                                               "hitMarginsPx":  [
+                                                                    21,
+                                                                    21
+                                                                ],
+                                               "paintedMarginsPx":  [
+                                                                        18,
+                                                                        18
+                                                                    ],
+                                               "hitHeight":  28,
+                                               "railBottom":  32
+                                           },
+                         "clockPixelsBelowRail":  {
+                                                      "durationInk":  227,
+                                                      "elapsedInk":  301,
+                                                      "durationChanged":  0,
+                                                      "elapsedChanged":  261
+                                                  },
+                         "narrowTouch":  {
+                                             "dock":  [
+                                                          798,
+                                                          245
+                                                      ],
+                                             "hitMarginsPx":  [
+                                                                  21,
+                                                                  21
+                                                              ],
+                                             "paintedMarginsPx":  [
+                                                                      16,
+                                                                      16
+                                                                  ],
+                                             "hitHeight":  77,
+                                             "railBottom":  81
+                                         },
+                         "touchActions":  [
+                                              {
+                                                  "command":  330,
+                                                  "caption":  "−10%",
+                                                  "px":  [
+                                                             141,
+                                                             84
+                                                         ]
+                                              },
+                                              {
+                                                  "command":  331,
+                                                  "caption":  "+10%",
+                                                  "px":  [
+                                                             141,
+                                                             84
+                                                         ]
+                                              },
+                                              {
+                                                  "command":  332,
+                                                  "caption":  "Normal speed",
+                                                  "px":  [
+                                                             180,
+                                                             84
+                                                         ]
+                                              },
+                                              {
+                                                  "command":  2,
+                                                  "caption":  "Done",
+                                                  "px":  [
+                                                             116,
+                                                             77
+                                                         ]
+                                              }
+                                          ],
+                         "chooser":  [
+                                         532,
+                                         217
+                                     ],
+                         "hintOverChooser":  false,
+                         "outsideTouch":  {
+                                              "panel":  "{X=874,Y=655,Width=532,Height=217}",
+                                              "point":  [
+                                                            1549,
+                                                            680
+                                                        ],
+                                              "insidePanel":  false,
+                                              "insideDock":  false
+                                          },
+                         "outsideTouchDismissPreservedPlayback":  true,
+                         "portrait":  {
+                                          "client":  [
+                                                         293,
+                                                         1512
+                                                     ],
+                                          "dpi":  168,
+                                          "volumeThumb":  {
+                                                              "width":  19,
+                                                              "height":  19,
+                                                              "rightClearPixels":  6
+                                                          },
+                                          "rateVisible":  true,
+                                          "rate":  [
+                                                       5,
+                                                       312,
+                                                       119,
+                                                       77
+                                                   ],
+                                          "sheet":  [
+                                                        265,
+                                                        497
+                                                    ],
+                                          "actions":  [
+                                                          {
+                                                              "id":  330,
+                                                              "width":  223,
+                                                              "height":  84
+                                                          },
+                                                          {
+                                                              "id":  331,
+                                                              "width":  223,
+                                                              "height":  84
+                                                          },
+                                                          {
+                                                              "id":  332,
+                                                              "width":  223,
+                                                              "height":  84
+                                                          },
+                                                          {
+                                                              "id":  2,
+                                                              "width":  223,
+                                                              "height":  84
+                                                          }
+                                                      ]
+                                      },
+                         "portraitTouch":  {
+                                               "dock":  [
+                                                            251,
+                                                            472
+                                                        ],
+                                               "hitMarginsPx":  [
+                                                                    21,
+                                                                    21
+                                                                ],
+                                               "paintedMarginsPx":  [
+                                                                        28,
+                                                                        16
+                                                                    ],
+                                               "hitHeight":  77,
+                                               "railBottom":  81
+                                           },
+                         "directGeometry":  {
+                                                "clientWidth":  840,
+                                                "clientHeight":  630,
+                                                "width":  798,
+                                                "height":  119,
+                                                "leftMargin":  21,
+                                                "rightMargin":  21,
+                                                "bottomMargin":  21
+                                            }
+                     },
+    "status":  "PASS",
+    "generatedSha256":  "DFAF81C1D3753E5CEB497D42736D4F5913A33E3939114BA10B36137A5F31D2E9",
+    "squareSha256":  "0D0E647FD78F5F3618A4EE6A02F88CC4B7B40584551FF43228BAA0DC378A7B2A",
+    "caseModule":  "DFBEA8A15446B19F58418DE5D8783971B632B0D42AC2612CAACE0DFDBBB7EB90",
+    "pixelHelper":  "19255C79AC62D186FDF7F0E2789B8E16EE5E5D14B13EDE00AEEB83D8C43FD248",
+    "dpi":  168,
+    "portraitSha256":  "B9203C903AD31002002FBBA6EFD42B7DE87D74487817FAF2E494BBE50D8B5A01",
+    "images":  {
+                   "touch-speed.png":  "1929BA1594042CF8FFD75EB1B1AE91EB2D8C1E80AFF903808B09725482B0F50C",
+                   "timeline.png":  "4737A90BDF4EAF293E9F56FEE04686C2C5D4513B3B7B364384889B04FCA3D1D9",
+                   "portrait.png":  "FAABC14F86F6FFDF2BA6A5290715616A165DA58C295802B1C0F13E418E283A7E"
+               }
+}

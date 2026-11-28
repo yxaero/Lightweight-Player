@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "change": "Native Windows local player preview",
+  "requirements": [
+    "PLAY-01",
+    "UI-01",
+    "UI-02",
+    "DEC-05",
+    "REL-01"
+  ],
+  "build": {
+    "commit": null,
+    "buildId": "A16CEF57777152C59F3D20F4E01D6F05A7C914168CF6379366AFA333DA59A390",
+    "interactiveSuiteBuild": "15A7BB73C084B95F70FD6753ABFDCB382E2853957D2ED4DA66D70C725069188D",
+    "compiler": "llvm-mingw x64 20250826, C++20",
+    "windowsSdk": "mingw-w64 headers from locked toolchain",
+    "depsManifestHash": "25EF73C7AD9A41D44A884C76A28213F937423781721D76F5CF7DE46AD5628988",
+    "runtimeLock": "../../../scripts/stock-mpv-lock.json"
+  },
+  "machine": {
+    "id": "windows-local-ui-01",
+    "osBuild": "10.0.26300 x64",
+    "gpu": null,
+    "driver": null,
+    "adapterLuid": null,
+    "runtime": "mpv v0.42.0-38-gbcde6b93c"
+  },
+  "gates": {
+    "G0": "PASS",
+    "G1": "BLOCKED",
+    "G2": "NOT_TESTED",
+    "G3": "NOT_TESTED"
+  },
+  "results": [
+    {
+      "test": "Release and AddressSanitizer CTest",
+      "requirements": [
+        "UI-01"
+      ],
+      "status": "PASS",
+      "layer": "L1",
+      "sampleId": null,
+      "durationMs": null,
+      "expected": "All configured tests pass, including hit target layout.",
+      "actual": "10/10 on each configuration; layout covers 40 combinations.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "UI-LOCAL-PLAYER/UI-01",
+      "requirements": [
+        "PLAY-01"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "synthetic-180s",
+      "durationMs": null,
+      "expected": "Open file, present advancing video, inform on failure and recover.",
+      "actual": "Real native dialog, generated frame 756 at 63s, invalid source message, second file loaded. CLI also exercised.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "UI-LOCAL-PLAYER/UI-02",
+      "requirements": [
+        "UI-01"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "synthetic-180s",
+      "durationMs": null,
+      "expected": "Interior window title and controls, drag, fullscreen, close.",
+      "actual": "Physical title drag moved the window 65 by 35 px. Fullscreen occupied the monitor. F11 restored original rectangle.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "UI-LOCAL-PLAYER/UI-03",
+      "requirements": [
+        "UI-01"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "synthetic-180s",
+      "durationMs": null,
+      "expected": "Transport, pointer, keyboard and sliders reflect actual state.",
+      "actual": "Native UIA roles, Invoke and RangeValue verified; pause/seek/volume/mute, hidden controls and pointer reveal.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "UI-LOCAL-PLAYER/UI-04",
+      "requirements": [
+        "DEC-05"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "synthetic-180s",
+      "durationMs": null,
+      "expected": "Observe selected codec and decoder while changing requested policy.",
+      "actual": "H/W · H.264 High to S/W · H.264 High and back while holding paused position; runtime reported d3d11va for hardware.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "UI-LOCAL-PLAYER/UI-05 chooser",
+      "requirements": [
+        "PLAY-01"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "synthetic-180s",
+      "durationMs": null,
+      "expected": "Explicit camera keys show chooser; cancel preserves file; close-source shortcut clears it.",
+      "actual": "Ctrl+W and Ctrl+J each opened the chooser. Both canceled successfully. Ctrl+Shift+W closed the source.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "UI-LOCAL-PLAYER/UI-05 local component repair",
+      "requirements": [
+        "REL-01"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": null,
+      "durationMs": null,
+      "expected": "Only the pinned component can be activated.",
+      "actual": "Eight component checks passed for rejection, recognition, restoration and cleanup.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "UI-LOCAL-PLAYER/UI-06 and command guard",
+      "requirements": [
+        "REL-01"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "synthetic-180s",
+      "durationMs": null,
+      "expected": "Normal close releases engine; unsupported control command is benign.",
+      "actual": "Unknown WM_COMMAND 900 was ignored. File open, pause, 25% seek and exit succeeded. Parent and mpv exited.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "CAM-AC-01 physical stream",
+      "requirements": [
+        "PLAY-01"
+      ],
+      "status": "NOT_TESTED",
+      "layer": "L3",
+      "sampleId": null,
+      "durationMs": null,
+      "expected": "Preview and release a real authorized camera.",
+      "actual": null,
+      "log": null,
+      "reason": "The independent preview test selected Cancel and did not activate a device."
+    },
+    {
+      "test": "REL-AC-03 second-version upgrade and rollback",
+      "requirements": [
+        "REL-01"
+      ],
+      "status": "BLOCKED",
+      "layer": "L2/L3",
+      "sampleId": null,
+      "durationMs": null,
+      "expected": "Upgrade across two approved versions and recover a previous version.",
+      "actual": null,
+      "log": null,
+      "reason": "Requires approved second-version package, compatibility rules and a release decision."
+    },
+    {
+      "test": "Owner hardware, accessibility and release gates",
+      "requirements": [
+        "DEC-05",
+        "UI-01",
+        "REL-01"
+      ],
+      "status": "NOT_TESTED",
+      "layer": "L3/L5",
+      "sampleId": null,
+      "durationMs": null,
+      "expected": "Owner sign-off and independent hardware/energy measurements.",
+      "actual": null,
+      "log": null,
+      "reason": "Outside the local interface test scope."
+    }
+  ],
+  "protectedAcceptanceChanges": [
+    "Added UI-LOCAL-PLAYER.md before implementation.",
+    "Updated CAM-AC-01.md with independent reviewer approval for the owner's explicit Ctrl+W camera chooser, Ctrl+J alias and Ctrl+Shift+W source-close decision. Preserved explicit single-device streaming and cancellation checks."
+  ],
+  "fallbacks": [
+    "Display comes from selected input track and engine-reported hwdec-current. A hardware preference can result in software. The tested clip transitioned both ways.",
+    "Malformed generated input produces a visible error and permits reopening."
+  ],
+  "knownIssues": [
+    "Global G1 requires the external D3D11 renderer debug-layer and shutdown live-object evidence. The receipts are unavailable.",
+    "Physical camera capture, human screen-reader/touch checks, whole-device power, VRR and hardware frame transfer independent evidence remain outside these results.",
+    "Second-version codec upgrades and rollback require an approved second package and release policy. Only current-version local repair has component coverage.",
+    "Full UI suite ran on the preceding build. The final guard build received a targeted real-UI regression."
+  ],
+  "reviewVerdict": "APPROVE local preview",
+  "ownerApproval": null
+}

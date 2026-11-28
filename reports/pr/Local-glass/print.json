@@ -1,0 +1,219 @@
+{
+    "id":  "GL-CONTROLS",
+    "scope":  "Native same-process child printing",
+    "status":  "PASS",
+    "machine":  "XPS",
+    "os":  "10.0.26300.0",
+    "utc":  "2026-11-27T09:59:40.3324965Z",
+    "applicationSha256":  "65AC6D7CE44939A98CFD0B95631FDEB7D91E72E63C1C25ADE654EEEF807940C3",
+    "acceptanceSha256":  "A5002F4CB150654452EBFBDBB1862C04079C628D53A5143BA5A6415A425CBFA2",
+    "harnessSourceSha256":  "4DBFFF2CA0815A86987E65EC2F0E560D35C773F0CA8650BD1A87DD6A2FEBEF6B",
+    "mainSourceSha256":  "7EA274C797CF248588130C8570C52FF25951AFA54D0D7A5B7A29B67E610D5CE9",
+    "chromeSourceSha256":  "89F72196D2D5C20E81391BB77FF8D355CBD5AF52A0EE5D10DF54D22C08BDD799",
+    "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "generatedAvcSha256":  "5D4D844F4203F60851791D3374471A4424780DDCCBBF6FF7608FCAADCE17C3CA",
+    "method":  "The normal player window procedures rendered each real child into a sentinel-filled in-process DIB. Both WM_PRINT and WM_PRINTCLIENT had identical pixels and each matched the same rectangle of the parent plane, including press and release. Disabled seek retained its disabled HWND state.",
+    "runs":  [
+                 {
+                     "configuration":  "Release",
+                     "addressSanitizer":  false,
+                     "input":  "empty",
+                     "exitCode":  0,
+                     "observerSha256":  "CFEFB488EFC397C1D09224F3210C749A5FEC4F7E0C379DD983DE3E9C0489B200",
+                     "stdoutSha256":  "3EED8371FE9E15C63D5087C43F6BF157C9920B0B352BFA6D67427F6D2223A28F",
+                     "stderrBytes":  0,
+                     "observations":  [
+                                          {
+                                              "state":  "open",
+                                              "pixels":  15276,
+                                              "colors":  124,
+                                              "pixelFingerprint":  "b29803527521d3fe"
+                                          },
+                                          {
+                                              "state":  "pressed",
+                                              "pixels":  15276,
+                                              "colors":  123,
+                                              "pixelFingerprint":  "49265b14e08c9897"
+                                          },
+                                          {
+                                              "state":  "released",
+                                              "pixels":  15276,
+                                              "colors":  124,
+                                              "pixelFingerprint":  "b29803527521d3fe"
+                                          },
+                                          {
+                                              "state":  "menu",
+                                              "pixels":  6396,
+                                              "colors":  107,
+                                              "pixelFingerprint":  "ac40114c0b0a9fb1"
+                                          },
+                                          {
+                                              "state":  "pressed",
+                                              "pixels":  6396,
+                                              "colors":  108,
+                                              "pixelFingerprint":  "ea608c8359b5f940"
+                                          },
+                                          {
+                                              "state":  "released",
+                                              "pixels":  6396,
+                                              "colors":  107,
+                                              "pixelFingerprint":  "ac40114c0b0a9fb1"
+                                          },
+                                          {
+                                              "state":  "idle-decoder",
+                                              "pixels":  20748,
+                                              "colors":  113,
+                                              "pixelFingerprint":  "431fee7bafc03e90"
+                                          },
+                                          {
+                                              "state":  "pressed",
+                                              "pixels":  20748,
+                                              "colors":  117,
+                                              "pixelFingerprint":  "d0385098727726d0"
+                                          },
+                                          {
+                                              "state":  "released",
+                                              "pixels":  20748,
+                                              "colors":  113,
+                                              "pixelFingerprint":  "431fee7bafc03e90"
+                                          },
+                                          {
+                                              "state":  "disabled-seek",
+                                              "pixels":  11970,
+                                              "colors":  18,
+                                              "pixelFingerprint":  "42ce84be5a646e74"
+                                          }
+                                      ]
+                 },
+                 {
+                     "configuration":  "Release",
+                     "addressSanitizer":  false,
+                     "input":  "source",
+                     "exitCode":  0,
+                     "observerSha256":  "CFEFB488EFC397C1D09224F3210C749A5FEC4F7E0C379DD983DE3E9C0489B200",
+                     "stdoutSha256":  "2F8DF2D316EE860E3647FFC83FF8EF509CDC6FA4462DC0E8C1E2867EC31D3868",
+                     "stderrBytes":  0,
+                     "observations":  [
+                                          {
+                                              "state":  "active-decoder",
+                                              "pixels":  20748,
+                                              "colors":  202,
+                                              "pixelFingerprint":  "c93b175a2be26fe5"
+                                          },
+                                          {
+                                              "state":  "pressed",
+                                              "pixels":  20748,
+                                              "colors":  206,
+                                              "pixelFingerprint":  "733e372f5ee4e4cc"
+                                          },
+                                          {
+                                              "state":  "released",
+                                              "pixels":  20748,
+                                              "colors":  202,
+                                              "pixelFingerprint":  "c93b175a2be26fe5"
+                                          }
+                                      ]
+                 },
+                 {
+                     "configuration":  "Debug",
+                     "addressSanitizer":  true,
+                     "input":  "empty",
+                     "exitCode":  0,
+                     "observerSha256":  "E0ED1580B0919543C3F1CF0B9DE48C5349CD3F07C4E4F47CC7C6C6996177958D",
+                     "stdoutSha256":  "3EED8371FE9E15C63D5087C43F6BF157C9920B0B352BFA6D67427F6D2223A28F",
+                     "stderrBytes":  0,
+                     "observations":  [
+                                          {
+                                              "state":  "open",
+                                              "pixels":  15276,
+                                              "colors":  124,
+                                              "pixelFingerprint":  "b29803527521d3fe"
+                                          },
+                                          {
+                                              "state":  "pressed",
+                                              "pixels":  15276,
+                                              "colors":  123,
+                                              "pixelFingerprint":  "49265b14e08c9897"
+                                          },
+                                          {
+                                              "state":  "released",
+                                              "pixels":  15276,
+                                              "colors":  124,
+                                              "pixelFingerprint":  "b29803527521d3fe"
+                                          },
+                                          {
+                                              "state":  "menu",
+                                              "pixels":  6396,
+                                              "colors":  107,
+                                              "pixelFingerprint":  "ac40114c0b0a9fb1"
+                                          },
+                                          {
+                                              "state":  "pressed",
+                                              "pixels":  6396,
+                                              "colors":  108,
+                                              "pixelFingerprint":  "ea608c8359b5f940"
+                                          },
+                                          {
+                                              "state":  "released",
+                                              "pixels":  6396,
+                                              "colors":  107,
+                                              "pixelFingerprint":  "ac40114c0b0a9fb1"
+                                          },
+                                          {
+                                              "state":  "idle-decoder",
+                                              "pixels":  20748,
+                                              "colors":  113,
+                                              "pixelFingerprint":  "431fee7bafc03e90"
+                                          },
+                                          {
+                                              "state":  "pressed",
+                                              "pixels":  20748,
+                                              "colors":  117,
+                                              "pixelFingerprint":  "d0385098727726d0"
+                                          },
+                                          {
+                                              "state":  "released",
+                                              "pixels":  20748,
+                                              "colors":  113,
+                                              "pixelFingerprint":  "431fee7bafc03e90"
+                                          },
+                                          {
+                                              "state":  "disabled-seek",
+                                              "pixels":  11970,
+                                              "colors":  18,
+                                              "pixelFingerprint":  "42ce84be5a646e74"
+                                          }
+                                      ]
+                 },
+                 {
+                     "configuration":  "Debug",
+                     "addressSanitizer":  true,
+                     "input":  "source",
+                     "exitCode":  0,
+                     "observerSha256":  "E0ED1580B0919543C3F1CF0B9DE48C5349CD3F07C4E4F47CC7C6C6996177958D",
+                     "stdoutSha256":  "2F8DF2D316EE860E3647FFC83FF8EF509CDC6FA4462DC0E8C1E2867EC31D3868",
+                     "stderrBytes":  0,
+                     "observations":  [
+                                          {
+                                              "state":  "active-decoder",
+                                              "pixels":  20748,
+                                              "colors":  202,
+                                              "pixelFingerprint":  "c93b175a2be26fe5"
+                                          },
+                                          {
+                                              "state":  "pressed",
+                                              "pixels":  20748,
+                                              "colors":  206,
+                                              "pixelFingerprint":  "733e372f5ee4e4cc"
+                                          },
+                                          {
+                                              "state":  "released",
+                                              "pixels":  20748,
+                                              "colors":  202,
+                                              "pixelFingerprint":  "c93b175a2be26fe5"
+                                          }
+                                      ]
+                 }
+             ],
+    "limits":  "Focus, compositor blending and physical input are separate from this hidden-window check. The two build configurations shared the production source and used a fresh test settings location."
+}

@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-26",
+  "contract": "tests/acceptance/LOCAL-MATROSKA-CUE.md",
+  "machine": "Local XPS, Windows 10.0.26300",
+  "build": "Release, clang 21.1.0, CMake 3.31.8",
+  "mpvSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "privateRunId": "lp-mkv-preroll-58d7e3c2b90549c98f555dd40d302e9d",
+  "generatedSubtitleFixtureSha256": "057E7620F9B49AA2C44FE7D1D50A124EABAD58D0C94D871387F195E56EE3400B",
+  "generatedFixtureSeconds":100,
+  "twoEmbeddedCueIntervalsSeconds":[[0,80],[0,80]],
+  "pinnedEngine": {
+    "baseline":{"demux":"lavf","status":"FAIL","missingTextAndIdenticalCleanAndSubtitlePng":["switch-to-beta-at-45","reseek-to-45","switch-back-to-alpha-at-45","seek-to-74"]},
+    "candidate":{"demux":"mkv","status":"PASS","indexedPrerollSeconds":120,"unindexedPrerollSeconds":1,"subDemuxer":"lavf","cacheBytes":50331648},
+    "observations":[["start",0,1,"ALPHA III"],["seek",45,1,"ALPHA III"],["switch",45,2,"BETA WWW WWW WWW"],["seek",45,2,"BETA WWW WWW WWW"],["switch",45,1,"ALPHA III"],["seek",74,1,"ALPHA III"],["external-srt",74,3,"EXTERNAL Ω 88888888"],["switch",74,2,"BETA WWW WWW WWW"]],
+    "allCandidateCleanAndSubtitlePngsDiffer":true,
+    "beta45CleanPngSha256":"FE755AFB01C321B8190D9C47355F29008802717167BF194B330835F1AC9D1DC3",
+    "beta45SubtitlePngSha256":"E7453CBFFD45065EFBBCF472EF5FD5ECD69ABAEC9616B3EF93B0321F070F5114",
+    "alpha74CleanPngSha256":"4FB9B697DF43E3FFFA3E8F306D94E9234717261C37EFC6295F47018F48651F54",
+    "alpha74SubtitlePngSha256":"7BDD60CCA7A3CE46F9E6A448A18CDE07FA51139CB3A668889AFF863CDED0661C",
+    "external74PngSha256":"DA566E9A87E71F235C7A10953E8FA24790CA79C781381D5C94DAC21970C2247E",
+    "comparisonReceiptSha256":"4FEFCEAD7426C5D49BF5BDBE1C3804D3C1ABD36072DC5091C270A3470B26779D",
+    "finalSidecarReceiptSha256":"050A28DB2534DDF14A0C79977148A48C4BF002741650014EB4A7E8E423BBAB60"
+  },
+  "productionEngineRouting":{
+    "status":"PASS",
+    "generatedWith":"FFmpeg testsrc2",
+    "engineObjectSha256":"8C9EEFC04A0621282FAD47F538DEC6DE6758D2A5B27008B1BC1576A4F442FFBF",
+    "harnessSha256":"ABDA19A760FAB333E0E0DE4BC7EC9D9F15905E487013F3B19AD186BA912929E3",
+    "receiptSha256":"BA9CD13A41944526DECB76B79E9E5BCEA2049FFB8E77329A8683D64C8E9A7671",
+    "cases":[["Matroska",".mkv","mkv","A8E5D6BE7690FB5206D9C3D2EB06869F06C015D5AF2FDC1EA25459189CF233A7"],["MP4",".mp4","lavf","92F568AD0331DC3FFD1E45B0F7C3213BA3439F2205DF8AADC8BD4549E1A42C36"],["MP4",".mkv","lavf","92F568AD0331DC3FFD1E45B0F7C3213BA3439F2205DF8AADC8BD4549E1A42C36"]],
+    "recordedChildControls":["--access-references=no","--ordered-chapters=no","--load-unsafe-playlists=no","--load-scripts=no","--demuxer-lavf-o=protocol_whitelist=none"]
+  },
+  "ownerHardwareSignoff":"NOT_TESTED"
+}

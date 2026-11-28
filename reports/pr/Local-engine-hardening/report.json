@@ -1,0 +1,193 @@
+{
+    "schemaVersion":  1,
+    "change":  "Local engine, UI and worker hardening; opt-in audio output modes; audio/HDR signal reporting; audio-stall recovery",
+    "requirements":  [
+                         "AUD-01",
+                         "COL-02 (reporting)",
+                         "PLAY-02",
+                         "PLAY-04"
+                     ],
+    "build":  {
+                  "commit":  null,
+                  "buildId":  {
+                                  "release":  "0CA6B47FD0F819DE5EA164388BAC1BC8444EF8905538F296BF876FC26C313886",
+                                  "asan":  "39DDF533CCE1E4518D3092EA0FC61C8829955CEDA1DCE0C3FB2C775771F5E661",
+                                  "watchdogObserverRelease":  "BC85CC2EF881EED3EB56C843AB6797C60C6B27CF15BA81D7AB69993C5B8B19C9",
+                                  "watchdogObserverSource":  "34F5C464480D5EC5A4F8D26AF591E6B218DE062B7F5F059F630D3B6AF82E2228"
+                              },
+                  "compiler":  "clang 21.1.0 (llvm-mingw 20250826)",
+                  "windowsSdk":  "mingw-w64 headers in pinned llvm-mingw",
+                  "depsManifestHash":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+                  "finalPlayerSha256":  "4F40C8DF6C1EE3C67079F5BCECD3F9A564FAE9E55C2A2005F39B867606DDDF2B"
+              },
+    "machine":  {
+                    "id":  "owner XPS (not recorded)",
+                    "osBuild":  "10.0.26300.0",
+                    "gpu":  null,
+                    "driver":  null,
+                    "adapterLuid":  null,
+                    "runtime":  "mpv v0.42.0-38-gbcde6b93c 3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85"
+                },
+    "gates":  {
+                  "G0":  "BLOCKED",
+                  "G1":  "BLOCKED",
+                  "G2":  "NOT_TESTED",
+                  "G3":  "NOT_TESTED"
+              },
+    "results":  [
+                    {
+                        "test":  "CTest",
+                        "layer":  "L1",
+                        "status":  "PASS",
+                        "actual":  "29 passed, 1 skipped (clipboard isolation) in Release and Debug/ASan"
+                    },
+                    {
+                        "test":  "WD-SIGNAL",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "5.1 6-\u003e6 ch wasapi; HDR10 PQ bt.2020 1000 nits; HLG; SDR target tone mapped"
+                    },
+                    {
+                        "test":  "WD-AUDIO-STALL",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "detected ~4.0 s, ao-reload, recovered"
+                    },
+                    {
+                        "test":  "WD-HANG",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "session ended ~9.1 s, next open plays"
+                    },
+                    {
+                        "test":  "WD-FRAMES",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "resume honored ~1.2 s after 40 queued steps"
+                    },
+                    {
+                        "test":  "WD-REOPEN",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "same position and pause; exclusive 5.1 s32"
+                    },
+                    {
+                        "test":  "UI-LOCAL-CLOSE",
+                        "layer":  "L2",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "Thumbnail decoder real runtime",
+                        "layer":  "L2",
+                        "status":  "PASS"
+                    },
+                    {
+                        "test":  "HDR display output, multichannel speakers, receiver passthrough",
+                        "layer":  "L3",
+                        "status":  "NOT_TESTED",
+                        "reason":  "hardware unavailable"
+                    },
+                    {
+                        "test":  "LOCAL-RESUME engine",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "9/9 (unlocked session)"
+                    },
+                    {
+                        "test":  "Seek preview",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "10/10"
+                    },
+                    {
+                        "test":  "Surface consistency",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "pass with observer profile"
+                    },
+                    {
+                        "test":  "Window aspect",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "16/16 twice; one earlier run failed one empty-area drag case (intermittent)"
+                    },
+                    {
+                        "test":  "Folder navigation, explicit playlist, file repeat, player review",
+                        "layer":  "L2",
+                        "status":  "NOT_TESTED",
+                        "actual":  "deferred while the endpoint stalls"
+                    },
+                    {
+                        "test":  "Test-LocalPlayerInstall",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "8 cases with retention change"
+                    },
+                    {
+                        "test":  "Test-LocalPlayerInstallPrune",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "5 cases, three launchers; original installer control FAIL (kept 3 pairs)"
+                    },
+                    {
+                        "test":  "Footprint",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "idle 3.1 MB private WS, 0.000% CPU/60 s, window handle median 132 ms, pair 46.3 MB zipped; playing 720p mpv 103.9 MB private WS"
+                    },
+                    {
+                        "test":  "Presented range ORACLE-BASELINE+PTS-PICTURE (stalled endpoint, interleaved)",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "intermediate step-watchdog build 4/4 PASS; original-tree control 3/3 FAIL"
+                    },
+                    {
+                        "test":  "Presented range full (stalled endpoint)",
+                        "layer":  "L2",
+                        "status":  "FAIL",
+                        "actual":  "fixes 13/14 (RANGE-MENU-EOS FAIL); original 6/14; RANGE-MENU-EOS fails on both"
+                    },
+                    {
+                        "test":  "Presented range ORACLE-BASELINE+PTS-PICTURE (final build)",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "2/2; endpoint state during the runs not confirmed"
+                    },
+                    {
+                        "test":  "WD-STEP-STALL",
+                        "layer":  "L2",
+                        "status":  "BLOCKED",
+                        "actual":  "final build: precondition failed 3/3 (real endpoint stalled before phase); intermediate build PASS 3/3 (reload ~2.6 s, then without sound ~2.6 s)"
+                    },
+                    {
+                        "test":  "WD phases signal/audio-stall/hang/frames/reopen (final build, healthy endpoint)",
+                        "layer":  "L2",
+                        "status":  "PASS",
+                        "actual":  "5/5; audio-stall detected 4.04 s and recovered"
+                    },
+                    {
+                        "test":  "CTest (final build)",
+                        "layer":  "L1",
+                        "status":  "PASS",
+                        "actual":  "29 passed, 1 skipped"
+                    }
+                ],
+    "protectedAcceptanceChanges":  [
+
+                                   ],
+    "fallbacks":  [
+                      "ao-reload then aid=no (video) or pause (audio only) on stalled audio clock",
+                      "session ends with message when runtime stops answering"
+                  ],
+    "knownIssues":  [
+                        "Real-endpoint stall stopped reproducing after one exclusive open; recovery shown only with injected stall",
+                        "ao-reload is an mpv internal command, verified on the pinned binary",
+                        "5 s close deadline / 10 s exit watchdog can lose a resume position if the engine worker blocks longer",
+                        "pre-implementation acceptance review not performed; proposed criteria in VERIFICATION.md",
+                        "Black bars after Snap/restore/monitor change and a 15-120 ms black flash during resize; fixes need an owner decision",
+                        "Frame-step watchdog and reload escalation verified on an intermediate build and partly on the final build; deterministic step-stall phase needs a healthy endpoint",
+                        "Unconfirmed: in some stall modes ao-reload may block the runtime until the ping deadline ends the session"
+                    ],
+    "reviewVerdict":  null,
+    "ownerApproval":  null
+}

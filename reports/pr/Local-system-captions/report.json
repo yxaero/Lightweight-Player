@@ -1,0 +1,76 @@
+{
+    "issue":  "CAPTION-SYS",
+    "scope":  "Local Windows Live Captions guidance, reserved internal features and keyboard focus",
+    "requirements":  [
+                         "AI-01",
+                         "AC-11",
+                         "AC-16",
+                         "KB-023",
+                         "KB-042",
+                         "PRIV-AC-01"
+                     ],
+    "machine":  "Dell XPS",
+    "windows":  "10.0.26300.0",
+    "toolchain":  "LLVM-MinGW Clang 21.1.0 and CMake 3.31.8",
+    "toolchainLockSha256":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+    "contractSha256":  "1AD1A49C7C84B89B057AED6081AC3919C1E6FFCB5106E153D6E49D87AD27FD8F",
+    "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "builds":  [
+                   {
+                       "build":  "system-captions-release",
+                       "launcherSha256":  "7F566E4B52B050251912B982A38BF7BA80C5F3D9CA8690293B23BE6B9DDFABB8",
+                       "nativePassed":  27,
+                       "nativeSkipped":  1,
+                       "nativeFailed":  0,
+                       "ctestSha256":  "1A0A4927A3FAFDF4BE76C82349DFC4A1AEC0833F5B37CEBF8C3201828F52B38B",
+                       "panelStatus":  "PASS",
+                       "panelExecutableSha256":  "7D0B2619FAE04358F18E6D360C816E9EBBF03374AE72EF31EABE426F039A1C43",
+                       "panelLogSha256":  "CE29461941F1257471A2436A8BB9D2C7C582516AA07818161170C7402B34918D"
+                   },
+                   {
+                       "build":  "system-captions-asan",
+                       "launcherSha256":  "06ABBCC574E587910DB0B304BDE7D8EB2A50F40DAF4670E8E81E9E2D4DCBA749",
+                       "nativePassed":  27,
+                       "nativeSkipped":  1,
+                       "nativeFailed":  0,
+                       "ctestSha256":  "C29E9E4044220F2F7C14ACB2AB90A9EACDC244A2DB3C3083B927ADAC59C2CA5E",
+                       "panelStatus":  "PASS",
+                       "panelExecutableSha256":  "127B002B1F2BC3779681645BE4DA7B4489534A40972B09EEF1025FCED8D347A5",
+                       "panelLogSha256":  "CE29461941F1257471A2436A8BB9D2C7C582516AA07818161170C7402B34918D"
+                   }
+               ],
+    "static":  {
+                   "status":  "PASS",
+                   "clangFormatFiles":  7,
+                   "clangTidyConfigurations":  7,
+                   "compileDbSha256":  "36845AA9A315249149511457415EF36FDBDFBD67D91E09E64013DDF685827871",
+                   "logSha256":  "F4D25C0BA1A8B98DE3D9999EC7C37D295E144EE96BEAE0ADF5B9260B39FC8527"
+               },
+    "sourceReview":  {
+                         "status":  "PASS",
+                         "scope":  "Independent application dispatch, focus, reserved shortcuts, generation and settings. Guide uses only local static text and focus."
+                     },
+    "limits":  [
+                   "Live Windows transcription, first-use language setup and translation NOT_TESTED",
+                   "External monitoring of network and audio-device activity NOT_TESTED",
+                   "Physical accessibility and owner release signoff NOT_TESTED"
+               ],
+    "gates":  {
+                  "G0":  "PASS",
+                  "G1":  "BLOCKED",
+                  "G1Reason":  "D3D debug-layer and live-object diagnostics and isolated system clipboard evidence remain open for the full player.",
+                  "G2":  "NOT_TESTED",
+                  "G3":  "BLOCKED"
+              },
+    "gui":  {
+                "receipt":  "gui.json",
+                "sha256":  "E032B7A41AAE0AF489A0FEDDA69C3AA6EB2A349BAAE53F753328BB0E6D8A5D06",
+                "combined":  "FAIL",
+                "individualCommandCasesPassed":  3
+            },
+    "finalIntegration":  {
+                             "status":  "PASS",
+                             "receipt":  "final-integration.json",
+                             "sha256":  "7E380BF9C364AEAB05ADB312C55F275BA501B9A9E9633CB23A33E266D7AED0AB"
+                         }
+}

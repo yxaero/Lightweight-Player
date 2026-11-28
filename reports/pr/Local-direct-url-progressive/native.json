@@ -1,0 +1,161 @@
+{
+  "test": "NET-001 opt-in early playback of a direct MP4",
+  "contract": "tests/acceptance/LOCAL-DIRECT-URL-PROGRESSIVE.md",
+  "contractSha256": "4493D254B4770164EEEFB04F74EC5FB15437A103E5E4176C4DED07358EB3D633",
+  "host": "Dell XPS, Windows x64 10.0.26300.0",
+  "compiler": "Pinned LLVM-MinGW Clang 21.1.0",
+  "sourceSha256": {
+    "src/player/direct_url.cpp": "96C3CD8605B70174BEC1D9B4EA022381EAEFB371A07ED3A881154822C5C04CC0",
+    "src/player/direct_url.hpp": "385A6F69C6CCCC9DC6D0C5B88C669F52531086BCA7080271B48CEBFBDBB97EE6",
+    "src/player/direct_url_prefix.cpp": "1B671A3A721069685FF11151ABF064AD8F498FFCB3D49ECB6FEE9C20A7800B6F",
+    "src/player/direct_url_prefix.hpp": "926B1FC58B2BF421B85CB0C6FB72B6F25A5248789DF244381EC900990610984D",
+    "tests/native/test_player_direct_url.cpp": "C53580E99AE6C936E9968E03A1D9A9B4B419114830D5F687D7720336E87BF7FF",
+    "tests/native/fuzz_player_direct_url_layout.cpp": "911A82F12D69B01AE7D361AF15E31C5A105A3A061EA98741409EDCD686B83F1C"
+  },
+  "scope": "Native admission, temporary file byte identity, loopback range bounds and per-input parser robustness. GUI playback is observed separately.",
+  "httpChecks": {
+    "requirements": [
+      "PROGRESS-ADMIT",
+      "PROGRESS-OFF",
+      "PROGRESS-START (native byte availability only)"
+    ],
+    "layers": [
+      "L0",
+      "L1"
+    ],
+    "commands": [
+      "test_player_direct_url.exe --prefix-only",
+      "test_player_direct_url.exe --prefix-fixture <generated-fast-start-movie>"
+    ],
+    "sourceFixtureSha256": "B4E1EF19167B57974F9615F4DCB84118BCFA5728F779D09CC967B22314749800",
+    "privateRunsLogSha256": "7DE547CA9E5EFD8E6B0AFD100C8B498818FD5DD3C4A9A276B47D3FC8254EFCE6",
+    "runs": [
+      {
+        "configuration": "Release",
+        "status": "PASS",
+        "binarySha256": "EFEDFACFD60D525E15DEB23CAAE287097694C718C2B03658FCCB3E974D0E9F48",
+        "cases": 9,
+        "elapsedSeconds": 1.5019085,
+        "exitCode": 0
+      },
+      {
+        "configuration": "Debug ASan",
+        "status": "PASS",
+        "binarySha256": "61A288938BEFDEF65B1535457C5CE3063BEC8A523A2AA15BE5853A4F8FEBC39A",
+        "cases": 9,
+        "elapsedSeconds": 1.5739688,
+        "exitCode": 0
+      }
+    ],
+    "cases": [
+      {
+        "input": "Initialization tail withheld",
+        "held": "pending",
+        "afterRelease": "complete"
+      },
+      {
+        "input": "Last byte of the third second withheld",
+        "held": "pending",
+        "afterRelease": "complete"
+      },
+      {
+        "input": "Last byte of the third second received",
+        "held": "prefix",
+        "afterRelease": "complete"
+      },
+      {
+        "input": "Unknown HTTP length",
+        "held": "pending",
+        "afterRelease": "complete"
+      },
+      {
+        "input": "Default complete download",
+        "held": "pending",
+        "afterRelease": "complete"
+      },
+      {
+        "input": "Additional top-level box after mdat",
+        "held": "pending",
+        "afterRelease": "complete"
+      },
+      {
+        "input": "Second chunk offset outside mdat",
+        "held": "pending",
+        "afterRelease": "rejected"
+      },
+      {
+        "input": "External data reference",
+        "held": "pending",
+        "afterRelease": "rejected"
+      },
+      {
+        "input": "Generated playable AVC with 65 percent received",
+        "held": "prefix",
+        "afterRelease": "complete"
+      }
+    ],
+    "assertions": "Completion must stay pending at each gate. For every expected success, compare all completed bytes to the source. For every admitted preview, compare its entire mdat to received source bytes and check lastFrame < duration < totalDuration."
+  },
+  "resourceBounds": {
+    "requestLifetimeMilliseconds": 30000,
+    "maximumOriginalBytes": 67108864,
+    "maximumCopiedPayloadBytes": 8388608,
+    "maximumMovieMetadataBytes": 4194304,
+    "maximumTopLevelBoxes": 128,
+    "maximumNestedBoxes": 4096,
+    "maximumSamples": 1000000,
+    "copyBufferBytes": 65536,
+    "maximumIndependentPreviewsPerOpen": 1
+  },
+  "formatAndAnalysis": {
+    "status": "PASS",
+    "checks": [
+      "Pinned clang-format --dry-run -Werror for both transport source/header pairs and the two native test sources",
+      "Pinned clang-tidy using the CMake compile database on both production and both test translation units, exit 0 with no findings"
+    ]
+  },
+  "testDriverCorrection": {
+    "initialStatus": "FAIL",
+    "seed": 84127,
+    "originalBinarySha256": "FC38D92E48E1BDF0F88220210F0E3A8D462FF76C687FE8EB8E06EEE438E40669",
+    "diagnosis": "The original mutation driver repeatedly caught validation exceptions in one long-lived SEH frame. Its stack pointer dropped about 151 KB per 4,096 completed iterations after the production parser had returned.",
+    "retainedIteration": 26986,
+    "retainedFixtureRecordSha256": "AFD7C275718D200600978E0BF88FC8641FA4F1EEB29D3A63DBF3A584E3A0B95B",
+    "privateStackTraceSha256": "D58E4A54AD663C11A08EE7BCA974E20C89AB32998BBAB587935998F1FCF15093",
+    "correction": "Catch and classify each result in a returning test helper. The exact retained mismatched-count metadata was rejected 35,000 times by the production ASan parser with an unchanged caller stack pointer.",
+    "isolatedReplayStatus": "PASS",
+    "privateReplayLogSha256": "D5FA7B647403972BEC9EF9466FC93466D0E55989C1EB257DF795B5F66234B7F3"
+  },
+  "fuzzCampaigns": [
+    {
+      "target": "sample/timeline tables",
+      "status": "PASS",
+      "durationSeconds": 300,
+      "configuration": "Debug ASan",
+      "binarySha256": "CEDED584A2AE48CD2BCF771969EDE8A33D72074B1916B10012898BF4A9704EE5",
+      "command": "test_player_direct_url.exe --fuzz-prefix-seconds 300",
+      "seed": 84127,
+      "iterations": 5711953,
+      "accepted": 1324050,
+      "rejected": 4387903,
+      "exitCode": 0,
+      "privateLogSha256": "076D3FB79B0F9839DB5CABC63B81833D0804992EA61F11A2EB05DA67D4FF7226"
+    },
+    {
+      "target": "partial and extended-size top-level box layouts",
+      "status": "PASS",
+      "durationSeconds": 300,
+      "configuration": "Debug ASan",
+      "binarySha256": "F7483CC4DD2098B995EB79BBC643686C8B2FE57D2772F18ED06110CA2C04C9C1",
+      "command": "fuzz_player_direct_url_layout.exe 300",
+      "seed": 42179,
+      "iterations": 3309874,
+      "ready": 644331,
+      "waiting": 294364,
+      "rejected": 2371179,
+      "exitCode": 0,
+      "privateLogSha256": "DFF74476CFDDF483072EF3DB34F9F0DC867895952972EC96086B1D90308393DE"
+    }
+  ],
+  "fuzzScope": "Both five-minute campaigns call the prefix parser directly. The decoder-independent parser source was unchanged by the transport deadline correction. The nine gated network cases in both final binaries exercise the corrected transport."
+}

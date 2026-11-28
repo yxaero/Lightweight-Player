@@ -1,0 +1,68 @@
+{
+    "utc":  "2026-11-27T10:37:59.2595277Z",
+    "machine":  "XPS",
+    "os":  "10.0.26300.0",
+    "release":  "429718FA142C837D73BF48D9BE5E00736CD30005BFDD587C31FCC40F4271653C",
+    "observer":  "5859232A16AC9CFA4D75E52D8B0622DB208646FA9F81452499042A2929F768BF",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "contract":  "278408074B4C4EFF4A78609518A35C8FA7770CA0DEEE000A96ACF24F81D7B289",
+    "harness":  "61859319247ECD948FA39FF131FEE1DA5826DC9838D453B5240A01CB2DA1E091",
+    "surfaces":  {
+
+                 },
+    "status":  "PASS",
+    "fixture":  "0E2AB38E4386B49343FF095B7DAA24B6CC1F210EE7075752DFDCC5ACD6B92718",
+    "menuFrames":  {
+                       "original":  {
+                                        "TL":  {
+                                                   "firstPixel":  "A0A0A0",
+                                                   "outside":  "000000",
+                                                   "png":  "7F5295CDD960DE6A09AD46642B1AFF2431DC531112DD6CF97AB79E7A8E95DF15"
+                                               },
+                                        "TR":  {
+                                                   "firstPixel":  "A0A0A0",
+                                                   "outside":  "000000",
+                                                   "png":  "A91E6193B241830520019AF36D31C0B26DDA1E2076A7AECD4F1D1AEC4514D237"
+                                               },
+                                        "BL":  {
+                                                   "firstPixel":  "A0A0A0",
+                                                   "outside":  "1A222C",
+                                                   "png":  "3CDDA0E83CFBA845EB281F714EBDEDE5EB46E475C098DA295DB822A113E6C4A1"
+                                               },
+                                        "BR":  {
+                                                   "firstPixel":  "A0A0A0",
+                                                   "outside":  "1A222C",
+                                                   "png":  "39D8784B727DC6FE39F09E3447529F1C64161EC7D99AAD1E7B425BB689D5D74C"
+                                               }
+                                    },
+                       "roundsmall":  {
+                                          "TL":  {
+                                                     "firstPixel":  "00BF89",
+                                                     "outside":  "00C08A",
+                                                     "png":  "EEA505B4B804405534E1281AA30584337D62D7F5820D942A36BF47E9A4EDFD86"
+                                                 },
+                                          "TR":  {
+                                                     "firstPixel":  "00BF89",
+                                                     "outside":  "00C08A",
+                                                     "png":  "37727F9FF8AB5D132BB36C5D1592D55C739D7BB2AF3D91B94F7AA4EB8D4CAD1F"
+                                                 },
+                                          "BL":  {
+                                                     "firstPixel":  "132E2F",
+                                                     "outside":  "122F2F",
+                                                     "png":  "858F8D930DA3A24722F5C185CC86CF5187C593875A5AC23523B9D92164404E39"
+                                                 },
+                                          "BR":  {
+                                                     "firstPixel":  "132E2F",
+                                                     "outside":  "122F2F",
+                                                     "png":  "878B3FC2FEBCE43CD473F2618A1C5466E90B4FCF3BFC945615F0BFC65829795D"
+                                                 }
+                                      }
+                   },
+    "dpi":  168,
+    "menuPreference":  {
+                           "requested":  3,
+                           "previous":  0,
+                           "hresult":  0,
+                           "hex":  "00000000"
+                       }
+}

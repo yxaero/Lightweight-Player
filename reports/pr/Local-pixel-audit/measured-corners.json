@@ -1,0 +1,402 @@
+{
+    "utc":  "2026-11-27T11:09:41.3190219Z",
+    "machine":  "XPS",
+    "os":  "10.0.26300.0",
+    "release":  "77A9ACA86A385B81CF721DF79DE67AF3A1D6675F6E63EB401BC1050E939253BD",
+    "observer":  "EC5C275332DB43E58212BAB285B7AF4D61B0DC8C7B17CBE34F03C59A39880608",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "generated":  {
+                      "red":  "AB54CD09B7620B7FA6488496444FDB167E3539DE88A4D538647E44592BAC6FF1",
+                      "blue":  "97517B6C5BCDC23803EE56D13A47DC77A3DB8A83AE7DCCF3CE67CE201642F921"
+                  },
+    "contract":  "278408074B4C4EFF4A78609518A35C8FA7770CA0DEEE000A96ACF24F81D7B289",
+    "harness":  "AC87ED51F7263107B14212967DBA8C77E39DE94A2C502FED20EECD6DF81604D4",
+    "reader":  "75C42AD9FCB420F1DBD5B25124EFF13168A462DFCE7224A2717F950E9D9D163C",
+    "baseline":  false,
+    "panels":  {
+                   "url":  {
+                               "width":  798,
+                               "height":  511,
+                               "patch":  32,
+                               "corners":  [
+                                               {
+                                                   "Corner":  "TL",
+                                                   "Background":  82,
+                                                   "Mixed":  24,
+                                                   "Solid":  918,
+                                                   "FirstTouchedX":  16,
+                                                   "FirstTouchedY":  16
+                                               },
+                                               {
+                                                   "Corner":  "TR",
+                                                   "Background":  82,
+                                                   "Mixed":  24,
+                                                   "Solid":  918,
+                                                   "FirstTouchedX":  16,
+                                                   "FirstTouchedY":  16
+                                               },
+                                               {
+                                                   "Corner":  "BL",
+                                                   "Background":  82,
+                                                   "Mixed":  24,
+                                                   "Solid":  918,
+                                                   "FirstTouchedX":  16,
+                                                   "FirstTouchedY":  16
+                                               },
+                                               {
+                                                   "Corner":  "BR",
+                                                   "Background":  82,
+                                                   "Mixed":  24,
+                                                   "Solid":  918,
+                                                   "FirstTouchedX":  16,
+                                                   "FirstTouchedY":  16
+                                               }
+                                           ],
+                               "red":  "E0C3E60E7B150C4F98A7FD1EFAABE164C823260D76B979CC29B5B94334F52468",
+                               "blue":  "F4C01B798FED34B75CA07FF5ECE1242AD2054EE7DF805CEFCB7ABE918D6908BC"
+                           },
+                   "playlist":  {
+                                    "width":  651,
+                                    "height":  361,
+                                    "patch":  32,
+                                    "corners":  [
+                                                    {
+                                                        "Corner":  "TL",
+                                                        "Background":  82,
+                                                        "Mixed":  24,
+                                                        "Solid":  918,
+                                                        "FirstTouchedX":  16,
+                                                        "FirstTouchedY":  16
+                                                    },
+                                                    {
+                                                        "Corner":  "TR",
+                                                        "Background":  82,
+                                                        "Mixed":  24,
+                                                        "Solid":  918,
+                                                        "FirstTouchedX":  16,
+                                                        "FirstTouchedY":  16
+                                                    },
+                                                    {
+                                                        "Corner":  "BL",
+                                                        "Background":  82,
+                                                        "Mixed":  24,
+                                                        "Solid":  918,
+                                                        "FirstTouchedX":  16,
+                                                        "FirstTouchedY":  16
+                                                    },
+                                                    {
+                                                        "Corner":  "BR",
+                                                        "Background":  82,
+                                                        "Mixed":  24,
+                                                        "Solid":  918,
+                                                        "FirstTouchedX":  16,
+                                                        "FirstTouchedY":  16
+                                                    }
+                                                ],
+                                    "red":  "E2385C9524166ED03F7DC4C23ED349D82A592D391A44609F40CCB5B9F93BE86D",
+                                    "blue":  "46E144C538FFDCB9463A93F35771DA9869CA02A8EA111CA93A71C0ADE04890C0"
+                                },
+                   "info":  {
+                                "width":  602,
+                                "height":  277,
+                                "patch":  32,
+                                "corners":  [
+                                                {
+                                                    "Corner":  "TL",
+                                                    "Background":  82,
+                                                    "Mixed":  24,
+                                                    "Solid":  918,
+                                                    "FirstTouchedX":  16,
+                                                    "FirstTouchedY":  16
+                                                },
+                                                {
+                                                    "Corner":  "TR",
+                                                    "Background":  82,
+                                                    "Mixed":  24,
+                                                    "Solid":  918,
+                                                    "FirstTouchedX":  16,
+                                                    "FirstTouchedY":  16
+                                                },
+                                                {
+                                                    "Corner":  "BL",
+                                                    "Background":  82,
+                                                    "Mixed":  24,
+                                                    "Solid":  918,
+                                                    "FirstTouchedX":  16,
+                                                    "FirstTouchedY":  16
+                                                },
+                                                {
+                                                    "Corner":  "BR",
+                                                    "Background":  82,
+                                                    "Mixed":  24,
+                                                    "Solid":  918,
+                                                    "FirstTouchedX":  16,
+                                                    "FirstTouchedY":  16
+                                                }
+                                            ],
+                                "red":  "6EB18930C2CC300D266D736E625431496805CFEF72690AD6608A3F1EAC87A2D4",
+                                "blue":  "5CD0B20EB857317B7819479E6D1EB19BFFE0AFF02F657DC4D8B5AD8BAFA45099"
+                            },
+                   "details":  {
+                                   "width":  805,
+                                   "height":  840,
+                                   "patch":  32,
+                                   "corners":  [
+                                                   {
+                                                       "Corner":  "TL",
+                                                       "Background":  82,
+                                                       "Mixed":  24,
+                                                       "Solid":  918,
+                                                       "FirstTouchedX":  16,
+                                                       "FirstTouchedY":  16
+                                                   },
+                                                   {
+                                                       "Corner":  "TR",
+                                                       "Background":  82,
+                                                       "Mixed":  24,
+                                                       "Solid":  918,
+                                                       "FirstTouchedX":  16,
+                                                       "FirstTouchedY":  16
+                                                   },
+                                                   {
+                                                       "Corner":  "BL",
+                                                       "Background":  82,
+                                                       "Mixed":  24,
+                                                       "Solid":  918,
+                                                       "FirstTouchedX":  16,
+                                                       "FirstTouchedY":  16
+                                                   },
+                                                   {
+                                                       "Corner":  "BR",
+                                                       "Background":  82,
+                                                       "Mixed":  24,
+                                                       "Solid":  918,
+                                                       "FirstTouchedX":  16,
+                                                       "FirstTouchedY":  16
+                                                   }
+                                               ],
+                                   "red":  "57470225C60EE2758B48FA03EEEC1E64E96AE22FA83937E411FB6C01CA286FE7",
+                                   "blue":  "8089FECAA1D77B6285CAB05F6A1BF728FB5FAE9211543B10631450F33BA021E1"
+                               },
+                   "captions":  {
+                                    "width":  805,
+                                    "height":  840,
+                                    "patch":  32,
+                                    "corners":  [
+                                                    {
+                                                        "Corner":  "TL",
+                                                        "Background":  82,
+                                                        "Mixed":  24,
+                                                        "Solid":  918,
+                                                        "FirstTouchedX":  16,
+                                                        "FirstTouchedY":  16
+                                                    },
+                                                    {
+                                                        "Corner":  "TR",
+                                                        "Background":  82,
+                                                        "Mixed":  24,
+                                                        "Solid":  918,
+                                                        "FirstTouchedX":  16,
+                                                        "FirstTouchedY":  16
+                                                    },
+                                                    {
+                                                        "Corner":  "BL",
+                                                        "Background":  82,
+                                                        "Mixed":  24,
+                                                        "Solid":  918,
+                                                        "FirstTouchedX":  16,
+                                                        "FirstTouchedY":  16
+                                                    },
+                                                    {
+                                                        "Corner":  "BR",
+                                                        "Background":  82,
+                                                        "Mixed":  24,
+                                                        "Solid":  918,
+                                                        "FirstTouchedX":  16,
+                                                        "FirstTouchedY":  16
+                                                    }
+                                                ],
+                                    "red":  "90B32074CBDED59177599A5FE7A10DAD9344E382FF9E21C2273A682CAB5318FF",
+                                    "blue":  "0F615E96A747D9BFBA5FD7592397AEE14B9D74D59C3296C738018DC53D08F517"
+                                },
+                   "shortcuts":  {
+                                     "width":  1141,
+                                     "height":  882,
+                                     "patch":  32,
+                                     "corners":  [
+                                                     {
+                                                         "Corner":  "TL",
+                                                         "Background":  82,
+                                                         "Mixed":  24,
+                                                         "Solid":  918,
+                                                         "FirstTouchedX":  16,
+                                                         "FirstTouchedY":  16
+                                                     },
+                                                     {
+                                                         "Corner":  "TR",
+                                                         "Background":  82,
+                                                         "Mixed":  24,
+                                                         "Solid":  918,
+                                                         "FirstTouchedX":  16,
+                                                         "FirstTouchedY":  16
+                                                     },
+                                                     {
+                                                         "Corner":  "BL",
+                                                         "Background":  82,
+                                                         "Mixed":  24,
+                                                         "Solid":  918,
+                                                         "FirstTouchedX":  16,
+                                                         "FirstTouchedY":  16
+                                                     },
+                                                     {
+                                                         "Corner":  "BR",
+                                                         "Background":  82,
+                                                         "Mixed":  24,
+                                                         "Solid":  918,
+                                                         "FirstTouchedX":  16,
+                                                         "FirstTouchedY":  16
+                                                     }
+                                                 ],
+                                     "red":  "15BF146EF61A3C970429E9DFA5DE752143D72778988CF3B8E487BBBE030BDBE6",
+                                     "blue":  "D68F5F6C503C4628E9AD561BD4B87A5FE8F56594FADEEF62F21436E8F0E7B165"
+                                 },
+                   "url-width-920":  {
+                                         "width":  798,
+                                         "height":  511,
+                                         "patch":  32,
+                                         "corners":  [
+                                                         {
+                                                             "Corner":  "TL",
+                                                             "Background":  82,
+                                                             "Mixed":  24,
+                                                             "Solid":  918,
+                                                             "FirstTouchedX":  16,
+                                                             "FirstTouchedY":  16
+                                                         },
+                                                         {
+                                                             "Corner":  "TR",
+                                                             "Background":  82,
+                                                             "Mixed":  24,
+                                                             "Solid":  918,
+                                                             "FirstTouchedX":  16,
+                                                             "FirstTouchedY":  16
+                                                         },
+                                                         {
+                                                             "Corner":  "BL",
+                                                             "Background":  82,
+                                                             "Mixed":  24,
+                                                             "Solid":  918,
+                                                             "FirstTouchedX":  16,
+                                                             "FirstTouchedY":  16
+                                                         },
+                                                         {
+                                                             "Corner":  "BR",
+                                                             "Background":  82,
+                                                             "Mixed":  24,
+                                                             "Solid":  918,
+                                                             "FirstTouchedX":  16,
+                                                             "FirstTouchedY":  16
+                                                         }
+                                                     ],
+                                         "red":  "9D04EA9E73AF7EB104BE32BD5149DD9F97A20E74411688BCA7A434414F3E40A8",
+                                         "blue":  "032458827C58E75101D4A636F38DCB081E8A4F30BEAFE756C59B57F2DDB51B1E"
+                                     },
+                   "url-width-1930":  {
+                                          "width":  798,
+                                          "height":  511,
+                                          "patch":  32,
+                                          "corners":  [
+                                                          {
+                                                              "Corner":  "TL",
+                                                              "Background":  82,
+                                                              "Mixed":  24,
+                                                              "Solid":  918,
+                                                              "FirstTouchedX":  16,
+                                                              "FirstTouchedY":  16
+                                                          },
+                                                          {
+                                                              "Corner":  "TR",
+                                                              "Background":  82,
+                                                              "Mixed":  24,
+                                                              "Solid":  918,
+                                                              "FirstTouchedX":  16,
+                                                              "FirstTouchedY":  16
+                                                          },
+                                                          {
+                                                              "Corner":  "BL",
+                                                              "Background":  82,
+                                                              "Mixed":  24,
+                                                              "Solid":  918,
+                                                              "FirstTouchedX":  16,
+                                                              "FirstTouchedY":  16
+                                                          },
+                                                          {
+                                                              "Corner":  "BR",
+                                                              "Background":  82,
+                                                              "Mixed":  24,
+                                                              "Solid":  918,
+                                                              "FirstTouchedX":  16,
+                                                              "FirstTouchedY":  16
+                                                          }
+                                                      ],
+                                          "red":  "E0C3E60E7B150C4F98A7FD1EFAABE164C823260D76B979CC29B5B94334F52468",
+                                          "blue":  "F4C01B798FED34B75CA07FF5ECE1242AD2054EE7DF805CEFCB7ABE918D6908BC"
+                                      }
+               },
+    "status":  "PASS",
+    "dpi":  168,
+    "highContrast":  false,
+    "urlClear":  [
+                     {
+                         "trial":  1,
+                         "clearedOnFirstRead":  false,
+                         "observedMs":  72
+                     },
+                     {
+                         "trial":  2,
+                         "clearedOnFirstRead":  false,
+                         "observedMs":  55
+                     },
+                     {
+                         "trial":  3,
+                         "clearedOnFirstRead":  false,
+                         "observedMs":  45
+                     },
+                     {
+                         "trial":  4,
+                         "clearedOnFirstRead":  false,
+                         "observedMs":  55
+                     },
+                     {
+                         "trial":  5,
+                         "clearedOnFirstRead":  false,
+                         "observedMs":  47
+                     },
+                     {
+                         "trial":  6,
+                         "clearedOnFirstRead":  false,
+                         "observedMs":  37
+                     },
+                     {
+                         "trial":  7,
+                         "clearedOnFirstRead":  false,
+                         "observedMs":  36
+                     },
+                     {
+                         "trial":  8,
+                         "clearedOnFirstRead":  false,
+                         "observedMs":  25
+                     },
+                     {
+                         "trial":  9,
+                         "clearedOnFirstRead":  false,
+                         "observedMs":  32
+                     },
+                     {
+                         "trial":  10,
+                         "clearedOnFirstRead":  true,
+                         "observedMs":  38
+                     }
+                 ],
+    "edgeGate":  "PASS"
+}

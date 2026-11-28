@@ -1,0 +1,143 @@
+{
+    "title":  "Player interior controls and notice measurements",
+    "machine":  "Owner XPS running Windows 11 x64",
+    "windowsBuild":  "10.0.26300.0",
+    "displayDpi":  168,
+    "backend":  "Windows GDI+, native Win32 Unicode controls",
+    "compiler":  "Pinned llvm-mingw 20250826 UCRT x86-64, C++20, -O2 -Wall -Wextra -Wpedantic -Werror",
+    "compilerSha256":  "3A2CC884B1FC7C06BF130514F648752F86173F6E94F6B7D8CCC09E7E7A6B7650",
+    "testScope":  "Generated inputs. The six requested DPI values drive production raster or native layout explicitly. The visible display did not change DPI.",
+    "tests":  [
+                  {
+                      "id":  "PX-EDGES / thumbnail",
+                      "status":  "PASS",
+                      "executable":  "picture.exe",
+                      "executableSha256":  "F75008DD38DCD6200128B6C25EAF4CA601D25FF6656DCAF9C607EAFF37DDD970",
+                      "fixtureSource":  "test_player_picture_edges.cpp",
+                      "fixtureSourceSha256":  "1FC2356BA9B90F7045F737D3DF9CD06AE6BD3BFCDBE4D326578652056BC984B0",
+                      "method":  "Actual drawRoundedImage onto GDI+ bitmap. White picture and a per-pixel RGB pattern; compared all four corners against a black backdrop, opposing half-coverage widths within one physical pixel, zero spill, exact color and position for every interior pixel. Corner pixel count order: top left, top right, bottom left, bottom right.",
+                      "stdout":  [
+                                     "96 DPI, 71 x 41, corner coverage 13/13/12/12",
+                                     "120 DPI, 89 x 51, corner coverage 16/15/15/14",
+                                     "144 DPI, 107 x 62, corner coverage 22/19/17/14",
+                                     "168 DPI, 124 x 72, corner coverage 23/22/20/21",
+                                     "192 DPI, 142 x 82, corner coverage 26/27/27/24",
+                                     "288 DPI, 213 x 123, corner coverage 40/41/40/35"
+                                 ]
+                  },
+                  {
+                      "id":  "PX-ALIGN / hint",
+                      "status":  "PASS",
+                      "executable":  "hint_bounds.exe",
+                      "executableSha256":  "4DAB1DFAE8F45886F41B512E6A3CED662514FA0D9D904D8B5231B1601BC0042C",
+                      "fixtureSource":  "hint_bounds.cpp",
+                      "fixtureSourceSha256":  "15836FDB79F3B4272AF0A86767333FE6FFE45CA12833B1AFCE9439A548DB8274",
+                      "method":  "Actual HintToast::show on a private non-input Windows desktop and a 480 x 270 physical pixel owner. Tested eight custom binding labels at top-left and a short binding at bottom-right, checked size and opposite client gutters, and verified hide. Measures HWND bounds, not composited appearance.",
+                      "stdout":  [
+                                     "96 DPI, 8 bindings: 472 x 36, margins 4/4/4/230",
+                                     "120 DPI, 8 bindings: 470 x 45, margins 5/5/5/220",
+                                     "144 DPI, 8 bindings: 468 x 53, margins 6/6/6/211",
+                                     "168 DPI, 8 bindings: 466 x 62, margins 7/7/7/201",
+                                     "192 DPI, 8 bindings: 464 x 70, margins 8/8/8/192",
+                                     "288 DPI, 8 bindings: 456 x 104, margins 12/12/12/154"
+                                 ]
+                  },
+                  {
+                      "id":  "PX-EDGES / information, captions and playlist fields",
+                      "status":  "PASS",
+                      "executable":  "panel_wells.exe",
+                      "executableSha256":  "46B9073434E1928AA1BEF22763894928892CF128E1D517D7A03B461FC531F890",
+                      "fixtureSource":  "panel_wells.cpp",
+                      "fixtureSourceSha256":  "D107684079808D0961BC28709902988FB65E097CAB5510EE9594CB1B6D814B30",
+                      "method":  "Created actual InspectorPanel and PlaylistPanel windows on a private non-input Windows desktop. Printed the real parent and compared its well against the panel-only brush. All four outer corner pixels equal backdrop, inner pad equals field, curves contain intermediate colors. Tested padding click focus, edit selection, fully visible single native 44-DIP row, and Enter activation. Curved rim sample order: top left, top right, bottom left, bottom right. Printed output excludes DWM composition.",
+                      "stdout":  [
+                                     "details 96 DPI: 14/16/15/15",
+                                     "captions 96 DPI: 14/16/15/15",
+                                     "playlist 96 DPI: 14/16/15/15",
+                                     "details 120 DPI: 23/22/20/24",
+                                     "captions 120 DPI: 23/22/20/24",
+                                     "playlist 120 DPI: 23/22/20/24",
+                                     "details 144 DPI: 26/26/25/27",
+                                     "captions 144 DPI: 26/26/25/27",
+                                     "playlist 144 DPI: 26/26/25/27",
+                                     "details 168 DPI: 31/32/32/29",
+                                     "captions 168 DPI: 31/32/32/29",
+                                     "playlist 168 DPI: 31/32/32/29",
+                                     "details 192 DPI: 35/34/32/29",
+                                     "captions 192 DPI: 35/34/32/29",
+                                     "playlist 192 DPI: 35/34/32/29",
+                                     "details 288 DPI: 52/49/48/52",
+                                     "captions 288 DPI: 52/49/48/52",
+                                     "playlist 288 DPI: 52/49/48/52"
+                                 ]
+                  },
+                  {
+                      "id":  "PX-NOTICES / modal and overflow",
+                      "status":  "PASS",
+                      "executable":  "notices.exe",
+                      "executableSha256":  "3532A264A5180428143C0DB53954A7FE5D6167D8D8D913814394ABA6FFB6420E",
+                      "fixtureSource":  "notices.cpp",
+                      "fixtureSourceSha256":  "C9E3239F424FD5CC0D569F291683898F8069475EB63B2598C59B8BCA671FE988",
+                      "method":  "Ran actual showNotice and packaged dialog resource on a private non-input Windows desktop. Checked #32770, same disabled owner, original full titles and exact message strings, named IDOK initial focus, selectable native text, all controls within work area. Used queued Enter, queued Escape from the message body and native button click. The invoker was enabled and received focus after every dismissal. Includes a 704-character unbroken token inside the long message. The separate app-level harness exercises the real caller routes.",
+                      "stdout":  [
+                                     "case 0, 73 characters, 2 native lines, last scroll top 0, 805 x 309, initial OK focus 1",
+                                     "case 1, 10944 characters, 336 native lines, last scroll top 320, 805 x 805, initial OK focus 1",
+                                     "case 2, 73 characters, 2 native lines, last scroll top 0, 805 x 309, initial OK focus 1"
+                                 ]
+                  },
+                  {
+                      "id":  "PX-NOTICES / independent accessibility comparison",
+                      "status":  "PASS",
+                      "method":  "Three separate clients queried equivalent native HWND trees on a non-input Windows desktop. The comparison includes untouched stock Win32 pushbutton and autocheckbox, their themed counterparts, and the actual player notice resource with its read-only EDIT and IDOK button. The native accessibility client invoked OK through UIA, toggled the enabled stock and themed checkboxes, verified actual checked state, and retrieved the message through read-only ValuePattern. MSAA role and name were read independently through AccessibleObjectFromWindow.",
+                      "hostSha256":  "D30F72B9646666EB904048B3EF14F4E15A34633659A2507A17D667A489086653",
+                      "hostFixtureSourceSha256":  "72650C27CC8A64DC98B5C1F99CF713D98F4BDB931A83F339BBC5EF3C694080F4",
+                      "native":  {
+                                     "clientSha256":  "F6D2DC8D3F27C55671DF91CD611D4E6CA4DB665C7238F3CD6AB5D4B71D2685D5",
+                                     "fixtureSourceSha256":  "ED0C7C66839DE886548AD040924E77C5AC6F73091031FE63C307D342A5AF6682",
+                                     "stdout":  [
+                                                    "1 name=Plain button type=50000 invoke=1 toggle=0 value=0 readonly=0 text=0 msaa=43/Plain button valueText= documentText= status=PASS",
+                                                    "2 name=Themed button type=50000 invoke=1 toggle=0 value=0 readonly=0 text=0 msaa=43/Themed button valueText= documentText= status=PASS",
+                                                    "3 name=Plain check type=50002 invoke=1 toggle=1 value=0 readonly=0 text=0 msaa=44/Plain check valueText= documentText= status=PASS",
+                                                    "Toggle action 3 hr=00000000 state=0-\u003e1 nativeChecked=1 status=PASS",
+                                                    "4 name=Themed check type=50002 invoke=1 toggle=1 value=0 readonly=0 text=0 msaa=44/Themed check valueText= documentText= status=PASS",
+                                                    "Toggle action 4 hr=00000000 state=0-\u003e1 nativeChecked=1 status=PASS",
+                                                    "5 name=Keyboard shortcuts type=50004 invoke=0 toggle=0 value=1 readonly=1 text=0 msaa=42/Keyboard shortcuts valueText=Generated shortcut error. documentText= status=PASS",
+                                                    "6 name=OK type=50000 invoke=1 toggle=0 value=0 readonly=0 text=0 msaa=43/OK valueText= documentText= status=PASS",
+                                                    "Invoke IDOK hr=00000000 closed=1 status=PASS",
+                                                    "clientExit 0"
+                                                ]
+                                 },
+                      "framework":  {
+                                        "clientSha256":  "1FD80714FE07ECE7655502ABBC87E2304EA3F6BFED646EB0D613383A33E7FB49",
+                                        "fixtureSourceSha256":  "B9795495055FFC8D0DA0C0F45ED1A7E17FEFB9FB0DA6427B96EF20F0EC16C408",
+                                        "stdout":  [
+                                                       "0 Button: name=Plain button role=ControlType.Button invoke=True toggle=False msaa=Plain button/43/Press",
+                                                       "1 Button: name=Themed button role=ControlType.Button invoke=True toggle=False msaa=Themed button/43/Press",
+                                                       "2 Button: name=Plain check role=ControlType.CheckBox invoke=False toggle=True msaa=Plain check/44/Check",
+                                                       "3 Button: name=Themed check role=ControlType.CheckBox invoke=False toggle=True msaa=Themed check/44/Check",
+                                                       "4 Edit: name=Keyboard shortcuts role=ControlType.Document invoke=False toggle=False msaa=Keyboard shortcuts/42/",
+                                                       "5 Button: name=OK role=ControlType.Button invoke=True toggle=False msaa=OK/43/Press",
+                                                       "clientExit 0"
+                                                   ]
+                                    },
+                      "originalPowerShellProbe":  {
+                                                      "status":  "FAIL",
+                                                      "scope":  "This client reports Pane and no patterns even for untouched Windows controls. This isolated negative control identifies the limits of that client configuration.",
+                                                      "clientSha256":  "D8F182560210D43BAAF767D482AD1DC1207372522E91413B9D5E515A875E552D",
+                                                      "fixtureSourceSha256":  "798D1E34A61EB5881596736273A03AC3148DD4FA7C359C002CDEAF6CB11E2453",
+                                                      "stdout":  [
+                                                                     "Plain button | ControlType.Pane | ",
+                                                                     "Themed button | ControlType.Pane | ",
+                                                                     "Plain check | ControlType.Pane | ",
+                                                                     "Themed check | ControlType.Pane | ",
+                                                                     "Generated shortcut error. | ControlType.Pane | ",
+                                                                     "OK | ControlType.Pane | ",
+                                                                     "UIAutomationClient",
+                                                                     "UIAutomationTypes",
+                                                                     "UIAutomationProvider",
+                                                                     "clientExit 0"
+                                                                 ]
+                                                  }
+                  }
+              ]
+}

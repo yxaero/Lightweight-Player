@@ -1,0 +1,19 @@
+{
+    "status":  "PASS",
+    "release":  "7161A64DF1223F9E1C5DB9EC195CFEF3365056BDB3931CD3FBC14D548ADB542C",
+    "formatFiles":  6,
+    "tidyUnits":  5,
+    "warnings":  0,
+    "powershellParsed":  [
+                             "FullscreenTimelineCases.ps1",
+                             "Test-LocalDockControls.ps1"
+                         ],
+    "sources":  {
+                    "src/player/chrome.cpp":  "56578398EB024C74B3958966EDB03880236177E7C294FE4788769A6FD5EF0CC9",
+                    "src/player/main.cpp":  "5F70D8E1830C7F61F88ACD7C7428CC5DF336F3164659686FE81B32A6A61D1587",
+                    "src/player/speed_panel.cpp":  "E368A1193B54F1247A9E38B8CA2460B56B1C3A506F7962B979D0CB0EA31D1E28",
+                    "src/player/speed_panel.hpp":  "F5280B701EF3AD1F3BABDCCD5CE483148CB129E7AD496173E8EC197D9644D80D",
+                    "tests/native/test_player_chrome.cpp":  "4DE7B59DF45847A3004B8278D343D7988F5195586240D23C0269B6E03F12AFC9",
+                    "tests/native/test_player_speed_panel.cpp":  "56E80E2350526BE8DDBFB123AD44782367D91771CF5D0059C874DC7B96A9CCA3"
+                }
+}

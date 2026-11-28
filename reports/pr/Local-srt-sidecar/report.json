@@ -1,0 +1,21 @@
+{
+  "issue":"MEDIA-002",
+  "requirements":["SUB-02","AC-11"],
+  "runner":"Dell XPS, Windows x64 10.0.26300.0",
+  "toolchain":"LLVM-MinGW 20250826 UCRT, Clang 21.1.0, CMake 3.31.8",
+  "toolchainLockSha256":"0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "runtimeSha256":"3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "criteriaSha256":"98462D3FFDFDA23F561665DEC3C9E378C6A6174DE2356BF3191B0E10688415E0",
+  "builds":[
+    {"configuration":"Release","launcherSha256":"909337A69E36A57DB682288330250C5CBD4BD959AA4C0898D18C5BD83A030D09","passed":25,"skipped":1,"failed":0,"ctestLogSha256":"36EAD747C4AB0241C9F6FAC86FFC4D092E3C091CB2FFD47BF0BC68EC56EBB62E"},
+    {"configuration":"Debug AddressSanitizer","launcherSha256":"E93EA3855F2C025CFEED5101F48C01CBB35BC45BDF204C5A134B8EF4DE59F7C5","passed":25,"skipped":1,"failed":0,"ctestLogSha256":"B1422199AA469F85EA671E90675B1CD8F779B95041DB3334522BD1CCAB29C7A6"}
+  ],
+  "staticAnalysis":{"status":"PASS","formatFiles":15,"translationUnits":8},
+  "guiRelease":{"status":"PASS","groups":6,"receiptSha256":"18D2BC1912FD593C6BA427F77B9AC2CD4C47BC936588C82B38EE10577BE911EC"},
+  "guiSanitizer":{"status":"PASS","groups":5,"receiptSha256":"F76443C2771CE220E8340C5CDEB2282EE14029D19362D9C015FCFFA7A1D7ABE2"},
+  "gui":"gui.json",
+  "reloadRegression":{"status":"PASS","receipt":"final-regression.json","sha256":"A950B4969B13DAA3C7E7A19F214685ED994E2D05169CF7CDD60DE9EF66941A3D","scope":"Reloading the edited sidecar updated the displayed text with one subtitle track."},
+  "native":{"status":"PASS","scope":"4 MiB inclusive, exact name, unicode, sharing, locality, source scope and real NTFS junction. Creating native file and directory symlinks required a privilege absent on this runner (1314); those subcases skipped."},
+  "malformed":{"status":"PASS","scope":"Pinned runtime rejected the malformed generated SRT, exposed zero subtitle tracks and advanced through all six source pictures to EOF.","receiptSha256":"EFEA8475D7E1EA8AE3666FC2BA1C4E725BB3B24A6486ABAF19DA43578C8CFEE0"},
+  "gates":{"G0":"PASS","G1":"BLOCKED","G1Reason":"Remaining integration, renderer and isolated clipboard checks.","G2":"NOT_TESTED","G3":"BLOCKED","G3Reason":"Final runtime approval and recipient validation outstanding."}
+}

@@ -1,0 +1,47 @@
+{
+  "test": "HC-INSTALL",
+  "requirement": "REL-01, local preview installer",
+  "status": "PASS",
+  "layer": "L2",
+  "machine": "Dell XPS, Windows x64 10.0.26300.0",
+  "contract": "tests/acceptance/LOCAL-HANDOFF-CORRECTIONS.md",
+  "contractSha256": "16C8EDDE0F99F73037A5F57157ACCF6A47611177AE12569DB5DA3AE0EAD3A427",
+  "installer": "scripts/Install-LocalPlayer.ps1",
+  "installerSha256": "F20B4C2633BE718A9450050A6BEC8FF431120936227D10BD54E675BF75EAF10B",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "launcherSha256": [
+    "B3A27330E0A855018C1CE6AF1040E89D823168F8118523452A80C02C936AD725",
+    "66DE79885F1CDCCC6CD100274EAA611AD9C0B4CD6BA277B7299CD726D9CD5FB5",
+    "D3CF14C2825AB1C23F1150763ABFDFA2FDBC58B9F1F6A33C27041099A166BB6D"
+  ],
+  "original": {
+    "status": "FAIL",
+    "installerSha256": "95284F2DAA23EC9EF0F311E9A3D6A74C2567815EFBF4EF889FC6214CD06C377A",
+    "observation": "During the coordinated overlap, both installers entered activation concurrently. The final shortcut referred to a missing launcher.",
+    "privateObservationSha256": "679EF6C46F900C7568A193BD6A90651866323D05A2D811590F4E7D46450B1202"
+  },
+  "corrected": [
+    {
+      "harness": "tests/native/Test-LocalPlayerInstallConcurrent.ps1",
+      "harnessSha256": "5E9C511DC9C1DD223856667E883EE0C29CAE0638F153EE0C35E910A81E82BBF9",
+      "privateResultSha256": "DC95E426C1340BF267076DF875166A65C13FAE98A6E0E21B9A2ED0953D44E28E",
+      "passed": 6,
+      "observation": "Two actual installer processes overlapped at externally controlled debugger checkpoints. The second entered staging after the first activated. Both finished, the active and displaced pairs matched independent hashes, rollback used the retained files, and the next sequential activation removed the eligible pair."
+    },
+    {
+      "harness": "tests/native/Test-LocalPlayerInstall.ps1",
+      "harnessSha256": "C456113DCBAB2F3E6EF1852C273880328222784A6C0192921978E4685DD6D1DF",
+      "privateResultSha256": "A28EF2EB7475B42D4FC20B287CEE673B7384D199779030A42D629C273960DE83",
+      "passed": 8,
+      "observation": "Includes invalid input, rejected shortcut activation under a sharing violation, retry and restoration from a retained pair."
+    },
+    {
+      "harness": "tests/native/Test-LocalPlayerInstallPrune.ps1",
+      "harnessSha256": "82C2FB5B1D6E4C9AC19683C7D6871BF5D747C9D593455360134DDD4ACD898431",
+      "privateResultSha256": "C96002001995C7DE96F88600C8C6571724F20A6D91337B4C5346A5D9E14188EE",
+      "passed": 5,
+      "observation": "Includes same-pair reinstall, rollback, preservation of an open launcher and later pruning."
+    }
+  ],
+  "scope": "Disposable local installs with the same Windows account, installation directory, project shortcut, and previously verified runtime. Release package, separate codec versions and clean-recipient qualification remain open."
+}

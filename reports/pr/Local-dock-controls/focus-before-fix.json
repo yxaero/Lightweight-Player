@@ -1,0 +1,26 @@
+{
+    "utc":  "2026-11-27T12:47:12.7601227Z",
+    "windows":  "10.0.26300.0",
+    "release":  "73F7A918CABE3F44B90D24805312011EB3BE52A4404EBA3248CC85FDAEF145A0",
+    "observer":  "9ABBC47D96E3C819CDE4F964EC385F3B96B24C046A6B4AA72DBFCBAC8C8E7CB7",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "acceptance":  "676D698FF3B946E5C67653C16966A77AD15FCFC9EA3CEAE0C2B16EE1D6B58C5C",
+    "harness":  "AA2B696484A9DD3527B3189DEB33A485CD23F2928E5946FBE0B4BB06B59E5852",
+    "inputHelper":  "66ED340C84D9FCF76C0A7CED26DD5F286032B8AECD24F7EF58679240D2204165",
+    "baseline":  false,
+    "cases":  [
+                  {
+                      "id":  "DRAG-FOCUS",
+                      "status":  "FAIL",
+                      "reason":  "Clicking the empty background left a control focused."
+                  }
+              ],
+    "observations":  {
+                         "idleFocus":  {
+                                           "focusedControl":  101,
+                                           "afterBlankClick":  101
+                                       }
+                     },
+    "status":  "FAIL",
+    "dpi":  168
+}

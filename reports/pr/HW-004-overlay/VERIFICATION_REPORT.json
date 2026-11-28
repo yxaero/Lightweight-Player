@@ -1,0 +1,189 @@
+{
+    "schemaVersion":  1,
+    "change":  "HW-004 opt-in static overlays on generated SDR video",
+    "requirements":  [
+                         "DEC-04",
+                         "COL-01",
+                         "PWR-02"
+                     ],
+    "build":  {
+                  "commit":  null,
+                  "buildId":  "D6911A204DE5D27B61794110AEBBC7E70CEE5EEF1C1DA5AF34DC8DC7FAB82997",
+                  "compiler":  "clang version 21.1.0 (https://github.com/llvm/llvm-project.git 3623fe661ae35c6c80ac221f14d85be76aa870f1)",
+                  "windowsSdk":  "mingw-w64 headers shipped in pinned LLVM-MinGW archive",
+                  "depsManifestHash":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+                  "asanBuildId":  "F92A1AFA67D48E47D984798243F954FF61189366AA2CBFDE90284B99D046158C",
+                  "fileSha256":  {
+                                     "src/sdr_presenter.hpp":  "2BFD2176DB21C0BF1890BD94C283F14F39BE28D8D889524D463C6140E62B4F7F",
+                                     "src/sdr_overlay.hpp":  "CC20EDAE7F616A10A7F0DE7416FC8CF4BFAC0885672D1E0CCAA43B7670D5A8B5",
+                                     "src/vpl_probe.cpp":  "2EEDE31BD184D393D21FE3612E359C6FECF8F66A9EFB816CB390544641A4DF72",
+                                     "CMakeLists.txt":  "915417DCFC3BD28B0C27CB5951BDF4B8C554AB4DD3810C3C3F71088A4AFFE714",
+                                     "scripts/Test-VplDecode.ps1":  "5843873C5379A4B32829E8EB44D3DEF5B7424DE186ACF76058873746B3824D76",
+                                     "scripts/Compare-StaticOverlay.ps1":  "AE64984FBCDFE1286EDCEFC957A03FEB3E64B3A8890D8D93C47E4D1505E5EEAC",
+                                     "scripts/Invoke-NativeProbe.ps1":  "52AE61EAD151B8E7BB0FF8DACC688891458D98B0A91787C2FB4240BA1700FCB9",
+                                     "tests/acceptance/HW-004-OVERLAY.md":  "ABF0B654C44A9D72FB5B6B5585701BBDDA1D64728C6663884F034038C02C9E02",
+                                     "tests/acceptance/Compare-Hw004Overlay.ps1":  "B23A5F742AF8D57911AD77056807899E16B86ED55A2CF027FAC2EEC5CD9A8977",
+                                     "tests/native/Test-StaticOverlayReceipts.ps1":  "B8276D4E2F7356D7FD609C1F79BD1D77866D62885BB7C47FFC3B52E3B7A595A6",
+                                     "tests/native/Test-StaticOverlayPixelControls.ps1":  "D8602272A2543D6D3D1C0FAE315BB0E1C90FF6DDBEA837097D791DAFA63BDA15",
+                                     "tests/native/Test-StaticOverlayOutcomes.ps1":  "4EE8D33D9C46B71D47F8B8F2E81E07BA3185831D98EE0AF72DD3F5492BA1F733"
+                                 }
+              },
+    "machine":  {
+                    "id":  "Windows x64 local diagnostic runner",
+                    "osBuild":  null,
+                    "gpu":  null,
+                    "driver":  null,
+                    "adapterLuid":  null,
+                    "runtime":  null
+                },
+    "gates":  {
+                  "G0":  "BLOCKED",
+                  "G1":  "BLOCKED",
+                  "G2":  "BLOCKED",
+                  "G3":  "NOT_TESTED"
+              },
+    "results":  [
+                    {
+                        "test":  "HW-004/build",
+                        "requirements":  [
+                                             "DEC-04",
+                                             "COL-01",
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L1/L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Compile release and ASan debug, pass the native suite.",
+                        "actual":  "6/6 CTest cases passed in both configurations.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "HW-004/routing",
+                        "requirements":  [
+                                             "DEC-04",
+                                             "COL-01",
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Classify valid and malformed routes.",
+                        "actual":  "46/46 deterministic generated cases.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "HW-004/pixel-mutations",
+                        "requirements":  [
+                                             "DEC-04",
+                                             "COL-01",
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Detect patch and source errors with independent references.",
+                        "actual":  "Two positives and 12 mutated receipts produced the expected verdicts.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "HW-004/outcomes",
+                        "requirements":  [
+                                             "DEC-04",
+                                             "COL-01",
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Distinguish measured contradictions and unavailable evidence.",
+                        "actual":  "Four typed verdicts matched and a wrong fixture count was rejected before visible work.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "PERF-000/VRR-regression",
+                        "requirements":  [
+                                             "DEC-04",
+                                             "COL-01",
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Preserve existing matched timing judgments.",
+                        "actual":  "61/61 generated cases matched.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "HW-AC-05/owner-acceptance",
+                        "requirements":  [
+                                             "DEC-04",
+                                             "COL-01",
+                                             "PWR-02"
+                                         ],
+                        "status":  "BLOCKED",
+                        "layer":  "L3",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Owner accepts the physical output and evidence package.",
+                        "actual":  "Hardware receipts are private pending owner review.",
+                        "log":  "controls.log",
+                        "reason":  "Hardware receipts are private pending owner review."
+                    },
+                    {
+                        "test":  "HW-AC-05/energy",
+                        "requirements":  [
+                                             "DEC-04",
+                                             "COL-01",
+                                             "PWR-02"
+                                         ],
+                        "status":  "NOT_TESTED",
+                        "layer":  "L4",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Compare whole-device energy in matched conditions.",
+                        "actual":  "Tests ran on AC.",
+                        "log":  "controls.log",
+                        "reason":  "Tests ran on AC."
+                    },
+                    {
+                        "test":  "HW-004/receipt-stress",
+                        "requirements":  [
+                                             "DEC-04",
+                                             "COL-01",
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  300022,
+                        "expected":  "All valid, contradictory and malformed receipt verdicts match their independently defined expectations.",
+                        "actual":  "Seed 304031, 7373 cases, 22 mutation families, eight route/capture variants, zero verdict mismatches.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    }
+                ],
+    "protectedAcceptanceChanges":  [
+                                       "Add-only independent HW-004-OVERLAY contract and RGB checker. Existing SDR oracle retained."
+                                   ],
+    "fallbacks":  [
+                      "Setup, observation and fidelity have separate verdicts. A different path is never substituted to satisfy the overlay request."
+                  ],
+    "knownIssues":  [
+                        "Five upstream dispatcher warnings in a clean build.",
+                        "D3D11 debug-layer validation and live-object report outstanding.",
+                        "Physical scanout, plane promotion and whole-device power require separate evidence.",
+                        "M0 architecture and owner sign-off pending."
+                    ],
+    "reviewVerdict":  "APPROVE for generated native/wrapper overlay routing and sampled-window evidence; independent review covered the four corrected standalone oracle outcomes.",
+    "ownerApproval":  null
+}

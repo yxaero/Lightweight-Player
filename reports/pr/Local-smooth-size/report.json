@@ -1,0 +1,52 @@
+{
+    "title":  "Smooth graphics and number-key window sizes",
+    "date":  "2026-11-27",
+    "requirements":  [
+                         "UI-01",
+                         "UI-03",
+                         "KB-01"
+                     ],
+    "machine":  "XPS Windows x64",
+    "os":  "10.0.26300.0",
+    "dpi":  168,
+    "release":  "373982B37070BBF504470E1D992875BA20674602D013113699965ECC6FD8DA76",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "observer":  "FDC5D5AC53682A7352004A97CA1180154A0FACE1CEC30C7BA68488E6C36C5E23",
+    "package":  "9E4E46C4324B4338DF055A0D6655EA73F3A59B53D2CDE016B09E4004434BF3B3",
+    "bytes":  37901824,
+    "sourceTree":  "fixes",
+    "acceptance":  "tests/acceptance/UI-LOCAL-SMOOTH-SIZE.md",
+    "acceptanceSha256":  "0C0B16CDD096946737E64F67F5010572493175D9DEF00A2E8FA259EDDB2382CC",
+    "mapping":  {
+                    "1":  "100%",
+                    "2":  "50%",
+                    "3":  "150%",
+                    "4":  "200%",
+                    "5":  "Fit work area"
+                },
+    "cases":  {
+                  "SM-EDGES":  "PASS",
+                  "SM-RESIZE":  "PASS",
+                  "SZ-PRESETS":  "PASS",
+                  "SZ-INPUT":  "PASS",
+                  "ONE-FILE/PLAY/REPEAT":  "PASS"
+              },
+    "evidence":  [
+                     "smooth.json",
+                     "glass.json",
+                     "drag.json",
+                     "surfaces.json",
+                     "interaction.json",
+                     "native.json",
+                     "package.json",
+                     "REVIEW.md"
+                 ],
+    "limits":  {
+                   "crossMonitorDpi":  "NOT_TESTED",
+                   "reportingComputer":  "NOT_TESTED",
+                   "physicalTouch":  "NOT_TESTED",
+                   "liveHighContrast":  "NOT_TESTED",
+                   "resizeFramePacing":  "NOT_TESTED",
+                   "releaseG3":  "BLOCKED"
+               }
+}

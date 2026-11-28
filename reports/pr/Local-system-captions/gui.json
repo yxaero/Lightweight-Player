@@ -1,0 +1,270 @@
+{
+    "method":  "Foreground native Windows menu, known generated frames and subtitle glyphs, isolated player settings; observed build is linked to the release by the fixture receipt.",
+    "individualResults":  {
+                              "pointer":  "PASS",
+                              "keyboard":  "PASS",
+                              "reserved":  "PASS",
+                              "sourceIntegrity":  "PASS"
+                          },
+    "observations":  {
+                         "videoOnlyControlBefore":  [
+                                                        0,
+                                                        1,
+                                                        2
+                                                    ],
+                         "playingFramesWithGuide":  [
+                                                        3,
+                                                        4,
+                                                        5
+                                                    ],
+                         "afterKeyboardDismissal":  [
+                                                        1,
+                                                        2,
+                                                        3
+                                                    ],
+                         "pausedSeconds":  0.36,
+                         "subtitleSamplesBeforeAfter":  [
+                                                            1307,
+                                                            1307
+                                                        ],
+                         "reservedStates":  [
+                                                "playing",
+                                                "empty"
+                                            ]
+                     },
+    "serialAggregate":  "FAIL",
+    "reason":  "In the last serial run a posted close took 10.503 seconds to exit normally and a subsequent generated source missed the opening check. The initial silent-AAC trial also failed its motion test; motion was positively controlled with video-only content in later runs.",
+    "runs":  [
+                 {
+                     "utc":  "2026-11-26T13:55:18.6448549Z",
+                     "build":  "7F566E4B52B050251912B982A38BF7BA80C5F3D9CA8690293B23BE6B9DDFABB8",
+                     "observer":  "C3E705A03CE1CB7D9B056E3A56938C220C91329F84E13CB3178F068BCA77D7D9",
+                     "logSha256":  "29F781899E1C8E9BDC0AD71667234030BA6C21C66E62432ECD7A169F2949DA41",
+                     "cases":  [
+                                   {
+                                       "id":  "CAPTION-POINTER",
+                                       "status":  "FAIL",
+                                       "error":  "The generated visible picture did not advance with guidance open."
+                                   },
+                                   {
+                                       "id":  "CAPTION-KEYBOARD",
+                                       "status":  "FAIL",
+                                       "error":  "Space did not resume generated playback after keyboard dismissal. "
+                                   },
+                                   {
+                                       "id":  "CAPTION-RESERVED",
+                                       "status":  "FAIL",
+                                       "error":  "The displayed reserved Alt+C notice did not match its generated reference on empty. "
+                                   },
+                                   {
+                                       "id":  "SOURCE-INTEGRITY",
+                                       "status":  "PASS",
+                                       "error":  null
+                                   }
+                               ],
+                     "exitObservations":  [
+                                              {
+                                                  "posted":  true,
+                                                  "exitedWithin7s":  true,
+                                                  "elapsedMs":  97,
+                                                  "windowAtCheck":  false,
+                                                  "exitCode":  0
+                                              },
+                                              {
+                                                  "posted":  true,
+                                                  "exitedWithin7s":  true,
+                                                  "elapsedMs":  207,
+                                                  "windowAtCheck":  false,
+                                                  "exitCode":  0
+                                              },
+                                              {
+                                                  "posted":  true,
+                                                  "exitedWithin7s":  true,
+                                                  "elapsedMs":  81,
+                                                  "windowAtCheck":  false,
+                                                  "exitCode":  0
+                                              }
+                                          ],
+                     "generatedInputsUnchanged":  true
+                 },
+                 {
+                     "utc":  "2026-11-26T13:58:06.6376199Z",
+                     "build":  "7F566E4B52B050251912B982A38BF7BA80C5F3D9CA8690293B23BE6B9DDFABB8",
+                     "observer":  "C3E705A03CE1CB7D9B056E3A56938C220C91329F84E13CB3178F068BCA77D7D9",
+                     "logSha256":  "0DC6A8C6D61F2B7580F434A7DEB4FF5C263E86A7309B8CE6F6AA4473EC6DAA49",
+                     "cases":  [
+                                   {
+                                       "id":  "CAPTION-POINTER",
+                                       "status":  "PASS",
+                                       "error":  null
+                                   },
+                                   {
+                                       "id":  "CAPTION-KEYBOARD",
+                                       "status":  "FAIL",
+                                       "error":  "The requested native player button is hidden."
+                                   },
+                                   {
+                                       "id":  "CAPTION-RESERVED",
+                                       "status":  "FAIL",
+                                       "error":  "The empty-source canvas did not match Bilingual captions: Not available."
+                                   },
+                                   {
+                                       "id":  "SOURCE-INTEGRITY",
+                                       "status":  "PASS",
+                                       "error":  null
+                                   }
+                               ],
+                     "exitObservations":  [
+                                              {
+                                                  "posted":  true,
+                                                  "exitedWithin7s":  true,
+                                                  "elapsedMs":  135,
+                                                  "windowAtCheck":  false,
+                                                  "exitCode":  0
+                                              },
+                                              {
+                                                  "posted":  true,
+                                                  "exitedWithin7s":  true,
+                                                  "elapsedMs":  233,
+                                                  "windowAtCheck":  false,
+                                                  "exitCode":  0
+                                              },
+                                              {
+                                                  "posted":  true,
+                                                  "exitedWithin7s":  true,
+                                                  "elapsedMs":  55,
+                                                  "windowAtCheck":  false,
+                                                  "exitCode":  0
+                                              }
+                                          ],
+                     "generatedInputsUnchanged":  true
+                 },
+                 {
+                     "utc":  "2026-11-26T13:59:55.7132149Z",
+                     "build":  "7F566E4B52B050251912B982A38BF7BA80C5F3D9CA8690293B23BE6B9DDFABB8",
+                     "observer":  "C3E705A03CE1CB7D9B056E3A56938C220C91329F84E13CB3178F068BCA77D7D9",
+                     "logSha256":  "D8CD0CB2E76182E802EE802EA43F1C8EA41151C942CE9FDE0A5AEAFBC5A1CC1A",
+                     "cases":  [
+                                   {
+                                       "id":  "CAPTION-POINTER",
+                                       "status":  "PASS",
+                                       "error":  null
+                                   },
+                                   {
+                                       "id":  "CAPTION-KEYBOARD",
+                                       "status":  "FAIL",
+                                       "error":  "The guide did not return input to the player."
+                                   },
+                                   {
+                                       "id":  "CAPTION-RESERVED",
+                                       "status":  "PASS",
+                                       "error":  null
+                                   },
+                                   {
+                                       "id":  "SOURCE-INTEGRITY",
+                                       "status":  "PASS",
+                                       "error":  null
+                                   }
+                               ],
+                     "exitObservations":  [
+                                              {
+                                                  "posted":  true,
+                                                  "exitedWithin7s":  true,
+                                                  "elapsedMs":  113,
+                                                  "windowAtCheck":  false,
+                                                  "exitCode":  0
+                                              },
+                                              {
+                                                  "posted":  true,
+                                                  "exitedWithin7s":  true,
+                                                  "elapsedMs":  109,
+                                                  "windowAtCheck":  false,
+                                                  "exitCode":  0
+                                              },
+                                              {
+                                                  "posted":  true,
+                                                  "exitedWithin7s":  true,
+                                                  "elapsedMs":  79,
+                                                  "windowAtCheck":  false,
+                                                  "exitCode":  0
+                                              }
+                                          ],
+                     "generatedInputsUnchanged":  true
+                 },
+                 {
+                     "utc":  "2026-11-26T14:00:45.6332039Z",
+                     "build":  "7F566E4B52B050251912B982A38BF7BA80C5F3D9CA8690293B23BE6B9DDFABB8",
+                     "observer":  "C3E705A03CE1CB7D9B056E3A56938C220C91329F84E13CB3178F068BCA77D7D9",
+                     "logSha256":  "F5BB611CC3D73DFD068301548AD4485DCA2F8A2C0B8C3B978E2F8A9E70B11B2B",
+                     "cases":  [
+                                   {
+                                       "id":  "CAPTION-KEYBOARD",
+                                       "status":  "PASS",
+                                       "error":  null
+                                   },
+                                   {
+                                       "id":  "SOURCE-INTEGRITY",
+                                       "status":  "PASS",
+                                       "error":  null
+                                   }
+                               ],
+                     "exitObservations":  [
+                                              {
+                                                  "posted":  true,
+                                                  "exitedWithin7s":  true,
+                                                  "elapsedMs":  117,
+                                                  "windowAtCheck":  false,
+                                                  "exitCode":  0
+                                              }
+                                          ],
+                     "generatedInputsUnchanged":  true
+                 },
+                 {
+                     "utc":  "2026-11-26T14:01:23.6335689Z",
+                     "build":  "7F566E4B52B050251912B982A38BF7BA80C5F3D9CA8690293B23BE6B9DDFABB8",
+                     "observer":  "C3E705A03CE1CB7D9B056E3A56938C220C91329F84E13CB3178F068BCA77D7D9",
+                     "logSha256":  "B094CADF39CC73DC41B2DB2D8AAEE7D6000000C8DC19D279442FBCDBA8664FC4",
+                     "cases":  [
+                                   {
+                                       "id":  "CAPTION-POINTER",
+                                       "status":  "PASS",
+                                       "error":  null
+                                   },
+                                   {
+                                       "id":  "CAPTION-KEYBOARD",
+                                       "status":  "FAIL",
+                                       "error":  "The generated player did not exit within seven seconds after its close command was posted."
+                                   },
+                                   {
+                                       "id":  "CAPTION-RESERVED",
+                                       "status":  "FAIL",
+                                       "error":  "The generated replacement source did not open. "
+                                   },
+                                   {
+                                       "id":  "SOURCE-INTEGRITY",
+                                       "status":  "PASS",
+                                       "error":  null
+                                   }
+                               ],
+                     "exitObservations":  [
+                                              {
+                                                  "posted":  true,
+                                                  "exitedWithin7s":  false,
+                                                  "elapsedMs":  7027,
+                                                  "windowAtCheck":  true,
+                                                  "exitedByFollowup":  true,
+                                                  "followupElapsedMs":  10503,
+                                                  "exitCode":  0
+                                              },
+                                              {
+                                                  "posted":  true,
+                                                  "exitedWithin7s":  true,
+                                                  "elapsedMs":  2394,
+                                                  "windowAtCheck":  false,
+                                                  "exitCode":  0
+                                              }
+                                          ],
+                     "generatedInputsUnchanged":  true
+                 }
+             ]
+}

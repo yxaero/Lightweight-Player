@@ -1,0 +1,34 @@
+{
+  "case": "LIST-PANEL",
+  "status": "PASS",
+  "scope": "Native Windows playlist control, independent of ordinary full-player navigation",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "date": "2026-11-26",
+  "method": "Compiled the production control with a generated inactive host, the pinned llvm-mingw compiler, C++20, -O2, -Wall -Wextra -Werror. A separate MTA used Windows native IUIAutomation against its real HWND and child providers. The process exited zero.",
+  "buildTarget": "The opt-in Windows CMake target test_player_playlist_panel was also built from the configured Release tree and passed the same observations.",
+  "sha256": {
+    "observerExe": "31984CB1FA05DA8F377A0574604AA6CDD81B85A13D591F3A57D45401B66C4D19",
+    "cmakeReleaseObserverExe": "7A31D4AA44C98B514A62FE07DA0600111F1A04A254D90389CE7D476D48B9B371",
+    "observerSource": "E616534340D9DD9A12282D194C2968394A33685E301CEBA8E065C9448F0F7A32",
+    "panelSource": "B2D8533EA2C1E95BBAB0E94F604BE39467DEE4E96CC60AE99A42371D509555E1",
+    "panelHeader": "BFCBE80A7F2A9D973EE68EA9A2B888D410F90DE70C0318695E5F1B66F421A153",
+    "acceptance": "A78D7A191AFA11FE807C9A411E542676F66677672B3B429A0E4EDBD149C4FC1C"
+  },
+  "uia": {
+    "role": "List",
+    "name": "Playlist",
+    "orderedListItemNames": ["Clip & Ω 2.mkv", "Playing  ·  Clip 10.mkv", "Clip 30.mkv"],
+    "selectionPattern": "Clip 30.mkv",
+    "buttons": ["Play selected", "Close playlist"]
+  },
+  "native": {
+    "layoutDpi": [96,144,192],
+    "measuredRowHeightsPx": [44,66,88],
+    "canvasPx": [[240,135],[960,540]],
+    "containedAtEverySize": true,
+    "enterThenRepeatActivations": 1,
+    "escapeDismissals": 1
+  },
+  "observationLimit": "Layout inputs were scaled programmatically. The inactive observer used generated labels and direct Win32 control messages. Physical touch, screen reader use, monitor/DPI transitions and the installed player's focus/codec/render path require separate evidence.",
+  "earlierObserver": "A managed .NET client exposed only generic Pane children on this runner. Explicit proxy registration failed in that framework. The independent native COM client above observed the named list, ListItem roles and selection pattern."
+}

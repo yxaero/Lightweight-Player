@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "status": "NOT_TESTED",
+  "build": {
+    "commit": null,
+    "buildId": null,
+    "compiler": null,
+    "windowsSdk": null,
+    "depsManifestHash": null
+  },
+  "machine": {
+    "id": null,
+    "osBuild": null,
+    "gpu": null,
+    "driver": null,
+    "adapterLuid": null,
+    "runtime": null
+  },
+  "conditions": {
+    "brightness": null,
+    "resolution": null,
+    "refreshRate": null,
+    "hdr": null,
+    "audioEndpoint": null,
+    "volume": null,
+    "powerMode": null,
+    "chargingState": null,
+    "socRange": null,
+    "thermalState": null,
+    "backgroundTasks": null,
+    "measurementBoundary": null,
+    "meter": null,
+    "uncertainty": null
+  },
+  "runs": [
+    {
+      "sampleId": null,
+      "app": null,
+      "version": null,
+      "profile": null,
+      "activePath": null,
+      "scenario": null,
+      "repeat": null,
+      "status": "NOT_TESTED",
+      "reason": null,
+      "durationSeconds": null,
+      "energyWh": null,
+      "averageSystemW": null,
+      "matchedIdleW": null,
+      "incrementalW": null,
+      "packageW": null,
+      "cpuPercent": null,
+      "gpuEngines": null,
+      "framesDropped": null,
+      "presentationMode": null,
+      "fidelityComparable": null,
+      "log": null
+    }
+  ],
+  "summary": null,
+  "ownerApproval": null
+}

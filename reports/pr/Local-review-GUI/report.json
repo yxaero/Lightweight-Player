@@ -1,0 +1,347 @@
+{
+    "schemaVersion":  1,
+    "runner":  "XPS Windows interactive session",
+    "scope":  "Generated local AVC and SRT; staged private Release preview",
+    "previousRegression":  {
+                               "build":  "E591E7C7079F9F015E70F0361408371C117B397F37FB4F7AF3CADEC0BC6BEA54",
+                               "fixtureSha256":  "2FEF5533D8BF4B899222B49E435F60C6FDAD0571FA72CAC44A3F73FB15137865",
+                               "sourceLogSha256":  "A1798F8FECA5F9E7BE9F95D6296284C2E17707EDECEC19CBFF9E864395C26F20",
+                               "id":  "SUB-SWITCH-MID-CUE",
+                               "status":  "FAIL",
+                               "observation":  "At 30 seconds of the same 80-second cue, the first track had 7 white samples and the next had 0 (slider 300/300)."
+                           },
+    "runs":  [
+                 {
+                     "purpose":  "integrated GUI and isolated repair",
+                     "sourceLogSha256":  "A6F642F39CBF9F182B4A69A216F5ABC410B1DFB162AE83919A98269614884D9A",
+                     "createdUtc":  "2026-11-26T08:06:01.9256336Z",
+                     "os":  "Microsoft Windows NT 10.0.26300.0",
+                     "launcherSha256":  "E22FC3C07F3C899E8AFE1A15751D76EC09924E79ABEF441D83F1E110A54CA3BB",
+                     "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                     "fixtureSha256":  "52A17B609E02A626777171EFECF6843A79E87A11E74425498009D84812FA8442",
+                     "externalSrtSha256":  "7219CD82910047093DAD0DCE7FCCA91975B33DFC8F4CDDE0FAFD8218BFEC0F29",
+                     "harnessSha256":  "F881FF6F32533933F49C2A3EA5165533969D396BCFA0603804AF9167D74C4349",
+                     "observerSha256":  "6FF2C687C5036FE53AD4B194CA1FC8E96622A3F20698229B2FB47C76CF54BA4E",
+                     "cases":  [
+                                   {
+                                       "id":  "DECODE-BUTTON-GENERATED",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "initial":  "Decoder details, H/W · H.264 Constrained Baseline",
+                                                           "afterSoftwareSelection":  "Decoder details, S/W · H.264 Constrained Baseline",
+                                                           "inputCodec":  "h264"
+                                                       }
+                                   },
+                                   {
+                                       "id":  "TRANSPORT-HOTKEY-RATE",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "normal":  0.95,
+                                                           "twoIncreases":  1.55,
+                                                           "reset":  0.96
+                                                       }
+                                   },
+                                   {
+                                       "id":  "TRANSPORT-SHUTTLE",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "shuttle":  3.99,
+                                                           "pauseStable":  true
+                                                       }
+                                   },
+                                   {
+                                       "id":  "FRAME-KEYBOARD-MARKER",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "fit":  0.2125,
+                                                           "zoom":  0.1595,
+                                                           "panRight":  0.2396,
+                                                           "restored":  0.2125
+                                                       }
+                                   },
+                                   {
+                                       "id":  "CAP-FOLDER-PICKER",
+                                       "status":  "PASS",
+                                       "observation":  "Existing generated directory selected through the owned Windows folder picker."
+                                   },
+                                   {
+                                       "id":  "CAP-CLEAN-PNG",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "width":  384,
+                                                           "height":  216,
+                                                           "referenceMarkers":  true,
+                                                           "oddFrame":  true,
+                                                           "whiteCueSamples":  0,
+                                                           "sha256":  "9D04D880CB07BC888AA4992B8898FBE869E9278CD135979FBB6C68501C605717"
+                                                       }
+                                   },
+                                   {
+                                       "id":  "SUB-CAP-RENDER",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "width":  384,
+                                                           "height":  216,
+                                                           "referenceMarkers":  true,
+                                                           "oddFrame":  true,
+                                                           "whiteCueSamples":  7,
+                                                           "sha256":  "3E76EC6B75CB9B199DD6A6BB38DBBC5E8BAA81D6A92F11816416C38EF8E8F58D"
+                                                       }
+                                   },
+                                   {
+                                       "id":  "SUB-HIDE-SHOW-CYCLE",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "hidden":  {
+                                                                          "width":  384,
+                                                                          "height":  216,
+                                                                          "referenceMarkers":  true,
+                                                                          "oddFrame":  true,
+                                                                          "whiteCueSamples":  0,
+                                                                          "sha256":  "9D04D880CB07BC888AA4992B8898FBE869E9278CD135979FBB6C68501C605717"
+                                                                      },
+                                                           "shown":  {
+                                                                         "width":  384,
+                                                                         "height":  216,
+                                                                         "referenceMarkers":  true,
+                                                                         "oddFrame":  true,
+                                                                         "whiteCueSamples":  7,
+                                                                         "sha256":  "3E76EC6B75CB9B199DD6A6BB38DBBC5E8BAA81D6A92F11816416C38EF8E8F58D"
+                                                                     },
+                                                           "next":  {
+                                                                        "width":  384,
+                                                                        "height":  216,
+                                                                        "referenceMarkers":  true,
+                                                                        "oddFrame":  true,
+                                                                        "whiteCueSamples":  39,
+                                                                        "sha256":  "C0455E9D1D2A89C40B283DB71D6644F57A01D9B797F00A6FE99696011F7C5E51"
+                                                                    }
+                                                       }
+                                   },
+                                   {
+                                       "id":  "SUB-SIZE-RESET",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "original":  {
+                                                                            "width":  384,
+                                                                            "height":  216,
+                                                                            "referenceMarkers":  true,
+                                                                            "oddFrame":  true,
+                                                                            "whiteCueSamples":  39,
+                                                                            "sha256":  "C0455E9D1D2A89C40B283DB71D6644F57A01D9B797F00A6FE99696011F7C5E51"
+                                                                        },
+                                                           "larger":  {
+                                                                          "width":  384,
+                                                                          "height":  216,
+                                                                          "referenceMarkers":  true,
+                                                                          "oddFrame":  true,
+                                                                          "whiteCueSamples":  58,
+                                                                          "sha256":  "02A45B4DAB5513D7D9F8FDEC66489F1B0F923AA7DBB60CCB6161CBE32E01F1A2"
+                                                                      },
+                                                           "restored":  {
+                                                                            "width":  384,
+                                                                            "height":  216,
+                                                                            "referenceMarkers":  true,
+                                                                            "oddFrame":  true,
+                                                                            "whiteCueSamples":  39,
+                                                                            "sha256":  "C0455E9D1D2A89C40B283DB71D6644F57A01D9B797F00A6FE99696011F7C5E51"
+                                                                        }
+                                                       }
+                                   },
+                                   {
+                                       "id":  "SUB-SWITCH-MID-CUE",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "slider":  300,
+                                                           "firstTrackCueSamples":  7,
+                                                           "nextTrackCueSamples":  39
+                                                       }
+                                   },
+                                   {
+                                       "id":  "SUB-REOPEN-LATE-CUE",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "slider":  740,
+                                                           "firstTrackCueSamples":  7,
+                                                           "nextTrackCueSamples":  39
+                                                       }
+                                   },
+                                   {
+                                       "id":  "SUB-EXTERNAL-SRT",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "previous":  {
+                                                                            "width":  384,
+                                                                            "height":  216,
+                                                                            "referenceMarkers":  true,
+                                                                            "oddFrame":  true,
+                                                                            "whiteCueSamples":  39,
+                                                                            "sha256":  "C0455E9D1D2A89C40B283DB71D6644F57A01D9B797F00A6FE99696011F7C5E51"
+                                                                        },
+                                                           "external":  {
+                                                                            "width":  384,
+                                                                            "height":  216,
+                                                                            "referenceMarkers":  true,
+                                                                            "oddFrame":  true,
+                                                                            "whiteCueSamples":  37,
+                                                                            "sha256":  "34E28BBECF1CFD2F0157898F4F51FAB637F1D8A9FBF9CBE56E7DA631DD47F29D"
+                                                                        }
+                                                       }
+                                   },
+                                   {
+                                       "id":  "SUB-DELAY-BOUNDARY",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "zero":  0,
+                                                           "zeroWithMinus100ms":  37,
+                                                           "zeroReset":  0,
+                                                           "afterThreeSteps":  37,
+                                                           "withPlus100ms":  0,
+                                                           "stepsReset":  37
+                                                       }
+                                   },
+                                   {
+                                       "id":  "CAP-FRAME-STEP",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "firstThreeOddMarkers":  [
+                                                                                        false,
+                                                                                        true,
+                                                                                        false
+                                                                                    ]
+                                                       }
+                                   },
+                                   {
+                                       "id":  "CAP-KEY-REPEAT",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "keydownsBeforeKeyup":  8,
+                                                           "newFiles":  1
+                                                       }
+                                   },
+                                   {
+                                       "id":  "SUB-FONT-REPLACE",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "default":  {
+                                                                           "width":  384,
+                                                                           "height":  216,
+                                                                           "referenceMarkers":  true,
+                                                                           "oddFrame":  true,
+                                                                           "whiteCueSamples":  37,
+                                                                           "sha256":  "34E28BBECF1CFD2F0157898F4F51FAB637F1D8A9FBF9CBE56E7DA631DD47F29D"
+                                                                       },
+                                                           "courierNew":  {
+                                                                              "width":  384,
+                                                                              "height":  216,
+                                                                              "referenceMarkers":  true,
+                                                                              "oddFrame":  true,
+                                                                              "whiteCueSamples":  0,
+                                                                              "sha256":  "3C706B35E65EA377BF82F07455793C9988E2FAE5B7EDA77B785912216CD8A5F6"
+                                                                          },
+                                                           "changedCuePixels":  388,
+                                                           "restored":  {
+                                                                            "width":  384,
+                                                                            "height":  216,
+                                                                            "referenceMarkers":  true,
+                                                                            "oddFrame":  true,
+                                                                            "whiteCueSamples":  37,
+                                                                            "sha256":  "34E28BBECF1CFD2F0157898F4F51FAB637F1D8A9FBF9CBE56E7DA631DD47F29D"
+                                                                        }
+                                                       }
+                                   },
+                                   {
+                                       "id":  "PRESET-RELAUNCH",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "editorRight":  0,
+                                                           "editorCtrlRight":  50,
+                                                           "playerRight":  50,
+                                                           "unitsPerSecond":  10
+                                                       }
+                                   },
+                                   {
+                                       "id":  "KEYS-IMPORT-REJECT",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "importedF8":  50,
+                                                           "oldArrows":  50,
+                                                           "afterRejectionF8":  50,
+                                                           "sourceSha256":  "7473BA32EA388B727F6EC925661BD659F21B0371326AA7B6AE0487E7BA5EB631",
+                                                           "rejectionPreservedBytes":  true
+                                                       }
+                                   },
+                                   {
+                                       "id":  "EDITOR-REASSIGN-RESTORE",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "previousKey":  "F8",
+                                                           "presetKey":  "Right",
+                                                           "conflictVisible":  true,
+                                                           "oldKeyPosition":  0,
+                                                           "assignedKeyPosition":  50,
+                                                           "cancelPreserves":  50,
+                                                           "restoreDefault":  50
+                                                       }
+                                   },
+                                   {
+                                       "id":  "CODEC-REPAIR-GUI",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "missingInitially":  true,
+                                                           "verifiedInSameLauncher":  true,
+                                                           "imageSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                                                           "progressSlider":  9,
+                                                           "repairedImageActive":  true
+                                                       }
+                                   },
+                                   {
+                                       "id":  "CODEC-REJECT-GUI",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "invalidSelected":  true,
+                                                           "originalRuntimePreserved":  true,
+                                                           "progressAfterRejection":  8
+                                                       }
+                                   }
+                               ]
+                 },
+                 {
+                     "purpose":  "camera chooser and persistent speed badge",
+                     "sourceLogSha256":  "A63C82D9191B8FA28E69C2A931919B13BD4B58782AA504FEE7EA29552111B1FF",
+                     "createdUtc":  "2026-11-26T08:07:48.4611573Z",
+                     "os":  "Microsoft Windows NT 10.0.26300.0",
+                     "launcherSha256":  "E22FC3C07F3C899E8AFE1A15751D76EC09924E79ABEF441D83F1E110A54CA3BB",
+                     "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                     "fixtureSha256":  "CFC1F71F8BFEA7A31E694C20AA1D6389D217A809C3D561270999E64D28BF44C3",
+                     "externalSrtSha256":  "7219CD82910047093DAD0DCE7FCCA91975B33DFC8F4CDDE0FAFD8218BFEC0F29",
+                     "harnessSha256":  "83099E5135B6880E616C1D6EB19AE431E010665C5D25F2CC40A88A6B2DF64CB3",
+                     "observerSha256":  "4E7F3DA1A112DF70DE820B12A5E66DF04B0CEF8278FF91BCDFFD601A410D8E10",
+                     "cases":  [
+                                   {
+                                       "id":  "CAMERA-HOTKEY-CHOOSER",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "chooserObserved":  true,
+                                                           "selectedDevice":  false,
+                                                           "pausedPositionPreserved":  true
+                                                       }
+                                   },
+                                   {
+                                       "id":  "SPEED-BADGE-HIDDEN-DOCK",
+                                       "status":  "PASS",
+                                       "observation":  {
+                                                           "visibleBadge":  "Playback speed 1.25×",
+                                                           "visibleWhileDockHidden":  true,
+                                                           "resetHidBadge":  true
+                                                       }
+                                   }
+                               ]
+                 }
+             ],
+    "limits":  [
+                   "No private or external-GPU tests",
+                   "No system clipboard mutation or opened camera device",
+                   "No physical touch, power, HDR or release sign-off"
+               ]
+}

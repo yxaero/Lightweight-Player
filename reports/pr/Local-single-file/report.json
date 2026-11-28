@@ -1,0 +1,61 @@
+{
+    "title":  "Single-file local Windows player",
+    "localDate":  "2026-11-27",
+    "requirements":  [
+                         "REL-01"
+                     ],
+    "deliveredFile":  "Portable/Lightweight Player.exe",
+    "packageSha256":  "9B5A8980323740B67DF7A28ECC4B5B212D10D3A29ED5B1D1F12A4ED5BF39A324",
+    "fileBytes":  37891584,
+    "folderEntries":  1,
+    "cachePayloadBytes":  125031936,
+    "cachedPlayerSha256":  "D5EDA9E1113C761D2121B8FF6E844F2736C6E1D89E0CE7C7E28D1BB8A8886DF5",
+    "cachedRuntimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "format":  "Windows x64 GUI executable with two embedded Windows LZMS streams",
+    "cases":  {
+                  "ONE-FILE":  "PASS",
+                  "ONE-PLAY":  "PASS",
+                  "ONE-REPEAT":  "PASS"
+              },
+    "acceptanceSha256":  "E55535727EFEA79F8799CF0248F061D49C9004845B6427EFF664E67F0C21FE5F",
+    "engineering":  {
+                        "source":  "901BA45F6EC346CBC8510384FA12D8D10FF6BC8EDA8FA30BEC699CEF6EA12A88",
+                        "buildScriptSha256":  "1AA1EC197AB68D2AC87CB81951200B01D5C6D78C1388E70BE48CC32C16257E09",
+                        "compressionHelperSha256":  "A8272C01C773FF8E2ECC410EC316B16280F7B2F7B0B2614756F4408739873864",
+                        "windowsStartupImports":  [
+                                                      "api-ms-win-crt-convert-l1-1-0.dll",
+                                                      "api-ms-win-crt-environment-l1-1-0.dll",
+                                                      "api-ms-win-crt-heap-l1-1-0.dll",
+                                                      "api-ms-win-crt-locale-l1-1-0.dll",
+                                                      "api-ms-win-crt-math-l1-1-0.dll",
+                                                      "api-ms-win-crt-multibyte-l1-1-0.dll",
+                                                      "api-ms-win-crt-private-l1-1-0.dll",
+                                                      "api-ms-win-crt-runtime-l1-1-0.dll",
+                                                      "api-ms-win-crt-stdio-l1-1-0.dll",
+                                                      "api-ms-win-crt-string-l1-1-0.dll",
+                                                      "api-ms-win-crt-time-l1-1-0.dll",
+                                                      "bcrypt.dll",
+                                                      "Cabinet.dll",
+                                                      "KERNEL32.dll",
+                                                      "SHELL32.dll",
+                                                      "USER32.dll"
+                                                  ],
+                        "peLogSha256":  "B5A1D01A63F61C2DBD603EACAA074AF3AE188AF4B98E9872BADAFF02946A7E58",
+                        "instrumentedCheck":  "PASS"
+                    },
+    "gates":  {
+                  "G0":  "PASS",
+                  "G1":  "BLOCKED",
+                  "G2":  "NOT_TESTED",
+                  "G3":  "BLOCKED"
+              },
+    "gateScope":  "Local packaging checks passed. The full project requires outstanding graphics/clipboard checks and distribution and owner approval.",
+    "evidenceSha256":  {
+                           "build.json":  "B1E71B96AC93089C4236BE415DF19A4D7AB081994643E233CE30A8E5722A5D92",
+                           "gui.json":  "9358F244E01E2A3FFE07A02B92350F78E9D587B8B18ED3A776A034F8530BC18C",
+                           "native-checks.json":  "134FD7973D41FF3A54C5B763062392A9A2167F3FE9A47368963D34A0A2EAD357",
+                           "asan.json":  "7DC98E492B56580328AF8E1F375A9377334A9CEE9B50DC1AAF0D85D36B785CBD",
+                           "REVIEW.md":  "B4D11901A7C9F4E5B97089DC538B0BA1D103D0D8BB561590D567AA14697B66CC"
+                       },
+    "review":  "APPROVE for the single-file local preview"
+}

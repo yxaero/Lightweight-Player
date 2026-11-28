@@ -1,0 +1,25 @@
+{
+    "status":  "PASS",
+    "release":  "F9355286166C97017CBC8F036AE1A6FA673DDA029B29C550242D8F049966F7F9",
+    "formatFiles":  12,
+    "tidyUnits":  8,
+    "warnings":  0,
+    "powershellParsed":  [
+                             "Test-LocalSelectedShare.ps1",
+                             "Test-LocalSubmenuIndicator.ps1"
+                         ],
+    "sources":  {
+                    "src/player/engine.cpp":  "600E468B54B3CED29CC8AC056D78AFDE0935D629B1209DA74334A2FF497C5F44",
+                    "src/player/engine.hpp":  "6A35ED535536B2E6832032528427AD08AF54F9B091DB3F618A07C49F4F24A46F",
+                    "src/player/inspector.cpp":  "C8603D8895B7CCAB949D677D00AFB05616EAC4E9F7F3B4E4599BA25855C94AFB",
+                    "src/player/local_file.hpp":  "7136BA404744348DA268084F261FC36EF5034F7AD0AEDEDECD041BCD7432AE17",
+                    "src/player/main.cpp":  "9985B012B494E8DDC784561767E5093FBC7E129DFE1FD333151B24D2077E6DD9",
+                    "src/player/navigation.cpp":  "9AA1CFBE732B012862C5A318B72D92CA92369AA649A32DACFD76F7343067F227",
+                    "src/player/popup_menu.cpp":  "C70B16B480C7EA7A361B3D3FB0460F123F72A87076200B7B419CD960CE767EF0",
+                    "src/player/popup_menu.hpp":  "397E049E23E12A5A74BA410F95A6E67210860BA148AB244ED3D431A0DBA71471",
+                    "src/player/share_path.hpp":  "9C625E6AE1E1B1552598D2B6071DE1444E08F13C403BB2821F197421B00C2C9F",
+                    "src/player/timeline_preview.cpp":  "E1B7C663E7A7EBDB842C2DBC43D4CDA06D147FC631C1D0B01857FEE83273447A",
+                    "tests/native/test_player_inspector_panel.cpp":  "5632B40C9EFA190A3B4FEC6C66FCA78C02CB596FBA722136B6B102E9A6DA0201",
+                    "tests/native/test_player_share_path.cpp":  "3118D914C6B28C747045D42E49B0044F8D4CDECB2F0DA843DAA6E5948DC181E0"
+                }
+}

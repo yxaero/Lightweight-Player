@@ -1,0 +1,28 @@
+{
+    "utc":  "2026-11-28T06:16:41.4277757Z",
+    "windows":  "10.0.26300.0",
+    "package":  "B5AE161E3256B00AB89010A73A660B1D3981EC0CC5A6473E7C85F09AE7EF0500",
+    "bytes":  37920256,
+    "player":  "6D79B3074987E9D954DD7E9F035C5001538DF9D31237FFD1467091B844A5DF95",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "harness":  "3E83AFDD5EF3C251AF63D472BF9FF63649B36726EBCDBD6025BA0697749051A6",
+    "cases":  {
+                  "concurrentCold":  "PASS",
+                  "playback":  "PASS",
+                  "missing":  "PASS",
+                  "altered":  "PASS"
+              },
+    "coldTwoWindowsMs":  3432,
+    "elevatedToken":  false,
+    "presentedRgb":  [
+                         "C94333",
+                         "2CA85C",
+                         "2F68AD"
+                     ],
+    "generatedSha256":  [
+                            "5C6C85872EF68434B55B3DAF93FF041E24256770A27687DA6E5A1B7FBF499291",
+                            "6FD833B599BBE62D0C43ED1A1385A2C4997EDD57D06D382B9EC3B4CC6B4D1A8D"
+                        ],
+    "cachePayloadBytes":  125114368,
+    "status":  "PASS"
+}

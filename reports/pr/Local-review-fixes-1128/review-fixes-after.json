@@ -1,0 +1,40 @@
+{
+    "utc":  "2026-11-28T05:44:28.8424470Z",
+    "windows":  "10.0.26300.0",
+    "release":  "6D79B3074987E9D954DD7E9F035C5001538DF9D31237FFD1467091B844A5DF95",
+    "observer":  "BB3F40D248B5CBA1349F8DBD9573253DCB7807594A520DF40FF6518FF87F358A",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "acceptance":  "E054DF3A570473430EE5D6CA01F31197ACA0103F5F4F1781386BFE16F5A4C98D",
+    "cases":  [
+                  {
+                      "id":  "SPEED-FOCUS-F11",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SPEED-REPEAT",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SPEED-FOCUS-CLOSE",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "MENU-GREYED",
+                      "status":  "PASS"
+                  }
+              ],
+    "evidence":  {
+                     "focusAfterF11":  0,
+                     "rateAfterSpace":  "Playback speed 1×",
+                     "rateAfterHeldSpace":  "Playback speed 1×",
+                     "rateAfterSinglePress":  "Playback speed 1.1×",
+                     "focusAfterClose":  0,
+                     "greyedRow":  {
+                                       "index":  19,
+                                       "pixels":  31977,
+                                       "changedWhenHighlighted":  2648
+                                   }
+                 },
+    "generatedSha256":  "DFAF81C1D3753E5CEB497D42736D4F5913A33E3939114BA10B36137A5F31D2E9",
+    "status":  "PASS"
+}

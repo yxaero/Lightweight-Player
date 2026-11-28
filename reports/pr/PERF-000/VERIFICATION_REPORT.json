@@ -1,0 +1,351 @@
+{
+    "schemaVersion":  1,
+    "change":  "PERF-000 battery polling, post-endpoint playback validation, window recovery and energy analysis",
+    "requirements":  [
+                         "PWR-02"
+                     ],
+    "build":  {
+                  "commit":  null,
+                  "buildId":  "574E56FC32B3376546C26BD140EFAB8D0646925284481CD7F2E85B4C0AFDBEDA",
+                  "compiler":  "clang version 21.1.0 (https://github.com/llvm/llvm-project.git 3623fe661ae35c6c80ac221f14d85be76aa870f1)",
+                  "windowsSdk":  "mingw-w64 headers shipped in pinned LLVM-MinGW archive",
+                  "depsManifestHash":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+                  "diagnosticSources":  {
+                                            "scripts/Measure-Phase0Battery.ps1":  "574E56FC32B3376546C26BD140EFAB8D0646925284481CD7F2E85B4C0AFDBEDA",
+                                            "scripts/Compare-Phase0Battery.ps1":  "6E141028D7C178C67EE204581A7C5FF9BFA8AA3A5CDCD2050C81CC2B6C94388E",
+                                            "scripts/Phase0.Common.ps1":  "D73AD1BE5B903A4E09C29E4A9A0CCAA6837DC629B569422E3D8849DBA77DC96F",
+                                            "tests/native/Test-BatteryArithmetic.ps1":  "43B487D490821D7A4316B470B9CF837BF9EC3A7DA2899CCE57C05F75978181A0",
+                                            "scripts/Read-BatteryPlayback.ps1":  "42C086E47429985CED07D5658BA05217EF1A03868C4173DDF4D8F278171AB4A5",
+                                            "tests/native/Test-BatteryPlayback.ps1":  "5C417FD22A2F3897C963B1A26DD8B4C452C4565B4A4F9D932C67863F38EB884F"
+                                        },
+                  "logClosureControlBuild":  "38412B6004E9255ABC1DE72A74B94D8E51DB00952C44FD05B2B0831275FA6D1C",
+                  "priorCollector":  "76968CBAACF5B11E3C217DF020D5916EDB077BAF5214BBFAD8E16374A0570357",
+                  "pollingBenchmarkCollector":  "E6579A78E330253C517883B5C7ACD93AE56F49F03211E7B414570F259A6BFEF5"
+              },
+    "machine":  {
+                    "id":  "Windows x64 local diagnostics runner",
+                    "osBuild":  null,
+                    "gpu":  null,
+                    "driver":  null,
+                    "adapterLuid":  null,
+                    "runtime":  null
+                },
+    "gates":  {
+                  "G0":  "BLOCKED",
+                  "G1":  "BLOCKED",
+                  "G2":  "BLOCKED",
+                  "G3":  "NOT_TESTED"
+              },
+    "results":  [
+                    {
+                        "test":  "battery-arithmetic/known-energy",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Meet the generated arithmetic assertion or reject the invalid window",
+                        "actual":  "Assertion passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "battery-arithmetic/relative-gauge",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Meet the generated arithmetic assertion or reject the invalid window",
+                        "actual":  "Assertion passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "battery-arithmetic/ac-transition",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Meet the generated arithmetic assertion or reject the invalid window",
+                        "actual":  "Assertion passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "battery-arithmetic/stale",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Meet the generated arithmetic assertion or reject the invalid window",
+                        "actual":  "Assertion passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "battery-arithmetic/lost-endpoint",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Meet the generated arithmetic assertion or reject the invalid window",
+                        "actual":  "Assertion passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "battery-arithmetic/saver-change",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Meet the generated arithmetic assertion or reject the invalid window",
+                        "actual":  "Assertion passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "mpv-log-close/no",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2 with physical GPU",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Observe progressing playback and read the mode from the closed file",
+                        "actual":  "10 playback observations, process exit 0",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "mpv-log-close/qsv-copy",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2 with physical GPU",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Observe progressing playback and read the mode from the closed file",
+                        "actual":  "9 playback observations, process exit 0",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "atomic-publication",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Match the generated control oracle",
+                        "actual":  "Long destination, collision preservation and temporary-file cleanup passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "native-release",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L1/L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Match the generated control oracle",
+                        "actual":  "6 of 6 CTest cases passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "native-asan",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L1/L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Match the generated control oracle",
+                        "actual":  "6 of 6 CTest cases passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "independent-analyzer-controls",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Match the generated control oracle",
+                        "actual":  "Explicit unavailable fields and known gauge quantization checks passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "PERF-AC-00-BATTERY",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "BLOCKED",
+                        "layer":  "L4",
+                        "sampleId":  null,
+                        "durationMs":  null,
+                        "expected":  "Three accepted matched rounds and the full comparator set",
+                        "actual":  null,
+                        "log":  null,
+                        "reason":  "Matched whole-laptop trials remain incomplete. Physical evidence is held privately by the owner."
+                    },
+                    {
+                        "test":  "battery-arithmetic/duplicate-slot",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Reject repeated receipts for one planned block and mode",
+                        "actual":  "Assertion passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "battery-arithmetic/out-of-plan",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Reject a valid mode in a block outside the plan",
+                        "actual":  "Assertion passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "battery-arithmetic/unknown-mode",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Reject a mode outside the stock comparison",
+                        "actual":  "Assertion passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "battery-arithmetic/partial-scale",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Keep unmatched gauge uncertainty null for the partial-range window and its idle-paired difference",
+                        "actual":  "Assertion passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "PERF-AC-00-PLAYBACK/contract-review",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "Preimplementation review",
+                        "sampleId":  null,
+                        "durationMs":  null,
+                        "expected":  "Independent criteria for installed-player playback on AC",
+                        "actual":  "Reviewer approved the contract before the implementation. Physical observation receipts are held privately.",
+                        "log":  "../../../tests/acceptance/PERF-AC-00-PLAYBACK.md",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "battery-arithmetic/independent-final-audit",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Legacy and explicit plans obey unique slots, matched rates and partial gauge coverage",
+                        "actual":  "10 repository cases and 9 independently generated cases passed",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "PERF-AC-00-POLL/conditions",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Stable conditions match and changed, ambiguous or missing required settings are rejected.",
+                        "actual":  "25 generated cases passed. The preflight compatibility and AC timing evidence are private.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "PERF-AC-00-LOG-ANALYSIS",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Authenticate observer records, verify the fixed measurement window and accept only progressing playback at matched output.",
+                        "actual":  "39 generated controls passed. Every input retained its SHA-256 digest.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    }
+                ],
+    "protectedAcceptanceChanges":  [
+                                       "Added independent preimplementation contract tests/acceptance/PERF-AC-00-PLAYBACK.md for stock-player AC observations.",
+                                       "New independent preimplementation criteria in tests/acceptance/PERF-AC-00-POLL.md.",
+                                       "New independent preimplementation criteria in tests/acceptance/PERF-AC-00-LOG-ANALYSIS.md."
+                                   ],
+    "fallbacks":  [
+                      "Invalid discharge windows retain a reason and are excluded. Optional bounded retries keep the same slot and repeat the warm-up.",
+                      "Unreadable scheme or display information and missing, malformed or conflicting playback evidence disqualify a window."
+                  ],
+    "knownIssues":  [
+                        "Physical comparison and owner acceptance are pending.",
+                        "The vendor warning disposition, graphics debug-layer and fuzz coverage requirements remain open.",
+                        "The prior battery block used the earlier collector. The updated collector has been exercised on AC. Matched discharge measurements with this build are still pending."
+                    ],
+    "reviewVerdict":  "APPROVE for scoped collection, analysis and generated playback evidence. The independent reviewer reran the ten repository analyzer controls and nine additional generated cases on the final analyzer digest. Complete physical acceptance awaits the owner. Independent reviewers approved the polling changes and the final single-pass reader and collector integration against the respective preimplementation contracts.",
+    "ownerApproval":  null
+}

@@ -1,0 +1,33 @@
+{
+    "scope":  "Single-file native Windows GUI wrapper source and pinned payload declarations",
+    "status":  "PASS",
+    "machine":  "XPS, Windows x64",
+    "source":  "src/single_file/main.cpp",
+    "sourceSha256":  "901BA45F6EC346CBC8510384FA12D8D10FF6BC8EDA8FA30BEC699CEF6EA12A88",
+    "acceptanceSha256":  "E55535727EFEA79F8799CF0248F061D49C9004845B6427EFF664E67F0C21FE5F",
+    "toolchainLockSha256":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+    "compilerSha256":  "539645F7B9C9135F9CAEA0FA72763418E44EB4220B8A332DD77AC1BE0506B210",
+    "checks":  {
+                   "clang-format":  {
+                                        "status":  "PASS",
+                                        "exitCode":  0,
+                                        "logSha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                                        "toolSha256":  "05FEA953E81841960F28AA24236A060C926686A00D7724396350E92F7E3ACDFF"
+                                    },
+                   "clang-tidy":  {
+                                      "status":  "PASS",
+                                      "exitCode":  0,
+                                      "logSha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                                      "toolSha256":  "BC29C548AFE7854A831A4DB7172D35C02B96648507DE5CAB77E368381940799E"
+                                  }
+               },
+    "formatterFlags":  "--dry-run --Werror",
+    "analyzerFlags":  "--warnings-as-errors=* with the package compiler arguments and actual generated header",
+    "compileCommandsSha256":  "5968427700B90AC0E0FD5D1473FE4AEF6F3B9CABC053EE119749E4362F5BF065",
+    "generatedPayloadHeaderSha256":  "B0847845726572F0AE6F075C3EF8F0A3D69E2AABA103FCE7292A3307051F8155",
+    "playerBytes":  3237376,
+    "runtimeBytes":  121794560,
+    "upperBoundBytesPerImage":  268435456,
+    "cacheLockTimeoutSeconds":  60,
+    "scopeLimits":  "Windows display, release qualification, and clean-machine compatibility are separate."
+}

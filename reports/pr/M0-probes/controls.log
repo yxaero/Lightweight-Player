@@ -1,0 +1,22 @@
+Windows x64 Phase 0 verification
+Project sources built with warnings as errors under Clang 21.1.0
+CMake 3.31.8; Ninja 1.13.1; Intel dispatcher source API 2.15
+Pinned tool manifest SHA-256 
+0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249
+build-release CTest PASS
+770392F82C187A6254138C00FF3CD5BAC9E7B6D89F8411F8F8C02FDFE2D64327
+probe_core PASS; vpl_help PASS; mf_help PASS; vpl_invalid_mode PASS; probe_help PASS; bad_dimensions PASS
+build-asan CTest PASS
+B65EFF06FD261051039CBC2DA6C727FC6FA83E21BFC87BD00CAD2ADD40F68029
+probe_core PASS; vpl_help PASS; mf_help PASS; vpl_invalid_mode PASS; probe_help PASS; bad_dimensions PASS
+clang-format --dry-run --Werror PASS (all owned native sources and native unit tests)
+clang-tidy --warnings-as-errors=* PASS (three probes and native unit test)
+Five new synthetic fixtures passed all 16 source markers each.
+Release and ASan synthetic negatives: wrong-luid, empty, truncated, empty-index, missing-tail, altered-pixel, offset-pts all PASS.
+Independent SDR checker: duplicated-frame, wrong-range and collapsed-chroma rejected.
+G0 whole-build disposition pending for upstream dispatcher warnings. G1 debug layer BLOCKED. Owner measurements retained privately.
+Independent reviewer: eight interval decision cases and five release native fixture cases PASS.
+Stock mode classifier controls: progressing, zero frames, conflict PASS.
+Synthetic battery analysis controls: six cases PASS.
+D3D11 query agreement and MF registered-transform enumeration agreement were independently checked on the physical runner. Private per-path reports remain with the owner.
+Independent reviewer approved scoped tooling 2026-11-26. Seven raw battery-analysis and seven playback-predicate controls passed. Private target and overall gates remain separate.

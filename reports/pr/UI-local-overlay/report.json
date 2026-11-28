@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "change": "Localized in-video window controls, compact center-bottom dock and active codec indicator",
+  "requirements": [
+    "UI-01",
+    "DEC-05"
+  ],
+  "build": {
+    "commit": null,
+    "buildId": "2B58A9C4CFC07EED6428C4BDA04D75F50C12DED501AA619B505EA77F9B9CA944",
+    "comparisonBuild": "A16CEF57777152C59F3D20F4E01D6F05A7C914168CF6379366AFA333DA59A390",
+    "firstImplementationBuild": "4A5A9CC40E6E245A7D1993B4D1922FFA25E82383B08BC2D5E01F9DB3442A8206",
+    "compiler": "llvm-mingw 20250826 x64, C++20",
+    "windowsSdk": "mingw-w64 headers from locked toolchain",
+    "depsManifestHash": "25EF73C7AD9A41D44A884C76A28213F937423781721D76F5CF7DE46AD5628988"
+  },
+  "machine": {
+    "id": "windows-local-ui-01",
+    "osBuild": "10.0.26300 x64",
+    "gpu": null,
+    "driver": null,
+    "adapterLuid": null,
+    "runtime": "mpv v0.42.0-38-gbcde6b93c",
+    "dpi": 168
+  },
+  "gates": {
+    "G0": "PASS",
+    "G1": "BLOCKED",
+    "G2": "NOT_TESTED",
+    "G3": "NOT_TESTED"
+  },
+  "results": [
+    {
+      "test": "Prior-build comparison",
+      "requirements": [
+        "UI-01"
+      ],
+      "status": "FAIL",
+      "layer": "L2",
+      "sampleId": "edge-120s",
+      "durationMs": null,
+      "expected": "Natural top edge and compact locally revealed controls.",
+      "actual": "Old build showed gray rows y=0..1, both bands on center hover, persistent paused bands and a dock 841.7 DIP wide.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "Release and ASan CTest",
+      "requirements": [
+        "UI-01",
+        "DEC-05"
+      ],
+      "status": "PASS",
+      "layer": "L1",
+      "sampleId": null,
+      "durationMs": null,
+      "expected": "All configured CTest checks pass.",
+      "actual": "10/10 Release and 10/10 AddressSanitizer, including layout.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "OV-01",
+      "requirements": [
+        "UI-01"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "edge-120s",
+      "durationMs": null,
+      "expected": "Idle pointer leaves clean video edge during playback and pause.",
+      "actual": "Previously gray top rows matched interior green at x=384,768,1152. Source position held while paused.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "OV-02",
+      "requirements": [
+        "UI-01"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "edge-120s",
+      "durationMs": null,
+      "expected": "The centered dock briefly appears on motion, persists while hovered and top controls stay local.",
+      "actual": "389.7 DIP width, 0.00 DIP center bias. Top hover preserved six green pixel samples between controls.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "OV-03",
+      "requirements": [
+        "DEC-05"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "edge-120s",
+      "durationMs": null,
+      "expected": "Display observed decoder and exact known codec and profile, including at smaller width.",
+      "actual": "H/W → S/W → H/W with H.264 High unchanged. Exact label visible at 640 DIP. Paused position held at 8.8%.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "OV-04",
+      "requirements": [
+        "UI-01",
+        "DEC-05"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "edge-120s",
+      "durationMs": null,
+      "expected": "Menu, keyboard and active scrubbing remain operable.",
+      "actual": "Held slider committed 50.1%. Tab/Enter opened the decoder, Escape restored its focus. Returning to pointer operation hid controls.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "Real backend selected-stream controls",
+      "requirements": [
+        "DEC-05"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-codec-controls",
+      "durationMs": null,
+      "expected": "The observed track and policy switching remain truthful on generated sources.",
+      "actual": "10 controls covered selected H.264/HEVC tracks, paused transitions, an S/W-only codec and unknown/specified source formats.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "Whole-device power / human acceptance",
+      "requirements": [
+        "UI-01",
+        "DEC-05"
+      ],
+      "status": "NOT_TESTED",
+      "layer": "L3/L5",
+      "sampleId": null,
+      "durationMs": null,
+      "expected": "Assess physical usability, native frame transfer and battery impact.",
+      "actual": null,
+      "log": "controls.log",
+      "reason": "Outside local integration scope."
+    }
+  ],
+  "protectedAcceptanceChanges": [
+    "Add-only UI-LOCAL-OVERLAY.md before implementation; updated OV-02 for the owner's explicit compact centered dock choice. Existing contracts unchanged."
+  ],
+  "fallbacks": [
+    "The control reports observed H/W or S/W, stream codec and known profile. Unavailable source and transfer details are explicitly unknown."
+  ],
+  "knownIssues": [
+    "Project-wide G1 needs D3D11 debug-layer and shutdown live-object receipts for the external renderer.",
+    "First final-build attempt lost its own test window's child controls before recording an exit code. A fresh process completed all 20 assertions with bounded waits and own-window / pointer checks.",
+    "Physical accessibility, battery power and owner acceptance are separate gates."
+  ],
+  "reviewVerdict": "APPROVE local preview",
+  "ownerApproval": null
+}

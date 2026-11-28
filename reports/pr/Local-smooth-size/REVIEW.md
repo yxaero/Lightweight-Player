@@ -1,0 +1,21 @@
+# Independent review of smooth graphics and window sizing
+
+**APPROVE for the local Windows preview.** The XPS displayed the final player at 168 DPI (175%). The observations use generated media and the matched disposable-settings observer for release `373982B3`. The four acceptance cases were frozen before production changes. [Acceptance criteria](../../../tests/acceptance/UI-LOCAL-SMOOTH-SIZE.md) · [Visible results and executable identities](smooth.json)
+
+## Visible edges and resizing
+
+The checked URL control previously changed straight from amber fill to dark ink along the mark. Its 32 × 32 physical-pixel crop now contains 38 intermediate pixels across ten red-channel levels inside the diagonal sample. Enlarging the window from 1200 to 1512 pixels wide, then restoring it, gave the same results. [Three-times enlargement of actual screen pixels](edges.png) · [Previous measurements](before.json) · [Updated URL panel](url.png)
+
+Against the green test video the previous transport dock had zero sampled intermediate pixels at its upper-left silhouette. The updated dock had 42 at 1280 pixels wide, 43 at 1600, and 42 after returning to 1280. The passive speed badge appeared with the dock hidden, had 28 sampled intermediate pixels, and disappeared on return to normal speed. The earlier glass regression also passed, measuring 11.8% color transmission through the dock interior and a clear picture after auto-hide. [Native-pixel badge corner](rate-corner.png) · [Playback screenshot](playback.png) · [Glass regression](glass.json)
+
+A separate Windows input test held the bottom-right corner with the mouse button down and moved it through three positions. In the active Windows sizing loop, the live client measured 1368 × 769, 1482 × 833 and 1332 × 749. The checkbox remained in its clickable region. Each live screenshot showed the same 38 intermediate pixels at ten levels as the initial and released states. [Live drag measurements](drag.json) · [Drag driver](../../../tests/native/Test-LocalSmoothDrag.ps1)
+
+## Window and input behavior
+
+All five keys produced the independently calculated restored client sizes. A 1152 × 648 video measured 1152 × 648 at regular size, 1728 × 972 at 150%, 2304 × 1296 at double size, and 2560 × 1440 at work-area fit. The 50% request on this source reached the existing interaction minimum of 1104 × 621. A 1280 × 1440 portrait video demonstrated exact half-size at 640 × 720. Repeated regular-size commands returned to the original dimensions. Red, blue, yellow and magenta corner patches remained visible. [Generated inputs and geometry measurements](smooth.json)
+
+The Window size menu displayed all five bindings and clicking 150% gave the same dimensions as pressing 3. A preset resized the window while the separate native-size framing option remained checked. The URL address field received the literal text `12345` and retained its window dimensions. Keys also worked in an empty player and returned maximized and fullscreen windows to the requested size. [Independent input driver](../../../tests/native/Test-LocalSmoothSize.ps1)
+
+The pixel comparison uses integer enlargement with each captured pixel shown as a solid 3 × 3 square. The mark measurement isolates the large amber checkbox from the surrounding keyboard-focus outline. The dock measurement counts colors between the background and foreground in the same scanline. During test development the source readiness check was tightened to wait for the classified decoder and presented aspect. The speed-badge observer follows its accessible name including the current rate. These changes affected the observation harness and preserved the acceptance criteria. [Measurement implementation](../../../tests/native/SmoothReviewPixels.cs)
+
+The screen measurements cover settled windows and three live samples during a mouse drag on one physical display. Cross-monitor DPI transitions, resize frame pacing, physical touch and live high-contrast interaction were not exercised in this review. Windows region clipping at the extreme outside of interactive native panels can still show a one-pixel step. The per-pixel video-boundary measurements cover the transport and speed badge. Native system pickers are controlled by Windows.

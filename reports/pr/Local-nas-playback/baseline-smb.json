@@ -1,0 +1,32 @@
+{
+    "utc":  "2026-11-27T12:22:53.3785650Z",
+    "windows":  "10.0.26300.0",
+    "launcher":  "EC5C275332DB43E58212BAB285B7AF4D61B0DC8C7B17CBE34F03C59A39880608",
+    "harness":  "1999C4673E037EC58804CDF441F5E75D57F140FD514BA88E9B54E1CEF1C52B4A",
+    "acceptance":  "A75288FF79009D526A482483BF11C9FAD918815E30AA67F35E461197E7A46FC7",
+    "cases":  [
+                  {
+                      "id":  "LOCAL-CONTROL",
+                      "status":  "PASS",
+                      "observation":  {
+                                          "fixture":  "A",
+                                          "expectedRgb":  "C84232",
+                                          "actualRgb":  "C84232",
+                                          "clockAdvanced":  true
+                                      }
+                  },
+                  {
+                      "id":  "UNC-COMMAND-LINE",
+                      "status":  "FAIL",
+                      "error":  "Expected generated title and presented picture were absent."
+                  }
+              ],
+    "release":  "77A9ACA86A385B81CF721DF79DE67AF3A1D6675F6E63EB401BC1050E939253BD",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "generatedSha256":  [
+                            "EAFEBF3EF43E7BB0C2AFD66B19217EDEE00867B9D36C29B808405EA653E2B69E",
+                            "D2BCE91D3C56C7BE7528870CF841809C459CAEF5C0C5B4AE8545BF4A778BE861"
+                        ],
+    "loopbackReadVerified":  true,
+    "sourceIntact":  true
+}

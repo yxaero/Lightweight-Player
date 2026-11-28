@@ -1,0 +1,43 @@
+{
+    "title":  "Glass interface for the local Windows player",
+    "date":  "2026-11-27",
+    "requirements":  [
+                         "UI-01",
+                         "UI-02",
+                         "UI-03"
+                     ],
+    "machine":  "XPS Windows x64",
+    "os":  "10.0.26300.0",
+    "dpi":  168,
+    "release":  "65AC6D7CE44939A98CFD0B95631FDEB7D91E72E63C1C25ADE654EEEF807940C3",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "observer":  "E69576A98C83BB3E6EF39AB2D8ACB58C1F7D766040FD8AA84F39997506233112",
+    "package":  "1C18508CDDFE5A46C00659384721AEA3B3F766CF356291FBC7C346A504D3B480",
+    "bytes":  37898752,
+    "sourceTree":  "fixes",
+    "acceptance":  "tests/acceptance/UI-LOCAL-GLASS.md",
+    "acceptanceSha256":  "A5002F4CB150654452EBFBDBB1862C04079C628D53A5143BA5A6415A425CBFA2",
+    "cases":  {
+                  "GL-CONTROLS":  "PASS",
+                  "GL-GLASS":  "PASS",
+                  "GL-INPUT":  "PASS",
+                  "VIS-URL/MENU/PANELS/LAYOUT":  "PASS",
+                  "ONE-FILE/PLAY/REPEAT":  "PASS"
+              },
+    "limits":  {
+                   "reportingComputer":  "NOT_TESTED",
+                   "physicalTouch":  "NOT_TESTED",
+                   "liveHighContrast":  "NOT_TESTED",
+                   "liveTransparencyOff":  "NOT_TESTED",
+                   "releaseG3":  "BLOCKED"
+               },
+    "evidence":  [
+                     "glass.json",
+                     "surfaces.json",
+                     "print.json",
+                     "interaction.json",
+                     "native.json",
+                     "package.json",
+                     "REVIEW.md"
+                 ]
+}

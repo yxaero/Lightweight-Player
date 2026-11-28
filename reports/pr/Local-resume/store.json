@@ -1,0 +1,49 @@
+{
+  "issue": "LOCAL-001",
+  "requirement": "PLAY-08",
+  "test": "player_resume_store",
+  "layer": "L1",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "tools": "Offline CMake 3.31.8, LLVM-MinGW 20250826 UCRT, Clang 21.1.0, nlohmann/json 3.12.0",
+  "contract": "../../../tests/acceptance/LOCAL-RESUME.md",
+  "contractSha256": "ED00103DE0D15FA576F4281F48688E0E8062B51405B3D417BB0FE5F7F8CBEDE2",
+  "sourceHashes": {
+    "resume_store.cpp": "D8F9E23CC0C021B726194090F023A7B61E3C7F526EDDA4B9B644CF30CDEB07D3",
+    "resume_store.hpp": "2A725652E625F16FD2C217470BD2F64CDAFAEB50AD6D6A387A94201F6E76E61A",
+    "resume_directory.cpp": "7F777B968963FADC70C7DB22114C86763FEA03CF00BA66C62311209AD33D18F8",
+    "test_player_resume_store.cpp": "498C0DEDE4DD3327DE8B44329FCD4D2C0767B0BB865AB9E3D4EC02FE8500AE92"
+  },
+  "builds": [
+    {
+      "configuration": "Release",
+      "status": "PASS",
+      "executableSha256": "B3151EED12D217A061B67239526993A8EC87C80E23C837135F31D4725C1BFDF7",
+      "ctestLogSha256": "41D7419A2394EEF8EE4E02DCC8C18D5932F673CA5CD0A86BDCF2351DAF6B6E92",
+      "elapsedSeconds": 3.92
+    },
+    {
+      "configuration": "Debug AddressSanitizer",
+      "status": "PASS",
+      "executableSha256": "23D4CAC3922C7064ED170CE23E4056BE038F7473084E226EBF8EE0CAFA742EEF",
+      "ctestLogSha256": "A768B68552C34065625201716743AD04D8400EB1E790B6A640AB708155E31952",
+      "elapsedSeconds": 3.50
+    }
+  ],
+  "staticChecks": {
+    "status": "PASS",
+    "format": "Pinned clang-format --dry-run --Werror on both production sources, the header and the native test.",
+    "analysis": "Pinned clang-tidy --warnings-as-errors=* against the Release compile database on both production sources and the native test.",
+    "analysisLogSha256": "6608EBD8C96FC7A011A7C984DCA9D374AE66222D02B0FA45A1EA05AAD4B1B1EF"
+  },
+  "cases": [
+    {"id":"RESUME-DEFAULT","status":"PASS","observed":"A newly supplied private directory remained absent after settings lookup, missing progress and an attempted save with epoch zero. Opt-in persisted across separate store instances."},
+    {"id":"RESUME-IDENTITY","status":"PASS","observed":"Equal basenames and bytes in two directories produced separate opaque keys. A same-volume rename preserved its key. Replacement, in-place resizing or a last-write timestamp change produced a different key. The JSON contained only schema, preference, epoch and key/position pairs."},
+    {"id":"RESUME-FINISHED","status":"PASS","observed":"Removing a completed file removed its prior saved position. Lookup rejected a position outside the currently supplied duration. Saving negative, zero, end, beyond-end and nonfinite values failed."},
+    {"id":"RESUME-PRIVACY","status":"PASS","observed":"Clear retained the preference and rotated its epoch. Disable purged the history. Re-enabling did not restore old entries. Two separate child processes captured an eligible epoch before the parent cleared or disabled and failed to read or write through the stale epoch."},
+    {"id":"STORE-CONCURRENT","status":"PASS","observed":"Four independent child processes concurrently committed eight distinct records each to the same profile. The parent recovered all 32 exact values."},
+    {"id":"STORE-BOUNDS","status":"PASS","observed":"Inserting more than 128 entries evicted the oldest entries in order and kept the file within 32 KiB. Incomplete, oversized, deeply nested, unsupported and malformed structures failed closed. An unreadable profile returned no eligible settings or position."},
+    {"id":"STORE-RECOVERY","status":"PASS","observed":"A deliberate delete-sharing denial blocked atomic replacement and preserved the previous file byte-for-byte. A generated orphan staging file was discarded on the next successful write. Explicit clear and disable repaired deliberately damaged data in the off state."}
+  ],
+  "isolation": "The real store implementation used an explicit fresh temporary directory in every case, including the child processes. Production KnownFolder resolution was linked but never selected.",
+  "limits": "Playback lifecycle, Windows menu interaction, return to the exact presented picture and seek-history interactions require their own integration or GUI receipts. Cross-volume identity continuity was not tested."
+}

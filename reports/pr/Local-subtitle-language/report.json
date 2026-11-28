@@ -1,0 +1,31 @@
+{
+  "change": "Preferred subtitle language, language-named sidecars, image and forced track labels",
+  "requirements": ["MEDIA-002 (open items)", "PRODUCT_SPEC subtitles: preferred language, language suffixes, PGS/VobSub", "LOCAL-SUBTITLE-LANGUAGE (draft)"],
+  "build": {
+    "toolchain": "llvm-mingw 20250826 clang 21.1.0, CMake 3.31.8, Ninja 1.13.1, Release",
+    "playerSha256": "028F81BB5BC36DC6792BB4BE4E887286033CAA0E6774306290BD820CB5BC3124",
+    "observerSha256": "0F30F0E358C7022D6EF5FD1F4A28A5FFEFCD2D650F41D51C0C3F5F8A01C30E70",
+    "originalControlObserverSha256": "7445888B5A2B903FBF494E27F0C9684AD39B76098B0B474B2BF766A9279DC47E",
+    "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "testScriptSha256": "E242F04A997B3F855B79EA7F47EB290FE21966061DF1C4CB508CBADE6CC1A5BE",
+    "acceptanceSha256": "A60C7CA9CDB222E4893DB7345518C6715C03400D989743E9CD604998CEA38D8E"
+  },
+  "gates": { "G0": "BLOCKED", "G1": "BLOCKED", "G2": "NOT_TESTED", "G3": "NOT_TESTED" },
+  "tests": [
+    { "id": "CTest", "layer": "L1", "status": "PASS", "observed": "30 passed, 1 skipped (player_frame_clipboard_isolated)" },
+    { "id": "player_subtitle_language", "layer": "L1", "status": "PASS" },
+    { "id": "SL-01", "layer": "L2", "status": "PASS", "evidence": "run-fixes.json" },
+    { "id": "SL-02", "layer": "L2", "status": "PASS", "evidence": "run-fixes.json" },
+    { "id": "SL-03", "layer": "L2", "status": "PASS", "evidence": "run-fixes.json" },
+    { "id": "SL-04", "layer": "L2", "status": "PASS", "evidence": "run-fixes.json" },
+    { "id": "Original control", "layer": "L2", "status": "FAIL", "expected": true, "evidence": "run-original-control.json", "note": "fails SL-01 preferred and SL-03; unchanged-behaviour cases pass" },
+    { "id": "SL-06", "layer": "L2", "status": "PASS", "observed": "PGS, DVD, DVB render at the authored position; PGS clears at its end time; converted DVD/DVB stay on screen in both the player and the ffmpeg reference (conversion artefact)" },
+    { "id": "SL-05", "status": "NOT_TESTED", "reason": "menu not driven by automation" },
+    { "id": "SL-07", "layer": "L1", "status": "PASS", "observed": "unit-level only" },
+    { "id": "Debug/ASan", "status": "NOT_TESTED" }
+  ],
+  "testChanges": { "added": ["tests/native/test_player_subtitle_language.cpp", "tests/native/Test-LocalSubtitleLanguage.ps1", "tests/acceptance/LOCAL-SUBTITLE-LANGUAGE.md (draft)"], "protectedModified": [] },
+  "resourceBounds": "tags <= 16 chars; <= 40 menu languages; <= 4 exact sidecar opens per source",
+  "reviewer": "pending",
+  "ownerApproval": "pending"
+}

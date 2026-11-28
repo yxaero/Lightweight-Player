@@ -1,0 +1,847 @@
+{
+  "issue": "MEDIA-001",
+  "requirements": [
+    "PLAY-04",
+    "PLAY-05",
+    "AC-07"
+  ],
+  "scope": "Paused frame stepping with generated H.264 High video in the local Windows player.",
+  "independentReview": "APPROVE",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "configuration": "Release",
+  "contract": "../../../tests/acceptance/LOCAL-REVIEW-STEP.md",
+  "contractSha256": "BAEC9537EE311F2CCA96B0D2AE3D1047B254916ED1B4542D5876C4BF145CA74D",
+  "existingContracts": [
+    "../../../tests/acceptance/LOCAL-PRESENTED-RANGE.md",
+    "../../../tests/acceptance/LOCAL-COMMAND-TRANSPORT.md"
+  ],
+  "observer": "../../../tests/native/Test-LocalPresentedRange.ps1",
+  "observerSha256": {
+    "Test-LocalPresentedRange.ps1": "605885F384845D7FD402C3A52FBBD69BA1729A950640E0B6D2F3DBAD8D6373A6",
+    "RangeReviewWindows.cs": "B46F3140600664149877D8B47E92AD2E519750ECE09C23ACB03DA1F9901E5393",
+    "PlayerReviewWindows.cs": "FC88B84FA5719264EE9B201B327E4913C5CEFE0B7A53B3AD5F1A5B5CB5A4A407",
+    "SeekPreviewWindows.cs": "936C9FF7061EBA9187C09467ABDF997C367992B0F694727EA20C498E6E6DFDE8",
+    "FolderNavigationMenu.cs": "5A30366C1A739A0141ACE0838CC94F4A7325F0B35033E8A57A78FFA85172860F",
+    "ReviewStepCases.ps1": "0FF7A5B597BB13518D39891CAD8B27749D6C05A61D2DC8547A6EC9BC9FD2E64E"
+  },
+  "fixture": {
+    "description": "Generated progressive 384×216 original AVC, 24 individually identifiable pictures in display order. The ordinary playback copy has no audio. FFmpeg independently decoded the reference RGB, and FFprobe read frame timestamps. First four source pictures are spaced 360, 480 and 440 ms.",
+    "videoOnlySha256": "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+    "elementaryVideoSha256": "7e042e5671ab8a14cda1b2139cd36e3bfdb53e93a1ca15f777e8d7bbaae82210",
+    "rgbReferenceSha256": "181C6D7CE1681D20F9C22E4F41636E6ECC6E26463E10238E19E4813B13F38355",
+    "referenceTimeBase": "1/12800",
+    "pts": [
+      0,
+      4608,
+      10752,
+      16384,
+      22528,
+      27136,
+      34304,
+      38912,
+      45056,
+      50688,
+      56832,
+      61440,
+      68608,
+      73216,
+      79360,
+      84992,
+      91136,
+      95744,
+      102912,
+      107520,
+      113664,
+      119296,
+      125440,
+      130048
+    ],
+    "pictureTypes": "IBBPBBPBBPBPIBBPBBPBBPBP",
+    "replacement": {
+      "description": "Independently decoded fractional-rate replacement with 10010-tick intervals on a 1/30000 time base.",
+      "sha256": "024DD28C25A00C5F4AA89BACF8E6DF0958AD1A04AE21EEED5E72948F658E0468"
+    },
+    "ffmpegSha256": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+    "ffprobeSha256": "0FDE260F5ABD35C9CAFD96F594CC76365A780C1B73A90E35B6A3409EA1DB1BF0"
+  },
+  "limits": {
+    "newStepCeilingMs": 2000,
+    "ordinaryStepCeilingMs": 7000,
+    "pausedPictureHoldMs": 140,
+    "physicalPower": "NOT_TESTED",
+    "otherSourcesAndDevices": "NOT_TESTED"
+  },
+  "runs": [
+    {
+      "stage": "baseline-observer-calibration",
+      "utc": "2026-11-26T11:54:31.4656998Z",
+      "launcherSha256": "CF582F38CFDF2A9D8A364366D6E3338234CB26CB46587D0DF5565EE5111E4196",
+      "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "rawReportSha256": "E68A6B47835CB391BF63F4E21FC908C8DEA54DEAF1C4F422D9198967796254D7",
+      "caseObserverSha256": "6F811EFFD6E87984D77A75A16FC845874BC116B016DDD485035C2CC78646C7C2",
+      "fixtureSha256": "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+      "notes": "The first replacement test looked for feedback from an unchanged default-speed badge. The observer was corrected to change and restore speed on the replacement, exercising the ordinary visible controls.",
+      "cases": [
+        {
+          "id": "STEP-SLOW",
+          "status": "FAIL",
+          "error": "Step 1 to 2 missed 2000 ms. Last picture 1 at 2006 ms.",
+          "transport": "Pause",
+          "lastFrame": 1,
+          "range": "Seek"
+        },
+        {
+          "id": "STEP-MARK",
+          "status": "FAIL",
+          "error": "Step 1 to 2 missed 2000 ms. Last picture 1 at 1993 ms.",
+          "transport": "Pause",
+          "lastFrame": 1,
+          "range": "Seek, In 00:00.000, Out Unset, Loop off"
+        },
+        {
+          "id": "STEP-CANCEL",
+          "status": "FAIL",
+          "error": "Expected Playback speed 1×; previously saw 'Playback speed '. ",
+          "transport": "Play",
+          "lastFrame": 0,
+          "range": "Seek"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "speed": "0.05",
+          "observed": 1,
+          "ms": 400,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "speed": "0.05",
+          "observed": 1,
+          "ms": 2006
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "speed": "0.05",
+          "observed": 1,
+          "ms": 404,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "speed": "0.05",
+          "observed": 1,
+          "ms": 1993
+        }
+      ]
+    },
+    {
+      "stage": "installed-baseline",
+      "utc": "2026-11-26T11:55:06.3403486Z",
+      "launcherSha256": "CF582F38CFDF2A9D8A364366D6E3338234CB26CB46587D0DF5565EE5111E4196",
+      "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "rawReportSha256": "DE19EAC84A5264AA6293D9449F84C8A9B1C3FEFCCAB1C216DF37B9F88A3BAA0F",
+      "caseObserverSha256": "B8D15E301FDB6A3E8DAC19292AB213F8A9B40AAB9FAD67BC7FE56D61F75C69D1",
+      "fixtureSha256": "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+      "notes": "First frame succeeded. The second 0.05× step never passed its 2,000 ms deadline, with or without markers. Close and replace passed.",
+      "cases": [
+        {
+          "id": "STEP-SLOW",
+          "status": "FAIL",
+          "error": "Step 1 to 2 missed 2000 ms. Last picture 1 at 1990 ms.",
+          "transport": "Pause",
+          "lastFrame": 1,
+          "range": "Seek"
+        },
+        {
+          "id": "STEP-MARK",
+          "status": "FAIL",
+          "error": "Step 1 to 2 missed 2000 ms. Last picture 1 at 1989 ms.",
+          "transport": "Pause",
+          "lastFrame": 1,
+          "range": "Seek, In 00:00.000, Out Unset, Loop off"
+        },
+        {
+          "id": "STEP-CANCEL",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "speed": "0.05",
+          "observed": 1,
+          "ms": 373,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "speed": "0.05",
+          "observed": 1,
+          "ms": 1990
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "speed": "0.05",
+          "observed": 1,
+          "ms": 390,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "speed": "0.05",
+          "observed": 1,
+          "ms": 1989
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "speed": "1",
+          "observed": 1,
+          "ms": 348,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 1×"
+        }
+      ]
+    },
+    {
+      "stage": "first-candidate",
+      "utc": "2026-11-26T11:57:12.3250344Z",
+      "launcherSha256": "B20ECA1EDE532ABADAF4F70A150546A70B376875E4479D451A885A41A27EF56B",
+      "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "rawReportSha256": "010A1B3D396F7BF697D5AD9DEEBBB431C8B7C5720FD9DD5A651273F4338606A3",
+      "caseObserverSha256": "B8D15E301FDB6A3E8DAC19292AB213F8A9B40AAB9FAD67BC7FE56D61F75C69D1",
+      "fixtureSha256": "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+      "notes": "All slow steps worked. The initial observer also applied the 2,000 ms slow deadline to the post-reset 1× step. The next run evaluated it with the existing ordinary 7,000 ms timeout.",
+      "cases": [
+        {
+          "id": "STEP-SLOW",
+          "status": "PASS"
+        },
+        {
+          "id": "STEP-MARK",
+          "status": "FAIL",
+          "error": "Step 3 to 4 missed 2000 ms. Last picture 3 at 1990 ms.",
+          "transport": "Pause",
+          "lastFrame": 3,
+          "range": "Seek, In 00:01.280, Out Unset, Loop off"
+        },
+        {
+          "id": "STEP-CANCEL",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "speed": "0.05",
+          "observed": 1,
+          "ms": 49,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "speed": "0.05",
+          "observed": 2,
+          "ms": 32,
+          "afterHold": 2,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "speed": "0.05",
+          "observed": 3,
+          "ms": 32,
+          "afterHold": 3,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 3,
+          "to": 2,
+          "speed": "0.05",
+          "observed": 2,
+          "ms": 32,
+          "afterHold": 2,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "speed": "0.05",
+          "observed": 1,
+          "ms": 32,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "speed": "0.05",
+          "observed": 1,
+          "ms": 32,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "speed": "0.05",
+          "observed": 2,
+          "ms": 32,
+          "afterHold": 2,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "speed": "0.05",
+          "observed": 1,
+          "ms": 24,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "speed": "0.05",
+          "observed": 2,
+          "ms": 32,
+          "afterHold": 2,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "speed": "1",
+          "observed": 3,
+          "ms": 1990
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "speed": "1",
+          "observed": 1,
+          "ms": 357,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 1×"
+        }
+      ]
+    },
+    {
+      "stage": "first-candidate-ordinary-window",
+      "utc": "2026-11-26T11:58:54.2764704Z",
+      "launcherSha256": "B20ECA1EDE532ABADAF4F70A150546A70B376875E4479D451A885A41A27EF56B",
+      "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "rawReportSha256": "982DBB508C284371592D850F85C85DC170C1B1F62FF9B6128FD41BB7E99C74CD",
+      "caseObserverSha256": "0FF7A5B597BB13518D39891CAD8B27749D6C05A61D2DC8547A6EC9BC9FD2E64E",
+      "fixtureSha256": "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+      "notes": "The normal-speed continuation remained on picture 3 through the original ordinary wait. Playback still showed the Pause action.",
+      "cases": [
+        {
+          "id": "STEP-MARK",
+          "status": "FAIL",
+          "error": "Step 3 to 4 missed 7000 ms. Last picture 3 at 6980 ms.",
+          "transport": "Pause",
+          "lastFrame": 3,
+          "range": "Seek, In 00:01.280, Out Unset, Loop off"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 1,
+          "ms": 58,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 2,
+          "ms": 33,
+          "afterHold": 2,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 1,
+          "ms": 24,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 2,
+          "ms": 32,
+          "afterHold": 2,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "speed": "1",
+          "deadlineMs": 7000,
+          "observed": 3,
+          "ms": 6980
+        }
+      ]
+    },
+    {
+      "stage": "accepted-candidate",
+      "utc": "2026-11-26T11:59:21.4713105Z",
+      "launcherSha256": "A0BB6C0301BA3E2B3D9870557B5DBC9958FDD1E06A1B4CC73EFE1007CBD87CD7",
+      "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "rawReportSha256": "B8FB9CF7627AB50D7214614F6CF435474A85AAA2BBCDF0FFE019E8348D64058B",
+      "caseObserverSha256": "0FF7A5B597BB13518D39891CAD8B27749D6C05A61D2DC8547A6EC9BC9FD2E64E",
+      "fixtureSha256": "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+      "notes": "All eight cases passed. The immediate slow-step marker captured frame 3 at 1.280 s. All eight ambiguous original rapid-marker requests were refused.",
+      "cases": [
+        {
+          "id": "ORACLE-BASELINE",
+          "status": "PASS"
+        },
+        {
+          "id": "STEP-SLOW",
+          "status": "PASS"
+        },
+        {
+          "id": "STEP-MARK",
+          "status": "PASS"
+        },
+        {
+          "id": "STEP-CANCEL",
+          "status": "PASS"
+        },
+        {
+          "id": "PTS-PICTURE",
+          "status": "PASS"
+        },
+        {
+          "id": "PTS-TRANSITION",
+          "status": "PASS"
+        },
+        {
+          "id": "RANGE-EDIT",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ],
+      "steps": [
+        {
+          "from": 0,
+          "to": 1,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 1,
+          "ms": 41,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 2,
+          "ms": 31,
+          "afterHold": 2,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 3,
+          "ms": 56,
+          "afterHold": 3,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 3,
+          "to": 2,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 2,
+          "ms": 31,
+          "afterHold": 2,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 1,
+          "ms": 48,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 1,
+          "ms": 32,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 2,
+          "ms": 36,
+          "afterHold": 2,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 1,
+          "ms": 22,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "speed": "0.05",
+          "deadlineMs": 2000,
+          "observed": 2,
+          "ms": 32,
+          "afterHold": 2,
+          "transport": "Play",
+          "rate": "Playback speed 0.05×"
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "speed": "1",
+          "deadlineMs": 7000,
+          "observed": 4,
+          "ms": 21,
+          "afterHold": 4,
+          "transport": "Play",
+          "rate": "Playback speed 1×"
+        },
+        {
+          "from": 0,
+          "to": 1,
+          "speed": "1",
+          "deadlineMs": 7000,
+          "observed": 1,
+          "ms": 368,
+          "afterHold": 1,
+          "transport": "Play",
+          "rate": "Playback speed 1×"
+        }
+      ]
+    }
+  ],
+  "finalObservedDecoderLabel": "Decoder details, H/W · H.264 High",
+  "finalRapidMarkerTrials": {
+    "requestedProcesses": 2,
+    "freshStarts": 2,
+    "keyPairs": 8,
+    "refused": 8,
+    "samePictureBrackets": 8,
+    "errors": []
+  },
+  "finalObservations": [
+    {
+      "action": "step oracle",
+      "frame": 0,
+      "referencePTS": "0.000000",
+      "observedRGB": "D87E24",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 1,
+      "referencePTS": "0.360000",
+      "observedRGB": "7DD87E",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 3,
+      "referencePTS": "1.280000",
+      "observedRGB": "D8237E",
+      "range": "Seek"
+    },
+    {
+      "action": "backstep oracle",
+      "frame": 3,
+      "referencePTS": "1.280000",
+      "observedRGB": "D8237E",
+      "range": "Seek"
+    },
+    {
+      "action": "Immediate slow step and In",
+      "before": 2,
+      "after": 3,
+      "range": "Seek, In 00:01.280, Out Unset, Loop off"
+    },
+    {
+      "action": "A at start",
+      "frame": 0,
+      "referencePTS": "0.000000",
+      "observedRGB": "D87E24",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "I after seek to 4.0236 s",
+      "frame": 10,
+      "referencePTS": "4.440000",
+      "observedRGB": "7DD823",
+      "range": "Seek, In 00:04.440, Out Unset, Loop off"
+    },
+    {
+      "action": "O after forward step",
+      "frame": 11,
+      "referencePTS": "4.800000",
+      "observedRGB": "2323D9",
+      "range": "Seek, In 00:04.440, Out 00:04.800, Loop off"
+    },
+    {
+      "action": "A after backward step",
+      "frame": 10,
+      "referencePTS": "4.440000",
+      "observedRGB": "7DD823",
+      "range": "Seek, In 00:04.440, Out 00:04.800, Loop off"
+    },
+    {
+      "action": "I after seek to 7.4578 s",
+      "frame": 17,
+      "referencePTS": "7.480000",
+      "observedRGB": "227E24",
+      "range": "Seek, In 00:07.480, Out Unset, Loop off"
+    },
+    {
+      "action": "O after forward step",
+      "frame": 18,
+      "referencePTS": "8.040000",
+      "observedRGB": "D97E7D",
+      "range": "Seek, In 00:07.480, Out 00:08.040, Loop off"
+    },
+    {
+      "action": "A after backward step",
+      "frame": 17,
+      "referencePTS": "7.480000",
+      "observedRGB": "227E24",
+      "range": "Seek, In 00:07.480, Out 00:08.040, Loop off"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 16.39,
+      "inputSentMs": 22.69,
+      "afterMs": 29.51,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD87E",
+      "rgbAfter": "7DD87E",
+      "beforeMs": 12.68,
+      "inputSentMs": 16,
+      "afterMs": 30.67,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 13.09,
+      "inputSentMs": 16.02,
+      "afterMs": 22.1,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8237E",
+      "rgbAfter": "D8237E",
+      "beforeMs": 11.69,
+      "inputSentMs": 13.7,
+      "afterMs": 20.1,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 4.49,
+      "inputSentMs": 5.99,
+      "afterMs": 13.22,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD87E",
+      "rgbAfter": "7DD87E",
+      "beforeMs": 13.18,
+      "inputSentMs": 14.59,
+      "afterMs": 20.58,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 13.61,
+      "inputSentMs": 16.08,
+      "afterMs": 22.8,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8237E",
+      "rgbAfter": "D8237E",
+      "beforeMs": 10.68,
+      "inputSentMs": 14.32,
+      "afterMs": 27.99,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I after stepping an enabled range",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek, In 00:00.840, Out 00:01.280, Loop on"
+    },
+    {
+      "action": "O suspends equal range",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek, In 00:00.840, Out 00:00.840, Loop off"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+Independent Windows L2 measurement using newly launched, generated-source-only player instances. Windows x64 build 26300, 168 DPI. All rectangles are left,top,width,height in client-relative physical pixels.
+The sampler recorded the transport band and the child hit rectangles for play, back, forward, seek, mute, volume, decoder and fullscreen approximately every 4 ms. Opening required the newly selected fixture title while transport was still disabled. Samples continued while the dock was hidden.
+generated-timeline.mp4 sha256 2D083699986B59FD5CAE3898085D7FA2BDA3EFADA166D840C4514374E7339F14
+generated-dock-long.mp4 sha256 79ABACB5FE6F6586A616DA8207EF4A2D033A7DCAA491414820C9D48C1E81CBD6
+generated-61m.wav sha256 4D74D625A00906D295E99C997C273BF4465E3DFD106DC0BD55F9BC9B890F17F8
+Bitstream oracle: H.264 High 384x216 12fps yuv420p 30s; H.264 High 4:4:4 Predictive 384x216 12fps yuv444p10le 30s; mono PCM unsigned 8-bit at 8000Hz, 3661s.
+
+Original receipt SHA256 79A77C518B6152E956CFEC3FE847E99E76456A7867B413AD87F75DC8166AF189
+BUILD 3D4BC2CF61CB3FD7103CBC5297FF802FFE9264B2C5BE95034FBE33A41678B5AA
+Natural window initial DPI=168 dock=32,798,1617,154 103=130,861,70,70 104=62,865,59,63 105=209,865,59,63 106=67,810,1547,35 107=1373,865,52,63 108=1429,877,113,38 109=1206,873,146,46 110=1560,865,59,63
+FAIL compact-at-launch bounds=32,798,1617,154
+PASS idle-actions-and-label playEnabled=False seekEnabled=False decoder=Decoder details, Decoder
+Captured target window 1680x980
+UIA invoke ^Open file$ via ControlType.Button
+Selected generated test fixture using the Open dialog
+UIA invoke ^Pause$ via ControlType.Button
+FAIL normal-play-pause-stable label=Decoder details, H/W · H.264 High dock=499,847,682,112 103=566,891,52,52 104=518,893,44,45 105=622,893,43,45 106=602,852,476,30 107=1006,893,44,49 108=1053,900,56,35 109=709,891,252,52 110=1116,893,46,49
+Captured target window 1680x980
+FAIL negative-control-window-and-hit-targets samples=198 idle=74 opening(generated-timeline.mp4,transport-disabled)=15 ready=109 visible=198 mismatch=124 maxDeltaPx=536 error=[]
+FirstChanged dock=32,798,1617,154 103=130,861,70,70 104=62,865,59,63 105=209,865,59,63 106=67,810,1547,35 107=1373,865,52,63 108=1429,877,113,38 109=1182,873,170,46 110=1560,865,59,63
+PASS negative-control-opening-observed opening=15 ready=109
+
+Original receipt SHA256 AC197AB098D94996B92CEA25EBB5C3171E2183554D3F0F3740C33879E0426776
+BUILD 81222490BCF107A68C6A0F1DFA12E8373D3DF8E65CF4DDF6BEEC81B363985D96
+Natural window initial DPI=168 dock=462,847,756,112 103=529,891,52,52 104=481,893,44,45 105=585,893,43,45 106=611,852,458,30 107=1043,893,44,49 108=1090,900,56,35 109=635,891,399,52 110=1153,893,46,49
+PASS compact-at-launch bounds=462,847,756,112
+PASS idle-actions-and-label playEnabled=False seekEnabled=False decoder=Decoder details, Decoder
+Captured target window 1680x980
+UIA invoke ^Open file$ via ControlType.Button
+Selected generated test fixture using the Open dialog
+UIA invoke ^Pause$ via ControlType.Button
+PASS normal-play-pause-stable label=Decoder details, H/W · H.264 High dock=462,847,756,112 103=529,891,52,52 104=481,893,44,45 105=585,893,43,45 106=611,852,458,30 107=1043,893,44,49 108=1090,900,56,35 109=635,891,399,52 110=1153,893,46,49
+Captured target window 1680x980
+PASS closed-disables-transport deltaPx=0
+UIA invoke ^Open file$ via ControlType.Button
+Selected generated test fixture using the Open dialog
+PASS normal-cycle-window-and-hit-targets samples=629 idle=169 opening(generated-timeline.mp4,transport-disabled)=299 ready=161 visible=629 mismatch=0 maxDeltaPx=0 error=[]
+PASS normal-cycle-opening-observed opening=299 ready=161
+Narrow idle dock=182,497,756,112 103=249,541,52,52 104=201,543,44,45 105=305,543,43,45 106=331,502,458,30 107=763,543,44,49 108=810,550,56,35 109=355,541,399,52 110=873,543,46,49
+UIA invoke ^Open file$ via ControlType.Button
+Selected generated test fixture using the Open dialog
+Selected generated test fixture using the Open dialog
+UIA invoke ^Pause$ via ControlType.Button
+PASS narrow-long-codec-and-layout label=Decoder details, S/W · H.264 High 4:4:4 Predictive dock=182,497,756,112 103=249,541,52,52 104=201,543,44,45 105=305,543,43,45 106=331,502,458,30 107=763,543,44,49 108=810,550,56,35 109=355,541,399,52 110=873,543,46,49
+Captured target window 1120x630
+UIA invoke ^Decoder details via ControlType.Button
+PASS full-format-in-menu menu=S/W · H.264 High 4:4:4 Predictive | Stream codec ID   h264 | Profile   High 4:4:4 Predictive | Source pixel format   Unknown | Decoder   h264 |  | Decode preference | Automatic | Prefer hardware | Use software
+PASS narrow-switch-window-and-hit-targets samples=327 idle=67 opening(generated-dock-long.mp4,transport-disabled)=19 ready=241 visible=327 mismatch=0 maxDeltaPx=0 error=[]
+PASS narrow-switch-opening-observed opening=19 ready=241
+Selected generated test fixture using the Open dialog
+PASS long-audio-clock-layout 61m01s source; label=Decoder details, No video dock=182,497,756,112 103=249,541,52,52 104=201,543,44,45 105=305,543,43,45 106=331,502,458,30 107=763,543,44,49 108=810,550,56,35 109=355,541,399,52 110=873,543,46,49
+Captured target window 1120x630
+PASS audio-switch-window-and-hit-targets samples=106 idle=0 opening(generated-61m.wav,transport-disabled)=16 ready=90 visible=106 mismatch=0 maxDeltaPx=0 error=[]
+PASS audio-switch-opening-observed opening=16 ready=90
+Selected generated test fixture using the Open dialog
+PASS touch-geometry playDIP=44.0x44.0
+PASS empty-touch-unchanged dock=182,434,756,175 103=196,525,77,77 104=196,441,77,77 105=847,441,77,77 106=406,441,308,77 107=669,525,77,77 108=749,525,91,77 109=282,525,380,77 110=847,525,77,77
+Selected generated test fixture using the Open dialog
+PASS touch-reopen-window-and-hit-targets samples=223 idle=93 opening(generated-timeline.mp4,transport-disabled)=16 ready=114 visible=152 mismatch=0 maxDeltaPx=0 error=[]
+PASS touch-reopen-opening-observed opening=16 ready=114
+PASS mouse-restores-narrow-dock dock=182,497,756,112 103=249,541,52,52 104=201,543,44,45 105=305,543,43,45 106=331,502,458,30 107=763,543,44,49 108=810,550,56,35 109=355,541,399,52 110=873,543,46,49
+PASS mouse-hover-regression hidden=True revealed=True
+SUMMARY 19 pass / 0 fail
+Verified PNG captures, SHA256:
+dock-81222490-launch.png 01EEC6ECA3895F5D6C9ACADDE0EC18C93B71B4BF1593B7A7A092A165957EF08B
+dock-81222490-paused.png 9FD40F51AFDA791A8B0403CACC8078F6B81F7C59D58CDAEE322F76ED200C7EA1
+dock-81222490-narrow-long.png C67257294CDAF6FB18B80E9A5E8A7810D6AFEB535D33F4E3A9BA7309D17ADA95
+dock-81222490-narrow-audio.png 405E8298C3C86D2FBDDA76D6DB8BEC81165DE3B97351F43FB07B0173E5FD68C4
+CTest release 11/11 pass; SHA256 6D194B1892156762979B3C3FE2A6E24E38FF952760BE3E5A32EC143B3FCBFE87
+CTest asan 11/11 pass; SHA256 D69FB7602A16CAA73E224D97FA5801996F939E58704ACCF243231D62AB89DCAA

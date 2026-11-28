@@ -1,0 +1,330 @@
+{
+    "machine":  "XPS, Windows x64 10.0.26300.0",
+    "test":  "Whole-window exit and Settings, fixture-only path provider",
+    "runs":  [
+                 {
+                     "comparison":  "5650D325A5DA1624C9C72B2FC479399E82380266D92207F5B5DDEE4D643A5E10",
+                     "testExecutable":  "E3F086E58F61903B17F050A49747148C83BF979575F8FB8174101B10381BE7EB",
+                     "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                     "contract":  "ED00103DE0D15FA576F4281F48688E0E8062B51405B3D417BB0FE5F7F8CBEDE2",
+                     "resolver":  "BB3AE8B9B31303D0C7E373A0CA58E60FCACB5645180B4A561B43B72DC49A397B",
+                     "observer":  "74F03543D8F1D8B61E05DBF18E8ED466B7088A9553C04DB0C57703EC0AA52DF5",
+                     "rawSha256":  "C623BE594AB5628F0AE7C12E2565C59DD57B19AC1BE7579FE7BD68058CA403E7",
+                     "generatedMovie":  "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+                     "cases":  [
+                                   {
+                                       "id":  "RESUME-SETTINGS",
+                                       "status":  "PASS"
+                                   },
+                                   {
+                                       "id":  "SOURCE-INTEGRITY",
+                                       "status":  "PASS"
+                                   }
+                               ],
+                     "samples":  [
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  203
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  false
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "beforeExitPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  1,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525,
+                                         "observationMs":  268
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  193
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  208
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     }
+                                 ]
+                 },
+                 {
+                     "comparison":  "5650D325A5DA1624C9C72B2FC479399E82380266D92207F5B5DDEE4D643A5E10",
+                     "testExecutable":  "E3F086E58F61903B17F050A49747148C83BF979575F8FB8174101B10381BE7EB",
+                     "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                     "contract":  "ED00103DE0D15FA576F4281F48688E0E8062B51405B3D417BB0FE5F7F8CBEDE2",
+                     "resolver":  "BB3AE8B9B31303D0C7E373A0CA58E60FCACB5645180B4A561B43B72DC49A397B",
+                     "observer":  "74F03543D8F1D8B61E05DBF18E8ED466B7088A9553C04DB0C57703EC0AA52DF5",
+                     "rawSha256":  "9F4986A0B93669D0C69F75499F24A6F74EE69F8D9DC602227AFFF9F5327AA2AB",
+                     "generatedMovie":  "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+                     "cases":  [
+                                   {
+                                       "id":  "RESUME-SETTINGS",
+                                       "status":  "PASS"
+                                   },
+                                   {
+                                       "id":  "SOURCE-INTEGRITY",
+                                       "status":  "PASS"
+                                   }
+                               ],
+                     "samples":  [
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  227
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  false
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "beforeExitPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  1,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525,
+                                         "observationMs":  267
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  160
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  226
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     }
+                                 ]
+                 },
+                 {
+                     "comparison":  "5650D325A5DA1624C9C72B2FC479399E82380266D92207F5B5DDEE4D643A5E10",
+                     "testExecutable":  "E3F086E58F61903B17F050A49747148C83BF979575F8FB8174101B10381BE7EB",
+                     "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                     "contract":  "ED00103DE0D15FA576F4281F48688E0E8062B51405B3D417BB0FE5F7F8CBEDE2",
+                     "resolver":  "BB3AE8B9B31303D0C7E373A0CA58E60FCACB5645180B4A561B43B72DC49A397B",
+                     "observer":  "74F03543D8F1D8B61E05DBF18E8ED466B7088A9553C04DB0C57703EC0AA52DF5",
+                     "rawSha256":  "D1811AD0C1D8A4690D60C497EB599B03D7ECE6190E54179CF0A00B73553E021D",
+                     "generatedMovie":  "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+                     "cases":  [
+                                   {
+                                       "id":  "RESUME-SETTINGS",
+                                       "status":  "PASS"
+                                   },
+                                   {
+                                       "id":  "SOURCE-INTEGRITY",
+                                       "status":  "PASS"
+                                   }
+                               ],
+                     "samples":  [
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  211
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  false
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "beforeExitPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  1,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525,
+                                         "observationMs":  266
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  216
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  211
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     }
+                                 ]
+                 },
+                 {
+                     "comparison":  "5650D325A5DA1624C9C72B2FC479399E82380266D92207F5B5DDEE4D643A5E10",
+                     "testExecutable":  "E3F086E58F61903B17F050A49747148C83BF979575F8FB8174101B10381BE7EB",
+                     "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                     "contract":  "ED00103DE0D15FA576F4281F48688E0E8062B51405B3D417BB0FE5F7F8CBEDE2",
+                     "resolver":  "BB3AE8B9B31303D0C7E373A0CA58E60FCACB5645180B4A561B43B72DC49A397B",
+                     "observer":  "74F03543D8F1D8B61E05DBF18E8ED466B7088A9553C04DB0C57703EC0AA52DF5",
+                     "rawSha256":  "9FCCA69AE013811014CB59C81134FEDB5D7DC63C32CB38D236DEC4FEE182CDD1",
+                     "generatedMovie":  "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+                     "cases":  [
+                                   {
+                                       "id":  "RESUME-SETTINGS",
+                                       "status":  "PASS"
+                                   },
+                                   {
+                                       "id":  "SOURCE-INTEGRITY",
+                                       "status":  "PASS"
+                                   }
+                               ],
+                     "samples":  [
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  188
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  false
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "beforeExitPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  1,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  12,
+                                         "pts":  "5.360000",
+                                         "rail":  525,
+                                         "observationMs":  235
+                                     },
+                                     {
+                                         "expectedEnabled":  true,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  0,
+                                         "pts":  "0.000000",
+                                         "rail":  0,
+                                         "observationMs":  151
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     },
+                                     {
+                                         "openingPicture":  2,
+                                         "pts":  "0.840000",
+                                         "rail":  0,
+                                         "observationMs":  49
+                                     },
+                                     {
+                                         "expectedEnabled":  false,
+                                         "expectedEntries":  0,
+                                         "filePresent":  true
+                                     }
+                                 ]
+                 }
+             ]
+}

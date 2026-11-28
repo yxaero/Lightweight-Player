@@ -1,0 +1,65 @@
+{
+    "utc":  "2026-11-27T12:27:26.1485929Z",
+    "windows":  "10.0.26300.0",
+    "launcher":  "1BB9AE610A0B81B7558B7CE4A2FF02FB5EF0874007BEC3D5713EB3004D15DB8C",
+    "harness":  "92251825F36770C7CC5F9B70BAC4322B79DA74EB399A4C3649508E2BCC94F6CE",
+    "acceptance":  "A75288FF79009D526A482483BF11C9FAD918815E30AA67F35E461197E7A46FC7",
+    "cases":  [
+                  {
+                      "id":  "STALLED-SMB-REPLACE",
+                      "status":  "FAIL",
+                      "error":  "Expected generated title and presented picture were absent.",
+                      "line":  43,
+                      "steps":  [
+                                    {
+                                        "step":  "oplock-granted",
+                                        "ms":  39
+                                    },
+                                    {
+                                        "step":  "read-pending",
+                                        "ms":  829
+                                    },
+                                    {
+                                        "step":  "responded",
+                                        "ms":  832
+                                    },
+                                    {
+                                        "step":  "local-drop-delivered",
+                                        "ms":  1794
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "STALLED-SMB-CLOSE",
+                      "status":  "FAIL",
+                      "error":  "Process did not close inside five seconds while the read was pending.",
+                      "line":  39,
+                      "steps":  [
+                                    {
+                                        "step":  "oplock-granted",
+                                        "ms":  15
+                                    },
+                                    {
+                                        "step":  "read-pending",
+                                        "ms":  237
+                                    },
+                                    {
+                                        "step":  "responded",
+                                        "ms":  242
+                                    },
+                                    {
+                                        "step":  "close-posted",
+                                        "ms":  242
+                                    }
+                                ]
+                  }
+              ],
+    "release":  "89F57575EB892DBA76D7935FE686C5EEC3DD0EB857D10E14DA01B574F3D37ACC",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "generatedSha256":  [
+                            "EAFEBF3EF43E7BB0C2AFD66B19217EDEE00867B9D36C29B808405EA653E2B69E",
+                            "D2BCE91D3C56C7BE7528870CF841809C459CAEF5C0C5B4AE8545BF4A778BE861"
+                        ],
+    "loopbackReadVerified":  true,
+    "sourceIntact":  true
+}

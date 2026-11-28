@@ -1,0 +1,39 @@
+{
+    "utc":  "2026-11-27T09:19:44.9750952Z",
+    "windows":  "10.0.26300.0",
+    "package":  "9B5A8980323740B67DF7A28ECC4B5B212D10D3A29ED5B1D1F12A4ED5BF39A324",
+    "bytes":  37891584,
+    "player":  "D5EDA9E1113C761D2121B8FF6E844F2736C6E1D89E0CE7C7E28D1BB8A8886DF5",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "harness":  "D2DA4E40013BD3472A4831784D1E72DE59111ADD7FDA58EB1D849569E88CB507",
+    "cases":  {
+                  "concurrentCold":  "PASS",
+                  "playback":  "PASS",
+                  "missing":  "PASS",
+                  "altered":  "PASS"
+              },
+    "coldTwoWindowsMs":  3579,
+    "elevatedToken":  false,
+    "presentedRgb":  [
+                         "C94333",
+                         "2CA85C",
+                         "2F68AD"
+                     ],
+    "generatedSha256":  [
+                            "5C6C85872EF68434B55B3DAF93FF041E24256770A27687DA6E5A1B7FBF499291",
+                            "6FD833B599BBE62D0C43ED1A1385A2C4997EDD57D06D382B9EC3B4CC6B4D1A8D"
+                        ],
+    "cachePayloadBytes":  125031936,
+    "status":  "PASS",
+    "helpersSha256":  {
+                          "tests/native/PlayerReviewWindows.cs":  "18425E1154E258BF19B8A30E78EF0F4012AC2BDE1045EE237D0A2830CB5F8492",
+                          "tests/native/SeekPreviewWindows.cs":  "A97367D1D79D49130A7384D017B4508010CEB4DB31DA954ABD3543BA668C3DC1",
+                          "tests/native/FolderNavigationMenu.cs":  "68669E117E4321AAF3EAB9BE9ECD4A328353D06D56B042A5B0F7471ED4517DAA",
+                          "scripts/Phase0.Common.ps1":  "D73AD1BE5B903A4E09C29E4A9A0CCAA6837DC629B569422E3D8849DBA77DC96F",
+                          "scripts/phase0-media-tools.json":  "2FCFDC194BD5A6437E1F92F0118FEEDA387A80ED249B1A1C0236AA3A6BC51046"
+                      },
+    "acceptanceSha256":  "E55535727EFEA79F8799CF0248F061D49C9004845B6427EFF664E67F0C21FE5F",
+    "privateResultSha256":  "E6B659AD99BD146BE04237B8E88C49A39DF74B84270B9F750D5BB2BF38D94999",
+    "releasedFileMatched":  true,
+    "limits":  "Scoped local preview on one XPS. The ordinary player and mpv were observed under an isolated extraction path. No network capture, clean second PC, physical power or distribution acceptance is claimed."
+}

@@ -1,0 +1,39 @@
+Independent local preview verification, 2026-11-26, Windows x64 build 26300.
+All media observations below concern generated test fixtures. No physical camera was opened.
+
+Installed control-guard build sha256 A16CEF57777152C59F3D20F4E01D6F05A7C914168CF6379366AFA333DA59A390
+Full interactive suite build sha256 15A7BB73C084B95F70FD6753ABFDCB382E2853957D2ED4DA66D70C725069188D
+Runtime executable sha256 3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85
+ffprobe oracle: generated motion pattern, H.264 High, 384x216, yuv420p, 12 fps, 2160 frames, 180.0 s.
+180 s fixture sha256 E65F4263E4A2B1EB9C41853CD8920234AF17115E71EA48AF32810EE596635752
+30 s recovery fixture sha256 2D083699986B59FD5CAE3898085D7FA2BDA3EFADA166D840C4514374E7339F14
+
+15A7BB73, empty app -> UI Automation Invoke(Open file) -> native file dialog -> generated clip.
+Observed H/W · H.264 High. UIA Seek increased from 0.2 to 0.8 percent during 1.2 s of playback.
+UIA Pause, Seek.SetValue(35), Volume.SetValue(42), Mute. Native seek=350/1000, volume=42/100, button Play, button Unmute.
+Window-only screenshot: generated source frame marker 756 at 01:03 of 03:00. Independent expectation: 180 x 0.35 x 12 = 756.
+Forward 5 seconds advanced to 37.7 percent; Left returned to 35 percent. Video remained paused.
+Fullscreen via UIA Invoke: window (440,268,1680,980) -> (0,0,2560,1600). F11 restored (440,268,1680,980).
+Decoder menu -> Use software: H/W · H.264 High -> S/W · H.264 High. Menu reported h264. Play button and position 35 percent held.
+Decoder menu -> Prefer hardware: S/W · H.264 High -> H/W · H.264 High. Menu reported d3d11va. Play button and position 35 percent held.
+Resume. Physical Ctrl+W -> camera chooser -> Cancel. Physical Ctrl+J -> camera chooser -> Cancel. File playback continued on the selected video.
+Physical Ctrl+Shift+W -> empty player; seek=0; decoder cleared; Open file available.
+Malformed fixture -> visible message: Could not play this file. Check its format and that it is readable.
+Open file again -> second generated clip decoded; one managed mpv process. Invoke(Close player) -> both processes exited.
+CLI with generated clip -> legitimate active Pause button, H/W · H.264 High and advancing seek.
+Drag interior title area by (+65,+35): top-left moved (440,268) -> (505,303); size stayed 1680x980.
+After 4.2 s with a stationary pointer on video, title and transport were hidden. Moving pointer within the canvas restored both.
+Supporting target-window PNG digests (SHA-256):
+verified-empty.png   9C864B7F98737EB334E94B0F7E46284F1C9C73F9C9A5CCD0AECC293189D9A5A8
+verified-paused.png  69FC1BB2E16BD0FB0E4DAA7FB49538C8C34FBB29AFB9D2C300BA7625D0C2B009
+verified-clean.png   C13DF7394129C91D2341A80C0E88F9431021EDE88874F7625209A88CD0975059
+verified-invalid.png 7BBD71F4104C7C9B24DEC79950F2A0D859D1AB0375980327F971640EC7623AB6
+
+A16CEF57, new process. Posted out-of-range WM_COMMAND 900. UIA Invoke(Open file) reached the file picker.
+Generated clip opened with H/W · H.264 High. UIA Pause, Seek.SetValue(25) returned Play, seek=250/1000; UIA Close released player and mpv.
+Local component checks, repair.log SHA-256 F2FCD2C0BE60785A5EF41C764FEDAF45BE2122FF73DA16E524556BF12459572E:
+bad initial package rejected, missing target installed, approved external copy recognized with active reader,
+bad package rejected with active reader, selecting installed component, current runtime preserved,
+incorrect target restored, no staged leftovers: all eight PASS.
+CTest Release: 10 PASS. AddressSanitizer: 10 PASS. Includes 40 layout combinations across width, DPI and playback state.
+Checked local CTest receipts: Release 6E633090A57151B74AF24608B27FD6FE3350DCC5D9C43FA0C4D525060894B770, ASan 0867205FE1D8C2A2AB38D043A4E02D52E7161FF96184AA69D460AE5051C43BA2.

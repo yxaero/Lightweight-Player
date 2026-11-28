@@ -1,0 +1,121 @@
+{
+  "test": "explicit local playlist",
+  "contract": "../../../tests/acceptance/LOCAL-EXPLICIT-PLAYLIST.md",
+  "contractSha256": "A78D7A191AFA11FE807C9A411E542676F66677672B3B429A0E4EDBD149C4FC1C",
+  "runner": "Dell XPS",
+  "windows": "10.0.26300.0",
+  "architecture": "AMD64",
+  "utc": "2026-11-26T12:56:17.1858781Z",
+  "launcherSha256": "5650D325A5DA1624C9C72B2FC479399E82380266D92207F5B5DDEE4D643A5E10",
+  "mpvSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "ffmpegSha256": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+  "receiptSha256": "0978835B10A2EC4353FCDAAA19C5AE3EE648F1C0BCF217E1339BB903073FDDA7",
+  "generatedFixtures": {
+    "A2": {
+      "sha256": "07A7A1D58784639C49EA26A50FB41DC0A77EB3EFF6EDBCAFC2F1CFF9BB01DEF6",
+      "utc": "2026-11-26T12:56:17.4822810Z"
+    },
+    "A10": {
+      "sha256": "0015DB2F6879A68E67E3273D8C07237C8C9F0E1EE7502C55F5D964B2B23B7013",
+      "utc": "2026-11-26T12:56:17.5717749Z"
+    },
+    "A30": {
+      "sha256": "0E013C5CE97DCC3B846E7ECDA73D3F905B6BD544407695DC0E7F8B5FB949302C",
+      "utc": "2026-11-26T12:56:17.6513165Z"
+    },
+    "special": {
+      "sha256": "41861DA7A6DACB12DCC6DDA0517F87ADF85648671634310A57F169F59BD411D8",
+      "utc": "2026-11-26T12:56:17.7361957Z"
+    },
+    "B2": {
+      "sha256": "2774983256607C1602281550581EEBA20E3BE2A911286926A4072E0C3C014AD0",
+      "utc": "2026-11-26T12:56:17.8176048Z"
+    },
+    "endA": {
+      "sha256": "D64A3108C4EE8A4AC74219D72D0AB1B37C47ED54B12BC15EE9AC72A4EAD696BB",
+      "utc": "2026-11-26T12:56:17.8671900Z"
+    },
+    "endB": {
+      "sha256": "8A984180796463CF2203CD110CB9613BA11712B9C8FBEE79E8C8A89F849D21A5",
+      "utc": "2026-11-26T12:56:17.9206352Z"
+    },
+    "missingNotice": {
+      "sha256": "3B783A21B22B9280E71936022FC0C7AA1CB660B3289D3BA95906DED3120BF757",
+      "utc": "2026-11-26T12:56:17.9989199Z"
+    },
+    "sizeNotice": {
+      "sha256": "B9A2B1CA25E8CB862F5D88C0EE13795C418077F50E41E94D8D1C5BBD87121B35",
+      "utc": "2026-11-26T12:56:18.0846188Z"
+    }
+  },
+  "sourceDigestsAndLastWriteTimesUnchanged": true,
+  "observations": {
+    "total": 117,
+    "physicalPictureAndTitleConfirmations": 66,
+    "shellDropOrCalibrationActions": 15
+  },
+  "cases": [
+    {
+      "id": "DROP-CALIBRATION",
+      "layer": "L2",
+      "status": "PASS",
+      "observed": "An independent native OLE target extracted a TYMED_HGLOBAL CF_HDROP and enumerated both generated Unicode paths with DragQueryFileW, in the specified order. Actual canvas and directly hit-tested window surfaces then opened the first picture and displayed both ordered items."
+    },
+    {
+      "id": "LIST-OPEN",
+      "layer": "L2",
+      "status": "PASS",
+      "observed": "Quoted launch B2,A30,A2,special; ordinary keyboard picker A30,A2,special; ordinary menu picker A10,A2. Both picker sequences matched independent GetOpenFileNameW results. Cancellation retained the current source/list. Windows shell drop B2,A30,A2,special across two directories preserved order and the same-basename entries."
+    },
+    {
+      "id": "LIST-PANEL",
+      "layer": "L2",
+      "status": "PASS",
+      "observed": "Ctrl+P and menu opened the native child list within restored/fullscreen player bounds. List focus consumed arrows, Page, Home and End. Browsing kept B2 playing. Enter chose the other C2.mp4 and a real double-click returned to B2. Actual RGB, embedded title, literal Greek/ampersand labels and current-row marker agreed. Escape closed the panel before fullscreen and restored main keyboard focus. Playing and paused states survived toggling."
+    },
+    {
+      "id": "LIST-NAV",
+      "layer": "L2",
+      "status": "PASS",
+      "observed": "Menu and shortcut next/previous stepped once, including a held Page Down; endpoints disabled the unavailable direction and retained the active file. With whole-file repeat confirmed off, intermediate E1, final E2 and single-file E1 each held at its own natural EOF."
+    },
+    {
+      "id": "LIST-REPLACE",
+      "layer": "L2",
+      "status": "PASS",
+      "observed": "Changed explicit list via shell drop. Opening A2 by ordinary picker re-enabled omitted natural neighbor A10. Folder chooser excluded the proxy, XML and nested movie. Renaming selected A30 triggered a physically verified missing-file notice and retained B2; a deliberate choice played special. A new selection beat the preceding list activation. A 1,000-entry drop followed by close left the empty list after settling. The independent worker receipt covers deterministic cancellation during pending validation."
+    },
+    {
+      "id": "LIST-INPUT",
+      "layer": "L2",
+      "status": "PASS",
+      "observed": "Single invalid drops for an unsupported manifest containing a .invalid URI, unsupported text and a directory retained B2 and its list. A generated NTFS junction ancestor was rejected. Mixed input accepted only A30 then B2. Both over-limit shell drops preserved the old explicit list and showed the expected notice; a generated reference title supplied the physical glyph comparison.",
+      "boundaries": [
+        {
+          "bound": "count",
+          "suppliedCount": 4097,
+          "suppliedPathUnits": 421991,
+          "previousListRetained": true,
+          "visibleFeedback": true
+        },
+        {
+          "bound": "pathUnits",
+          "suppliedCount": 2260,
+          "suppliedPathUnits": 524320,
+          "previousListRetained": true,
+          "visibleFeedback": true
+        }
+      ]
+    },
+    {
+      "id": "LIST-PRESETS",
+      "layer": "L2",
+      "status": "FAIL",
+      "observed": "The isolated Player preset passed. During the subsequent isolated Editor run, a held Page Down highlighted the expected A2 row, but the renderer showed no generated title and RGB 181D20 after 6.5 seconds. A prior independent execution on this exact build passed both full preset routes.",
+      "priorStatus": "PASS",
+      "priorIsolatedObserverSha256": "E3F086E58F61903B17F050A49747148C83BF979575F8FB8174101B10381BE7EB",
+      "priorRawReceiptSha256": "4BA107495030BFD17DE5E6C1E0B5D8AFFD14214B58ADE658EEE0D45B6BF1B8E2"
+    }
+  ],
+  "scope": "The shipping preview used its ordinary input routes. Only the disposable preset observer changed keyboard configuration. Tests used generated local media; no owner media or saved-position data were inspected. The drop gesture came from a native shell source, not physical dragging by a person. Real touchscreen, screen reader and distribution decisions require separate evidence."
+}

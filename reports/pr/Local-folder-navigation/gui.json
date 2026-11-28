@@ -1,0 +1,458 @@
+{
+    "test":  "NAV-001 local Windows player GUI",
+    "requirements":  [
+                         "NAV-001",
+                         "PLAY-06",
+                         "KB-034"
+                     ],
+    "acceptance":  "tests/acceptance/LOCAL-FOLDER-NAV.md",
+    "status":  "PASS",
+    "utc":  "2026-11-26T08:47:37.6926524Z",
+    "runner":  {
+                   "alias":  "owner XPS",
+                   "architecture":  "AMD64",
+                   "windows":  "10.0.26300.0"
+               },
+    "build":  "Release",
+    "playerSha256":  "AEA20CB46FE4FE9FE4539E3FB47170F821527DD85F98C87E7DD8DEF5BF2264D1",
+    "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "ffmpegSha256":  "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+    "receiptSha256":  "D40286C20EC25CEC1BE47A4D231AC5A2CB547EFCE2E562537C5F656D37E57532",
+    "runId":  "folder-nav-6afacf0b7da34d229fb1691cc29d69a2",
+    "driver":  {
+                   "script":  "tests/native/Test-LocalFolderNavigation.ps1",
+                   "sha256":  "C72BA258D3449F49E9DF1A2EE3F34B1CAF12EEF327663C78FD8FB8F3E4F0CF50",
+                   "popupHelperSha256":  "27BE515015F10903A348237FE6CE3A7E3D7DDCCD13329F1A2B96977762B12F39",
+                   "windowsHelperSha256":  "924A064C7D8C416D67E4AE76692F9EC43E5E88B36C4941CFF1CE0E2FA7E8D5F7"
+               },
+    "cases":  [
+                  {
+                      "id":  "NAV-ORDER-FILTER-COMMAND",
+                      "status":  "PASS",
+                      "observed":  "Real popup item, generated Unicode and ampersand filename, held key, ordered forward/backward, disabled edges, no wrap, and two rapid separate Page Down presses."
+                  },
+                  {
+                      "id":  "NAV-FOLDER-PICK-CANCEL-EMPTY",
+                      "status":  "PASS",
+                      "observed":  "Cancel after pressing Page Down in the native folder chooser preserves A2. Open folder via the actual menu selects B1. Empty-folder feedback matches glyphs from a generated reference title and B2 remains active."
+                  },
+                  {
+                      "id":  "NAV-SINGLE-EOF",
+                      "status":  "PASS",
+                      "observed":  "Both neighbors disabled for the only file. Two-second explicit clip stays visible after EOF. Page Down then opens its neighbor."
+                  },
+                  {
+                      "id":  "NAV-REMOVED",
+                      "status":  "PASS",
+                      "observed":  "An enabled C10 entry was moved while its menu was open. Its notice matched reference caption glyphs. Current A3 remained visible and the refreshed next action opened C20."
+                  },
+                  {
+                      "id":  "NAV-REPLACE-AND-CLOSE",
+                      "status":  "PASS",
+                      "observed":  "A 2,201-entry directory selection was followed by opening B1, then Page Down selected B2. Close immediately after another navigation press ended both the verified player and observed playback child."
+                  },
+                  {
+                      "id":  "NAV-SOURCE-INTEGRITY",
+                      "status":  "PASS",
+                      "observed":  "All 17 inventoried source, sidecar and calibration files kept identical SHA-256 and last-write timestamps. Synthetic .tmp fillers were excluded from hashing."
+                  }
+              ],
+    "markerObservations":  [
+                               {
+                                   "expected":  "A2",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.139,
+                                   "observedMarker":  0.14
+                               },
+                               {
+                                   "expected":  "A3",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.366,
+                                   "observedMarker":  0.366
+                               },
+                               {
+                                   "expected":  "A10",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.587,
+                                   "observedMarker":  0.588
+                               },
+                               {
+                                   "expected":  "A20",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.801,
+                                   "observedMarker":  0.801
+                               },
+                               {
+                                   "expected":  "A20",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.801,
+                                   "observedMarker":  0.801
+                               },
+                               {
+                                   "expected":  "A10",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.587,
+                                   "observedMarker":  0.588
+                               },
+                               {
+                                   "expected":  "A3",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.366,
+                                   "observedMarker":  0.366
+                               },
+                               {
+                                   "expected":  "A2",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.139,
+                                   "observedMarker":  0.14
+                               },
+                               {
+                                   "expected":  "A2",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.139,
+                                   "observedMarker":  0.14
+                               },
+                               {
+                                   "expected":  "A10",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.587,
+                                   "observedMarker":  0.588
+                               },
+                               {
+                                   "expected":  "empty-reference",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.262,
+                                   "observedMarker":  0.262
+                               },
+                               {
+                                   "expected":  "A2",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.139,
+                                   "observedMarker":  0.14
+                               },
+                               {
+                                   "expected":  "A2",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.139,
+                                   "observedMarker":  0.139
+                               },
+                               {
+                                   "expected":  "B1",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.262,
+                                   "observedMarker":  0.262
+                               },
+                               {
+                                   "expected":  "B2",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.637,
+                                   "observedMarker":  0.637
+                               },
+                               {
+                                   "expected":  "B2",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.637,
+                                   "observedMarker":  0.637
+                               },
+                               {
+                                   "expected":  "only",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.439,
+                                   "observedMarker":  0.439
+                               },
+                               {
+                                   "expected":  "only",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.439,
+                                   "observedMarker":  0.439
+                               },
+                               {
+                                   "expected":  "EOF",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.197,
+                                   "observedMarker":  0.197
+                               },
+                               {
+                                   "expected":  "EOF",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.197,
+                                   "observedMarker":  0.197
+                               },
+                               {
+                                   "expected":  "B1",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.262,
+                                   "observedMarker":  0.262
+                               },
+                               {
+                                   "expected":  "removed-reference",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.262,
+                                   "observedMarker":  0.262
+                               },
+                               {
+                                   "expected":  "A3",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.366,
+                                   "observedMarker":  0.366
+                               },
+                               {
+                                   "expected":  "A3",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.366,
+                                   "observedMarker":  0.366
+                               },
+                               {
+                                   "expected":  "A20",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.801,
+                                   "observedMarker":  0.801
+                               },
+                               {
+                                   "expected":  "B1",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.262,
+                                   "observedMarker":  0.262
+                               },
+                               {
+                                   "expected":  "B2",
+                                   "embeddedTitleVerified":  true,
+                                   "expectedMarker":  0.637,
+                                   "observedMarker":  0.637
+                               }
+                           ],
+    "generatedFixtureSha256":  {
+                                   "A/C0002M01.XML":  "28E51DDAC37391B99C2B9053F1122D0BF84B02365E6FD8C6E8667378BD00F436",
+                                   "A/C0002S03.MP4":  "FD0CA9F3CFE9D9570D0E8CD9D919D3165EB3EEF834DB50B4E8D6194B4380142F",
+                                   "A/C10.MP4":  "53BF759114C03E722C331340C8E55E4D3EBE2D5A8E7556AC7D06592FE11844DD",
+                                   "A/C2.mp4":  "331FD258CD0B097039FF84D71EE91C2E822A7A521C3074DA7D79C9DA38C0272D",
+                                   "A/C20.mp4":  "FD0CA9F3CFE9D9570D0E8CD9D919D3165EB3EEF834DB50B4E8D6194B4380142F",
+                                   "A/C3 Ω \u0026 clip.mp4":  "1292E032119A8A7497F854849DAEAE47BD82E15C38A39D64EC21D3C2B1D83ECA",
+                                   "A/C4.txt":  "B2662FC9C51C333A602BA8FF9151909B1CD2EF4F7A92186A1AAC5F6C78701C9E",
+                                   "A/nested/C4.mp4":  "FD0CA9F3CFE9D9570D0E8CD9D919D3165EB3EEF834DB50B4E8D6194B4380142F",
+                                   "B/B1.mp4":  "B5AC7C1AAA14012E83839AED14368F0FD1F5C60E15B37DEAD8CD14652376F31E",
+                                   "B/B2.mp4":  "AC91C229AA76C982A13691E857EDB5DA1CA200C47FAE5ADCAEBB7A56ED961711",
+                                   "single/alone.mp4":  "6ED7CCB0F37F285B58330EB3AAFA0C4824A20E98E2FCECD9E6B2581604302E8F",
+                                   "empty/only.xml":  "28E51DDAC37391B99C2B9053F1122D0BF84B02365E6FD8C6E8667378BD00F436",
+                                   "ending/end1.mp4":  "6DC65E1AA9AB0935228C9A9C672A91601769B943E8AD10BEEE4B8F3FC07EFE09",
+                                   "ending/end2.mp4":  "B5AC7C1AAA14012E83839AED14368F0FD1F5C60E15B37DEAD8CD14652376F31E",
+                                   "large/large1.mp4":  "53BF759114C03E722C331340C8E55E4D3EBE2D5A8E7556AC7D06592FE11844DD",
+                                   "reference/empty-reference.mp4":  "6B8B94471FB360B8E7F4AEE3C7DFCBB8FFA5155E80909E57EDB323360B7A5157",
+                                   "reference/removed-reference.mp4":  "E0AEBDA59FA4BB8464E8444CDEEC32605EBCF662C4F2D035C0EDDA521817CB3B"
+                               },
+    "earlierAttempts":  [
+                            {
+                                "status":  "FAIL",
+                                "buildSha256":  "F41CE211D8B7DA23ECBD0A1BFDC04E6901EC0D93E7733C3574FF002F0EC8B308",
+                                "receiptSha256":  "12DE08E14E418DAB73671112DD4E7B4DCFC7092796ED2C27D5B07C2DA1A7AC06",
+                                "harnessIssue":  "Pointer hover did not expand an already occupied submenu row. Switched the driver to clicking the actual submenu.",
+                                "failedCases":  [
+                                                    "NAV-REMOVED"
+                                                ]
+                            },
+                            {
+                                "status":  "FAIL",
+                                "buildSha256":  "AEA20CB46FE4FE9FE4539E3FB47170F821527DD85F98C87E7DD8DEF5BF2264D1",
+                                "receiptSha256":  "5DA1F75DEFED191B73390679CC739E9900F22646BC967F441F288427F5C668C8",
+                                "harnessIssue":  "Cross-process WM_PRINTCLIENT produced unreadable caption glyphs. Switched the oracle to sampling the owned visible caption.",
+                                "failedCases":  [
+                                                    "NAV-FOLDER-PICK-CANCEL-EMPTY",
+                                                    "NAV-REMOVED"
+                                                ]
+                            }
+                        ],
+    "limits":  [
+                   "Caption comparison uses samples of the leading 158 logical pixels of caption text. Generated media titles supply reference glyphs. No pixels are retained.",
+                   "Timing of a real source switch and close depends on worker scheduling. Deterministic cancellation and limit tests belong to the worker suite.",
+                   "The GUI runner exercises a local NTFS directory, user-accessible files and generated SDR clips. Hardware decoding, power and hardware acceptance are outside these results."
+               ],
+    "endurance":  {
+                      "id":  "NAV-100-SWITCHES",
+                      "status":  "PASS",
+                      "methodology":  "G2 100 file switches",
+                      "commandSwitch":  "-SwitchesOnly",
+                      "scriptSha256":  "C35712AB6EF2869EF3DCB6B4E7D93B91B11ACDC958B89144BD81C50229FC73A4",
+                      "utc":  "2026-11-26T08:49:48.2630038Z",
+                      "runId":  "folder-nav-2b87a9748e804f7c800b03de641a8efa",
+                      "receiptSha256":  "8440966A17FEB7146C00F0DEFCA7FD9CCC52000AE17FE9BCE1A8A08CB80361BB",
+                      "playerSha256":  "AEA20CB46FE4FE9FE4539E3FB47170F821527DD85F98C87E7DD8DEF5BF2264D1",
+                      "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                      "result":  {
+                                     "requested":  100,
+                                     "completed":  100,
+                                     "failedAt":  null,
+                                     "childCount":  100,
+                                     "playerExited":  true,
+                                     "allChildrenExited":  true,
+                                     "checkpoints":  [
+                                                         {
+                                                             "switch":  1,
+                                                             "source":  "A3",
+                                                             "playerHandles":  296,
+                                                             "playerPrivateBytes":  4427776
+                                                         },
+                                                         {
+                                                             "switch":  10,
+                                                             "source":  "A10",
+                                                             "playerHandles":  296,
+                                                             "playerPrivateBytes":  4886528
+                                                         },
+                                                         {
+                                                             "switch":  20,
+                                                             "source":  "A10",
+                                                             "playerHandles":  296,
+                                                             "playerPrivateBytes":  4898816
+                                                         },
+                                                         {
+                                                             "switch":  30,
+                                                             "source":  "A2",
+                                                             "playerHandles":  296,
+                                                             "playerPrivateBytes":  4902912
+                                                         },
+                                                         {
+                                                             "switch":  40,
+                                                             "source":  "A10",
+                                                             "playerHandles":  296,
+                                                             "playerPrivateBytes":  5292032
+                                                         },
+                                                         {
+                                                             "switch":  50,
+                                                             "source":  "A10",
+                                                             "playerHandles":  296,
+                                                             "playerPrivateBytes":  5488640
+                                                         },
+                                                         {
+                                                             "switch":  60,
+                                                             "source":  "A2",
+                                                             "playerHandles":  298,
+                                                             "playerPrivateBytes":  5353472
+                                                         },
+                                                         {
+                                                             "switch":  70,
+                                                             "source":  "A10",
+                                                             "playerHandles":  298,
+                                                             "playerPrivateBytes":  5689344
+                                                         },
+                                                         {
+                                                             "switch":  80,
+                                                             "source":  "A10",
+                                                             "playerHandles":  298,
+                                                             "playerPrivateBytes":  5328896
+                                                         },
+                                                         {
+                                                             "switch":  90,
+                                                             "source":  "A2",
+                                                             "playerHandles":  298,
+                                                             "playerPrivateBytes":  6037504
+                                                         },
+                                                         {
+                                                             "switch":  100,
+                                                             "source":  "A10",
+                                                             "playerHandles":  298,
+                                                             "playerPrivateBytes":  6193152
+                                                         }
+                                                     ],
+                                     "keyToIdentityMs":  {
+                                                             "median":  424,
+                                                             "p95":  654,
+                                                             "max":  994
+                                                         }
+                                 },
+                      "markerSamples":  [
+                                            {
+                                                "expected":  "A2",
+                                                "embeddedTitleVerified":  true,
+                                                "expectedMarker":  0.139,
+                                                "observedMarker":  0.14
+                                            },
+                                            {
+                                                "expected":  "A3",
+                                                "embeddedTitleVerified":  true,
+                                                "expectedMarker":  0.366,
+                                                "observedMarker":  0.366
+                                            },
+                                            {
+                                                "expected":  "A10",
+                                                "embeddedTitleVerified":  true,
+                                                "expectedMarker":  0.587,
+                                                "observedMarker":  0.588
+                                            },
+                                            {
+                                                "expected":  "A10",
+                                                "embeddedTitleVerified":  true,
+                                                "expectedMarker":  0.587,
+                                                "observedMarker":  0.588
+                                            },
+                                            {
+                                                "expected":  "A2",
+                                                "embeddedTitleVerified":  true,
+                                                "expectedMarker":  0.139,
+                                                "observedMarker":  0.14
+                                            },
+                                            {
+                                                "expected":  "A10",
+                                                "embeddedTitleVerified":  true,
+                                                "expectedMarker":  0.587,
+                                                "observedMarker":  0.588
+                                            },
+                                            {
+                                                "expected":  "A10",
+                                                "embeddedTitleVerified":  true,
+                                                "expectedMarker":  0.587,
+                                                "observedMarker":  0.588
+                                            },
+                                            {
+                                                "expected":  "A2",
+                                                "embeddedTitleVerified":  true,
+                                                "expectedMarker":  0.139,
+                                                "observedMarker":  0.14
+                                            },
+                                            {
+                                                "expected":  "A10",
+                                                "embeddedTitleVerified":  true,
+                                                "expectedMarker":  0.587,
+                                                "observedMarker":  0.588
+                                            },
+                                            {
+                                                "expected":  "A10",
+                                                "embeddedTitleVerified":  true,
+                                                "expectedMarker":  0.587,
+                                                "observedMarker":  0.588
+                                            },
+                                            {
+                                                "expected":  "A2",
+                                                "embeddedTitleVerified":  true,
+                                                "expectedMarker":  0.139,
+                                                "observedMarker":  0.14
+                                            },
+                                            {
+                                                "expected":  "A10",
+                                                "embeddedTitleVerified":  true,
+                                                "expectedMarker":  0.587,
+                                                "observedMarker":  0.588
+                                            }
+                                        ],
+                      "generatedFixtureSha256":  {
+                                                     "A/C0002M01.XML":  "28E51DDAC37391B99C2B9053F1122D0BF84B02365E6FD8C6E8667378BD00F436",
+                                                     "A/C0002S03.MP4":  "FD0CA9F3CFE9D9570D0E8CD9D919D3165EB3EEF834DB50B4E8D6194B4380142F",
+                                                     "A/C10.MP4":  "53BF759114C03E722C331340C8E55E4D3EBE2D5A8E7556AC7D06592FE11844DD",
+                                                     "A/C2.mp4":  "331FD258CD0B097039FF84D71EE91C2E822A7A521C3074DA7D79C9DA38C0272D",
+                                                     "A/C20.mp4":  "FD0CA9F3CFE9D9570D0E8CD9D919D3165EB3EEF834DB50B4E8D6194B4380142F",
+                                                     "A/C3 Ω \u0026 clip.mp4":  "1292E032119A8A7497F854849DAEAE47BD82E15C38A39D64EC21D3C2B1D83ECA",
+                                                     "A/C4.txt":  "B2662FC9C51C333A602BA8FF9151909B1CD2EF4F7A92186A1AAC5F6C78701C9E",
+                                                     "A/nested/C4.mp4":  "FD0CA9F3CFE9D9570D0E8CD9D919D3165EB3EEF834DB50B4E8D6194B4380142F",
+                                                     "B/B1.mp4":  "B5AC7C1AAA14012E83839AED14368F0FD1F5C60E15B37DEAD8CD14652376F31E",
+                                                     "B/B2.mp4":  "AC91C229AA76C982A13691E857EDB5DA1CA200C47FAE5ADCAEBB7A56ED961711",
+                                                     "single/alone.mp4":  "6ED7CCB0F37F285B58330EB3AAFA0C4824A20E98E2FCECD9E6B2581604302E8F",
+                                                     "empty/only.xml":  "28E51DDAC37391B99C2B9053F1122D0BF84B02365E6FD8C6E8667378BD00F436",
+                                                     "ending/end1.mp4":  "6DC65E1AA9AB0935228C9A9C672A91601769B943E8AD10BEEE4B8F3FC07EFE09",
+                                                     "ending/end2.mp4":  "B5AC7C1AAA14012E83839AED14368F0FD1F5C60E15B37DEAD8CD14652376F31E",
+                                                     "large/large1.mp4":  "53BF759114C03E722C331340C8E55E4D3EBE2D5A8E7556AC7D06592FE11844DD",
+                                                     "reference/empty-reference.mp4":  "6B8B94471FB360B8E7F4AEE3C7DFCBB8FFA5155E80909E57EDB323360B7A5157",
+                                                     "reference/removed-reference.mp4":  "E0AEBDA59FA4BB8464E8444CDEEC32605EBCF662C4F2D035C0EDDA521817CB3B"
+                                                 },
+                      "inputIntegrity":  "PASS",
+                      "observation":  "Every switch used real keyboard input and verified both source-specific embedded title and actual video marker. Kept 11 checkpoints plus initial identity. Latencies include test polling. Each of the 100 observed playback children was verified by parent PID, runtime path and retained process handle. All 100 children and the launched player exited.",
+                      "limits":  "Sampled player handle/private-byte counts describe this run only. Other G2 soak, fuzz and audit requirements remain separate."
+                  }
+}

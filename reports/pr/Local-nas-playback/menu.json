@@ -1,0 +1,53 @@
+{
+    "utc":  "2026-11-27T12:32:16.6180417Z",
+    "os":  "10.0.26300.0",
+    "release":  "F9355286166C97017CBC8F036AE1A6FA673DDA029B29C550242D8F049966F7F9",
+    "observer":  "F57666A6E7240C5CF035B4467FA7F14F27B32E78C55682F9FD6FEAEDE67822FD",
+    "baseline":  false,
+    "rows":  {
+                 "root-rest":  {
+                                   "source":  "composed pixels inside verified native popup",
+                                   "bright":  60,
+                                   "darkWedge":  0,
+                                   "maxBrightRow":  4,
+                                   "rowsOfInk":  16,
+                                   "rightwardTipPixels":  7.25,
+                                   "printedPixelsDifferentFromScreen":  0
+                               },
+                 "root-selected":  {
+                                       "source":  "composed pixels inside verified native popup",
+                                       "bright":  63,
+                                       "darkWedge":  0,
+                                       "maxBrightRow":  5,
+                                       "rowsOfInk":  16,
+                                       "rightwardTipPixels":  7.25,
+                                       "printedPixelsDifferentFromScreen":  73
+                                   },
+                 "nested-rest":  {
+                                     "source":  "composed pixels inside verified native popup",
+                                     "bright":  60,
+                                     "darkWedge":  0,
+                                     "maxBrightRow":  4,
+                                     "rowsOfInk":  16,
+                                     "rightwardTipPixels":  7.25,
+                                     "printedPixelsDifferentFromScreen":  0
+                                 },
+                 "leaf":  {
+                              "source":  "composed pixels inside verified native popup",
+                              "bright":  0,
+                              "darkWedge":  0,
+                              "maxBrightRow":  0,
+                              "rowsOfInk":  0,
+                              "rightwardTipPixels":  0,
+                              "printedPixelsDifferentFromScreen":  0
+                          }
+             },
+    "contract":  "A75288FF79009D526A482483BF11C9FAD918815E30AA67F35E461197E7A46FC7",
+    "harness":  "40434A3306D40C2CF1D1C85BDDB5B16FE6AE1F88AB44EFD524AE3F288DD4A114",
+    "status":  "PASS",
+    "dpi":  168,
+    "stationaryMenu":  {
+                           "elapsedMs":  522,
+                           "processCpuMs":  0
+                       }
+}

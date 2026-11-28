@@ -1,0 +1,981 @@
+{
+  "issues": [
+    "MEDIA-002",
+    "LOCAL-001",
+    "MEDIA-001"
+  ],
+  "review": "APPROVE",
+  "scope": "Ordinary Windows player on generated originals. Supplemental explicit reload of an already matched sibling and final regression of the existing local subtitle, seek history, paused frame-step and marker suites.",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "configuration": "Release",
+  "utc": "2026-11-26T12:23:46.4108437Z",
+  "playerSha256": "D3CF14C2825AB1C23F1150763ABFDFA2FDBC58B9F1F6A33C27041099A166BB6D",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "finalRawReportSha256": "50A3285BA3CB64100C329B17EBDEF70C5F9FC477324F8F6D5ED84D97BC79F3DB",
+  "contracts": {
+    "sidecar": "98462D3FFDFDA23F561665DEC3C9E378C6A6174DE2356BF3191B0E10688415E0",
+    "history": "12C74BC3CFFB1FF7255C29421AC66F26F83BD561DDB0ADF3BDC01CFEE163A694",
+    "reviewStep": "BAEC9537EE311F2CCA96B0D2AE3D1047B254916ED1B4542D5876C4BF145CA74D"
+  },
+  "observer": "../../../tests/native/Test-LocalPresentedRange.ps1",
+  "observerSha256": {
+    "Test-LocalPresentedRange.ps1": "55384A8CE87F1E66B1C7349AC5F76BA9157E3AA4A90C4EDC9FEA7E87A5A4C9DE",
+    "RangeReviewWindows.cs": "B46F3140600664149877D8B47E92AD2E519750ECE09C23ACB03DA1F9901E5393",
+    "PlayerReviewWindows.cs": "EF9D43B70A50B7759A85A8088549B4C541C176CD436F32D868CEF086CB9799EF",
+    "SeekPreviewWindows.cs": "936C9FF7061EBA9187C09467ABDF997C367992B0F694727EA20C498E6E6DFDE8",
+    "FolderNavigationMenu.cs": "68669E117E4321AAF3EAB9BE9ECD4A328353D06D56B042A5B0F7471ED4517DAA",
+    "SrtSidecarCases.ps1": "CB4F4FEA1C0DA123A37B25046585FD858BF1E7082A410F40408932FAE8749783",
+    "SeekHistoryCases.ps1": "808E485396952E925D5C54822F1D314A1DF44F7F3116176E65A161A7C2E7AAE7",
+    "ReviewStepCases.ps1": "0FF7A5B597BB13518D39891CAD8B27749D6C05A61D2DC8547A6EC9BC9FD2E64E"
+  },
+  "ffmpegSha256": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+  "ffprobeSha256": "0FDE260F5ABD35C9CAFD96F594CC76365A780C1B73A90E35B6A3409EA1DB1BF0",
+  "generated": {
+    "videoPacketsContainerSha256": "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+    "independentRgbSha256": "181C6D7CE1681D20F9C22E4F41636E6ECC6E26463E10238E19E4813B13F38355",
+    "sidecarFixtures": {
+      "pairedVideo": "AD9C4CC4BC0ECF4760F62CFC91481B74CDC819BA4EC1580E85BA059DD9FC5F38",
+      "pairedSrt": "D05EFC0FE71E73EAA2477220A0C3D27E635BC526AF8D0C61EF90D40A13B51754",
+      "replacementVideo": "D06BF897FACA3390EB0C0890D57B7557501663B14048F72C13E12379369DD6D0",
+      "nearMissSrt": "CBF38FFE5FA77359EC44C32FB6EC0F8FC246E6F64B225B743F32E5E43C1D468E",
+      "missingVideo": "4D57DDA5C559D9383880FE02E5B4F541B0E4EA3B1C7DE276D92C624001C036C2",
+      "invalidVideo": "B02E7EA4522758E1A638FBE3FEC9632B94B3A0755702130E1CAF61E5EFA69707",
+      "embeddedVideo": "D8204447328B46B99942E70A97617FB2CAD31A4BE9272B6CC87B21A6AB37089D",
+      "embeddedSibling": "D05EFC0FE71E73EAA2477220A0C3D27E635BC526AF8D0C61EF90D40A13B51754",
+      "manualSrt": "CBF38FFE5FA77359EC44C32FB6EC0F8FC246E6F64B225B743F32E5E43C1D468E",
+      "embeddedSourceSrt": "CBF38FFE5FA77359EC44C32FB6EC0F8FC246E6F64B225B743F32E5E43C1D468E",
+      "oversizedVideo": "5A45E99403767A5A9A5A7009B01770C4EEBA08E7A8D86909E715A35160604163",
+      "oversizedSrt": "9EF6CC5EA0FA3D21B8A6E4EF61EE0F2A66E9ABDDCA1E2577B636576454F3F006",
+      "unreadableVideo": "E6A81B9B7684723482CCE6CA3001426003E954A42D487D3A2D6DC17D5A5A652F",
+      "lockedSrt": "D05EFC0FE71E73EAA2477220A0C3D27E635BC526AF8D0C61EF90D40A13B51754"
+    },
+    "reload": {
+      "videoSha256": "790E1C1E8E295868EAF8E6C0EDB9A20B1C08B26DC09875E81801C3BA148C6C96",
+      "beforeSrtSha256": "D05EFC0FE71E73EAA2477220A0C3D27E635BC526AF8D0C61EF90D40A13B51754",
+      "afterSrtSha256": "CBF38FFE5FA77359EC44C32FB6EC0F8FC246E6F64B225B743F32E5E43C1D468E"
+    }
+  },
+  "previousReload": {
+    "build": "909337A69E36A57DB682288330250C5CBD4BD959AA4C0898D18C5BD83A030D09",
+    "codec": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "rawReportSha256": "9E6135EB0E4BBE3F31656B49F217E83F45C482AEEC9A942D4DA95A4898F86E16",
+    "cases": [
+      {
+        "id": "SIDECAR-RELOAD",
+        "status": "FAIL",
+        "error": "Expected 1 subtitle tracks, selected 1; observed 2, selected 2."
+      },
+      {
+        "id": "SOURCE-INTEGRITY",
+        "status": "PASS"
+      }
+    ],
+    "trackState": {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1 · refresh me.srt",
+        "Track 2 · srt"
+      ],
+      "selected": 2
+    }
+  },
+  "finalCases": [
+    {
+      "id": "ORACLE-BASELINE",
+      "status": "PASS"
+    },
+    {
+      "id": "SIDECAR-REFERENCE",
+      "status": "PASS"
+    },
+    {
+      "id": "SIDECAR-MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "SIDECAR-PRECEDENCE",
+      "status": "PASS"
+    },
+    {
+      "id": "SIDECAR-SOURCE",
+      "status": "PASS"
+    },
+    {
+      "id": "SIDECAR-INPUT",
+      "status": "PASS"
+    },
+    {
+      "id": "SIDECAR-RELOAD",
+      "status": "PASS"
+    },
+    {
+      "id": "HISTORY-KEYS",
+      "status": "PASS"
+    },
+    {
+      "id": "HISTORY-BRANCH",
+      "status": "PASS"
+    },
+    {
+      "id": "HISTORY-SCRUB",
+      "status": "PASS"
+    },
+    {
+      "id": "HISTORY-SOURCE",
+      "status": "PASS"
+    },
+    {
+      "id": "STEP-SLOW",
+      "status": "PASS"
+    },
+    {
+      "id": "STEP-MARK",
+      "status": "PASS"
+    },
+    {
+      "id": "STEP-CANCEL",
+      "status": "PASS"
+    },
+    {
+      "id": "PTS-PICTURE",
+      "status": "PASS"
+    },
+    {
+      "id": "PTS-TRANSITION",
+      "status": "PASS"
+    },
+    {
+      "id": "RANGE-EDIT",
+      "status": "PASS"
+    },
+    {
+      "id": "SOURCE-INTEGRITY",
+      "status": "PASS"
+    }
+  ],
+  "subtitleObservations": [
+    {
+      "action": "bare reference",
+      "whiteSamples": 0,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1 · manual independent.srt"
+      ],
+      "selected": 1
+    },
+    {
+      "action": "manual narrow reference",
+      "whiteSamples": 84,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1 · manual independent.srt",
+        "Track 2 · cut · review.海 Ω.cut.srt"
+      ],
+      "selected": 2
+    },
+    {
+      "action": "manual wide reference",
+      "whiteSamples": 1733,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1 · cut · review.海 Ω.cut.srt"
+      ],
+      "selected": 1
+    },
+    {
+      "action": "matched launcher at cue start",
+      "whiteSamples": 1733,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1 · cut · review.海 Ω.cut.srt"
+      ],
+      "selected": 1
+    },
+    {
+      "action": "same original with None",
+      "whiteSamples": 0,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1 · cut · review.海 Ω.cut.srt"
+      ],
+      "selected": 0
+    },
+    {
+      "action": "matched track reselected",
+      "whiteSamples": 1733,
+      "frame": 0
+    },
+    {
+      "action": "after cue ends",
+      "whiteSamples": 0,
+      "frame": 12
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1",
+        "Track 2 · embedded.srt"
+      ],
+      "selected": 1
+    },
+    {
+      "action": "selected embedded narrow cue",
+      "whiteSamples": 84,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1",
+        "Track 2 · embedded.srt"
+      ],
+      "selected": 1
+    },
+    {
+      "action": "selected exact wide sidecar",
+      "whiteSamples": 1733,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1",
+        "Track 2 · embedded.srt"
+      ],
+      "selected": 2
+    },
+    {
+      "action": "None on dual-track movie",
+      "whiteSamples": 0,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1",
+        "Track 2 · embedded.srt"
+      ],
+      "selected": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1 · cut · review.海 Ω.cut.srt"
+      ],
+      "selected": 1
+    },
+    {
+      "action": "other directory same stem with only language-suffixed near miss",
+      "whiteSamples": 0,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1 · manual independent.srt"
+      ],
+      "selected": 1
+    },
+    {
+      "action": "manually loaded narrow cue",
+      "whiteSamples": 84,
+      "frame": 0
+    },
+    {
+      "action": "missing after manual SRT",
+      "whiteSamples": 0,
+      "frame": 0
+    },
+    {
+      "action": "directory in place of SRT",
+      "whiteSamples": 0,
+      "frame": 0
+    },
+    {
+      "action": "valid wide cue followed by padding to 4 MiB + 1",
+      "whiteSamples": 0,
+      "frame": 0
+    },
+    {
+      "action": "exclusively locked valid SRT",
+      "whiteSamples": 0,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1 · refresh me.srt"
+      ],
+      "selected": 1
+    },
+    {
+      "action": "wide automatic track before explicit reload",
+      "whiteSamples": 1733,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1 · refresh me.srt"
+      ],
+      "selected": 1
+    },
+    {
+      "action": "None before reopening the matching SRT",
+      "whiteSamples": 0,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1 · srt"
+      ],
+      "selected": 1
+    },
+    {
+      "action": "manually reopened and refreshed existing track",
+      "whiteSamples": 84,
+      "frame": 0
+    },
+    {
+      "action": "track menu",
+      "labels": [
+        "None",
+        "Track 1 · srt"
+      ],
+      "selected": 1
+    }
+  ],
+  "historyAndMarkerObservations": [
+    {
+      "action": "step oracle",
+      "frame": 0,
+      "referencePTS": "0.000000",
+      "observedRGB": "D87E24",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 1,
+      "referencePTS": "0.360000",
+      "observedRGB": "7DD87E",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 3,
+      "referencePTS": "1.280000",
+      "observedRGB": "D8237E",
+      "range": "Seek"
+    },
+    {
+      "action": "backstep oracle",
+      "frame": 3,
+      "referencePTS": "1.280000",
+      "observedRGB": "D8237E",
+      "range": "Seek"
+    },
+    {
+      "action": "paused original",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "Shift+Right once",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Play"
+    },
+    {
+      "action": "Right once",
+      "picture": 15,
+      "pts": "6.640000",
+      "rail": 650,
+      "button": "Play"
+    },
+    {
+      "action": "first Ctrl+Z",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Play"
+    },
+    {
+      "action": "second Ctrl+Z",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "Ctrl+Y",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Play"
+    },
+    {
+      "action": "Ctrl+Shift+Z",
+      "picture": 15,
+      "pts": "6.640000",
+      "rail": 650,
+      "button": "Play"
+    },
+    {
+      "action": "native editor undo and redo leave playback unchanged",
+      "picture": 15,
+      "pts": "6.640000",
+      "rail": 650,
+      "button": "Play"
+    },
+    {
+      "action": "Ctrl+Z while playing",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Pause"
+    },
+    {
+      "action": "branch original",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "branch first seek",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Play"
+    },
+    {
+      "action": "branch old destination",
+      "picture": 15,
+      "pts": "6.640000",
+      "rail": 650,
+      "button": "Play"
+    },
+    {
+      "action": "undo before branch",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Play"
+    },
+    {
+      "action": "branch new destination",
+      "picture": 19,
+      "pts": "8.400000",
+      "rail": 823,
+      "button": "Play"
+    },
+    {
+      "action": "redo on discarded branch",
+      "picture": 19,
+      "pts": "8.400000",
+      "rail": 823,
+      "button": "Play"
+    },
+    {
+      "action": "undo after frame step",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Play"
+    },
+    {
+      "action": "undo to branch origin",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "undo exhausted history",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "seek and set Out",
+      "picture": 12,
+      "pts": "5.360000",
+      "rail": 525,
+      "button": "Play"
+    },
+    {
+      "action": "Go to In",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "undo Go to In",
+      "picture": 12,
+      "pts": "5.360000",
+      "rail": 525,
+      "button": "Play"
+    },
+    {
+      "action": "redo Go to In",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "Go to Out",
+      "picture": 12,
+      "pts": "5.360000",
+      "rail": 525,
+      "button": "Play"
+    },
+    {
+      "action": "undo Go to Out",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "before rail drag",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "mouse release",
+      "picture": 13,
+      "pts": "5.720000",
+      "rail": 560,
+      "button": "Play"
+    },
+    {
+      "action": "one undo after a continuous drag",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "cancelled drag",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "redo released position after cancelled drag",
+      "picture": 13,
+      "pts": "5.720000",
+      "rail": 560,
+      "button": "Play"
+    },
+    {
+      "action": "old source origin",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "old source seek",
+      "picture": 12,
+      "pts": "5.360000",
+      "rail": 525,
+      "button": "Play"
+    },
+    {
+      "action": "new original without any seek",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "empty undo on replacement",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "empty redo on replacement",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "replacement first explicit seek",
+      "picture": 15,
+      "pts": "5.005000",
+      "rail": 648,
+      "button": "Play"
+    },
+    {
+      "action": "replacement first undo",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "Immediate slow step and In",
+      "before": 2,
+      "after": 2,
+      "range": "Seek"
+    },
+    {
+      "action": "A at start",
+      "frame": 0,
+      "referencePTS": "0.000000",
+      "observedRGB": "D87E24",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "I after seek to 4.0236 s",
+      "frame": 10,
+      "referencePTS": "4.440000",
+      "observedRGB": "7DD823",
+      "range": "Seek, In 00:04.440, Out Unset, Loop off"
+    },
+    {
+      "action": "O after forward step",
+      "frame": 11,
+      "referencePTS": "4.800000",
+      "observedRGB": "2323D9",
+      "range": "Seek, In 00:04.440, Out 00:04.800, Loop off"
+    },
+    {
+      "action": "A after backward step",
+      "frame": 10,
+      "referencePTS": "4.440000",
+      "observedRGB": "7DD823",
+      "range": "Seek, In 00:04.440, Out 00:04.800, Loop off"
+    },
+    {
+      "action": "I after seek to 7.4578 s",
+      "frame": 17,
+      "referencePTS": "7.480000",
+      "observedRGB": "227E24",
+      "range": "Seek, In 00:07.480, Out Unset, Loop off"
+    },
+    {
+      "action": "O after forward step",
+      "frame": 18,
+      "referencePTS": "8.040000",
+      "observedRGB": "D97E7D",
+      "range": "Seek, In 00:07.480, Out 00:08.040, Loop off"
+    },
+    {
+      "action": "A after backward step",
+      "frame": 17,
+      "referencePTS": "7.480000",
+      "observedRGB": "227E24",
+      "range": "Seek, In 00:07.480, Out 00:08.040, Loop off"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 7.74,
+      "inputSentMs": 9.6,
+      "afterMs": 14.64,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD87E",
+      "rgbAfter": "7DD87E",
+      "beforeMs": 13.2,
+      "inputSentMs": 14.85,
+      "afterMs": 20.53,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 6.44,
+      "inputSentMs": 7.87,
+      "afterMs": 14.85,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8237E",
+      "rgbAfter": "D8237E",
+      "beforeMs": 7.98,
+      "inputSentMs": 9.63,
+      "afterMs": 15.9,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 11.62,
+      "inputSentMs": 13.05,
+      "afterMs": 19.22,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD87E",
+      "rgbAfter": "7DD87E",
+      "beforeMs": 5.66,
+      "inputSentMs": 7.41,
+      "afterMs": 14.01,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 13.46,
+      "inputSentMs": 15.98,
+      "afterMs": 20.31,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8237E",
+      "rgbAfter": "D8237E",
+      "beforeMs": 13.98,
+      "inputSentMs": 15.94,
+      "afterMs": 21.76,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I after stepping an enabled range",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek, In 00:00.840, Out 00:01.280, Loop on"
+    },
+    {
+      "action": "O suspends equal range",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek, In 00:00.840, Out 00:00.840, Loop off"
+    }
+  ],
+  "slowSteps": [
+    {
+      "from": 0,
+      "to": 1,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 1,
+      "ms": 48,
+      "afterHold": 1,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 2,
+      "ms": 32,
+      "afterHold": 2,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 3,
+      "ms": 32,
+      "afterHold": 3,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 3,
+      "to": 2,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 2,
+      "ms": 32,
+      "afterHold": 2,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 2,
+      "to": 1,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 1,
+      "ms": 32,
+      "afterHold": 1,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 0,
+      "to": 1,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 1,
+      "ms": 33,
+      "afterHold": 1,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 2,
+      "ms": 32,
+      "afterHold": 2,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 2,
+      "to": 1,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 1,
+      "ms": 30,
+      "afterHold": 1,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 2,
+      "ms": 34,
+      "afterHold": 2,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "speed": "1",
+      "deadlineMs": 7000,
+      "observed": 4,
+      "ms": 32,
+      "afterHold": 4,
+      "transport": "Play",
+      "rate": "Playback speed 1×"
+    },
+    {
+      "from": 0,
+      "to": 1,
+      "speed": "1",
+      "deadlineMs": 7000,
+      "observed": 1,
+      "ms": 366,
+      "afterHold": 1,
+      "transport": "Play",
+      "rate": "Playback speed 1×"
+    }
+  ],
+  "rapidMarkers": {
+    "requestedProcesses": 2,
+    "freshStarts": 2,
+    "keyPairs": 8,
+    "refused": 8,
+    "samePictureBrackets": 8,
+    "errors": []
+  },
+  "limits": "The observer rewrote only its own disposable subtitle fixture between wide and narrow cues to distinguish reload from selection. No private media or image files were retained in the report. Contact cancellation used Windows touch injection."
+}

@@ -1,0 +1,57 @@
+{
+    "status":  "PASS",
+    "machine":  "XPS Windows x64",
+    "release":  "D9E5CAF1F7198BB9E19838A145952598134E0D7500F21C9945AA099884215A1C",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "testSource":  "F5DBFC7CB3CAB4AD4587DCDE9CC9C9A4658FE4ACBDD0019094757DF8929B47EC",
+    "configurations":  [
+                           {
+                               "configuration":  "Release",
+                               "utc":  "2026-11-27T12:44:45.5415336Z",
+                               "testBinary":  "12703BB7E8636C5BA2948EFA9E1923BE21ACB1740B38D19DA70890A41492A703",
+                               "logSha256":  "68DABF588E1CAA89E2775711E2ED768C8B6F20C759C2B78A6E7CF7018BAD4B22",
+                               "rateValues":  81,
+                               "clampsAndReset":  "PASS",
+                               "shuttleRestoration":  "PASS",
+                               "replacement":  "PASS",
+                               "clocks":  [
+                                              {
+                                                  "requested":  1.1,
+                                                  "measured":  1.08242
+                                              },
+                                              {
+                                                  "requested":  1,
+                                                  "measured":  0.999251
+                                              },
+                                              {
+                                                  "requested":  2,
+                                                  "measured":  1.99662
+                                              }
+                                          ]
+                           },
+                           {
+                               "configuration":  "Debug",
+                               "utc":  "2026-11-27T12:45:31.5558246Z",
+                               "testBinary":  "85B8C1D3B216F0A0D2FDC4F8E900ACE5A520CE6BA5E047F883DC120933C1DA37",
+                               "logSha256":  "709D96A911D0DFA1E100F768BB055AD2D70DBEE01E4845DA4A0EB56B7643A14C",
+                               "rateValues":  81,
+                               "clampsAndReset":  "PASS",
+                               "shuttleRestoration":  "PASS",
+                               "replacement":  "PASS",
+                               "clocks":  [
+                                              {
+                                                  "requested":  1.1,
+                                                  "measured":  1.10217
+                                              },
+                                              {
+                                                  "requested":  1,
+                                                  "measured":  0.996886
+                                              },
+                                              {
+                                                  "requested":  2,
+                                                  "measured":  1.99466
+                                              }
+                                          ]
+                           }
+                       ]
+}

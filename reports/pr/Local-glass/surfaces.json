@@ -1,0 +1,136 @@
+{
+    "mode":  "candidate",
+    "utc":  "2026-11-27T09:55:08.7427101Z",
+    "os":  "10.0.26300.0",
+    "shipping":  "65AC6D7CE44939A98CFD0B95631FDEB7D91E72E63C1C25ADE654EEEF807940C3",
+    "observer":  "E69576A98C83BB3E6EF39AB2D8ACB58C1F7D766040FD8AA84F39997506233112",
+    "chromeContract":  "D166D192B262CC2559C0DC403E008BDA66CF8306B7FC26040980B891942A8EDF",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "highContrast":  false,
+    "surfaces":  {
+                     "url":  {
+                                 "width":  798,
+                                 "height":  511,
+                                 "dark":  0.9653,
+                                 "pale":  0.0112,
+                                 "amber":  0.0028,
+                                 "png":  "F44A314808FBBA62DC7C9BA2A076DC837A28D1C64D2E8DFAE7958D5A6B45D20B"
+                             },
+                     "url-checked":  {
+                                         "width":  798,
+                                         "height":  511,
+                                         "dark":  0.9274,
+                                         "pale":  0.0155,
+                                         "amber":  0.0358,
+                                         "png":  "59395C81669E97A817CC8EF0718CB9A709F962132B685E8D6EA3590DBFDA8885"
+                                     },
+                     "url-compact":  {
+                                         "width":  798,
+                                         "height":  511,
+                                         "dark":  0.9656,
+                                         "pale":  0.0112,
+                                         "amber":  0.0031,
+                                         "png":  "0B052C6643A23FAF488FCBD12E4CFC14EDAE8CF1AD97D042B3B4CA0427797C71"
+                                     },
+                     "menu":  {
+                                  "width":  620,
+                                  "height":  1007,
+                                  "dark":  0.9636,
+                                  "pale":  0.0142,
+                                  "amber":  0.0068,
+                                  "png":  "B888D1E14D07AE578C8A9FAEC9A231CDCC1240EF0846B28812B843126EE3C671"
+                              },
+                     "settings":  {
+                                      "width":  438,
+                                      "height":  242,
+                                      "dark":  0.9415,
+                                      "pale":  0.0295,
+                                      "amber":  0.0089,
+                                      "png":  "F6A4ED9C71687D020207F8B0F5CE909D89BAF3B44014DEF98289024A098B7D04"
+                                  },
+                     "decoder":  {
+                                     "width":  345,
+                                     "height":  277,
+                                     "dark":  0.9449,
+                                     "pale":  0.0252,
+                                     "amber":  0.0072,
+                                     "png":  "7670665239427767E39DED2FAE472CA0629E3123DBA473A38919C4DB36C79457"
+                                 },
+                     "components":  {
+                                        "width":  699,
+                                        "height":  328,
+                                        "dark":  0.9371,
+                                        "pale":  0.0188,
+                                        "amber":  0.0073,
+                                        "png":  "0C4FD018D1257F1D6345A06E72B9E6FBEC1DFD160CD01EF1136A00936B4DF492"
+                                    },
+                     "camera":  {
+                                    "width":  345,
+                                    "height":  191,
+                                    "dark":  0.951,
+                                    "pale":  0.0227,
+                                    "amber":  0.0064
+                                },
+                     "playlist":  {
+                                      "width":  651,
+                                      "height":  343,
+                                      "dark":  0.9812,
+                                      "pale":  0.0083,
+                                      "amber":  0.004,
+                                      "png":  "06BB730821DB0B870E1F254131982C58D759339C2B523E97F9D09C72FF47FBC5"
+                                  },
+                     "info":  {
+                                  "width":  602,
+                                  "height":  207,
+                                  "dark":  0.9631,
+                                  "pale":  0.0206,
+                                  "amber":  0.0026,
+                                  "png":  "B8DB016482973EE548FB264B87E30FDA29EAEA86BC64790EB591311817CBBE77"
+                              },
+                     "details":  {
+                                     "width":  805,
+                                     "height":  252,
+                                     "dark":  0.9765,
+                                     "pale":  0.0136,
+                                     "amber":  0.0033,
+                                     "png":  "B2DDED637D7FE291B6564D82915A9F41345EF0CB90A17D879A97402BD5DAC94D"
+                                 },
+                     "captions":  {
+                                      "width":  805,
+                                      "height":  680,
+                                      "dark":  0.9112,
+                                      "pale":  0.0461,
+                                      "amber":  0.0164,
+                                      "png":  "9FA63E8998F249B54B7D2F94519806B3F4C7F7F3F4B8FB59A201E45FEBD62387"
+                                  },
+                     "shortcuts":  {
+                                       "width":  1141,
+                                       "height":  882,
+                                       "dark":  0.9634,
+                                       "pale":  0.0096,
+                                       "amber":  0.0206,
+                                       "png":  "F6384E0B5E188E0EE3038451BF0617EB66E188710B5AD2755D8609D13C4E51AE"
+                                   },
+                     "decoder-playing":  {
+                                             "width":  556,
+                                             "height":  481,
+                                             "dark":  0.9521,
+                                             "pale":  0.0171,
+                                             "amber":  0.0045,
+                                             "png":  "CE1CF86AE694E4676FE586A3330ED62BFE7E1EC90E4F97E78D87379502A2A8CE"
+                                         }
+                 },
+    "observations":  {
+                         "urlEntryAndCancel":  "PASS",
+                         "mouseMenuRowDip":  29.142857142857142,
+                         "menuNavigation":  "PASS",
+                         "camera":  "Opened chooser, measured paint, dismissed without selecting a device",
+                         "dragNativeShortcutThumb":  "PASS",
+                         "panelRoutes":  "PASS",
+                         "generatedStreamCodecId":  "h264",
+                         "touchMenuRowDip":  44,
+                         "generatedFixture":  "B4E1EF19167B57974F9615F4DCB84118BCFA5728F779D09CC967B22314749800"
+                     },
+    "status":  "PASS",
+    "dpi":  168
+}

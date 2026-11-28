@@ -1,0 +1,30 @@
+{
+  "architecture": "Windows x64",
+  "packages": [
+    {
+      "id": "llvm",
+      "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20250826/llvm-mingw-20250826-ucrt-x86_64.zip",
+      "sha256": "51c347bf5dead6c4383ff16fa9baee362dacceb70ecda9448d2289c8e158af61"
+    },
+    {
+      "id": "cmake",
+      "url": "https://github.com/Kitware/CMake/releases/download/v3.31.8/cmake-3.31.8-windows-x86_64.zip",
+      "sha256": "81aa9964dbabd71fe02e7ec50472fd3ad56138c49944515ece9001efbff8d719"
+    },
+    {
+      "id": "ninja",
+      "url": "https://github.com/ninja-build/ninja/releases/download/v1.13.1/ninja-win.zip",
+      "sha256": "26a40fa8595694dec2fad4911e62d29e10525d2133c9a4230b66397774ae25bf"
+    },
+    {
+      "id": "json",
+      "url": "https://github.com/nlohmann/json/archive/v3.12.0.tar.gz",
+      "sha256": "4b92eb0c06d10683f7447ce9406cb97cd4b453be18d7279320f7b2f025c10187"
+    },
+    {
+      "id": "vpl",
+      "url": "https://codeload.github.com/intel/libvpl/tar.gz/c45b5d786bf7cdabbe49ff1bab78693ad78feb78",
+      "sha256": "fe67de2395886910b7d0d752a4d6ea24914fff4ed39a1ddd7265eaea80498183"
+    }
+  ]
+}

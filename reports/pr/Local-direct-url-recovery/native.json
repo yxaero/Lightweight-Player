@@ -1,0 +1,201 @@
+{
+  "test": "NET-001 bounded direct-MP4 transfer recovery",
+  "contract": "tests/acceptance/LOCAL-DIRECT-URL-RECOVERY.md",
+  "contractSha256": "BA9F239C88BB0D188BB6784D14AC05FD54CDEBBD2A856906102ACA4A8868697D",
+  "host": "Dell XPS, Windows x64 10.0.26300.0",
+  "compiler": "Pinned LLVM-MinGW Clang 21.1.0",
+  "transportSourceSha256": "8913AD3A8AD9D3DAA87354F83A2E5BB218F484A35DFD4AB46D943B1DC2F1622C",
+  "recoveryTestSourceSha256": "93E66A18EE7864BB4AF496C941B153CF7EBD420E7DEF54A0646DE2E2F60737AD",
+  "mainTestSourceSha256": "BFFE79F31521ED2497228A8C57A8C6305E13AD13381CA02A75920DFD050DD99A",
+  "loopbackSourceSha256": "164D25403190C33F57A164F6682BAE586A52B77D0C7F2D4C78E592CD91FE0E87",
+  "fixture": {
+    "bytes": 262710,
+    "sha256": "59FA8FA9E0F2F82CA90D483A9C6545AFD3CFC8FE2ECA80D079BAA38C505CAF9E",
+    "scope": "Generated structural test MP4 with one indexed sample and a deterministic free box. The client compares all staged bytes with the original byte vector. The visible player suite uses a separately generated playable video."
+  },
+  "baseline": {
+    "status": "FAIL",
+    "expected": true,
+    "sourceSha256": "8AAD4F6D8BFBAE6B6768D54B337404E36C1671782684DC837788AFAAEF483E80",
+    "testBinarySha256": "2FC4534405D5BB5233764A2A0A9769C06BFC8E9375BD6530BF2589C2E1386FED",
+    "logSha256": "383E21D69385FB82E3BA82CFBB28FF6049A3C35AB76F70407B0307C4239267C7",
+    "exit": 1,
+    "observation": "The existing uninterrupted transfer succeeded. The first interrupted transfer failed to produce the complete file in the same positive control used after implementation."
+  },
+  "runs": {
+    "release": {
+      "status": "PASS",
+      "caseCount": 38,
+      "elapsedSeconds": 11.7773479,
+      "binarySha256": "37BEDD132580693715FD22891BF943BD78FD091BD041D16886F17B6C4DA56A5E",
+      "logSha256": "61DD2F422C4B2C9F1B7E4A14A9F98ABF66DCA5BC12DC3A7B0F09EBAAD2FBBACF",
+      "exit": 0
+    },
+    "addressSanitizer": {
+      "status": "PASS",
+      "caseCount": 38,
+      "elapsedSeconds": 12.1253012,
+      "binarySha256": "822CDF2DFD9A2B148EA016EB6CF70A48E34D67A0E916E3D5C422E872FB730BD6",
+      "logSha256": "61DD2F422C4B2C9F1B7E4A14A9F98ABF66DCA5BC12DC3A7B0F09EBAAD2FBBACF",
+      "exit": 0
+    }
+  },
+  "cases": {
+    "valid": [
+      {
+        "case": "ordinary",
+        "getCount": 1,
+        "status": "PASS"
+      },
+      {
+        "case": "single continuation",
+        "getCount": 2,
+        "offsets": [
+          65536
+        ],
+        "status": "PASS"
+      },
+      {
+        "case": "two continuations",
+        "getCount": 3,
+        "offsets": [
+          65536,
+          131072
+        ],
+        "status": "PASS"
+      },
+      {
+        "case": "undeclared exact remainder",
+        "getCount": 2,
+        "offsets": [
+          65536
+        ],
+        "status": "PASS"
+      },
+      {
+        "case": "chunked exact remainder",
+        "getCount": 2,
+        "offsets": [
+          65536
+        ],
+        "status": "PASS"
+      }
+    ],
+    "invalidBeforeContinuation": {
+      "getCount": 1,
+      "cases": [
+        "empty prefix",
+        "missing range support",
+        "wrong range support",
+        "malformed range units",
+        "conflicting length and transfer encoding",
+        "weak original validator",
+        "missing original validator",
+        "multiple original validators",
+        "unquoted original validator",
+        "unknown original length",
+        "oversized original",
+        "initial HTTP error"
+      ],
+      "status": "PASS"
+    },
+    "invalidAfterContinuation": {
+      "getCount": 2,
+      "offsets": [
+        65536
+      ],
+      "cases": [
+        "oversized undeclared remainder",
+        "changed validator",
+        "weak second validator",
+        "missing second validator",
+        "multiple second validators",
+        "no progress in continuation",
+        "mismatched start",
+        "mismatched end",
+        "mismatched total",
+        "malformed range",
+        "duplicate range",
+        "wrong part length",
+        "ignored range",
+        "unsatisfiable",
+        "redirect",
+        "unexpected encoding",
+        "HTML remainder",
+        "unsupported transfer coding"
+      ],
+      "status": "PASS"
+    },
+    "additionalTerminalCases": [
+      {
+        "case": "exhausted",
+        "getCount": 3,
+        "offsets": [
+          65536,
+          131072
+        ],
+        "status": "PASS"
+      },
+      {
+        "case": "shared deadline",
+        "getCount": 2,
+        "offsets": [
+          65536
+        ],
+        "deadlineMs": 900,
+        "observerWindowMs": [
+          800,
+          1400
+        ],
+        "expectedError": "timeout",
+        "status": "PASS"
+      },
+      {
+        "case": "cancel before reconnect",
+        "getCount": 1,
+        "method": "Wait for the real recovery signal, then cancel before a second request.",
+        "status": "PASS"
+      }
+    ]
+  },
+  "commonChecks": [
+    "Exactly one ordinary initial GET with no Range or If-Range.",
+    "Every continuation uses the original target including query, accepted offset and exactly one identical strong validator. The second and third requests followed their preceding body sends by at least 150 ms.",
+    "Every response listener checks method, target equality, and the absence of Authorization, Cookie, Proxy-Authorization and Referer.",
+    "Successful staged content matched every expected byte, and its size equaled the configured whole-operation cap. Every error was nonempty and free of the test query token and validator.",
+    "Each case verified an empty isolated temporary directory after settling and releasing the complete file."
+  ],
+  "limits": [
+    "The structural socket controls cover directly submitted IPv4 HTTP on loopback. HTTPS, external hosts, actual presentation and whole-process network observation require independent evidence.",
+    "The reduced time and size controls use public production limits."
+  ],
+  "transferCodingBaseline": {
+    "status": "FAIL",
+    "previousTransportSha256": "174E3938D5AEC5A11BF253CA65F6CBC9DC80E9FF78C5E83CF08714A0F5D06ECF",
+    "logSha256": "E3449A1E2A08EE615C2C4BAF9D6B6F8305EC72DB4E2BC8D675078F198779C53F",
+    "observation": "The older transport accepted an unknown-length part declaring gzip transfer coding when the supplied body contained ordinary unencoded fixture bytes. The corrected transport requires supported framing and retains successful genuinely chunked suffixes."
+  },
+  "parserVariation": {
+    "status": "PASS",
+    "scope": "One seeded generated valid range and validator per iteration, with concurrent negative checks for ambiguity, overflow, wrong offsets, invalid characters and weak validators. No network in this mode.",
+    "inputSeed": 6053,
+    "longRun": {
+      "configuration": "Release",
+      "elapsedSeconds": 300.3181093,
+      "iterations": 159148064,
+      "exit": 0,
+      "transportSourceSha256": "174E3938D5AEC5A11BF253CA65F6CBC9DC80E9FF78C5E83CF08714A0F5D06ECF",
+      "binarySha256": "01067599A0FE56C3FA82646F38471058C6C9617814F0DAC706DD69519A00BFF9",
+      "logSha256": "0ACF9DFF935596D62BC851A0ECA7318B642A7E24617267E3C765860560848DFF"
+    },
+    "finalBinarySmoke": {
+      "releaseIterations": 445103,
+      "releaseLog": "2331BA8F41ECF421336421BAF6B50EE56AF6F5A2A0012C7A6A70A283AB6F59E5",
+      "asanIterations": 23414,
+      "asanLog": "F1C14B99BFEF43142121416A4C517C70FA87DA8DD3CDAC38FEC94B9CDADFA301",
+      "bothExit": 0
+    },
+    "note": "The subsequent transfer-coding correction did not change the range or ETag parser tested by the long run. The final binaries also exercised the same generator separately."
+  },
+  "status": "PASS"
+}

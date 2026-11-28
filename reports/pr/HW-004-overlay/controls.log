@@ -1,0 +1,12 @@
+HW-004 generated static overlay diagnostic
+Release CTest: 6/6 passed
+Debug AddressSanitizer CTest: 6/6 passed
+Fresh Release build: 6/6 passed; three missing-braces and two unused-constant warnings in the pinned upstream Intel dispatcher
+Pinned clang-format: passed all three changed native files
+Pinned clang-tidy: vpl_probe.cpp with owned headers included passed
+Test-VariableRefreshReceipts.ps1: 61/61 deterministic cases passed
+Test-StaticOverlayReceipts.ps1: 46/46 deterministic cases passed
+Test-StaticOverlayReceipts.ps1 -StressSeconds 300 -Seed 304031: 7373 generated cases, 0 differences from expected verdicts, all 22 mutation families and eight route/capture combinations; 992 PASS, 2662 FAIL and 3719 BLOCKED as expected
+Test-StaticOverlayPixelControls.ps1: two positive cases and 12 deliberate mutations produced their expected verdicts
+Test-StaticOverlayOutcomes.ps1: intact receipt passed; short submit and detached shown patch failed; missing commit evidence blocked the affected route
+These counts concern build and diagnostic checks. The private target-window, GPU and machine receipts are held locally for owner review.

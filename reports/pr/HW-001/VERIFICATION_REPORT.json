@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "change": "HW-001 private environment collection and validated synthetic controls",
+  "requirements": [
+    "DEC-02"
+  ],
+  "build": {
+    "commit": null,
+    "buildId": "See source SHA-256 values in controls.log",
+    "compiler": null,
+    "windowsSdk": null,
+    "depsManifestHash": "2FCFDC194BD5A6437E1F92F0118FEEDA387A80ED249B1A1C0236AA3A6BC51046"
+  },
+  "machine": {
+    "id": "synthetic-runner",
+    "osBuild": "26300",
+    "runtime": "Windows PowerShell 5.1.26100.9818"
+  },
+  "gates": {
+    "G0": "NOT_TESTED",
+    "G1": "NOT_TESTED",
+    "G2": "BLOCKED",
+    "G3": "NOT_TESTED"
+  },
+  "results": [
+    {
+      "test": "HW-001-PROVENANCE",
+      "layer": "L2",
+      "status": "PASS",
+      "sampleId": "synthetic controls",
+      "actual": "Input manifest and tool/build/OS/driver identities matched independent observations",
+      "log": "controls.log"
+    },
+    {
+      "test": "HW-001-FIXTURES",
+      "layer": "L2",
+      "status": "PASS",
+      "sampleId": "synthetic controls",
+      "actual": "Five software-decoded synthetic controls matched all 80 expected frame indices, GOPs and stream fields",
+      "log": "controls.log"
+    },
+    {
+      "test": "HW-001-INTEGRITY",
+      "layer": "L2",
+      "status": "PASS",
+      "sampleId": "synthetic controls",
+      "actual": "Source hashes and previous results preserved; absent, malformed, contradictory and substituted input rejected",
+      "log": "controls.log"
+    }
+  ],
+  "protectedAcceptanceChanges": [
+    "Independent reviewer created HW-001 before implementation"
+  ],
+  "fallbacks": [
+    "Display-class driver records if CIM is inaccessible; record labels the source"
+  ],
+  "knownIssues": [
+    "GPU decoding, presentation and power have separate cases"
+  ],
+  "reviewVerdict": "APPROVE",
+  "ownerApproval": null
+}

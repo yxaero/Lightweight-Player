@@ -1,0 +1,32 @@
+# HW-AC-02 — Exploratory Media Foundation hardware decoder
+
+| Issue | Requirement subset | Layer | Initial status |
+|---|---|---|---|
+| HW-002b | DEC-02 and the MF portion of HW-AC-02. Supplies evidence for DEC-01 and DEC-05. | L2 for enumeration, negotiation and failure handling. L3 for actual hardware decoding. | NOT_TESTED |
+
+Independent reviewer: Codex, 2026-11-26. Contract verdict: **APPROVE** for the exploratory Windows Media Foundation probe. MF results have their own rows alongside D3D11 and oneVPL results. Keep the actual clip, private manifest, device logs and pixel evidence on the owner's machine.
+
+## HW-002b-DISCOVERY — Find a candidate
+
+1. Record an identified build, Windows version, driver, target adapter LUID and run context. Enumerate hardware video decoders for H.264 and HEVC separately. Record the actual category, flags, input/output filters, HRESULT and candidate count, plus returned transform CLSIDs and available registration identities. Record unavailable attributes explicitly. The call returning success with zero candidates is a valid discovery observation. It establishes only what this enumeration exposed. [Microsoft MFT enumeration](https://learn.microsoft.com/en-us/windows/win32/api/mfapi/nf-mfapi-mftenumex)
+2. Independently compare the two candidate sets on the same machine, for example using an SDK observer or observing the returned activation array in a debugger. Compare CLSID sets and counts with identical filters. Activated transform, selected adapter, async status and available input/output types must be attributable to the exact selected candidate. When checking the same CLSID registered for several adapters, preserve the distinguishing adapter evidence where available.
+3. Select an absent CLSID or adapter. Strict hardware probing must terminate with the selection or activation stage and result. If an optional OS decoder path is explored, record its selection explicitly as a separate experiment. No implicit software transform or hidden conversion may satisfy a strict hardware test.
+
+## HW-002b-DECODE — Negotiate, submit and drain
+
+1. Start from the five verified synthetic fixtures in [HW-001](HW-001.md), including independent 4:2:0 controls and AVC 4:2:2 Long GOP, AVC 4:2:2 All-Intra and HEVC 4:2:2 Long GOP. Attempt each compatible codec on a candidate if exposed. Fix codec, chroma/depth, dimensions, presentation sequence and source digest before submitting samples. Real runs use actual privately classified input.
+2. Supply the intended D3D11 device manager where supported, actual compressed subtype, sequence/header data and correct packet representation for that candidate. Record media-type proposals and actual successful input and output selections, including subtype, frame size, crop and cadence if available. Record rejected Y210/Y216 and viable alternatives accurately. Preserve the difference between test-only negotiation, actual media-type commit and decoded output. [Microsoft D3D11 video decoding in MF](https://learn.microsoft.com/en-us/windows/win32/medfound/supporting-direct3d-11-video-decoding-in-media-foundation)
+3. Exercise the transform using its documented synchronous or asynchronous contract. An async transform requires the appropriate unlock, event-driven input/output requests and end-of-stream/drain processing. Honor stream-change notifications and actual allocation requirements. Bound waits, inputs, buffers and retries. Capture stage HRESULT and reason for failure, no output, renegotiation or timeout. Release every sample, event, transform and device manager. A bounded diagnostic that cannot operate the selected candidate reports that dependency or limitation. [Microsoft asynchronous transform protocol](https://learn.microsoft.com/en-us/windows/win32/medfound/asynchronous-mfts)
+4. Test a no-frame input, rejected type, absent hardware candidate and positive 4:2:0 control where exposed. Use full small controls to exercise delayed frames. A rejected or empty run must leave frame/resource observations empty or explicitly partial. A strict rejection may pass failure handling while the requested capability remains unverified.
+
+## HW-002b-OUTPUT — Validate hardware output
+
+Inspect the actual buffers from successful output samples. Identify DXGI versus system memory, texture descriptor and DXGI format, output subresource, actual device LUID, visible dimensions/crop and per-sample timestamp where present. Compare the resource-owner LUID to the requested adapter. Record checked per-stream acceleration evidence tied to the selected transform/device and actual resource. If a transform can silently perform software decode and upload to a GPU buffer and the active mode cannot be observed, keep acceleration unknown. A software or copied output must retain its observed description.
+
+For each synthetic control that produces frames, compare the complete visible sequence in presentation order to the verified software oracle using the fixed HW-001 markers (indices 0 through 15, zero missing, duplicated or reordered frames, correct checksums), or exact per-frame planar hashes against that independently validated control. Compare chroma and bit depth to the actual source. Compare preserved timestamps after rational rescaling, within one tick of the coarser time base and with an explicit origin. If source timestamps were discarded, retain a separate unverified timing result. Record any intentional readback or conversion used solely for verification separately from the ordinary probe and keep unobservable driver-internal transfers unknown.
+
+A `hw_decode_only` result requires evidence of hardware decode and matching output. Type acceptance, activation and zero-output drain cannot establish it. Hardware-presentation, HDR/fidelity, transfer and power verdicts belong to later cases. On a runner without suitable hardware, optionally exercise logic and failure handling at L2. Owner L3 evidence remains separate.
+
+## Evidence
+
+Use one result per sample and selected transform. Record expected observations, actual observation, machine/build, stage statuses, references and reasons. Classify results using [Phase 0](../../docs/PHASE_0.md) and the [verification methodology](../../docs/SELF_CHECK_METHODOLOGY.md). A missing named prerequisite is `BLOCKED`; an attempted non-capable runner is `SKIPPED`; an unrun case is `NOT_TESTED`. A mismatch is `FAIL`. Submit only owner-approved sanitized real results. No execution is recorded in this contract.

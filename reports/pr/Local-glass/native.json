@@ -1,0 +1,90 @@
+{
+    "machine":  "XPS Windows x64",
+    "os":  "10.0.26300.0",
+    "toolchain":  "LLVM-MinGW clang 21.1.0, CMake 3.31.8, Ninja 1.13.1, pinned MinGW-w64 SDK",
+    "lockSha256":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+    "builds":  [
+                   {
+                       "configuration":  "Release",
+                       "asan":  false,
+                       "player":  "65AC6D7CE44939A98CFD0B95631FDEB7D91E72E63C1C25ADE654EEEF807940C3",
+                       "passed":  31,
+                       "failed":  0,
+                       "skipped":  "player_frame_clipboard_isolated",
+                       "skipReason":  "Requires an isolated Windows clipboard session.",
+                       "panels":  "PASS",
+                       "logs":  {
+                                    "final-ctest.log":  "75994A0C15F8D148D9FB3B5777A8DB01686C4C70A6F6524D2043433746569882",
+                                    "final-ctest.xml":  "E0379526AA19845B29878CC1DAC341C25D2554ED0E2B3D8BDD9370C7C1AB6179",
+                                    "final-build.log":  "EB2D78E73CC482F80D77CA2BF0EE8FAFB4D44C89C84CD3AF999DFABC61618200",
+                                    "test_player_playlist_panel.log":  "FD47546A819A0E23A821F3412FCFF373C5D271C1B1DB18CD6A828B9911CC9F80",
+                                    "test_player_inspector_panel.log":  "CE29461941F1257471A2436A8BB9D2C7C582516AA07818161170C7402B34918D"
+                                }
+                   },
+                   {
+                       "configuration":  "Debug",
+                       "asan":  true,
+                       "player":  "6F71609C59D1F4535C65CF7132B44864666A9676B84C56EF5BA910CFAB4A5BAB",
+                       "passed":  31,
+                       "failed":  0,
+                       "skipped":  "player_frame_clipboard_isolated",
+                       "skipReason":  "Requires an isolated Windows clipboard session.",
+                       "panels":  "PASS",
+                       "logs":  {
+                                    "final-ctest.log":  "4C3989D1D005CA6B6A576FE24DA7A272E17318B0F402048BB4EC3A08C9F94A8C",
+                                    "final-ctest.xml":  "C033EC34F57F16BD2FE5158052F0F9A08793A25C850CC4F6BAE182F2257B0947",
+                                    "final-build.log":  "A0815083873B73D6725AECA25671A0FCEE184FD32D566FFA8A544C855371FA68",
+                                    "test_player_playlist_panel.log":  "FD47546A819A0E23A821F3412FCFF373C5D271C1B1DB18CD6A828B9911CC9F80",
+                                    "test_player_inspector_panel.log":  "CE29461941F1257471A2436A8BB9D2C7C582516AA07818161170C7402B34918D"
+                                }
+                   }
+               ],
+    "sourceFiles":  {
+                        "chrome.cpp":  "89F72196D2D5C20E81391BB77FF8D355CBD5AF52A0EE5D10DF54D22C08BDD799",
+                        "chrome.hpp":  "8A2A481DF5C79CF656C2E05A466E22205B95D12ABC0835BA632BEE0E8A582119",
+                        "hint_toast.cpp":  "FDE48BAE2E27D44B5673F6F73E5780C9B7C49A8E5FFC5D64F2220F4CB9556FAE",
+                        "hint_toast.hpp":  "46E0C6FCF85B63370F120EBD388081A08B7A80B3E9E825C527C9B1A898F5483E",
+                        "inspector.cpp":  "DA678E1423D44B461531AEE5394131B114DAE1FE737D4106F93EB01A1E3600EE",
+                        "main.cpp":  "7EA274C797CF248588130C8570C52FF25951AFA54D0D7A5B7A29B67E610D5CE9",
+                        "player.manifest":  "53E6806961CF423D1FEFCB8D4EA41F3AAF894BB4E11EEBCE88293BCF65DD67B0",
+                        "player.rc":  "A040B18CAED2ECDC0CE7FE7D4576BB2EB22ADDC31609DC22E0605EB48768DB58",
+                        "player_theme.cpp":  "70BD1236606F29379815D035E205AD039ADA1A67F2A6A48685AF9A1921A6A042",
+                        "player_theme.hpp":  "04A988C870E83D21B56036935F04B1097C7C79E2B176C7332BDDECB1B26AC65C",
+                        "playlist_panel.cpp":  "6CD0B7508BEFC06907713E80C1E454FA9F723D5AA9B27E23242E009CDAFA27F9",
+                        "popup_menu.cpp":  "497D64DC141F2D8281CD9FF83E8EF9B7285F2BF813A6760F4D189CECB40A94C3",
+                        "shortcut_editor.cpp":  "43CEF54AF9ADC8F54DB991CECE6538F9785236F9A8FC404515BFA08FBD2662D4",
+                        "timeline_preview.cpp":  "7902C6E04EE0879C7856F4A7138B1663EEDB7A6E90F166B46C8A2F8E518CCE92",
+                        "url_panel.cpp":  "D2BF7F0D67E0940EA2365B9F643732BA197DC71D7D326021806CB4FBE0DD1FE5",
+                        "vertical_scroll.hpp":  "B6194492BACB6FE68393FB5C9ED3541F4C0E761A9F642B8F33084C46F6623306"
+                    },
+    "observer":  "E69576A98C83BB3E6EF39AB2D8ACB58C1F7D766040FD8AA84F39997506233112",
+    "formatAndAnalysis":  {
+                              "formatFiles":  14,
+                              "formatExit":  0,
+                              "translationUnits":  10,
+                              "failures":  [
+
+                                           ]
+                          },
+    "analysisLogSha256":  {
+                              "chrome":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "hint_toast":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "inspector":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "main":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "player_theme":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "playlist_panel":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "popup_menu":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "shortcut_editor":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "timeline_preview":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "url_panel":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "format":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                          },
+    "playerManifestResource":  "RT_MANIFEST ID 1",
+    "cmakeSha256":  "460FEC4395208CF90C44614E20836A81914FFF38C0ADDC46CE96C1E436BEE9E2",
+    "printHarness":  {
+                         "sourceSha256":  "4DBFFF2CA0815A86987E65EC2F0E560D35C773F0CA8650BD1A87DD6A2FEBEF6B",
+                         "format":  "PASS",
+                         "analysis":  "PASS",
+                         "receipt":  "print.json"
+                     }
+}

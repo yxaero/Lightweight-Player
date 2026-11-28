@@ -1,0 +1,117 @@
+{
+    "schemaVersion":  1,
+    "change":  "Pinned FFmpeg software, D3D11 and QSV decode and per-frame reference checks",
+    "requirements":  [
+                         "DEC-01",
+                         "DEC-02",
+                         "DEC-05"
+                     ],
+    "build":  {
+                  "commit":  null,
+                  "buildId":  "58623895B96960ADA94DBF4D6D20662811E53B26D7B7F5886590B1DA56F9C347",
+                  "compiler":  null,
+                  "windowsSdk":  null,
+                  "depsManifestHash":  "2FCFDC194BD5A6437E1F92F0118FEEDA387A80ED249B1A1C0236AA3A6BC51046",
+                  "ffmpegSha256":  "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB"
+              },
+    "machine":  {
+                    "id":  "Windows x64 local diagnostics runner",
+                    "osBuild":  null,
+                    "gpu":  null,
+                    "driver":  null,
+                    "adapterLuid":  null,
+                    "runtime":  "Windows PowerShell 5.1"
+                },
+    "gates":  {
+                  "G0":  "BLOCKED",
+                  "G1":  "BLOCKED",
+                  "G2":  "BLOCKED",
+                  "G3":  "NOT_TESTED"
+              },
+    "results":  [
+                    {
+                        "test":  "HW-003-FFMPEG.stream-selection",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "actual":  "Selected video stream 1 and matched all 16 ordered reference records in software and QSV download.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-003-CLASSIFICATION.log-evidence",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "actual":  "14 independently reviewed classifier cases yielded their expected verdicts, including a timeout and truncated valid-looking evidence.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-003-CLASSIFICATION.reference-fields",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2 with GPU",
+                        "actual":  "Each of three CPU-readable modes detected five altered records.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-003-CLASSIFICATION.adapter",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2 with GPU",
+                        "actual":  "Four hardware checks rejected the wrong PCI identity after 16 output frames.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "native-ctest",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L1/L2",
+                        "actual":  "Six of six existing cases passed in both Release and AddressSanitizer.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-003-CLASSIFICATION.subprocess-bounds",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "actual":  "All nine subprocess controls passed. The cap retained 4,194,304 characters and all children exited.",
+                        "log":  "controls.log"
+                    }
+                ],
+    "protectedAcceptanceChanges":  [
+
+                                   ],
+    "fallbacks":  [
+                      "A hardware request with observed software frames fails strict verification."
+                  ],
+    "knownIssues":  [
+                        "PCI IDs do not uniquely identify two adapters of the same model.",
+                        "Precise transfer counts, scanout, power and owner hardware acceptance remain open."
+                    ],
+    "reviewVerdict":  "APPROVE for the scoped FFmpeg diagnostic and classifier on synthetic input. Private hardware and release acceptance pending.",
+    "ownerApproval":  null
+}

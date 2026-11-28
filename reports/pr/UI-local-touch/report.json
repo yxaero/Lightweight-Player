@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "change": "Touch-friendly local player controls and source view",
+  "requirements": [
+    "UI-01",
+    "UI-02",
+    "UI-03",
+    "PLAY-01",
+    "PLAY-02",
+    "PLAY-10"
+  ],
+  "build": {
+    "commit": null,
+    "buildId": "3D4BC2CF61CB3FD7103CBC5297FF802FFE9264B2C5BE95034FBE33A41678B5AA",
+    "comparisonBuild": "2B58A9C4CFC07EED6428C4BDA04D75F50C12DED501AA619B505EA77F9B9CA944",
+    "compiler": "llvm-mingw 20250826 x64, C++20",
+    "windowsSdk": "mingw-w64 headers from locked toolchain",
+    "depsManifestHash": "25EF73C7AD9A41D44A884C76A28213F937423781721D76F5CF7DE46AD5628988"
+  },
+  "machine": {
+    "id": "windows-local-ui-01",
+    "osBuild": "10.0.26300 x64",
+    "gpu": null,
+    "driver": null,
+    "adapterLuid": null,
+    "runtime": "mpv v0.42.0-38-gbcde6b93c",
+    "dpi": 168
+  },
+  "gates": {
+    "G0": "PASS",
+    "G1": "BLOCKED",
+    "G2": "NOT_TESTED",
+    "G3": "NOT_TESTED"
+  },
+  "results": [
+    {
+      "test": "Prior build comparison",
+      "requirements": [
+        "UI-01"
+      ],
+      "status": "FAIL",
+      "layer": "L2",
+      "sampleId": "generated-edge",
+      "durationMs": null,
+      "expected": "First hidden tap reveals controls without changing playback.",
+      "actual": "On 2B58A9C4 the first tap paused. Baseline play target measured 29.7 x 29.7 DIP.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "Release and ASan CTest",
+      "requirements": [
+        "UI-01",
+        "PLAY-10"
+      ],
+      "status": "PASS",
+      "layer": "L1",
+      "sampleId": null,
+      "durationMs": null,
+      "expected": "All configured tests pass.",
+      "actual": "11/11 in each configuration.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "TC-01",
+      "requirements": [
+        "UI-01",
+        "PLAY-02"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-touch-grid",
+      "durationMs": null,
+      "expected": "Hidden tap preserves either playback state; further visible tap toggles once.",
+      "actual": "Injected touch down/update/up passed hidden playing, visible single tap and hidden paused checks.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "TC-02",
+      "requirements": [
+        "UI-01",
+        "UI-02",
+        "UI-03",
+        "PLAY-01"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-touch-grid",
+      "durationMs": null,
+      "expected": "Touch controls are enlarged, individually selectable and reachable without hover.",
+      "actual": "Eight dock controls >=44 DIP at 877.7 and 640 DIP window widths with no overlaps. Four top controls >=44 DIP. User-visible codec and normal file dialog verified.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "TC-03",
+      "requirements": [
+        "PLAY-02",
+        "UI-01"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-touch-grid",
+      "durationMs": null,
+      "expected": "Sliders and buttons reflect a single intended action; capture and cancellation work.",
+      "actual": "Mute/unmute, volume 38, held seek 63.1%, cancel and one-finger drag at fit. A 4.4s hold retained the controls.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "TC-04",
+      "requirements": [
+        "UI-02",
+        "PLAY-02"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-touch-grid",
+      "durationMs": null,
+      "expected": "Double tap switches fullscreen preserving play/pause state; press/hold opens the menu.",
+      "actual": "Both hidden-start and visible-start double taps were verified. Long press opened the normal context menu.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "TC-05",
+      "requirements": [
+        "UI-01",
+        "UI-03",
+        "PLAY-02"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-touch-grid",
+      "durationMs": null,
+      "expected": "Return to compact mouse playback and normal keyboard control.",
+      "actual": "Play target shrank to 29.7 DIP. Mouse click resumed, Space paused and Right sought five seconds.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "TC-06",
+      "requirements": [
+        "PLAY-10"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-touch-grid",
+      "durationMs": null,
+      "expected": "Pinch enlarges known reference rectangles, two-finger pan translates them and fit restores geometry.",
+      "actual": "Red marker width 116 to 198 pixels, pan delta 64 pixels, return to x=350 width=116. Paused media position held through the transformations.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "TC-07",
+      "requirements": [
+        "UI-02",
+        "PLAY-10"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-touch-grid",
+      "durationMs": null,
+      "expected": "Selectable touch menu row >=40 DIP. Menu Fit and Ctrl+0 independently restore original picture geometry.",
+      "actual": "Open, Fit and Close current source measured 49.7 DIP each. Both fit actions restored red position and size and preserved 64% paused position.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "View transform backend controls",
+      "requirements": [
+        "PLAY-10"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-view-controls",
+      "durationMs": null,
+      "expected": "Real engine reports correct transforms, retained position and source geometry.",
+      "actual": "Eight checks passed for landscape, pause, seek, observed and latest transforms, fit, zoom before switch and rotation.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "Physical touchscreen and touchpad",
+      "requirements": [
+        "UI-01",
+        "UI-03",
+        "PLAY-10"
+      ],
+      "status": "NOT_TESTED",
+      "layer": "L3/L5",
+      "sampleId": null,
+      "durationMs": null,
+      "expected": "Owner validates interaction quality on real touch hardware.",
+      "actual": null,
+      "log": "controls.log",
+      "reason": "Only OS-injected contact integration was exercised."
+    }
+  ],
+  "protectedAcceptanceChanges": [
+    "Independently added UI-LOCAL-TOUCH.md before implementation and extended it with landmark-based pinch/pan and fit/menu checks. No prior contract was changed."
+  ],
+  "fallbacks": [
+    "Initial hidden tap reveals enlarged controls. Device-class mouse movement restores the compact presentation. Missing view or hardware evidence is reported explicitly."
+  ],
+  "knownIssues": [
+    "Physical touchscreen, touchpad, Narrator, human feel and battery assessment remain open.",
+    "Global G1 lacks external D3D11 debug-layer and shutdown live-object receipts.",
+    "The rail previews position during drag and commits the actual seek on release. PLAY-07 live decoded preview frames and hover thumbnails remain separate feature coverage."
+  ],
+  "reviewVerdict": "APPROVE local preview",
+  "ownerApproval": null
+}

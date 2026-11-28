@@ -1,0 +1,150 @@
+{
+    "issue":  "M3 NET-001",
+    "requirements":  [
+                         "NET-01",
+                         "NET-02",
+                         "AC-12"
+                     ],
+    "machine":  "Dell XPS, Windows x64",
+    "os":  "10.0.26300.0",
+    "status":  "Local preview",
+    "installed":  {
+                      "shortcut":  "Lightweight Player.lnk",
+                      "playerSha256":  "93330380769341F3548782B9D3CDE87C5AE51082AB75208CA41FE2C3496DF660",
+                      "rendererSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85"
+                  },
+    "contract":  "4493D254B4770164EEEFB04F74EC5FB15437A103E5E4176C4DED07358EB3D633",
+    "toolchainLock":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+    "resources":  {
+                      "totalBytes":  67108864,
+                      "networkDeadlineMs":  30000,
+                      "maxRequests":  3,
+                      "prefixTargetSeconds":  3,
+                      "prefixPayloadBytes":  8388608,
+                      "maxMoovBytes":  4194304,
+                      "maxSampleCount":  1000000,
+                      "wholeFileHandoffSettleMs":  20000,
+                      "wholeFileHandoffRestartMs":  20000
+                  },
+    "builds":  [
+                   {
+                       "config":  "release",
+                       "player":  "93330380769341F3548782B9D3CDE87C5AE51082AB75208CA41FE2C3496DF660",
+                       "transportTest":  "5C85D2B3E527B422C0D85AE78214D57168E42DA8CB8709E327CA33A5EAC6989C",
+                       "tests":  30,
+                       "passed":  29,
+                       "failed":  0,
+                       "errors":  0,
+                       "skipped":  [
+                                       "player_frame_clipboard_isolated"
+                                   ],
+                       "ctestReportSha256":  "E2079533EB808EAF94C698175AC6174A2352A7B20B732D8A90B4826B7FD4BB42",
+                       "ctestLogSha256":  "2242F5320CC51E9E18AC72ABE63E6B7A04E9A6AD1F7862F076E37413B04F9294"
+                   },
+                   {
+                       "config":  "asan",
+                       "player":  "F40841647D65E9F28963C28BF6AF7145B8231E129CE9619AB2D7A46FC2EFD89B",
+                       "transportTest":  "7E0DEFF930203B0EFF28D844E0F35A3B53D878666C6F847A65BD71C801AD0247",
+                       "tests":  30,
+                       "passed":  29,
+                       "failed":  0,
+                       "errors":  0,
+                       "skipped":  [
+                                       "player_frame_clipboard_isolated"
+                                   ],
+                       "ctestReportSha256":  "C2A84B484A71B188BFEDB1A253127757AF3439E6DF888A84ABAC5E031EF60CAA",
+                       "ctestLogSha256":  "762554020B2E13B7F907FC4A63BCF6C7707D13E612A7476568DF7D1295CC7578"
+                   }
+               ],
+    "evidence":  {
+                     "gui":  "35636E4F6A0BEED56E274281EEC71E6BB06450D9BF798F3E19FE2BC1CE3237A3",
+                     "admission":  "687A07BEFEB40A2AFB2AE61DC4EE02E5FC33B8B7D0D02557B85B0ADC63A516DE",
+                     "independentBuildAndUiAnalysis":  "13D62D28789D7EE64DE0D484DA3054388C940F80802EE846A80DB475C549B1A8"
+                 },
+    "gates":  {
+                  "G0":  "PASS",
+                  "G1":  "BLOCKED",
+                  "G1Reason":  "Generated Windows checks are recorded here. Full-player D3D11 debug/live-object evidence, isolated clipboard and representative trusted HTTPS/network environments are outstanding.",
+                  "G2":  "NOT_TESTED",
+                  "G3":  "BLOCKED",
+                  "G3Reason":  "Release-level verification, private distribution packaging and owner signoff are open."
+              },
+    "remaining":  [
+                      "Continuously expanding the available time range and admitting audio/video or reordered timelines.",
+                      "Trusted HTTPS, adaptive and live sources, broader network topologies.",
+                      "Outstanding hardware and power observations, distribution package and owner release review."
+                  ],
+    "certificate":  {
+                        "status":  "PASS",
+                        "testBinary":  "5C85D2B3E527B422C0D85AE78214D57168E42DA8CB8709E327CA33A5EAC6989C",
+                        "connections":  1,
+                        "httpBytes":  0,
+                        "stagedFiles":  0,
+                        "trustStoreChanged":  false,
+                        "rawReceipt":  "609F833D9AB529AFAABCCBD16A9EEB00628DD30C036AE1B174CABEEDF73053B8"
+                    },
+    "deadline":  {
+                     "assertion":  "Existing 900 ms shared operation deadline",
+                     "scope":  "Private diagnostic attaches elapsed-ms and error text to the same case. One-millisecond process timer request.",
+                     "intermediate":  {
+                                          "runs":  24,
+                                          "timeoutMessage":  22,
+                                          "genericError":  2,
+                                          "minimumMs":  901,
+                                          "maximumMs":  903,
+                                          "log":  "36A842660500BFA4C2923583DBA3BDEBE9FB998EEDD101947CC48D0F829E30E1"
+                                      },
+                     "final":  {
+                                   "runs":  48,
+                                   "timeoutMessage":  48,
+                                   "genericError":  0,
+                                   "minimumMs":  901,
+                                   "maximumMs":  951,
+                                   "log":  "6D27883201225819FB8381E804F67F3ECC44E0EBCCC2CDC0050C0C477B12AC38"
+                               }
+                 },
+    "intermediateFindings":  [
+                                 "Two intermediate native ASan suites tripped the existing shared-deadline assertion. A diagnostic then observed the wrong user-facing error. The correction retains the same timeout budget and protected assertion.",
+                                 "One native parser stress driver exhausted its own stack in a long-lived catch loop. The retained input was verified separately and the new per-input driver completed both campaigns. See native.json.",
+                                 "A manual CTest invocation initially omitted the ASan runtime from its process PATH and the executables could not load. Final sanitizer runs use the pinned LLVM runtime path."
+                             ],
+    "previousDeadlineCTestLogs":  [
+                                      "3B921F8392BE6B486474A92AD1429170380170F2D3B5EF439234415F08756A01",
+                                      "EE6ADD7F88E969799249D48929C36C7C5CDD13E6F55ACB50B727F6DC319BF62C"
+                                  ],
+    "review":  "REVIEW.md",
+    "engineLifetime":  [
+                           {
+                               "config":  "release",
+                               "status":  "PASS",
+                               "shipping":  "93330380769341F3548782B9D3CDE87C5AE51082AB75208CA41FE2C3496DF660",
+                               "observer":  "0451D04B7AF8233E24CE31705CAC57881630BA3CFD73F2323E0EC67F1049A80A",
+                               "cases":  [
+                                             "local",
+                                             "replace",
+                                             "stop",
+                                             "exit",
+                                             "play",
+                                             "replace-complete",
+                                             "exit-complete"
+                                         ],
+                               "rawReceipt":  "57B651F0B2591A80A46F54753E516EBB40695258949EC6863331D6D2C67164E6"
+                           },
+                           {
+                               "config":  "asan",
+                               "status":  "PASS",
+                               "shipping":  "F40841647D65E9F28963C28BF6AF7145B8231E129CE9619AB2D7A46FC2EFD89B",
+                               "observer":  "335E28A46B57B9BC1A6E45E590783EBC19FA5568DA2BA7FFE1C373369C8463A9",
+                               "cases":  [
+                                             "local",
+                                             "replace",
+                                             "stop",
+                                             "exit",
+                                             "play",
+                                             "replace-complete",
+                                             "exit-complete"
+                                         ],
+                               "rawReceipt":  "F6BC4AAC246261A9AE0B82D439EE278262DC0B5437A9298FF0FF0D64E80A9BE8"
+                           }
+                       ]
+}

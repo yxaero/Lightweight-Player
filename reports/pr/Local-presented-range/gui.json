@@ -1,0 +1,1421 @@
+{
+  "test": "Local presented frames and review ranges, independent Windows GUI",
+  "status": "PASS",
+  "scope": "Local preview on generated media",
+  "coverage": "Fourteen distinct ordinary Release groups passed across two runs on the same build and fixtures. Eleven passed in the first run. Three lost the foreground and then passed in an isolated repeat, including 100 consecutive A/V loops in 92823 milliseconds.",
+  "layer": "L2",
+  "utc": "2026-11-26T10:39:50.0442980Z",
+  "windows": "10.0.26300.0",
+  "configuration": "Release",
+  "requirements": [
+    "PLAY-04 local frame identity subset",
+    "PLAY-05 local paused markers",
+    "AC-05 visual interval",
+    "KB-009/010/011/047 local subset"
+  ],
+  "acceptance": "../../../tests/acceptance/LOCAL-PRESENTED-RANGE.md",
+  "acceptanceSha256": "CA0320E9C25518C9E1E8C78C81CD67BD672BCD0EACA43EC440E780687D4AE1DC",
+  "driver": "../../../tests/native/Test-LocalPresentedRange.ps1",
+  "observers": {
+    "Test-LocalPresentedRange.ps1": "DF1F831F535D302275BAC0E90BACF5C4B69C69D8D468A1FF88C1F70C46B49861",
+    "RangeReviewWindows.cs": "B46F3140600664149877D8B47E92AD2E519750ECE09C23ACB03DA1F9901E5393",
+    "PlayerReviewWindows.cs": "924A064C7D8C416D67E4AE76692F9EC43E5E88B36C4941CFF1CE0E2FA7E8D5F7",
+    "SeekPreviewWindows.cs": "936C9FF7061EBA9187C09467ABDF997C367992B0F694727EA20C498E6E6DFDE8",
+    "FolderNavigationMenu.cs": "5A30366C1A739A0141ACE0838CC94F4A7325F0B35033E8A57A78FFA85172860F"
+  },
+  "playerSha256": "E236B58F168999E4C4DA50AE46718F6DE62BFFE16192C7AC2438C084C436EFB2",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "ffmpegSha256": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+  "ffprobeSha256": "0FDE260F5ABD35C9CAFD96F594CC76365A780C1B73A90E35B6A3409EA1DB1BF0",
+  "privateReceiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C",
+  "ordinaryReleaseRuns": [
+    {
+      "receiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C",
+      "scope": "All fourteen Release groups in ordinary A/V mode",
+      "actualCases": [
+        {
+          "id": "ORACLE-BASELINE",
+          "status": "PASS"
+        },
+        {
+          "id": "PTS-PICTURE",
+          "status": "PASS"
+        },
+        {
+          "id": "PTS-TRANSITION",
+          "status": "PASS"
+        },
+        {
+          "id": "RANGE-MOVING-GUARD",
+          "status": "PASS"
+        },
+        {
+          "id": "RANGE-EDIT",
+          "status": "PASS"
+        },
+        {
+          "id": "RANGE-LOOP",
+          "status": "FAIL",
+          "error": "The generated player's foreground identity changed.",
+          "line": 126,
+          "stack": [
+            "126",
+            "447",
+            "240",
+            "437"
+          ],
+          "transport": "",
+          "lastFrame": -1,
+          "range": "Seek, In 00:00.360, Out 00:01.280, Loop on"
+        },
+        {
+          "id": "PTS-FINAL-PICTURE",
+          "status": "PASS"
+        },
+        {
+          "id": "RANGE-MENU-EOS",
+          "status": "PASS"
+        },
+        {
+          "id": "PTS-AUDIO-TAIL",
+          "status": "PASS"
+        },
+        {
+          "id": "RANGE-SOURCE",
+          "status": "FAIL",
+          "error": "The generated player's foreground identity changed.",
+          "line": 126,
+          "stack": [
+            "126",
+            "148",
+            "153",
+            "532",
+            "240",
+            "531"
+          ],
+          "transport": "",
+          "lastFrame": -1,
+          "range": "Seek"
+        },
+        {
+          "id": "RANGE-FRACTIONAL",
+          "status": "FAIL",
+          "error": "The generated player's foreground identity changed.",
+          "line": 126,
+          "stack": [
+            "126",
+            "148",
+            "161",
+            "185",
+            "227",
+            "538"
+          ],
+          "transport": "",
+          "lastFrame": -1,
+          "range": "Seek"
+        },
+        {
+          "id": "PTS-UNINDEXED-MOVIE",
+          "status": "PASS"
+        },
+        {
+          "id": "PTS-HEVC",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ],
+      "partialOrdinaryLoop": {
+        "completed": 66,
+        "requested": 100,
+        "observations": 2097,
+        "maxPollGapMs": 82,
+        "elapsedMs": 61872,
+        "permittedFrames": [
+          1,
+          2
+        ],
+        "outFrame": 3
+      }
+    },
+    {
+      "receiptSha256": "71359695938553C8ECB2001E48082D114F78326D1D1E24F49A49E99B7CE37DC2",
+      "scope": "Same Release, generated fixture and runtime, fresh ordinary A/V rerun of all groups interrupted by foreground loss",
+      "actualCases": [
+        {
+          "id": "RANGE-LOOP",
+          "status": "PASS"
+        },
+        {
+          "id": "RANGE-SOURCE",
+          "status": "PASS"
+        },
+        {
+          "id": "RANGE-FRACTIONAL",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "ORACLE-BASELINE",
+      "status": "PASS",
+      "receiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C"
+    },
+    {
+      "id": "PTS-PICTURE",
+      "status": "PASS",
+      "receiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C"
+    },
+    {
+      "id": "PTS-TRANSITION",
+      "status": "PASS",
+      "receiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C"
+    },
+    {
+      "id": "RANGE-MOVING-GUARD",
+      "status": "PASS",
+      "receiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C"
+    },
+    {
+      "id": "RANGE-EDIT",
+      "status": "PASS",
+      "receiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C"
+    },
+    {
+      "id": "RANGE-LOOP",
+      "status": "PASS",
+      "receiptSha256": "71359695938553C8ECB2001E48082D114F78326D1D1E24F49A49E99B7CE37DC2"
+    },
+    {
+      "id": "PTS-FINAL-PICTURE",
+      "status": "PASS",
+      "receiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C"
+    },
+    {
+      "id": "RANGE-MENU-EOS",
+      "status": "PASS",
+      "receiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C"
+    },
+    {
+      "id": "PTS-AUDIO-TAIL",
+      "status": "PASS",
+      "receiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C"
+    },
+    {
+      "id": "RANGE-SOURCE",
+      "status": "PASS",
+      "receiptSha256": "71359695938553C8ECB2001E48082D114F78326D1D1E24F49A49E99B7CE37DC2"
+    },
+    {
+      "id": "RANGE-FRACTIONAL",
+      "status": "PASS",
+      "receiptSha256": "71359695938553C8ECB2001E48082D114F78326D1D1E24F49A49E99B7CE37DC2"
+    },
+    {
+      "id": "PTS-UNINDEXED-MOVIE",
+      "status": "PASS",
+      "receiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C"
+    },
+    {
+      "id": "PTS-HEVC",
+      "status": "PASS",
+      "receiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C"
+    },
+    {
+      "id": "SOURCE-INTEGRITY",
+      "status": "PASS",
+      "receiptSha256": "F3D1C465EA44C17BE601FE7290719CF09D2C5B94B6C97C0EE49FE0707D53F82C"
+    }
+  ],
+  "rapidTransition": {
+    "requestedProcesses": 12,
+    "freshStarts": 12,
+    "keyPairs": 48,
+    "refused": 48,
+    "samePictureBrackets": 48,
+    "errors": []
+  },
+  "ordinaryLoop": {
+    "completed": 100,
+    "requested": 100,
+    "observations": 3065,
+    "maxPollGapMs": 83,
+    "elapsedMs": 92823,
+    "permittedFrames": [
+      1,
+      2
+    ],
+    "outFrame": 3
+  },
+  "fractionalLoop": {
+    "cycles": 6,
+    "expectedSequence": [
+      1,
+      2,
+      3
+    ],
+    "excludedFrame": 4,
+    "samples": 198,
+    "maxPollGapMs": 49,
+    "elapsedMs": 6115
+  },
+  "fileEndLoops": {
+    "normal": {
+      "observedWrapsIncludingLastPicture": 2,
+      "picture22Samples": 341,
+      "picture23Samples": 2,
+      "maxPollGapMs": 17,
+      "elapsedMs": 2877,
+      "transitions": [
+        {
+          "id": 23,
+          "ms": 726
+        },
+        {
+          "id": 22,
+          "ms": 734
+        },
+        {
+          "id": 23,
+          "ms": 2869
+        },
+        {
+          "id": 22,
+          "ms": 2877
+        }
+      ]
+    },
+    "slow": {
+      "observedWrapsIncludingLastPicture": 2,
+      "picture22Samples": 508,
+      "picture23Samples": 2,
+      "maxPollGapMs": 12,
+      "elapsedMs": 4255,
+      "transitions": [
+        {
+          "id": 23,
+          "ms": 1295
+        },
+        {
+          "id": 22,
+          "ms": 1303
+        },
+        {
+          "id": 23,
+          "ms": 4245
+        },
+        {
+          "id": 22,
+          "ms": 4255
+        }
+      ]
+    }
+  },
+  "lastOrdinaryPicture": {
+    "visibleFrame": 23,
+    "referencePts": "10.160000",
+    "transport": "Play",
+    "range": "Seek, In 00:00.360, Out 00:10.160, Loop off",
+    "status": "PASS"
+  },
+  "audioTail": {
+    "requestedFraction": 0.8190954773869347,
+    "railPermille": 819,
+    "visibleFrame": 23,
+    "lastPresentation": "10.160000",
+    "afterIn": "Seek, In 00:00.000, Out Unset, Loop off",
+    "afterOut": "Seek, In 00:00.000, Out Unset, Loop off"
+  },
+  "hevc": {
+    "inTicks": 4608,
+    "outTicks": 61440,
+    "inPicture": 1,
+    "outPicture": 11,
+    "nativeRange": "Seek, In 00:00.360, Out 00:04.800, Loop off"
+  },
+  "unsupportedMatroska": {
+    "inRejected": true,
+    "outRejected": true,
+    "visibleFrameAfterSeek": 16,
+    "visibleReason": "Frame marking needs a supported local MP4 video timing table."
+  },
+  "movingFrameMarking": {
+    "status": "BLOCKED",
+    "reason": "Pinned player offers frame marking while paused. Four ordinary marker keys left the stored range intact while the visible video advanced.",
+    "visibleReason": "Pause to set a frame marker."
+  },
+  "nativeAutomationName": "Seek, In 00:00.360, Out 00:09.800, Loop off",
+  "pixelAndLabelObservations": [
+    {
+      "action": "step oracle",
+      "frame": 0,
+      "referencePTS": "0.000000",
+      "observedRGB": "D87E24",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 1,
+      "referencePTS": "0.360000",
+      "observedRGB": "7DD97F",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 3,
+      "referencePTS": "1.280000",
+      "observedRGB": "D8247E",
+      "range": "Seek"
+    },
+    {
+      "action": "backstep oracle",
+      "frame": 3,
+      "referencePTS": "1.280000",
+      "observedRGB": "D8247E",
+      "range": "Seek"
+    },
+    {
+      "action": "A at start",
+      "frame": 0,
+      "referencePTS": "0.000000",
+      "observedRGB": "D87E24",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "I after seek to 4.0236 s",
+      "frame": 10,
+      "referencePTS": "4.440000",
+      "observedRGB": "7DD824",
+      "range": "Seek, In 00:04.440, Out Unset, Loop off"
+    },
+    {
+      "action": "O after forward step",
+      "frame": 11,
+      "referencePTS": "4.800000",
+      "observedRGB": "2323D9",
+      "range": "Seek, In 00:04.440, Out 00:04.800, Loop off"
+    },
+    {
+      "action": "A after backward step",
+      "frame": 10,
+      "referencePTS": "4.440000",
+      "observedRGB": "7DD824",
+      "range": "Seek, In 00:04.440, Out 00:04.800, Loop off"
+    },
+    {
+      "action": "I after seek to 7.4578 s",
+      "frame": 17,
+      "referencePTS": "7.480000",
+      "observedRGB": "227E24",
+      "range": "Seek, In 00:07.480, Out Unset, Loop off"
+    },
+    {
+      "action": "O after forward step",
+      "frame": 18,
+      "referencePTS": "8.040000",
+      "observedRGB": "D97E7D",
+      "range": "Seek, In 00:07.480, Out 00:08.040, Loop off"
+    },
+    {
+      "action": "A after backward step",
+      "frame": 17,
+      "referencePTS": "7.480000",
+      "observedRGB": "227E24",
+      "range": "Seek, In 00:07.480, Out 00:08.040, Loop off"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 7.59,
+      "inputSentMs": 9.74,
+      "afterMs": 14.63,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD97F",
+      "rgbAfter": "7DD97F",
+      "beforeMs": 5.46,
+      "inputSentMs": 6.78,
+      "afterMs": 14.09,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 8.46,
+      "inputSentMs": 9.89,
+      "afterMs": 16.88,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8247E",
+      "rgbAfter": "D8247E",
+      "beforeMs": 6.53,
+      "inputSentMs": 8.18,
+      "afterMs": 14.99,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 6.05,
+      "inputSentMs": 7.16,
+      "afterMs": 14.44,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD97F",
+      "rgbAfter": "7DD97F",
+      "beforeMs": 13.57,
+      "inputSentMs": 15.55,
+      "afterMs": 20.55,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 12.56,
+      "inputSentMs": 14.6,
+      "afterMs": 21.51,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8247E",
+      "rgbAfter": "D8247E",
+      "beforeMs": 5.77,
+      "inputSentMs": 7.81,
+      "afterMs": 14.09,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 3,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 12.04,
+      "inputSentMs": 14.94,
+      "afterMs": 19.99,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 3,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD97F",
+      "rgbAfter": "7DD97F",
+      "beforeMs": 5.95,
+      "inputSentMs": 7.91,
+      "afterMs": 14.38,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 3,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 9.65,
+      "inputSentMs": 11.2,
+      "afterMs": 17.91,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 3,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8247E",
+      "rgbAfter": "D8247E",
+      "beforeMs": 12.58,
+      "inputSentMs": 13.78,
+      "afterMs": 20.24,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 4,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 12.63,
+      "inputSentMs": 14.58,
+      "afterMs": 20.81,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 4,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD97F",
+      "rgbAfter": "7DD97F",
+      "beforeMs": 14.01,
+      "inputSentMs": 16.31,
+      "afterMs": 20.99,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 4,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 11.44,
+      "inputSentMs": 15.39,
+      "afterMs": 20.22,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 4,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8247E",
+      "rgbAfter": "D8247E",
+      "beforeMs": 14.09,
+      "inputSentMs": 16.15,
+      "afterMs": 21.93,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 5,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 11.96,
+      "inputSentMs": 14.11,
+      "afterMs": 19.45,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 5,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD97F",
+      "rgbAfter": "7DD97F",
+      "beforeMs": 5.71,
+      "inputSentMs": 7.87,
+      "afterMs": 14.23,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 5,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 5.77,
+      "inputSentMs": 7.21,
+      "afterMs": 14.18,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 5,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8247E",
+      "rgbAfter": "D8247E",
+      "beforeMs": 14.7,
+      "inputSentMs": 18.46,
+      "afterMs": 29.37,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 6,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 4.88,
+      "inputSentMs": 6.8,
+      "afterMs": 13.18,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 6,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD97F",
+      "rgbAfter": "7DD97F",
+      "beforeMs": 12.28,
+      "inputSentMs": 14.33,
+      "afterMs": 19.8,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 6,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 8.24,
+      "inputSentMs": 10.41,
+      "afterMs": 16.1,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 6,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8247E",
+      "rgbAfter": "D8247E",
+      "beforeMs": 7.57,
+      "inputSentMs": 9.29,
+      "afterMs": 14.06,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 7,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 4.72,
+      "inputSentMs": 7.28,
+      "afterMs": 13.25,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 7,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD97F",
+      "rgbAfter": "7DD97F",
+      "beforeMs": 5.42,
+      "inputSentMs": 7.08,
+      "afterMs": 14.84,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 7,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 7.77,
+      "inputSentMs": 8.97,
+      "afterMs": 16.17,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 7,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8247E",
+      "rgbAfter": "D8247E",
+      "beforeMs": 8.52,
+      "inputSentMs": 10.06,
+      "afterMs": 16.87,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 8,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 5.88,
+      "inputSentMs": 7.19,
+      "afterMs": 14.93,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 8,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD97F",
+      "rgbAfter": "7DD97F",
+      "beforeMs": 6.15,
+      "inputSentMs": 8.39,
+      "afterMs": 14,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 8,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 8.77,
+      "inputSentMs": 9.83,
+      "afterMs": 17.35,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 8,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8247E",
+      "rgbAfter": "D8247E",
+      "beforeMs": 13.42,
+      "inputSentMs": 15.26,
+      "afterMs": 20.88,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 9,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 11.72,
+      "inputSentMs": 13.73,
+      "afterMs": 19.33,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 9,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD97F",
+      "rgbAfter": "7DD97F",
+      "beforeMs": 7.23,
+      "inputSentMs": 9.23,
+      "afterMs": 15.06,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 9,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 6.78,
+      "inputSentMs": 7.95,
+      "afterMs": 15.26,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 9,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8247E",
+      "rgbAfter": "D8247E",
+      "beforeMs": 7.48,
+      "inputSentMs": 9.08,
+      "afterMs": 15.54,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 10,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 5.19,
+      "inputSentMs": 6.74,
+      "afterMs": 13.12,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 10,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD97F",
+      "rgbAfter": "7DD97F",
+      "beforeMs": 12.95,
+      "inputSentMs": 15.97,
+      "afterMs": 20.24,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 10,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 5.63,
+      "inputSentMs": 7,
+      "afterMs": 13.83,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 10,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8247E",
+      "rgbAfter": "D8247E",
+      "beforeMs": 14.81,
+      "inputSentMs": 17.09,
+      "afterMs": 21.06,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 11,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 8.68,
+      "inputSentMs": 10.66,
+      "afterMs": 15.82,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 11,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD97F",
+      "rgbAfter": "7DD97F",
+      "beforeMs": 6.34,
+      "inputSentMs": 7.89,
+      "afterMs": 15.33,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 11,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 5.56,
+      "inputSentMs": 9.09,
+      "afterMs": 13.99,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 11,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8247E",
+      "rgbAfter": "D8247E",
+      "beforeMs": 13.08,
+      "inputSentMs": 14.93,
+      "afterMs": 20.76,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 12,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 5.38,
+      "inputSentMs": 7.83,
+      "afterMs": 13.7,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 12,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD97F",
+      "rgbAfter": "7DD97F",
+      "beforeMs": 5.76,
+      "inputSentMs": 7.7,
+      "afterMs": 14.01,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 12,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 8.21,
+      "inputSentMs": 9.26,
+      "afterMs": 16.31,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 12,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8247E",
+      "rgbAfter": "D8247E",
+      "beforeMs": 6.73,
+      "inputSentMs": 8.1,
+      "afterMs": 14.79,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "A during playback",
+      "before": 1,
+      "after": 1,
+      "referencePTS": "0.360000",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "B during playback",
+      "before": 2,
+      "after": 2,
+      "referencePTS": "0.840000",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "I during playback",
+      "before": 3,
+      "after": 3,
+      "referencePTS": "1.280000",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "O during playback",
+      "before": 4,
+      "after": 4,
+      "referencePTS": "1.760000",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "I after stepping an enabled range",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek, In 00:00.840, Out 00:01.280, Loop on"
+    },
+    {
+      "action": "O suspends equal range",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek, In 00:00.840, Out 00:00.840, Loop off"
+    },
+    {
+      "action": "Menu selects exclusive end of media",
+      "lastFrame": 23,
+      "lastFramePts": "10.160000",
+      "containerEnd": "10.200000",
+      "range": "Seek, In 00:00.360, Out 00:10.200 (end of file), Loop off"
+    },
+    {
+      "action": "I on generated hvc1",
+      "frame": 1,
+      "referencePTS": "0.360000",
+      "observedRGB": "7CD87C",
+      "range": "Seek, In 00:00.360, Out Unset, Loop off"
+    },
+    {
+      "action": "O after HEVC seek",
+      "frame": 11,
+      "referencePTS": "4.800000",
+      "observedRGB": "2323D9",
+      "range": "Seek, In 00:00.360, Out 00:04.800, Loop off"
+    }
+  ],
+  "generatedFixtures": {
+    "vfrAvc": {
+      "sha256": "2E4682161498499B1D815294CEA1808C65BEB629521CCAE588F199C2E8515E60",
+      "timeBase": "1/12800",
+      "rgbReferenceSha256": "181C6D7CE1681D20F9C22E4F41636E6ECC6E26463E10238E19E4813B13F38355",
+      "frameCount": 24,
+      "duration": "10.200000"
+    },
+    "fractionalAvc": {
+      "sha256": "024DD28C25A00C5F4AA89BACF8E6DF0958AD1A04AE21EEED5E72948F658E0468",
+      "timeBase": "1/30000",
+      "rgbReferenceSha256": "181C6D7CE1681D20F9C22E4F41636E6ECC6E26463E10238E19E4813B13F38355",
+      "exclusiveOutTicks": 40040
+    },
+    "hevc": {
+      "sha256": "A2366F25720BC2BF225AF0DB2AC9EBA5FBB4FB421F05A6AE5FE859AC9683DBD7",
+      "tag": "hvc1",
+      "timeBase": "1/12800",
+      "rgbReferenceSha256": "4E5C2CF4C46A01CE56B5448A4D1CD538EBD343E3E2F6D42F02F303590525A21D"
+    },
+    "matroskaRemux": "C8D9480E15583BF055F89C87990B02848A9297068FE03AFFC1C2021B4A3DDF90",
+    "audioOnly": "3A678C244C2EF003678ECDD04351D249C6407BBD9039A5E9373545AA8FD0C439",
+    "audioTail": {
+      "sha256": "84C302962A29EFBFFACADBFBF380CF37DCAC83B39CD19D4DD3C03780E53613AF",
+      "videoSeconds": 10.2,
+      "audioSeconds": 18
+    }
+  },
+  "earlierAttempts": [
+    {
+      "receiptSha256": "6FED21193EAC4FDDF9CBAFAF63B70125753C00206D3C13B140CCA64F1A7B0ABD",
+      "playerSha256": "5E8011F8BA4A6DE47817B7E44A3556B7B75FCBD65C42B9B6068FC2F81A933583",
+      "cases": 2,
+      "passed": 2,
+      "observation": "Prior installed preview showed the independently coded successive frames during pause/stepping."
+    },
+    {
+      "receiptSha256": "2BB8510C5F6188F2762CF79814BD0ACC47B774E29D7EDFDA2E8DA31D6125BFEA",
+      "playerSha256": "28537CDA5E5E9C6F8E4DD2B3C4C4D47071D525C8277510C73F91AE31FE4AFADD",
+      "cases": 11,
+      "passed": 5,
+      "observation": "First integrated run saw the exclusive fractional out picture. Several sequential cases also hit pause/step errors; each GUI group was subsequently isolated in its own player process."
+    },
+    {
+      "receiptSha256": "71A7955E72658B437D73342A3FA0D0279EADE48D1141B2740012435A3F69E405",
+      "playerSha256": "28537CDA5E5E9C6F8E4DD2B3C4C4D47071D525C8277510C73F91AE31FE4AFADD",
+      "cases": 5,
+      "passed": 4,
+      "observation": "Isolated positive pixel match for frame 2 at 0.840000 seconds, but active-range In incorrectly became 0.822. Moving refusal and three regular loops passed."
+    },
+    {
+      "receiptSha256": "F454A5C14FF2320966BA9880800E128A7BE5793E1F39AFF9053B805C20CF0786",
+      "playerSha256": "75571BD53026DA01B7CFCED7CCC145625B3F2E8095E3C4BA7287970F8D6423A2",
+      "cases": 12,
+      "passed": 9,
+      "observation": "The fractional out-picture regression was fixed. A paused visible 0.840000-second picture still yielded In 0.832, and setting Out on the 10.160000-second final picture did not take effect. The end-of-file test observed one complete wrap in five seconds with coarse polling."
+    },
+    {
+      "receiptSha256": "64246B043190F30328FA51E408881397D9CF32C3469FF0E0A6CB8D9DBD9A4C62",
+      "playerSha256": "75571BD53026DA01B7CFCED7CCC145625B3F2E8095E3C4BA7287970F8D6423A2",
+      "cases": 2,
+      "passed": 2,
+      "observation": "Faster owned-pixel polling verified two last-picture wraps at ordinary and quarter speed. This observer change retained the earlier failure receipt."
+    },
+    {
+      "receiptSha256": "2ED1F48A311E5744A56E82E473CB849C171CA12460FD9C7B67E4662C9CB015FD",
+      "playerSha256": "691CE99C76E47521CA3659287571D624502B23AB49D4836212F867917DF2D33B",
+      "cases": 14,
+      "passed": 14,
+      "observation": "The first build combining MP4 timing, paused loop editing and held-frame protection passed all fourteen groups, with three ordinary and six fractional cycles."
+    },
+    {
+      "receiptSha256": "1CFC525FA5F694AD9ADC794066C86204683BFAE544AA9D46CCEF731652E073A0",
+      "playerSha256": "59246AB6441B3C1625D06495F19CB51BE40335BE9AB3CA39545B132611F44452",
+      "cases": 14,
+      "passed": 14,
+      "observation": "Previous Release passed all 14 ordinary groups and 100 loops. A later Debug run exposed a race between a step and an immediate marker that this run did not encounter. Previous independent report SHA-256 5E8FDAE726EAAB232C88752D9B05356B98D3C154E151765DB051D28B487AB388."
+    },
+    {
+      "receiptSha256": "24DD7CE7DFBEDEFDAEA1C97145E00FC16BF34ACBCE25D0D4AB3F6389CF054D67",
+      "playerSha256": "F9B3C382FB0741CB1B1FA96887C36A6E7BFE8E58EF270F8571592416A9E6D02B",
+      "cases": 14,
+      "passed": 13,
+      "observation": "Earlier Debug/ASan stored the next frame although the first picture remained visible on both sides of marker key-down. Thirteen of fourteen groups passed."
+    },
+    {
+      "receiptSha256": "4B7254A14F82B0F3EADB1CE0C39271693E36991D939F2F9C5F07447E671316BC",
+      "playerSha256": "F9B3C382FB0741CB1B1FA96887C36A6E7BFE8E58EF270F8571592416A9E6D02B",
+      "cases": 2,
+      "passed": 1,
+      "observation": "The same Debug/ASan build repeated the stale marker in two of three fresh processes. In each case both bracketing pixels identified the earlier frame. The observer recorded raw synthetic RGB, the marker text, and command dispatch times."
+    },
+    {
+      "receiptSha256": "A1BFE4C8BCEB7E5BFBBA9C47434FDBB9E2EFEE04253AA778AA5E41B321A2E514",
+      "playerSha256": "B39C65E10E6FCA7512C4176BB06DEF490717DE291E39403F9EA399BD1B6BD9ED",
+      "cases": 2,
+      "passed": 1,
+      "observation": "Foreground setup failed on the first corrected Debug launch before any marker input. Source integrity passed."
+    },
+    {
+      "receiptSha256": "C0F410D9717D2041C93F176260E51EF94A0F53FCB47774126618BBC2A351697A",
+      "playerSha256": "B39C65E10E6FCA7512C4176BB06DEF490717DE291E39403F9EA399BD1B6BD9ED",
+      "cases": 2,
+      "passed": 1,
+      "observation": "A second clean Debug launch could not receive keyboard focus. No marker input was sent."
+    },
+    {
+      "receiptSha256": "D4AF7924B837AC371ADEB0AA144092083BC0F3ADE294CC7FA5F41297E31C22C6",
+      "playerSha256": "B39C65E10E6FCA7512C4176BB06DEF490717DE291E39403F9EA399BD1B6BD9ED",
+      "cases": 2,
+      "passed": 1,
+      "observation": "The observer confirmed a visible generated player and no owned dialog while another process retained foreground focus. Fresh-player activation now uses the verified title area before any test input."
+    },
+    {
+      "receiptSha256": "295EE75F4D317CC4327BC8E146E71DDF0B840F161A5BBDC33C87719FD850E88D",
+      "playerSha256": "B39C65E10E6FCA7512C4176BB06DEF490717DE291E39403F9EA399BD1B6BD9ED",
+      "cases": 2,
+      "passed": 1,
+      "observation": "On corrected Debug, 56 rapid A/V steps and refused markers completed. In launches 13 through 20 the audio-bearing source stopped advancing from picture 1 to picture 2. The range stayed unchanged. The observer retained this as a failed run."
+    },
+    {
+      "receiptSha256": "778A450EA95B854E85DCDF5F4A1315B405BA91A479958764A364F293F7B90DFA",
+      "playerSha256": "E236B58F168999E4C4DA50AE46718F6DE62BFFE16192C7AC2438C084C436EFB2",
+      "cases": 14,
+      "passed": 6,
+      "observation": "On corrected Release, six of fourteen original GUI groups passed during the A/V stall. The twelve A/V transition trials did not advance past picture 1. The separate video-only fractional control still produced six complete loops."
+    },
+    {
+      "receiptSha256": "2CDF960F89887763C9CABFB5B0C358C32EB594F0E83FA91DF7B5E9ADAC35172C",
+      "playerSha256": "59246AB6441B3C1625D06495F19CB51BE40335BE9AB3CA39545B132611F44452",
+      "cases": 2,
+      "passed": 2,
+      "observation": "Later the older Release again completed the unchanged A/V picture and frame-step baseline using the default audio endpoint and a hardware decode badge."
+    },
+    {
+      "receiptSha256": "F82045D0D092D4E7B6657878C8BFE921EFD7DF53C1FCDBABCFCFC3B8B482D763",
+      "playerSha256": "E236B58F168999E4C4DA50AE46718F6DE62BFFE16192C7AC2438C084C436EFB2",
+      "cases": 2,
+      "passed": 2,
+      "observation": "Immediately afterward the corrected Release also completed the same A/V baseline. The observer did not change the system audio device or decoder preference."
+    }
+  ],
+  "measurement": [
+    "Each GUI group launches the ordinary staged player into a fresh process and uses ordinary shortcuts, a native popup or seek rail. The source has a distinct color per video picture. A separate ffmpeg software decoder produced the RGB reference and ffprobe supplied presentation timestamps from decoded frames. The observer samples one covered-by-player screen pixel and rejects ambiguous colors. It records no screen images.",
+    "The ordinary loop polls displayed pictures and counts transitions from its last included frame back to its first. The fractional out time rounds upward in a six-decimal representation. Gaps in visual sampling are reported per case. A fleeting out picture between two observations or a physical scanout artifact is outside this observation.",
+    "The last video picture is distinguishable from the file-end value even when the audio span differs. Short last-picture visibility was observed at both tested rates; dwell fidelity and audio-gap timing were not measured.",
+    "The installed OS accessibility provider exposed the native seek slider role and range name. Physical screen-reader review, hardware color, power and owner milestone gates remain separate."
+  ],
+  "matchedVideoOnly": {
+    "mode": "matched video-only diagnostic",
+    "playerSha256": "E236B58F168999E4C4DA50AE46718F6DE62BFFE16192C7AC2438C084C436EFB2",
+    "receiptSha256": "65D88512E2120E17B100E818C6E72D2C39554A3528267E763613DE713B309BBD",
+    "referenceContainerSha256": "2E4682161498499B1D815294CEA1808C65BEB629521CCAE588F199C2E8515E60",
+    "videoOnlyContainerSha256": "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+    "sharedCompressedVideoSha256": "7e042e5671ab8a14cda1b2139cd36e3bfdb53e93a1ca15f777e8d7bbaae82210",
+    "matchingFrameTimestamps": 24,
+    "audioTracks": 0,
+    "cases": [
+      {
+        "id": "ORACLE-BASELINE",
+        "status": "PASS"
+      },
+      {
+        "id": "PTS-TRANSITION",
+        "status": "PASS"
+      },
+      {
+        "id": "RANGE-LOOP",
+        "status": "PASS"
+      },
+      {
+        "id": "SOURCE-INTEGRITY",
+        "status": "PASS"
+      }
+    ],
+    "loop": {
+      "completed": 3,
+      "requested": 3,
+      "observations": 91,
+      "maxPollGapMs": 42,
+      "elapsedMs": 2843,
+      "permittedFrames": [
+        1,
+        2
+      ],
+      "outFrame": 3
+    },
+    "rapidTransition": {
+      "requestedProcesses": 1,
+      "freshStarts": 1,
+      "keyPairs": 4,
+      "refused": 4,
+      "samePictureBrackets": 4,
+      "errors": []
+    },
+    "scope": "The primary suite and its 100-cycle repeat used ordinary AAC audio. This three-cycle diagnostic used the identical compressed video with its audio track removed."
+  },
+  "previousIndependentReport": {
+    "path": "reports/pr/Local-presented-range/gui-59246ab6.json",
+    "sha256": "5E8FDAE726EAAB232C88752D9B05356B98D3C154E151765DB051D28B487AB388",
+    "releaseSha256": "59246AB6441B3C1625D06495F19CB51BE40335BE9AB3CA39545B132611F44452"
+  },
+  "independentReview": {
+    "verdict": "APPROVE",
+    "scope": "Paused frame marking, range editing and sampled visual loop membership on the tested Windows preview and generated media.",
+    "findings": [
+      {
+        "source": "src/player/main.cpp:1039",
+        "review": "Toolbar access, keyboard commands and the native seek slider expose the same range. Four marker shortcuts declined during moving playback. Seek and playback stayed usable on the unsupported Matroska source, and the menu gave the MP4 timing requirement."
+      },
+      {
+        "source": "src/player/mp4_frame_times.cpp:160",
+        "review": "The parser checks track, table shape, timescale and sample count. Movie size and box counts have explicit bounds. Tests obtained independent visible picture/timestamp matches with VFR AVC and HEVC."
+      },
+      {
+        "source": "src/player/frame_timing_worker.hpp:30",
+        "review": "A single worker reads the latest pending source outside its state lock. Publication checks the captured revision. Source changes invalidate prior work. A new file or closed player cleared the prior range in the GUI."
+      },
+      {
+        "source": "src/player/engine.cpp:980",
+        "review": "Marker input captures the settled timestamp delivered to the UI only when the issued, published and UI picture revisions agree. An older Debug build accepted two later pictures across three fresh launches. The corrected Release safely declined 48 rapid marks across twelve fresh launches, and accepted separately observed stable pictures."
+      },
+      {
+        "source": "src/player/engine.cpp:674",
+        "review": "Sample and confirmation require the matching picture revision. Confirmation checks timings against the MP4 index and the frame captured at input. Active-loop edits produced 0.840 seconds on the visible 0.840-second picture. The last picture produced 10.160 seconds, and the separate end-of-file command produced 10.200 seconds."
+      },
+      {
+        "source": "tests/native/Test-LocalPresentedRange.ps1",
+        "review": "The first ordinary run lost foreground in three groups. A repeat on the same Release, runtime and generated sources passed all three, including 100 consecutive complete loops. The independent display observer records sampling gaps. Last-picture inclusion and wrap order are verified at two speeds; exact dwell and audio continuity remain unmeasured."
+      }
+    ],
+    "checked": [
+      "Protected acceptance contract and unchanged digest",
+      "Ordinary Release run, three-group rerun, matched video-only diagnostic, observer and fixture hashes",
+      "Earlier stale-marker positives, endpoint-stall failures and both recovered default A/V controls",
+      "Keyboard and menu routing, supported-source bounds, timing-worker cancellation, marker input and confirmation revisions",
+      "Sampled display colors and separately decoded frame references, visible range text, native accessibility provider name and source integrity"
+    ],
+    "remaining": [
+      "Moving-frame marking is unavailable in this preview. The menu asks users to pause.",
+      "An intermittent default Windows audio endpoint stall interrupted earlier A/V runs. Device reliability, audible loop transition and physical output synchronization remain open.",
+      "Physical scanout and true last-picture dwell, physical touch and screen-reader behavior, broader codec/container coverage and owner milestone sign-off remain open."
+    ]
+  }
+}

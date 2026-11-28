@@ -1,0 +1,20 @@
+# Owner-selected originals and related card files
+/Video sample/
+/Lightweight Player.lnk
+
+# Build output and packaged binaries (published on the Releases page, not in the repository)
+/build*/
+/out/
+*.exe
+*.dll
+*.lzms
+*.obj
+*.o
+*.pdb
+
+# Private media must never be committed
+*.mp4
+*.mkv
+*.mov
+*.m4v
+*.mts

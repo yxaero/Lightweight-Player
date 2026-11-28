@@ -1,0 +1,152 @@
+{
+  "test": "Explicit local playlist, integrated player",
+  "contract": "../../../tests/acceptance/LOCAL-EXPLICIT-PLAYLIST.md",
+  "contractSha256": "A78D7A191AFA11FE807C9A411E542676F66677672B3B429A0E4EDBD149C4FC1C",
+  "previousRun": "gui.json",
+  "method": "The same seven independent tests ran on the integrated player, including readback of generated pictures and native labels. The preset-only observer substitutes a private settings directory.",
+  "runner": "Dell XPS",
+  "windows": "10.0.26300.0",
+  "architecture": "AMD64",
+  "utc": "2026-11-26T12:59:47.7608435Z",
+  "launcherSha256": "50BA8AFD0BA5BED81DBA5594E644B63B5A26A17F97D4DAC49C0D40409889D950",
+  "mpvSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "ffmpegSha256": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+  "isolatedPresetObserverSha256": "8FA19C50E2C31420EE0FE2FCA33647BC8043A3B2BFD666120F561A1843EA88A9",
+  "rawReceiptSha256": "8F94BFA61713E6A1819D1B9BF3E5BD7A099E77810EC328FA9D154F032AF1741B",
+  "results": [
+    {
+      "id": "DROP-CALIBRATION",
+      "status": "PASS"
+    },
+    {
+      "id": "LIST-OPEN",
+      "status": "PASS"
+    },
+    {
+      "id": "LIST-PANEL",
+      "status": "PASS"
+    },
+    {
+      "id": "LIST-NAV",
+      "status": "PASS"
+    },
+    {
+      "id": "LIST-REPLACE",
+      "status": "PASS"
+    },
+    {
+      "id": "LIST-INPUT",
+      "status": "PASS"
+    },
+    {
+      "id": "LIST-PRESETS",
+      "status": "PASS"
+    }
+  ],
+  "observations": {
+    "total": 124,
+    "physicalPictureAndTitleConfirmations": 73,
+    "shellDropOrCalibrationActions": 15,
+    "pictureWaitMs": {
+      "median": 372,
+      "maximum": 3198
+    },
+    "independentPicker": [
+      {
+        "nativePickerInput": [
+          "A30",
+          "A2",
+          "special"
+        ],
+        "independentWindowsReturnOrder": [
+          "A30",
+          "A2",
+          "special"
+        ]
+      },
+      {
+        "nativePickerInput": [
+          "A10",
+          "A2"
+        ],
+        "independentWindowsReturnOrder": [
+          "A10",
+          "A2"
+        ]
+      }
+    ],
+    "limits": [
+      {
+        "bound": "count",
+        "suppliedCount": 4097,
+        "suppliedPathUnits": 421991,
+        "previousListRetained": true,
+        "visibleFeedback": true
+      },
+      {
+        "bound": "pathUnits",
+        "suppliedCount": 2260,
+        "suppliedPathUnits": 524320,
+        "previousListRetained": true,
+        "visibleFeedback": true
+      }
+    ],
+    "endOfFile": [
+      {
+        "intermediateEOF": "endA",
+        "finalEOF": "endB",
+        "singleEOF": "endA"
+      }
+    ],
+    "presets": [
+      {
+        "isolatedPreset": 380,
+        "fullNavigationRoute": true
+      },
+      {
+        "isolatedPreset": 381,
+        "fullNavigationRoute": true
+      }
+    ]
+  },
+  "generatedFixtures": {
+    "A2": {
+      "sha256": "07A7A1D58784639C49EA26A50FB41DC0A77EB3EFF6EDBCAFC2F1CFF9BB01DEF6",
+      "utc": "2026-11-26T12:59:48.0766740Z"
+    },
+    "A10": {
+      "sha256": "0015DB2F6879A68E67E3273D8C07237C8C9F0E1EE7502C55F5D964B2B23B7013",
+      "utc": "2026-11-26T12:59:48.1440688Z"
+    },
+    "A30": {
+      "sha256": "0E013C5CE97DCC3B846E7ECDA73D3F905B6BD544407695DC0E7F8B5FB949302C",
+      "utc": "2026-11-26T12:59:48.2159365Z"
+    },
+    "special": {
+      "sha256": "41861DA7A6DACB12DCC6DDA0517F87ADF85648671634310A57F169F59BD411D8",
+      "utc": "2026-11-26T12:59:48.2805720Z"
+    },
+    "B2": {
+      "sha256": "2774983256607C1602281550581EEBA20E3BE2A911286926A4072E0C3C014AD0",
+      "utc": "2026-11-26T12:59:48.3461771Z"
+    },
+    "endA": {
+      "sha256": "D64A3108C4EE8A4AC74219D72D0AB1B37C47ED54B12BC15EE9AC72A4EAD696BB",
+      "utc": "2026-11-26T12:59:48.3927610Z"
+    },
+    "endB": {
+      "sha256": "8A984180796463CF2203CD110CB9613BA11712B9C8FBEE79E8C8A89F849D21A5",
+      "utc": "2026-11-26T12:59:48.4386908Z"
+    },
+    "missingNotice": {
+      "sha256": "3B783A21B22B9280E71936022FC0C7AA1CB660B3289D3BA95906DED3120BF757",
+      "utc": "2026-11-26T12:59:48.5066255Z"
+    },
+    "sizeNotice": {
+      "sha256": "B9A2B1CA25E8CB862F5D88C0EE13795C418077F50E41E94D8D1C5BBD87121B35",
+      "utc": "2026-11-26T12:59:48.5845563Z"
+    }
+  },
+  "sourceDigestsAndLastWriteTimesUnchanged": true,
+  "qualification": "On an earlier build, one Editor pass selected the correct row while its picture and title stayed unavailable for the 6.5 second observation window. That run is retained in gui.json. The integrated run used the same bound, confirmed the held Page Down destination in both presets and finished all seven cases. The test used generated fixtures, ordinary Windows input, a native shell drop source and the actual pinned playback component. Physical touch, screen-reader interaction and energy are separate tests."
+}

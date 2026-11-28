@@ -1,0 +1,14 @@
+{
+  "width": 384,
+  "height": 64,
+  "blockSize": 16,
+  "rate": "30000/1001",
+  "frames": 16,
+  "samples": [
+    {"id":"avc422-long","codec":"h264","encoder":"libx264","pixelFormat":"yuv422p10le","gop":"inter"},
+    {"id":"avc422-intra","codec":"h264","encoder":"libx264","pixelFormat":"yuv422p10le","gop":"intra"},
+    {"id":"hevc422-long","codec":"hevc","encoder":"libx265","pixelFormat":"yuv422p10le","gop":"inter"},
+    {"id":"avc420-long","codec":"h264","encoder":"libx264","pixelFormat":"yuv420p","gop":"inter"},
+    {"id":"hevc420-long","codec":"hevc","encoder":"libx265","pixelFormat":"yuv420p10le","gop":"inter"}
+  ]
+}

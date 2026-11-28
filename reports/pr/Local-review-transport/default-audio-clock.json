@@ -1,0 +1,62 @@
+{
+  "issue": "MEDIA-001",
+  "requirement": "PLAY-02",
+  "acceptanceCase": "REPEAT-AUDIO",
+  "status": "FAIL",
+  "checkedUtc": "2026-11-26T12:47:19Z",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "previousGuiEvidence": "file-repeat.json",
+  "input": {
+    "description": "Three-second generated silent mono PCM WAV, 48 kHz, signed 16-bit little-endian. Its SHA-256 matches the earlier GUI case.",
+    "sha256": "CB827087C0AC925FA980FF79C6D3C9F3CF463731A381A65C3641F2651EEBEA2B"
+  },
+  "windowsEndpoint": {
+    "audioEndpointBuilderService": "Running",
+    "windowsAudioService": "Running",
+    "defaultRenderDeviceState": "DEVICE_STATE_ACTIVE",
+    "consoleAndMultimediaDefaultEndpointIdsMatch": true,
+    "mixSampleRateHz": 48000,
+    "mixChannels": 2,
+    "mixBitsPerSample": 32,
+    "defaultPeriodMs": 10,
+    "minimumPeriodMs": 2
+  },
+  "standalone": {
+    "runtime": "mpv v0.42.0-38-gbcde6b93c",
+    "sha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "method": "Fresh process, no configuration, default output device, shared WASAPI only, no video, loop-file=inf. A Lua observer tracks min/max time-pos every 40 ms, counts crossings of the source boundary and checks eof-reached.",
+    "actualAudioOutput": "wasapi",
+    "negotiatedFormat": "48 kHz mono floating point, shared, 1056-frame endpoint buffer",
+    "minPositionSeconds": 0,
+    "maxPositionSeconds": 0.032,
+    "wallSeconds": 12.525075,
+    "positionSamples": 306,
+    "samplesUnpausedAndNotPausedForCache": 306,
+    "wraps": 0,
+    "eof": false
+  },
+  "nativeSharedWasapi": {
+    "method": "Independent C++ client. GetDefaultAudioEndpoint(eRender, eMultimedia), GetMixFormat, Initialize in shared mode, prefill buffer with AUDCLNT_BUFFERFLAGS_SILENT, Start. Sample GetCurrentPadding and IAudioClock::GetPosition, refill available frames with silence and divide the change in device position by GetFrequency. Each mode runs in a new process. In event mode the 50 ms wait also allows observations after event timeouts.",
+    "bufferFrames": 4800,
+    "clockUnitsPerSecond": 384000,
+    "runs": [
+      {"mode":"event-driven","wallSeconds":5.040234,"deviceSeconds":0.020000,"samples":94,"devicePositionIncreases":2,"signaledEvents":2,"paddingMinFrames":4320,"paddingMaxFrames":4800,"totalSubmittedFrames":5760},
+      {"mode":"polling","wallSeconds":5.001188,"deviceSeconds":0,"samples":514,"devicePositionIncreases":0,"paddingMinFrames":4320,"paddingMaxFrames":4800,"totalSubmittedFrames":5280}
+    ],
+    "apiReferences": [
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclock-getposition",
+      "https://learn.microsoft.com/en-us/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getcurrentpadding"
+    ]
+  },
+  "privateEvidence": {
+    "phase0Run": "default-audio-clock-c74a313fcb734a119ec669caf5d262c7",
+    "runtimeLogSha256": "828FEA8C41030F87FEE51621E1F634E0CB613077984D7CE9E9B7B2133624B836",
+    "luaObserverSha256": "56F64EBD394367326D1B3341E8F433EA65D5C6CCF6C5FB660C853D39B834BE3F",
+    "nativeSourceSha256": "2F140DEE69578C08A21546774CD62AD1589B51519BF2C7D1938397372FB1A0F7",
+    "nativeBinarySha256": "7C49BB0B60C9AA12A40B723824E4F43DC58D4E7E5591CED0F44F8F3769F954E2",
+    "compiler": "LLVM-MinGW 20250826 UCRT x86_64, C++20 Release",
+    "eventLogSha256": "2B887B4D4776D8E1E6E5065CABB436479DC2487C0C14E73017C892E313C24D93",
+    "pollingLogSha256": "CF7C7973EE9511E32A6C1D69DFC9B40A7823E0652D19C19DDB8F20710CB632C9"
+  },
+  "interpretation": "The clock stall also occurs in an independent Windows shared-render client on this default endpoint. A runtime option specific to the player is unnecessary to reproduce the failure. The underlying endpoint, driver, and Windows audio-service contributions remain unresolved. Audible output, other endpoints, exclusive mode and other machines were outside this silent measurement."
+}

@@ -1,0 +1,685 @@
+{
+  "test": "Local manual text subtitle picker and rendering",
+  "status": "PASS",
+  "contract": "../../../tests/acceptance/LOCAL-MANUAL-TEXT-SUBTITLES.md",
+  "contractSha256": "7E4E1AF089000A783B94052E6AD9D248FEB281122F776FDD742D08BC55C63F9C",
+  "runner": "Dell XPS",
+  "windows": "10.0.26300.0",
+  "utc": "2026-11-26T13:09:40.9736579Z",
+  "shippingPlayerSha256": "5FCE0F8FD5FAF30A408EE58C6F0830B1FCCBB5846651993EBC87927A63F74FB2",
+  "fixtureLinkedPlayerSha256": "9681E9E122366774ABFBA2B49DAF61CBD8708E7FA3446EE749207AB642C720F4",
+  "isolatedSettingsResolverSha256": "BB3AE8B9B31303D0C7E373A0CA58E60FCACB5645180B4A561B43B72DC49A397B",
+  "mpvSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "ffmpegSha256": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+  "ffprobeSha256": "0FDE260F5ABD35C9CAFD96F594CC76365A780C1B73A90E35B6A3409EA1DB1BF0",
+  "privateReceiptSha256": "7A90EF03DDB93FD06ED16F885355E6DCE9D98EB9FCEC79D83C4CFB94D0FEF97E",
+  "negativeControl": {
+    "shippingPlayerSha256": "A01B4B7A8ECC5A82A8DCB310719792B05CBA7F6FBD2A69F834B6C7071B37EDDB",
+    "isolatedPlayerSha256": "0B17F4562E51E93CF3100A4231FC58333559990B84E46B3F15155498D75E7BB1",
+    "privateReceiptSha256": "562AD50A85042839C1F5C3A77166A8CB4EC2B51A7895F4C28B8E8D8D393A5A79",
+    "observed": "The prior native subtitle chooser omitted VTT; the new picker requirement failed as expected. Source integrity passed."
+  },
+  "cases": [
+    {
+      "id": "TEXT-PICK",
+      "status": "PASS"
+    },
+    {
+      "id": "TEXT-VTT",
+      "status": "PASS"
+    },
+    {
+      "id": "TEXT-STYLES",
+      "status": "PASS"
+    },
+    {
+      "id": "TEXT-SOURCE",
+      "status": "PASS"
+    },
+    {
+      "id": "TEXT-INPUT",
+      "status": "PASS"
+    },
+    {
+      "id": "SIDECAR-MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "SIDECAR-PRECEDENCE",
+      "status": "PASS"
+    },
+    {
+      "id": "SIDECAR-RELOAD",
+      "status": "PASS"
+    },
+    {
+      "id": "SOURCE-INTEGRITY",
+      "status": "PASS"
+    }
+  ],
+  "observedNativePickerLabels": [
+    "Text subtitles (*.srt; *.vtt; *.ass; *.ssa)"
+  ],
+  "method": "The Win32 player uses the shipping UI, command registry, file controls and engine compiled with a disposable settings-directory resolver. Tests used the actual pinned playback component, native popup/chooser, generated VFR source and independently decoded frame colors/PTS. The sampler counted qualifying physical desktop pixels every third row/column inside an identified unobscured player region and retained only derived metrics.",
+  "summary": {
+    "picker": "All three differently named manual tracks were selected at paused frame 3 without moving its seek rail; menu and keyboard chooser, cancel and resumed progression worked.",
+    "timing": "The first WebVTT cue contains UTF-8 Greek text and five lines. It and the narrow second cue matched independent SRT references. Subtracting 200 ms made the first cue visible at the same frame previously preceding its 500 ms onset. Reset removed it again.",
+    "style": "ASS v4+ used upper-left red Arial bold text. SSA v4 used lower-right green Arial bold text. Both disappeared at the opposite corner, when hidden and after the authored interval. Three 10% menu size increases enlarged ASS coverage; reset restored the original physical glyph mask.",
+    "source": "Immediate manual load/replacement/close produced no late cue. Replacing the video with only an exact-name VTT, ASS or SSA sibling left zero subtitle tracks. Original exact-SRT, embedded-default and edited-SRT reload regression cases passed.",
+    "rejection": "Empty, malformed, mismatched-format and 4 MiB+1 inputs each displayed the ordinary validated error text and retained the selected playing subtitle. An exactly 4 MiB generated WebVTT file rendered after the failures."
+  },
+  "trackSelections": [
+    {
+      "available": 1,
+      "selected": 1
+    },
+    {
+      "available": 2,
+      "selected": 2
+    },
+    {
+      "available": 3,
+      "selected": 3
+    },
+    {
+      "available": 3,
+      "selected": 3
+    },
+    {
+      "available": 1,
+      "selected": 1
+    },
+    {
+      "available": 2,
+      "selected": 2
+    },
+    {
+      "available": 1,
+      "selected": 1
+    },
+    {
+      "available": 2,
+      "selected": 2
+    },
+    {
+      "available": 0,
+      "selected": 0
+    },
+    {
+      "available": 0,
+      "selected": 0
+    },
+    {
+      "available": 0,
+      "selected": 0
+    },
+    {
+      "available": 0,
+      "selected": 0
+    },
+    {
+      "available": 1,
+      "selected": 1
+    },
+    {
+      "available": 1,
+      "selected": 1
+    },
+    {
+      "available": 1,
+      "selected": 1
+    },
+    {
+      "available": 1,
+      "selected": 1
+    },
+    {
+      "available": 1,
+      "selected": 1
+    },
+    {
+      "available": 2,
+      "selected": 2
+    }
+  ],
+  "visibleSamples": [
+    {
+      "action": "bare frame before WebVTT",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 0,
+      "mask": "A3D3F0B7",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "independent SRT wide Unicode multiline reference",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 1615,
+      "mask": "D55127AC",
+      "bounds": [
+        0.326,
+        0.699,
+        0.674,
+        0.826
+      ]
+    },
+    {
+      "action": "independent SRT narrow multiline reference",
+      "frame": 10,
+      "pts": "4.440000",
+      "color": "white",
+      "sampledPixels": 112,
+      "mask": "5DB6B0B7",
+      "bounds": [
+        0.492,
+        0.703,
+        0.508,
+        0.826
+      ]
+    },
+    {
+      "action": "second WebVTT cue",
+      "frame": 10,
+      "pts": "4.440000",
+      "color": "white",
+      "sampledPixels": 112,
+      "mask": "5DB6B0B7",
+      "bounds": [
+        0.492,
+        0.703,
+        0.508,
+        0.826
+      ]
+    },
+    {
+      "action": "cue-free interval",
+      "frame": 7,
+      "pts": "3.040000",
+      "color": "white",
+      "sampledPixels": 0,
+      "mask": "A3D3F0B7",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "first WebVTT cue, Unicode and line break",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 1615,
+      "mask": "D55127AC",
+      "bounds": [
+        0.326,
+        0.699,
+        0.674,
+        0.826
+      ]
+    },
+    {
+      "action": "WebVTT hidden",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 0,
+      "mask": "A3D3F0B7",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "WebVTT shown",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 1615,
+      "mask": "D55127AC",
+      "bounds": [
+        0.326,
+        0.699,
+        0.674,
+        0.826
+      ]
+    },
+    {
+      "action": "before authored 500 ms onset",
+      "frame": 1,
+      "pts": "0.360000",
+      "color": "white",
+      "sampledPixels": 0,
+      "mask": "A3D3F0B7",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "same picture after 200 ms earlier",
+      "frame": 1,
+      "pts": "0.360000",
+      "color": "white",
+      "sampledPixels": 1615,
+      "mask": "D55127AC",
+      "bounds": [
+        0.326,
+        0.699,
+        0.674,
+        0.826
+      ]
+    },
+    {
+      "action": "timing reset at same picture",
+      "frame": 1,
+      "pts": "0.360000",
+      "color": "white",
+      "sampledPixels": 0,
+      "mask": "A3D3F0B7",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "ass as authored",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "red",
+      "sampledPixels": 1729,
+      "mask": "70D5B9EA",
+      "bounds": [
+        0.048,
+        0.105,
+        0.312,
+        0.181
+      ]
+    },
+    {
+      "action": "ass opposite corner",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "red",
+      "sampledPixels": 0,
+      "mask": "66BFFE0F",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "ass hidden",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "red",
+      "sampledPixels": 0,
+      "mask": "B0C6A09D",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "ass visible",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "red",
+      "sampledPixels": 1729,
+      "mask": "70D5B9EA",
+      "bounds": [
+        0.048,
+        0.105,
+        0.312,
+        0.181
+      ]
+    },
+    {
+      "action": "ASS after size increase",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "red",
+      "sampledPixels": 2960,
+      "mask": "14E91147",
+      "bounds": [
+        0.048,
+        0.108,
+        0.392,
+        0.21
+      ]
+    },
+    {
+      "action": "ASS after restoring default",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "red",
+      "sampledPixels": 1729,
+      "mask": "70D5B9EA",
+      "bounds": [
+        0.048,
+        0.105,
+        0.312,
+        0.181
+      ]
+    },
+    {
+      "action": "ass outside its dialogue",
+      "frame": 7,
+      "pts": "3.040000",
+      "color": "red",
+      "sampledPixels": 0,
+      "mask": "B0C6A09D",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "ssa as authored",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "green",
+      "sampledPixels": 1803,
+      "mask": "6AD07FF2",
+      "bounds": [
+        0.6,
+        0.817,
+        0.946,
+        0.893
+      ]
+    },
+    {
+      "action": "ssa opposite corner",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "green",
+      "sampledPixels": 0,
+      "mask": "B0C6A09D",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "ssa hidden",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "green",
+      "sampledPixels": 0,
+      "mask": "66BFFE0F",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "ssa visible",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "green",
+      "sampledPixels": 1803,
+      "mask": "6AD07FF2",
+      "bounds": [
+        0.6,
+        0.817,
+        0.946,
+        0.893
+      ]
+    },
+    {
+      "action": "ssa outside its dialogue",
+      "frame": 7,
+      "pts": "3.040000",
+      "color": "green",
+      "sampledPixels": 0,
+      "mask": "66BFFE0F",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "same-stem vtt remains manual",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 0,
+      "mask": "A3D3F0B7",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "same-stem ass remains manual",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 0,
+      "mask": "A3D3F0B7",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "same-stem ssa remains manual",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 0,
+      "mask": "A3D3F0B7",
+      "bounds": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "action": "accepted VTT before rejection",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 1615,
+      "mask": "D55127AC",
+      "bounds": [
+        0.326,
+        0.699,
+        0.674,
+        0.826
+      ]
+    },
+    {
+      "action": "valid VTT after empty",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 1615,
+      "mask": "D55127AC",
+      "bounds": [
+        0.326,
+        0.699,
+        0.674,
+        0.826
+      ]
+    },
+    {
+      "action": "valid VTT after bad",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 1615,
+      "mask": "D55127AC",
+      "bounds": [
+        0.326,
+        0.699,
+        0.674,
+        0.826
+      ]
+    },
+    {
+      "action": "valid VTT after wrong",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 1615,
+      "mask": "D55127AC",
+      "bounds": [
+        0.326,
+        0.699,
+        0.674,
+        0.826
+      ]
+    },
+    {
+      "action": "valid VTT after over",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 1615,
+      "mask": "D55127AC",
+      "bounds": [
+        0.326,
+        0.699,
+        0.674,
+        0.826
+      ]
+    },
+    {
+      "action": "valid exactly 4 MiB VTT selected after failures",
+      "frame": 3,
+      "pts": "1.280000",
+      "color": "white",
+      "sampledPixels": 1615,
+      "mask": "D55127AC",
+      "bounds": [
+        0.326,
+        0.699,
+        0.674,
+        0.826
+      ]
+    }
+  ],
+  "additionalSrtControlObservations": 21,
+  "generatedInputs": {
+    "video": {
+      "sha256": "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+      "bytes": 5476,
+      "utc": "2026-11-26T13:09:41.9100457Z"
+    },
+    "vtt": {
+      "sha256": "F91C40F19F4A91EF15AFF1FA0FB0D761FFF00CF9A97C681A8BD6B7BC7B10672D",
+      "bytes": 187,
+      "utc": "2026-11-26T13:09:43.6187455Z"
+    },
+    "ass": {
+      "sha256": "A9CCD28EBA106807A233B8F623B13DFDA31A294F9654E78D02C83354951E9AEE",
+      "bytes": 564,
+      "utc": "2026-11-26T13:09:43.6187455Z"
+    },
+    "ssa": {
+      "sha256": "D4D7E352D2A536185E3ABFA2EBE73DC328381C5ECDA046303B41985BB3EFBF6A",
+      "bytes": 489,
+      "utc": "2026-11-26T13:09:43.6216913Z"
+    },
+    "srt": {
+      "sha256": "A61A1703CBE7CEC438EDC7FD04777BC2A8B0ADBB07FA994CA2319787975B813F",
+      "bytes": 183,
+      "utc": "2026-11-26T13:09:43.6216913Z"
+    },
+    "bad": {
+      "sha256": "B8D8F89D7FDDF6C0BFB820ED352B44517C698BFC131086F7B9B0EBF917E4AE98",
+      "bytes": 37,
+      "utc": "2026-11-26T13:09:43.6216913Z"
+    },
+    "wrong": {
+      "sha256": "F91C40F19F4A91EF15AFF1FA0FB0D761FFF00CF9A97C681A8BD6B7BC7B10672D",
+      "bytes": 187,
+      "utc": "2026-11-26T13:09:43.6216913Z"
+    },
+    "empty": {
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "bytes": 0,
+      "utc": "2026-11-26T13:09:43.6216913Z"
+    },
+    "over": {
+      "sha256": "2A7FFEE87DA891C16A1B2279369F8DFC1D6D30A599B74B37FF8D53C3021D99A5",
+      "bytes": 4194305,
+      "utc": "2026-11-26T13:09:43.6561684Z"
+    },
+    "limit": {
+      "sha256": "2171ECFA9464AEC570F95B2296477A507C8C33747D98621BD510975AF7BD5162",
+      "bytes": 4194304,
+      "utc": "2026-11-26T13:09:43.6719680Z"
+    },
+    "only-vtt": {
+      "sha256": "124A63C2734E52715F23D71D4DDDE300C659E31A23E86DB07F977493C90E065C",
+      "bytes": 5469,
+      "utc": "2026-11-26T13:09:43.7125981Z"
+    },
+    "sibling-vtt": {
+      "sha256": "F91C40F19F4A91EF15AFF1FA0FB0D761FFF00CF9A97C681A8BD6B7BC7B10672D",
+      "bytes": 187,
+      "utc": "2026-11-26T13:09:43.6187455Z"
+    },
+    "only-ass": {
+      "sha256": "1DF9F15D8C5DE30F4C44ED5EAFC85623FD4D92156834D61CF00CAA7656D3126D",
+      "bytes": 5469,
+      "utc": "2026-11-26T13:09:43.7567893Z"
+    },
+    "sibling-ass": {
+      "sha256": "A9CCD28EBA106807A233B8F623B13DFDA31A294F9654E78D02C83354951E9AEE",
+      "bytes": 564,
+      "utc": "2026-11-26T13:09:43.6187455Z"
+    },
+    "only-ssa": {
+      "sha256": "6D6A0D5512A24DD96810625F8B2FFF2A0CA1B5AA24CF533819A58225E7B3FEF9",
+      "bytes": 5469,
+      "utc": "2026-11-26T13:09:43.7960264Z"
+    },
+    "sibling-ssa": {
+      "sha256": "D4D7E352D2A536185E3ABFA2EBE73DC328381C5ECDA046303B41985BB3EFBF6A",
+      "bytes": 489,
+      "utc": "2026-11-26T13:09:43.6216913Z"
+    },
+    "notice": {
+      "sha256": "BA9A3770340D18BF7DE9FF44978A3AE3C568974568E22D8AA315A03226929212",
+      "bytes": 5503,
+      "utc": "2026-11-26T13:09:43.8383024Z"
+    }
+  },
+  "sourceSha256AndLastWriteUnchanged": true,
+  "limits": "Normal UI source changes were exercised immediately after load. Network traffic, physical touch, embedded fonts and deterministic locked/reparse/alternate-stream checks are outside these GUI measurements. The admission and renderer reports contain their own evidence."
+}

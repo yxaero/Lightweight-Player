@@ -1,0 +1,45 @@
+{
+  "contract": "tests/acceptance/LOCAL-DIRECT-URL-PROGRESSIVE.md",
+  "contractSha256": "4493D254B4770164EEEFB04F74EC5FB15437A103E5E4176C4DED07358EB3D633",
+  "date": "2026-11-27",
+  "machine": "XPS, Windows x64",
+  "toolchain": "LLVM-MinGW Clang 21.1.0, CMake 3.31.8, Ninja 1.13.1",
+  "nativeBuildLockSha256": "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "releaseRebuild": {
+    "layer": "G0",
+    "status": "PASS",
+    "method": "Fresh source copy and empty Release build tree. CMake FetchContent fully disconnected with pinned local dependencies. For the final revision, copied the updated direct_url.cpp, rebuilt its object and library, and relinked both executables.",
+    "targetsMatchingPrimarySha256": {
+      "Lightweight Player.exe": "93330380769341F3548782B9D3CDE87C5AE51082AB75208CA41FE2C3496DF660",
+      "resume-ui-observer.exe": "06FB32C2374F019A767057349029FEB028EEB46E25B49E266A95CC488323E134"
+    },
+    "initialBuildLogSha256": "E0D415AE11565B7088FD08488A3CDAAE4CBF89F49601EB4FED0843B96AF323E9",
+    "finalTransportSourceSha256": "96C3CD8605B70174BEC1D9B4EA022381EAEFB371A07ED3A881154822C5C04CC0",
+    "finalBuildLogSha256": "44C1D53160462488BBEA0A621CAAED60461D8042BFB772CB6C88E21847E7B6D5"
+  },
+  "format": {
+    "layer": "G0",
+    "status": "PASS",
+    "command": "clang-format --dry-run --Werror",
+    "filesInSrcPlayer": ["engine.cpp", "engine.hpp", "main.cpp", "url_panel.cpp", "url_panel.hpp", "chrome.cpp", "chrome.hpp", "direct_url.cpp"]
+  },
+  "staticAnalysis": {
+    "layer": "G0",
+    "status": "PASS",
+    "command": "clang-tidy --warnings-as-errors=* using the independent Release compile database",
+    "filesInSrcPlayer": ["engine.cpp", "main.cpp", "url_panel.cpp", "chrome.cpp", "direct_url.cpp"],
+    "compileDatabaseEntriesAnalyzed": 13,
+    "diagnostics": 0,
+    "progressLogSha256": "9F03E35BAE650AB0BD842FB288609CB24D7DBA875FC41846897A58157BE72E25",
+    "finalTransportAnalysis": {"exitCode": 0, "outputBytes": 0, "errorBytes": 0}
+  },
+  "nativeDialogSmoke": {
+    "layer": "L1",
+    "status": "PASS",
+    "method": "Production URL dialog, compiled resource and parser on an isolated Windows desktop. Generated input and in-process submit/cancel observations.",
+    "observationsPassed": 12,
+    "coverage": ["native creation", "default off", "tab order", "44-DIP option", "explicit submit and address clearing", "pending visible", "file-loaded visible", "first playback dismisses", "reopen during download", "fresh default off", "reopened panel stays visible", "cancel callback and dismissal"],
+    "probeSourceSha256": "541F3708B560396CFFF3EF1FA64E10DAF67352FF563504076D2C037689418DE3",
+    "observationLogSha256": "0F044A58633A47D4D3B9690F0C9EA9D359DD7B780AA7967CFC035C30720EF3B7"
+  }
+}

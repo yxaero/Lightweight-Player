@@ -1,0 +1,25 @@
+{
+    "test":  "HC-PRIVATE",
+    "status":  "PASS",
+    "acceptanceSha256":  "16C8EDDE0F99F73037A5F57157ACCF6A47611177AE12569DB5DA3AE0EAD3A427",
+    "scope":  "Reviewed the four source-derived handoff passages against the private-source choice. Only the general decoder policy is retained. Also checked new lines in related project documents, source and change reports for references back to a private clip or benchmark.",
+    "reviewed":  {
+                     "WORK_DONE_FOR_CODEX.md":  {
+                                                    "status":  "PASS",
+                                                    "reviewedTextSha256":  "92AF890F8E0D0F87AE9ADF76621C699B51187B307B60EDB3B24425A23C3E48AA"
+                                                },
+                     "reports/pr/Local-decode-auto/VERIFICATION.md":  {
+                                                                          "status":  "PASS",
+                                                                          "reviewedTextSha256":  "20DD2BA8DD5F37B42DB13F42417CBB6D85E20CFC6E9574D377F756B251A3409B"
+                                                                      },
+                     "docs/DECISIONS.md":  {
+                                               "status":  "PASS",
+                                               "reviewedTextSha256":  "8B23DC6791ACC92BB5AF2FD496A81D5CBE0F0E6702A0BC07A40E4537881CD5CA"
+                                           },
+                     "src/player/engine.cpp":  {
+                                                   "status":  "PASS",
+                                                   "reviewedTextSha256":  "BD951FDEA554B138523FE945FF17C561DCAAFA6B8F6F235684B6A7AA0F93E02E"
+                                               }
+                 },
+    "mediaAccessed":  false
+}

@@ -1,0 +1,60 @@
+{
+    "method":  "Read each original PNG entry from the Windows ICO; count pixels by embedded alpha.",
+    "sha256":  "F56558D7C4FC041277B50EA3CC0B9218936A3FF9EF49F29C952A660EAA8AB8F7",
+    "entries":  [
+                    {
+                        "px":  16,
+                        "fractional":  76,
+                        "opaque":  140,
+                        "clear":  40
+                    },
+                    {
+                        "px":  20,
+                        "fractional":  87,
+                        "opaque":  228,
+                        "clear":  85
+                    },
+                    {
+                        "px":  24,
+                        "fractional":  124,
+                        "opaque":  336,
+                        "clear":  116
+                    },
+                    {
+                        "px":  32,
+                        "fractional":  130,
+                        "opaque":  634,
+                        "clear":  260
+                    },
+                    {
+                        "px":  40,
+                        "fractional":  161,
+                        "opaque":  1023,
+                        "clear":  416
+                    },
+                    {
+                        "px":  48,
+                        "fractional":  188,
+                        "opaque":  1482,
+                        "clear":  634
+                    },
+                    {
+                        "px":  64,
+                        "fractional":  248,
+                        "opaque":  2683,
+                        "clear":  1165
+                    },
+                    {
+                        "px":  128,
+                        "fractional":  492,
+                        "opaque":  10855,
+                        "clear":  5037
+                    },
+                    {
+                        "px":  256,
+                        "fractional":  863,
+                        "opaque":  43968,
+                        "clear":  20705
+                    }
+                ]
+}

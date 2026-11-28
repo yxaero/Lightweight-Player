@@ -1,0 +1,11 @@
+# Glass appearance and consistent control painting
+
+Independent preimplementation acceptance for the requested local appearance revision, UI-01/02/03. Use the normal player or the matching disposable settings observer. Test with an empty window and generated media on the XPS. Keep the owner's screenshots and media outside the project. Existing input, layout, aspect and accessibility contracts still apply.
+
+| ID | Exercise | Expected result |
+|---|---|---|
+| GL-CONTROLS | On the empty player and a playing source, inspect Open file, title Menu and decoder, including hover, press, focus, disabled where applicable, redraw and independent child print. | Player-owned controls keep distinct, legible themed states, icon or codec label, focus indication and native names/actions. A rectangular system button face or raw accessibility caption must not replace the control. Windows high contrast keeps normal system-color alternatives. |
+| GL-GLASS | Inspect title, compact dock, status, hints, panels, options and empty state. Compare a clear area of a visible overlay over two known source colors using actual composited pixels where possible. | Cohesive smoky surface, restrained highlight and readable text. A composited playback overlay lets a measurable amount of the underlying picture through when available. Its opaque fallback stays themed. Hidden controls leave the source unchanged. An ordinary restored window has no wide light strip around the player. |
+| GL-INPUT | Open/dismiss menus and a dialog through the normal command path; focus with keyboard, hover with mouse and exercise existing touch-sized controls. Resize and check both playing and empty geometry. | Controls stay reachable and stable, interaction retains its expected effect and media geometry is preserved. Preserve high-contrast and reduced-motion behavior without changing the owner's desktop settings. |
+
+Record source/build/runtime identity, display scale and Windows state, exact observations and individual limitations. Separate actual playback pixels, independent control paint, and source-only fallback checks. Evidence may include only isolated player-window images on generated or empty inputs. Physical testing on the reporting computer is an owner check.

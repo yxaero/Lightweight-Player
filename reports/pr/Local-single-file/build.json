@@ -1,0 +1,98 @@
+{
+    "scope":  "Single-file packaging of the reviewed local player",
+    "status":  "PASS",
+    "machine":  "XPS, Windows x64",
+    "windows":  "10.0.26300.0",
+    "acceptanceSha256":  "E55535727EFEA79F8799CF0248F061D49C9004845B6427EFF664E67F0C21FE5F",
+    "input":  {
+                  "player":  {
+                                 "bytes":  3237376,
+                                 "sha256":  "D5EDA9E1113C761D2121B8FF6E844F2736C6E1D89E0CE7C7E28D1BB8A8886DF5"
+                             },
+                  "runtime":  {
+                                  "bytes":  121794560,
+                                  "sha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85"
+                              }
+              },
+    "sourceSha256":  {
+                         "src/single_file/main.cpp":  "901BA45F6EC346CBC8510384FA12D8D10FF6BC8EDA8FA30BEC699CEF6EA12A88",
+                         "src/player/player.ico":  "F56558D7C4FC041277B50EA3CC0B9218936A3FF9EF49F29C952A660EAA8AB8F7",
+                         "scripts/New-SingleFilePlayer.ps1":  "1AA1EC197AB68D2AC87CB81951200B01D5C6D78C1388E70BE48CC32C16257E09",
+                         "scripts/SingleFileCompression.cs":  "A8272C01C773FF8E2ECC410EC316B16280F7B2F7B0B2614756F4408739873864",
+                         "scripts/native-build-lock.json":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+                         "scripts/stock-mpv-lock.json":  "25EF73C7AD9A41D44A884C76A28213F937423781721D76F5CF7DE46AD5628988"
+                     },
+    "toolchain":  "Pinned LLVM-MinGW 20250826, clang 21.1.0",
+    "toolSha256":  {
+                       "clang++.exe":  "539645F7B9C9135F9CAEA0FA72763418E44EB4220B8A332DD77AC1BE0506B210",
+                       "clang-21.exe":  "3A2CC884B1FC7C06BF130514F648752F86173F6E94F6B7D8CCC09E7E7A6B7650",
+                       "ld.lld.exe":  "9A3835A2231DB6808112F770EC6A0169FF94ADDA84276FE865F4E6FA0BBC453A",
+                       "x86_64-w64-mingw32-windres.exe":  "1399BB15C82DF445906797DC18D82052B4B312FF1259CACB5BDADF44990C3A0A",
+                       "llvm-windres.exe":  "1399BB15C82DF445906797DC18D82052B4B312FF1259CACB5BDADF44990C3A0A",
+                       "llvm-readobj.exe":  "4BA12B86A314FDEED2570D1947DBBCDEB97566CBA874F7A357899D7247AB8BEA"
+                   },
+    "compression":  {
+                        "algorithm":  "Windows Compression API LZMS buffer mode",
+                        "librarySha256":  "61B200E5CFD4DE76BEE0E96FF52EC1BFA1EC821BD965BAF23569F21A5B5117C8",
+                        "totalInputBytes":  125031936,
+                        "default":  {
+                                        "playerBytes":  977856,
+                                        "runtimeBytes":  42406776,
+                                        "totalBytes":  43384632
+                                    },
+                        "chosen":  {
+                                       "blockBytes":  8388608,
+                                       "playerBytes":  839418,
+                                       "runtimeBytes":  36238668,
+                                       "totalBytes":  37078086,
+                                       "savingsOverDefaultBytes":  6306546
+                                   },
+                        "comparisonScope":  "Same two verified input files on the same XPS."
+                    },
+    "builds":  [
+                   {
+                       "id":  "Build A",
+                       "size":  37891584,
+                       "sha256":  "9B5A8980323740B67DF7A28ECC4B5B212D10D3A29ED5B1D1F12A4ED5BF39A324",
+                       "compiledSourceSha256":  "901BA45F6EC346CBC8510384FA12D8D10FF6BC8EDA8FA30BEC699CEF6EA12A88",
+                       "logSha256":  "C809F5F4A4F19FDE8B1973E23585336B985BEEA02A36EE87395A923F6BDF0705"
+                   },
+                   {
+                       "id":  "Build B",
+                       "size":  37891584,
+                       "sha256":  "9B5A8980323740B67DF7A28ECC4B5B212D10D3A29ED5B1D1F12A4ED5BF39A324",
+                       "compiledSourceSha256":  "901BA45F6EC346CBC8510384FA12D8D10FF6BC8EDA8FA30BEC699CEF6EA12A88",
+                       "logSha256":  "2AA5C5A53A42037EEAE34242646AD6DD213E10C5C4979CAF193987DC63B0CCC4"
+                   }
+               ],
+    "format":  {
+                   "machine":  "AMD64",
+                   "subsystem":  "Windows GUI",
+                   "manifest":  "asInvoker",
+                   "dependentLoadFlags":  "0x800",
+                   "imports":  [
+                                   "bcrypt.dll",
+                                   "Cabinet.dll",
+                                   "SHELL32.dll",
+                                   "api-ms-win-crt-private-l1-1-0.dll",
+                                   "api-ms-win-crt-stdio-l1-1-0.dll",
+                                   "api-ms-win-crt-runtime-l1-1-0.dll",
+                                   "api-ms-win-crt-locale-l1-1-0.dll",
+                                   "api-ms-win-crt-heap-l1-1-0.dll",
+                                   "api-ms-win-crt-string-l1-1-0.dll",
+                                   "USER32.dll",
+                                   "KERNEL32.dll",
+                                   "api-ms-win-crt-convert-l1-1-0.dll",
+                                   "api-ms-win-crt-math-l1-1-0.dll",
+                                   "api-ms-win-crt-environment-l1-1-0.dll",
+                                   "api-ms-win-crt-time-l1-1-0.dll",
+                                   "api-ms-win-crt-multibyte-l1-1-0.dll"
+                               ],
+                   "peHeadersLogSha256":  "58FBE0BBB578AF315B7ACD6FFD9DDD9006264A6392E88A5E123E87D16C1782D5"
+               },
+    "pinnedInputRejection":  {
+                                 "status":  "PASS",
+                                 "observed":  "The normal packaging script rejected the player passed in place of the codec runtime. No output EXE was created."
+                             },
+    "limits":  "The two byte-identical builds used fresh staging directories on the same machine and toolchain."
+}

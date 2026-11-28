@@ -1,0 +1,327 @@
+{
+    "machine":  "XPS Windows x64",
+    "os":  "10.0.26300.0",
+    "compiler":  "pinned LLVM-MinGW clang 21.1.0",
+    "cmake":  "3.31.8",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "release":  "77A9ACA86A385B81CF721DF79DE67AF3A1D6675F6E63EB401BC1050E939253BD",
+    "observer":  "EC5C275332DB43E58212BAB285B7AF4D61B0DC8C7B17CBE34F03C59A39880608",
+    "builds":  [
+                   {
+                       "configuration":  "Release",
+                       "asan":  false,
+                       "player":  "77A9ACA86A385B81CF721DF79DE67AF3A1D6675F6E63EB401BC1050E939253BD",
+                       "passed":  35,
+                       "skipped":  1,
+                       "failures":  0,
+                       "seconds":  "23",
+                       "junitSha256":  "743A952BEBD421494FC949BC11059D39A229E6F9402CC54AF77AFE83F2FE7AA3",
+                       "playlistAndInspector":  "PASS",
+                       "cases":  [
+                                     {
+                                         "test":  "probe_core",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_playback_rate",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_seek_targets",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_seek_history",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_media_range",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_navigation_names",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_thumbnail_service",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_thumbnail_proxy",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_mp4_frame_times",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_folder_scan",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_local_srt_sidecar",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_resume_store",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_resume_atomic",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_direct_url",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_audio_controls",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_subtitle_language",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_fine_scrub",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "graphics_debug_messages",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_shortcut_profiles",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_touch_gestures",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_frame_capture",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_frame_clipboard_isolated",
+                                         "status":  "SKIPPED"
+                                     },
+                                     {
+                                         "test":  "player_window_aspect",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_control_layout",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_chrome_edges",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_picture_edges",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_panel_corners",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_theme_coverage",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "mf_sample_pixels",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "vpl_help",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "mf_help",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "mf_reader_help",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "mf_reader_invalid_format",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "vpl_invalid_mode",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "probe_help",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "bad_dimensions",
+                                         "status":  "PASS"
+                                     }
+                                 ]
+                   },
+                   {
+                       "configuration":  "Debug",
+                       "asan":  true,
+                       "player":  "6FA569190D26726F147134988C49751285BFE66307DFF59884AC9CACC3D61CB0",
+                       "passed":  35,
+                       "skipped":  1,
+                       "failures":  0,
+                       "seconds":  "26",
+                       "junitSha256":  "669229B8DDEF3313C389AB47BCFFD4BBC2220AED742C12394A9E79967CF7C84B",
+                       "playlistAndInspector":  "PASS",
+                       "cases":  [
+                                     {
+                                         "test":  "probe_core",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_playback_rate",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_seek_targets",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_seek_history",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_media_range",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_navigation_names",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_thumbnail_service",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_thumbnail_proxy",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_mp4_frame_times",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_folder_scan",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_local_srt_sidecar",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_resume_store",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_resume_atomic",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_direct_url",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_audio_controls",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_subtitle_language",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_fine_scrub",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "graphics_debug_messages",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_shortcut_profiles",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_touch_gestures",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_frame_capture",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_frame_clipboard_isolated",
+                                         "status":  "SKIPPED"
+                                     },
+                                     {
+                                         "test":  "player_window_aspect",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_control_layout",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_chrome_edges",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_picture_edges",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_panel_corners",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "player_theme_coverage",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "mf_sample_pixels",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "vpl_help",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "mf_help",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "mf_reader_help",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "mf_reader_invalid_format",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "vpl_invalid_mode",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "probe_help",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "test":  "bad_dimensions",
+                                         "status":  "PASS"
+                                     }
+                                 ]
+                   }
+               ],
+    "skippedReason":  "Isolated Windows clipboard session required",
+    "staticAnalysis":  "native-static.json"
+}

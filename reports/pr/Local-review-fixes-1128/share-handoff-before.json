@@ -1,0 +1,21 @@
+{
+    "utc":  "2026-11-28T06:09:47.2458371Z",
+    "windows":  "10.0.26300.0",
+    "release":  "2A84F9FEAAF22771844933E17E0505C7CB6A870A321A8DF862F262D0CAA9887A",
+    "observer":  "7A8E9A08660A260F42B6F9CE3566B181035479D83A0FEAF3A0FF848A787B0F75",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "holdMs":  2500,
+    "cases":  [
+                  {
+                      "id":  "SHARE-NEXT",
+                      "status":  "FAIL",
+                      "error":  "The replacement share file did not play after the previous runtime exited.",
+                      "observation":  {
+                                          "replacementPlayedWhileHeld":  false,
+                                          "runtimesWhileHeld":  1,
+                                          "releasedAtMs":  2875
+                                      }
+                  }
+              ],
+    "status":  "FAIL"
+}

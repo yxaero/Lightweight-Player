@@ -1,0 +1,75 @@
+Independent Windows L2 touch injection verification. The suite launched its own instance on generated video and checked contact coordinates before sending them.
+Windows build 26300; 168 DPI. Windows InitializeTouchInjection and InjectTouchInput. Physical touchscreen and human assessment: NOT_TESTED.
+Final generated source sha256 F52FA97F3DB3A150D6B4442B83F675584BD7AAB22F8DA4CC13454BCD1AD5622C. ffprobe: H.264 High, 384x216 yuv420p, 12 fps, 120s, 1440 frames.
+The prior-build negative control used the generated H.264 High stripe clip, SHA256 0F5A5F58AFCEA60FF24A2C8FB599005B0ED26CC00774ABF5ABEE292BA05DC515.
+
+Original local receipt SHA256 F53F30E6D346C53BCDF3991D8DA8CB6B235EE365424A202FE3EF3F90A7A3BAC9
+BUILD 2B58A9C4CFC07EED6428C4BDA04D75F50C12DED501AA619B505EA77F9B9CA944
+POINTER_INFO=96 POINTER_TOUCH_INFO=144
+Before touch playButton=Pause dock=False title=False seek=1.5 geometry=1536x864
+FAIL first-playing-contact playButton=Play dock=True title=False seek=1.7 geometry=1536x864
+Initial play target 29.7x29.7 DIP
+
+Original local receipt SHA256 8CBA491EC14DF912CCD9E65CE78DA57B78B5259BC138EDA9F701330C7F358355
+BUILD 3D4BC2CF61CB3FD7103CBC5297FF802FFE9264B2C5BE95034FBE33A41678B5AA
+POINTER_INFO=96 POINTER_TOUCH_INFO=144
+Before touch playButton=Pause dock=False title=False seek=1.5 geometry=1536x864
+PASS first-playing-contact playButton=Pause dock=True title=False seek=2 geometry=1536x864
+PASS visible-single-toggles-once playButton=Play dock=True title=False seek=2.4 geometry=1536x864
+PASS first-paused-contact playButton=Play dock=True title=False seek=2.4 geometry=1536x864
+PASS normal-targets controls=8 smallestDIP=44.0 overlap=False geometry=1536x864
+Captured target window 1536x864
+PASS tap-mute-once Unmute
+PASS tap-unmute-once Mute
+PASS touch-volume volume=38
+PASS held-seek held=True seek=63.1
+PASS cancel-does-not-toggle playButton=Play dock=True title=False seek=63.1 geometry=1536x864
+PASS single-drag-at-fit playButton=Play dock=True title=False seek=63.1 geometry=1536x864
+PASS narrow-targets controls=8 smallestDIP=44.0 overlap=False geometry=1120x630
+PASS narrow-decoder Decoder details, H/W · H.264 High
+Captured target window 1120x630
+PASS title-gap-is-video playButton=Pause dock=True title=False seek=63.4 geometry=1120x630
+PASS title-by-touch title=True menu=True
+PASS touch-title-targets minimumDIP=44
+PASS menu-by-touch menu=Open file…	Ctrl+O | Open camera…	Ctrl+W | Close current source	Ctrl+Shift+W |  | Decoder details… | Fit video to window	Ctrl+0 | Playback components… |  | Fullscreen	F11
+PASS touch-menu-row ^Open file text=Open file…	Ctrl+O heightDIP=49.7142857142857
+PASS hidden-doubletap-fullscreen playButton=Play dock=True title=False seek=63.8 geometry=2560x1600
+PASS visible-doubletap-restore playButton=Play dock=True title=False seek=64 geometry=1120x630
+PASS long-press-menu menu=Open file…	Ctrl+O | Open camera…	Ctrl+W | Close current source	Ctrl+Shift+W |  | Decoder details… | Fit video to window	Ctrl+0 | Playback components… |  | Fullscreen	F11
+PASS pinch-zooms-centered fit={"RedStart":350,"RedWidth":116,"BlueStart":664,"BlueWidth":104} zoom={"RedStart":202,"RedWidth":198,"BlueStart":736,"BlueWidth":178}
+PASS two-finger-pan redShift=64 width=196
+PASS pinch-back-to-fit redStart=350 width=116 seek=64
+PASS touch-menu-row ^Fit video to window text=Fit video to window	Ctrl+0 heightDIP=49.7142857142857
+PASS fit-menu-command redStart=350 width=116 seek=64
+PASS fit-key-command redStart=350 width=116 seek=64
+PASS compact-mouse-return playTargetDIP=29.7142857142857 top=False dock=True
+PASS mouse-click playButton=Pause dock=True title=False seek=64.4 geometry=1120x630
+Dispatched virtual key 32 through the target window
+PASS keyboard-space playButton=Play dock=True title=False seek=64.5 geometry=1120x630
+Dispatched virtual key 39 through the target window
+PASS keyboard-right before=64.5 after=68.6
+PASS touch-menu-row ^Close current source text=Close current source	Ctrl+Shift+W heightDIP=49.7142857142857
+Selected generated test fixture using the Open dialog
+PASS open-file-by-touch playButton=Pause dock=True title=False seek=0.1 geometry=1120x630
+SUMMARY 32 pass / 0 fail
+
+Generated fixture captures, SHA256:
+touch-3D4BC2CF-normal.png AB2968C35E51764880A63E8DD9BEFAA301079A2F2462D7184A0D57102C76A7CB
+touch-3D4BC2CF-narrow.png B1147C68F65B19A35F7855AF4233E61D2B31C26B016C1BB5C2009DA8F62C28E8
+touch-3D4BC2CF-fit.png F0181E59B274628F96BF317148A3AA6A19929F169C1C17E1E7F060FC897AC0A6
+touch-3D4BC2CF-zoom.png F8D9DE0C7122B8876AFA60F1AD099AF19771B625014F0068592D259F6A75B3D1
+touch-3D4BC2CF-pan.png 160A8714B63B5BE6B906EFAEB734B5B77EAA075C6A0637EFCD9A741303437E09
+touch-3D4BC2CF-menu-fit.png F0181E59B274628F96BF317148A3AA6A19929F169C1C17E1E7F060FC897AC0A6
+touch-3D4BC2CF-key-fit.png 5C487C02F9E9520C538EEA11CDD43FB53D5E752A24F6F27A9CE124AC50F4E5C5
+Backend observed view, SHA256 E133C404EF02A39CAD7926F0B99C938B60AFFF53F64A2ACBE9A84650419AD27F
+landscape PASS aspect=1.77778 zoom=0 x=0 y=0 time=0.166667 paused=0
+pause PASS aspect=1.77778 zoom=0 x=0 y=0 time=0.166667 paused=1
+seek PASS aspect=1.77778 zoom=0 x=0 y=0 time=3 paused=1
+observed transform PASS aspect=1.77778 zoom=1 x=0.125 y=-0.125 time=3 paused=1
+latest transform PASS aspect=1.77778 zoom=2 x=0.25 y=0 time=3 paused=1
+fit PASS aspect=1.77778 zoom=0 x=0 y=0 time=3 paused=1
+zoom before source change PASS aspect=1.77778 zoom=1 x=0.125 y=-0.125 time=3 paused=1
+rotated source and fit PASS aspect=0.5625 zoom=0 x=0 y=0 time=0.166667 paused=0
+CTest release 11/11 passed. SHA256 D401EB8402800C4231CECCBB653C9E14CE86681CBB4DACF4CF04D62F42D61437.
+CTest asan 11/11 passed. SHA256 854F747640A0C43CC71B1716581D8079AB88A35951A6C5898545BBA992BF4C75.
+Earlier exploratory probes were corrected: cursor reposition alone is not device-class mouse input; a contact 22 DIP down in the gap between title islands addresses video. The final suite explicitly checks both the gap and the 10-DIP top strip and uses actual Windows mouse input.

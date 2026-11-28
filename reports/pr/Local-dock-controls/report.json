@@ -1,0 +1,80 @@
+{
+    "title":  "Opening-screen drag, wider dock and direct playback speed",
+    "utc":  "2026-11-27T12:51:15.2317873Z",
+    "status":  "PASS",
+    "scope":  "Local Windows preview",
+    "machine":  "XPS Windows x64",
+    "os":  "10.0.26300.0",
+    "dpi":  168,
+    "release":  "D9E5CAF1F7198BB9E19838A145952598134E0D7500F21C9945AA099884215A1C",
+    "observer":  "F2100CDF66B3C6AF298A23FCAF49F303F15BDC538425CC499E54C2CEC446D982",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "package":  "CC33365A73AF61235220524E83A12EB31E41F4FE82E8C2313B9815861B073CC9",
+    "bytes":  37913088,
+    "requirements":  [
+                         "UI-01",
+                         "UI-02",
+                         "KB-01",
+                         "TRANSPORT-SPEED"
+                     ],
+    "acceptance":  "tests/acceptance/UI-LOCAL-DRAG-DOCK-RATE.md",
+    "acceptanceSha256":  "676D698FF3B946E5C67653C16966A77AD15FCFC9EA3CEAE0C2B16EE1D6B58C5C",
+    "cases":  [
+                  {
+                      "id":  "DRAG-FOCUS",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "DRAG-EMPTY",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "DRAG-EMPTY-GESTURES",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "DRAG-TOUCH-INJECTED",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "DOCK-WIDTH",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RATE-STEP",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RATE-DIRECT",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RATE-TOUCH-INJECTED",
+                      "status":  "PASS"
+                  }
+              ],
+    "gates":  {
+                  "G0":  "PASS",
+                  "G1":  "BLOCKED",
+                  "G2":  "NOT_TESTED",
+                  "G3":  "BLOCKED"
+              },
+    "limits":  [
+                   "Windows-injected touch tested. Physical finger or pen, screen reader and cross-monitor DPI testing on this build remain unmeasured.",
+                   "The other project-wide G1 evidence includes an isolated clipboard and external renderer debug/shutdown. G3 requires the remaining project evidence and owner sign-off."
+               ],
+    "evidence":  [
+                     "before.json",
+                     "controls.json",
+                     "engine-speed.json",
+                     "focus-baseline.json",
+                     "focus-before-fix.json",
+                     "native.json",
+                     "native-static.json",
+                     "package.json",
+                     "regressions.json",
+                     "REVIEW.md",
+                     "speed-control.png",
+                     "VERIFICATION.md"
+                 ]
+}

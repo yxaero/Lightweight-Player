@@ -1,0 +1,21 @@
+{
+  "issue": "MEDIA-001",
+  "requirements": ["PLAY-02", "PLAY-04", "PLAY-05"],
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "toolchain": "LLVM-MinGW 20250826 UCRT, Clang 21.1.0, CMake 3.31.8",
+  "toolchainLockSha256": "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "builds": [
+    {"configuration":"Release","launcherSha256":"A0BB6C0301BA3E2B3D9870557B5DBC9958FDD1E06A1B4CC73EFE1007CBD87CD7","nativePassed":23,"nativeSkipped":1,"nativeFailed":0,"ctestLogSha256":"81603426BACFCE0BC196B1650330DAC23D1B05074C36CCF3554C9DE28C743003"},
+    {"configuration":"Debug AddressSanitizer","launcherSha256":"447A9EA255A151E8DFEE19F141FA98A504B899D26E6985893720BCE2C9B4FF27","nativePassed":23,"nativeSkipped":1,"nativeFailed":0,"ctestLogSha256":"3FDA0434C5B3A350F43525C02E9B01F7326FA6913F21763E41E4DE7EFCCE0977"}
+  ],
+  "tests": [
+    {"id":"STEP-SLOW/MARK/CANCEL and existing range regressions","layer":"L2","status":"PASS","groups":8,"receipt":"review-step.json","receiptSha256":"799D0BE53C36C24043CBA2C4E997C1442D7CED667F599EC1AF12FD72E58946B2"},
+    {"id":"player_shortcut_profiles","layer":"L1","status":"PASS","scope":"R in both default presets; held-key repeat policy; precedence and export of saved assignments"},
+    {"id":"player_frame_clipboard_isolated","layer":"L2","status":"SKIPPED","scope":"The runner could not provide an isolated Windows clipboard."}
+  ],
+  "repeat": {"receipt":"file-repeat.json","sha256":"E2182852C5770D69CF4FFC3C5712E18D76611DD1704C4ABCB0D7E5A504F819D1","status":"FAIL","guiGroupsPassed":5,"guiGroupsFailed":1,"failedCase":"REPEAT-AUDIO on the default WASAPI endpoint"},
+  "laterDefaultAudioControl":{"status":"FAIL","receiptSha256":"BD02CFC4C1599C0C83603DD341C1371B2A394375119E3ADA3724DCC7312ED13D","secondsObserved":12.5,"secondsAdvanced":0.032,"wraps":0,"scope":"Exact generated silent WAV and pinned runtime on the XPS default WASAPI endpoint."},
+  "installed":{"status":"PASS","scope":"Verified project shortcut and hash-matched tested Release and locked runtime immediately after local activation."},
+  "gates": {"G1":"BLOCKED","G1Reason":"Outstanding audio device and existing release/debug-layer checks","G2":"NOT_TESTED","G3":"BLOCKED","G3Reason":"Hardware acceptance, reproducible playback bundle, clean recipient test and owner sign-off"}
+}

@@ -1,0 +1,19 @@
+{
+  "issue": "LOCAL-001",
+  "requirement": "PLAY-08",
+  "criteriaSha256": "ED00103DE0D15FA576F4281F48688E0E8062B51405B3D417BB0FE5F7F8CBEDE2",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0, generated footage",
+  "toolchain": "Pinned LLVM-MinGW Clang 21.1.0 and CMake 3.31.8",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "builds": [
+    {"configuration":"Release","launcher":"5650D325A5DA1624C9C72B2FC479399E82380266D92207F5B5DDEE4D643A5E10","passed":27,"skipped":1,"failed":0,"ctestLog":"89129FE0EFDA18322AC6CEA1241C4F4D27920D95A9FF28075E23E905F52FBC84"},
+    {"configuration":"Debug AddressSanitizer","launcher":"31A212F886144F81DA83C5F717BD4B19741777C7E601B7B328E848DCAFED2DC9","passed":27,"skipped":1,"failed":0,"ctestLog":"4D1E69E8790F6BF5E3D46B0F7E4595396D8453006563DDA03195F8E64D8673D2"}
+  ],
+  "tests": [
+    {"id":"RESUME-IDENTITY/PRIVACY","layer":"L1","status":"PASS","receipt":"store.json"},
+    {"id":"RESUME-DEFAULT/LIFECYCLE/IDENTITY/FINISHED/PRIVACY/SEEK-HISTORY","layer":"L2","status":"PASS","receipt":"engine-integration.json","scope":"Nine real engine processes on the 0E752373 release with a generated Win32 canvas."},
+    {"id":"RESUME-SETTINGS/WINDOW-EXIT-BASELINE","layer":"L2","status":"FAIL","receipt":"window-exit-baseline.json","scope":"Intermittent paused-position loss on the earlier 0E752373 build."},
+    {"id":"RESUME-SETTINGS/WINDOW-EXIT-CORRECTION","layer":"L2","status":"PASS","receipt":"window-exit-regression.json","sha256":"678F760123F566A8BAC268A2E5609F52B1F20C1D38993B1F74297CD9A1873672","scope":"Four fresh fixture-linked UI stages, each bound to the 5650D325 Release. The file observer shares reads and replacement with the player. All four reopened the observed 5.36-second frame. Clear and disable reset playback to the beginning."}
+  ],
+  "gates":{"G0":"PASS","G1":"BLOCKED","G1Reason":"The whole preview retains outstanding hardware, fidelity and isolated system clipboard coverage.","G2":"NOT_TESTED","G3":"BLOCKED","G3Reason":"Distribution runtime, signing, recipient evidence and owner approval remain open."}
+}

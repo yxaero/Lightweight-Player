@@ -1,0 +1,31 @@
+{
+  "scope": "Pinned runtime feasibility controls for MEDIA-002. The ordinary player picker and visible window have separate acceptance results.",
+  "contract": "tests/acceptance/LOCAL-MANUAL-TEXT-SUBTITLES.md",
+  "contractSha256": "7E4E1AF089000A783B94052E6AD9D248FEB281122F776FDD742D08BC55C63F9C",
+  "machine": "Dell XPS, Windows x64 10.0.26300.0",
+  "date": "2026-11-26",
+  "runtime": "mpv v0.42.0-38-gbcde6b93c, libass API 0x1705000",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "rawPhase0Run": "manual-subtitle-renderer-0d728cc26bb343ff8dbc42d5fb92fc0f",
+  "method": "Fresh headless software player processes loaded a generated black 384x216 MP4. A local observation script issued sub-add select with default styling, then used screenshot-to-file with subtitles. A separate bitmap reader counted pixels against authored cue color and location. The controls used the local lavf demuxer, no automatic subtitle discovery, protocol whitelist none, no reference loading, no unsafe playlists and no audio. Only generated text and already installed fonts were used.",
+  "movieSha256": "5CC8F551734B5012EA2DC5073712C1782C86CD2D014A2634656FEEA0A4E9DD9D",
+  "activeTargetSeconds": 1.2,
+  "cueFreeTargetSeconds": 3.3,
+  "commonCueFreePngSha256": "FC43867E0FA6DB82AD33546422F3C21B56BDA64DB3D160DF093CD859BD6A23F5",
+  "controls": [
+    {"format":"WebVTT","status":"PASS","fixtureSha256":"4F4EE0CBFC78CBA8057A33B84BEF38D66F4B5CC6F59AEF8A056BF461B36A2245","rawLogSha256":"B8BF27E9984362FD2DCA22EE50E267CA91B57E476E84F6712AE6239E3C157DD1","selectedTrack":1,"activeCue":"Alpha Ω\nLine two","pixelTest":"R, G and B each > 150","activePixels":128,"inclusiveBounds":[174,185,209,203],"cueFreePixels":0,"activePngSha256":"7DAC5A590634C1B57150528E0FA6741381C2873E1EF9BE3EAD432640493DF23B"},
+    {"format":"ASS v4+","status":"PASS","fixtureSha256":"3DAB8EAC194529786ED7C28C969B7EE88FE4FD04A19C3443283696747D3CAB14","rawLogSha256":"01B1B9BB46E75EEA7433276FC75178306A9794BA056EBC8B3B8A1703891523E3","selectedTrack":1,"activeCue":"ASS RED","pixelTest":"R > 120, G and B each < 64","activePixels":812,"inclusiveBounds":[18,22,119,38],"cueFreePixels":0,"activePngSha256":"F46AF7247B7D1D8E21158912A2A1A0B90798515F834CFF02D25EDD637918DC4A"},
+    {"format":"SSA v4","status":"PASS","fixtureSha256":"EAC39B116A1576277DA1F73153600C25E40FED48DEF67E8E18DCDE73188A767D","rawLogSha256":"FB48B238B1156089620F4ADAA8B4C35741F1A4034D747F4D818F400482553AD2","selectedTrack":1,"activeCue":"SSA GREEN","pixelTest":"G > 120, R and B each < 64","activePixels":980,"inclusiveBounds":[230,176,362,192],"cueFreePixels":0,"activePngSha256":"E6BC78C8919744AEDA9D67E35CDD37009AFEEF0522CE6B7A5F38601A758F7EEB"}
+  ],
+  "assScaleAndReset": {
+    "status": "PASS",
+    "observedSubAssOverride": "scale",
+    "scaleSettings": [1, 1.3, 1],
+    "redPixels": [812, 1350, 812],
+    "largerBounds": [18,23,150,45],
+    "largerPngSha256": "B19D6C2A9AE1D173155F363AA82000AD5E5EC053333EEDE8A45CE50CF514EA29",
+    "authoredAndAfterResetPngSha256": "F46AF7247B7D1D8E21158912A2A1A0B90798515F834CFF02D25EDD637918DC4A",
+    "rawLogSha256": "2974709AD45E7866832B9C5FFC82AFA9040EEB5925C86AB72F485E74CE611323"
+  },
+  "limits": "This feasibility run exercised one WebVTT cue, one ASS cue, one SSA cue and an empty interval. Network tracing, system-font installation monitoring, embedded-font behavior, full WebVTT CSS support and codec-package redistribution clearance require separate evidence. The first temporary script used an unavailable script-directory property; its paused test process was identified and stopped. The successful measurements used an explicit private fixture directory and an 8.5-second external process deadline."
+}

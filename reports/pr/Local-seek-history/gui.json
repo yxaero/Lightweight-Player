@@ -1,0 +1,773 @@
+{
+  "issue": "LOCAL-001",
+  "requirement": "PLAY-08",
+  "review": "APPROVE",
+  "scope": "Explicit seeks in the local Windows preview",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "configuration": "Release",
+  "contract": "../../../tests/acceptance/LOCAL-SEEK-HISTORY.md",
+  "contractSha256": "12C74BC3CFFB1FF7255C29421AC66F26F83BD561DDB0ADF3BDC01CFEE163A694",
+  "observer": "../../../tests/native/Test-LocalPresentedRange.ps1",
+  "observerHashes": {
+    "Test-LocalPresentedRange.ps1": "5FCB65754AA4671424DC842976CF79A9B82A3FCBDC967A1681A4B52E760CDEC4",
+    "RangeReviewWindows.cs": "B46F3140600664149877D8B47E92AD2E519750ECE09C23ACB03DA1F9901E5393",
+    "PlayerReviewWindows.cs": "EF9D43B70A50B7759A85A8088549B4C541C176CD436F32D868CEF086CB9799EF",
+    "SeekPreviewWindows.cs": "936C9FF7061EBA9187C09467ABDF997C367992B0F694727EA20C498E6E6DFDE8",
+    "FolderNavigationMenu.cs": "5A30366C1A739A0141ACE0838CC94F4A7325F0B35033E8A57A78FFA85172860F",
+    "SeekHistoryCases.ps1": "808E485396952E925D5C54822F1D314A1DF44F7F3116176E65A161A7C2E7AAE7",
+    "ReviewStepCases.ps1": "0FF7A5B597BB13518D39891CAD8B27749D6C05A61D2DC8547A6EC9BC9FD2E64E"
+  },
+  "fixture": {
+    "description": "24 independently colored progressive AVC VFR pictures, with B-frame reordering, generated from scratch. Matched video-only source.",
+    "sha256": "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+    "independentRgbSha256": "181C6D7CE1681D20F9C22E4F41636E6ECC6E26463E10238E19E4813B13F38355",
+    "sourceTimeBase": "1/12800",
+    "sourcePicturePts": [
+      0,
+      4608,
+      10752,
+      16384,
+      22528,
+      27136,
+      34304,
+      38912,
+      45056,
+      50688,
+      56832,
+      61440,
+      68608,
+      73216,
+      79360,
+      84992,
+      91136,
+      95744,
+      102912,
+      107520,
+      113664,
+      119296,
+      125440,
+      130048
+    ],
+    "replacementSha256": "024DD28C25A00C5F4AA89BACF8E6DF0958AD1A04AE21EEED5E72948F658E0468",
+    "ffmpegSha256": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+    "ffprobeSha256": "0FDE260F5ABD35C9CAFD96F594CC76365A780C1B73A90E35B6A3409EA1DB1BF0"
+  },
+  "runs": [
+    {
+      "stage": "baseline",
+      "utc": "2026-11-26T12:03:47.2973372Z",
+      "rawReportSha256": "955659836B6381E7E20B3310623242F8FA2E3538AEDA199AA86A3AD031EDA290",
+      "launcherSha256": "A0BB6C0301BA3E2B3D9870557B5DBC9958FDD1E06A1B4CC73EFE1007CBD87CD7",
+      "codecSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "seekHistoryObserverSha256": "ABF6654AA0F31488B398547FA0BFB3F5EACAC592F5AFA01107C118F73CF64658",
+      "note": "First Ctrl+Z stayed on picture 15; expected picture 3. The generated source bytes and modification times were unchanged.",
+      "cases": [
+        {
+          "id": "HISTORY-KEYS",
+          "status": "FAIL",
+          "error": "After first Ctrl+Z the expected picture was 3; last picture 15. "
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "stage": "candidate-observer-calibration",
+      "utc": "2026-11-26T12:08:35.2789509Z",
+      "rawReportSha256": "352956AD77E4A90EED1D983C3459865AC5DE4D15D36AB1C9450681C52C85EA92",
+      "launcherSha256": "AEE72DBD2DFAE7C44CEADD597D2E7CC2CB70D0D7630A36993DF93A437202161E",
+      "codecSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "seekHistoryObserverSha256": "14D94A680FAC55DD325246DFDAC5E739915C686D597D9B86F3F4A171D5962AF3",
+      "note": "Keyboard undo and both redo shortcuts worked. The first observer could not assign focus through UI Automation to the native shortcut search edit. Branch, scrub, source replacement and integrity passed.",
+      "cases": [
+        {
+          "id": "HISTORY-KEYS",
+          "status": "FAIL",
+          "error": "Target element cannot receive focus."
+        },
+        {
+          "id": "HISTORY-BRANCH",
+          "status": "PASS"
+        },
+        {
+          "id": "HISTORY-SCRUB",
+          "status": "PASS"
+        },
+        {
+          "id": "HISTORY-SOURCE",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "stage": "accepted-candidate",
+      "utc": "2026-11-26T12:09:24.2884408Z",
+      "rawReportSha256": "7975FDFF9D3504DB0164DA2F45714B8BCA8421E2E2A24614F99331BB73153437",
+      "launcherSha256": "AEE72DBD2DFAE7C44CEADD597D2E7CC2CB70D0D7630A36993DF93A437202161E",
+      "codecSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "seekHistoryObserverSha256": "808E485396952E925D5C54822F1D314A1DF44F7F3116176E65A161A7C2E7AAE7",
+      "note": "Focused the visible native search edit through normal dialog navigation, verified typing changed its text, and verified Ctrl+Z restored the initial text. All four history groups and the seven existing playback regressions passed; source integrity passed.",
+      "cases": [
+        {
+          "id": "ORACLE-BASELINE",
+          "status": "PASS"
+        },
+        {
+          "id": "HISTORY-KEYS",
+          "status": "PASS"
+        },
+        {
+          "id": "HISTORY-BRANCH",
+          "status": "PASS"
+        },
+        {
+          "id": "HISTORY-SCRUB",
+          "status": "PASS"
+        },
+        {
+          "id": "HISTORY-SOURCE",
+          "status": "PASS"
+        },
+        {
+          "id": "STEP-SLOW",
+          "status": "PASS"
+        },
+        {
+          "id": "STEP-MARK",
+          "status": "PASS"
+        },
+        {
+          "id": "STEP-CANCEL",
+          "status": "PASS"
+        },
+        {
+          "id": "PTS-PICTURE",
+          "status": "PASS"
+        },
+        {
+          "id": "PTS-TRANSITION",
+          "status": "PASS"
+        },
+        {
+          "id": "RANGE-EDIT",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "observedFinal": [
+    {
+      "action": "step oracle",
+      "frame": 0,
+      "referencePTS": "0.000000",
+      "observedRGB": "D87E24",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 1,
+      "referencePTS": "0.360000",
+      "observedRGB": "7DD87E",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 3,
+      "referencePTS": "1.280000",
+      "observedRGB": "D8237E",
+      "range": "Seek"
+    },
+    {
+      "action": "backstep oracle",
+      "frame": 3,
+      "referencePTS": "1.280000",
+      "observedRGB": "D8237E",
+      "range": "Seek"
+    },
+    {
+      "action": "paused original",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "Shift+Right once",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Play"
+    },
+    {
+      "action": "Right once",
+      "picture": 15,
+      "pts": "6.640000",
+      "rail": 650,
+      "button": "Play"
+    },
+    {
+      "action": "first Ctrl+Z",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Play"
+    },
+    {
+      "action": "second Ctrl+Z",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "Ctrl+Y",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Play"
+    },
+    {
+      "action": "Ctrl+Shift+Z",
+      "picture": 15,
+      "pts": "6.640000",
+      "rail": 650,
+      "button": "Play"
+    },
+    {
+      "action": "native editor undo and redo leave playback unchanged",
+      "picture": 15,
+      "pts": "6.640000",
+      "rail": 650,
+      "button": "Play"
+    },
+    {
+      "action": "Ctrl+Z while playing",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Pause"
+    },
+    {
+      "action": "branch original",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "branch first seek",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Play"
+    },
+    {
+      "action": "branch old destination",
+      "picture": 15,
+      "pts": "6.640000",
+      "rail": 650,
+      "button": "Play"
+    },
+    {
+      "action": "undo before branch",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Play"
+    },
+    {
+      "action": "branch new destination",
+      "picture": 19,
+      "pts": "8.400000",
+      "rail": 823,
+      "button": "Play"
+    },
+    {
+      "action": "redo on discarded branch",
+      "picture": 19,
+      "pts": "8.400000",
+      "rail": 823,
+      "button": "Play"
+    },
+    {
+      "action": "undo after frame step",
+      "picture": 3,
+      "pts": "1.280000",
+      "rail": 125,
+      "button": "Play"
+    },
+    {
+      "action": "undo to branch origin",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "undo exhausted history",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "seek and set Out",
+      "picture": 12,
+      "pts": "5.360000",
+      "rail": 525,
+      "button": "Play"
+    },
+    {
+      "action": "Go to In",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "undo Go to In",
+      "picture": 12,
+      "pts": "5.360000",
+      "rail": 525,
+      "button": "Play"
+    },
+    {
+      "action": "redo Go to In",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "Go to Out",
+      "picture": 12,
+      "pts": "5.360000",
+      "rail": 525,
+      "button": "Play"
+    },
+    {
+      "action": "undo Go to Out",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "before rail drag",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "mouse release",
+      "picture": 13,
+      "pts": "5.720000",
+      "rail": 560,
+      "button": "Play"
+    },
+    {
+      "action": "one undo after a continuous drag",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "cancelled drag",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "redo released position after cancelled drag",
+      "picture": 13,
+      "pts": "5.720000",
+      "rail": 560,
+      "button": "Play"
+    },
+    {
+      "action": "old source origin",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "old source seek",
+      "picture": 12,
+      "pts": "5.360000",
+      "rail": 525,
+      "button": "Play"
+    },
+    {
+      "action": "new original without any seek",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "empty undo on replacement",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "empty redo on replacement",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "replacement first explicit seek",
+      "picture": 15,
+      "pts": "5.005000",
+      "rail": 648,
+      "button": "Play"
+    },
+    {
+      "action": "replacement first undo",
+      "picture": 0,
+      "pts": "0.000000",
+      "rail": 0,
+      "button": "Play"
+    },
+    {
+      "action": "Immediate slow step and In",
+      "before": 2,
+      "after": 2,
+      "range": "Seek"
+    },
+    {
+      "action": "A at start",
+      "frame": 0,
+      "referencePTS": "0.000000",
+      "observedRGB": "D87E24",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "I after seek to 4.0236 s",
+      "frame": 10,
+      "referencePTS": "4.440000",
+      "observedRGB": "7DD823",
+      "range": "Seek, In 00:04.440, Out Unset, Loop off"
+    },
+    {
+      "action": "O after forward step",
+      "frame": 11,
+      "referencePTS": "4.800000",
+      "observedRGB": "2323D9",
+      "range": "Seek, In 00:04.440, Out 00:04.800, Loop off"
+    },
+    {
+      "action": "A after backward step",
+      "frame": 10,
+      "referencePTS": "4.440000",
+      "observedRGB": "7DD823",
+      "range": "Seek, In 00:04.440, Out 00:04.800, Loop off"
+    },
+    {
+      "action": "I after seek to 7.4578 s",
+      "frame": 17,
+      "referencePTS": "7.480000",
+      "observedRGB": "227E24",
+      "range": "Seek, In 00:07.480, Out Unset, Loop off"
+    },
+    {
+      "action": "O after forward step",
+      "frame": 18,
+      "referencePTS": "8.040000",
+      "observedRGB": "D97E7D",
+      "range": "Seek, In 00:07.480, Out 00:08.040, Loop off"
+    },
+    {
+      "action": "A after backward step",
+      "frame": 17,
+      "referencePTS": "7.480000",
+      "observedRGB": "227E24",
+      "range": "Seek, In 00:07.480, Out 00:08.040, Loop off"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 14.28,
+      "inputSentMs": 16.54,
+      "afterMs": 20.59,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD87E",
+      "rgbAfter": "7DD87E",
+      "beforeMs": 7.78,
+      "inputSentMs": 9.07,
+      "afterMs": 16.36,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 5.68,
+      "inputSentMs": 6.97,
+      "afterMs": 13.76,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 1,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8237E",
+      "rgbAfter": "D8237E",
+      "beforeMs": 13.57,
+      "inputSentMs": 14.85,
+      "afterMs": 21.62,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 0,
+      "before": 0,
+      "after": 0,
+      "rgbBefore": "D87E24",
+      "rgbAfter": "D87E24",
+      "beforeMs": 14.04,
+      "inputSentMs": 16.3,
+      "afterMs": 22.14,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 1,
+      "before": 1,
+      "after": 1,
+      "rgbBefore": "7DD87E",
+      "rgbAfter": "7DD87E",
+      "beforeMs": 6.56,
+      "inputSentMs": 8.21,
+      "afterMs": 14.62,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 2,
+      "before": 2,
+      "after": 2,
+      "rgbBefore": "232323",
+      "rgbAfter": "232323",
+      "beforeMs": 6.34,
+      "inputSentMs": 7.57,
+      "afterMs": 14.64,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I immediately after pending step",
+      "trial": 2,
+      "from": 3,
+      "before": 3,
+      "after": 3,
+      "rgbBefore": "D8237E",
+      "rgbAfter": "D8237E",
+      "beforeMs": 7.01,
+      "inputSentMs": 8.65,
+      "afterMs": 15.2,
+      "range": "Seek",
+      "status": "PASS"
+    },
+    {
+      "action": "I after stepping an enabled range",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek, In 00:00.840, Out 00:01.280, Loop on"
+    },
+    {
+      "action": "O suspends equal range",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek, In 00:00.840, Out 00:00.840, Loop off"
+    }
+  ],
+  "slowStepsOnFinalBuild": [
+    {
+      "from": 0,
+      "to": 1,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 1,
+      "ms": 40,
+      "afterHold": 1,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 2,
+      "ms": 32,
+      "afterHold": 2,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 3,
+      "ms": 39,
+      "afterHold": 3,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 3,
+      "to": 2,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 2,
+      "ms": 32,
+      "afterHold": 2,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 2,
+      "to": 1,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 1,
+      "ms": 32,
+      "afterHold": 1,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 0,
+      "to": 1,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 1,
+      "ms": 32,
+      "afterHold": 1,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 2,
+      "ms": 34,
+      "afterHold": 2,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 2,
+      "to": 1,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 1,
+      "ms": 31,
+      "afterHold": 1,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "speed": "0.05",
+      "deadlineMs": 2000,
+      "observed": 2,
+      "ms": 31,
+      "afterHold": 2,
+      "transport": "Play",
+      "rate": "Playback speed 0.05×"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "speed": "1",
+      "deadlineMs": 7000,
+      "observed": 4,
+      "ms": 23,
+      "afterHold": 4,
+      "transport": "Play",
+      "rate": "Playback speed 1×"
+    },
+    {
+      "from": 0,
+      "to": 1,
+      "speed": "1",
+      "deadlineMs": 7000,
+      "observed": 1,
+      "ms": 366,
+      "afterHold": 1,
+      "transport": "Play",
+      "rate": "Playback speed 1×"
+    }
+  ],
+  "pendingMarkersOnFinalBuild": {
+    "requestedProcesses": 2,
+    "freshStarts": 2,
+    "keyPairs": 8,
+    "refused": 8,
+    "samePictureBrackets": 8,
+    "errors": []
+  },
+  "coverage": {
+    "touch": "Windows synthetic contact cancellation on actual seek rail",
+    "limits": "Fixed capacity, stale request IDs, cancellation and no-op cases are covered by the separate native model tests. Physical touch, external hardware and audio endpoints were not exercised here."
+  }
+}

@@ -1,0 +1,59 @@
+{
+    "utc":  "2026-11-27T10:37:14.9026284Z",
+    "release":  "429718FA142C837D73BF48D9BE5E00736CD30005BFDD587C31FCC40F4271653C",
+    "observer":  "5859232A16AC9CFA4D75E52D8B0622DB208646FA9F81452499042A2929F768BF",
+    "dpi":  168,
+    "source":  "Ten actual clicks in the compact URL panel. DirectUrlWindows.Click sent one down/up pair per trial.",
+    "trials":  [
+                   {
+                       "trial":  1,
+                       "clearedOnFirstRead":  false,
+                       "observedMs":  71
+                   },
+                   {
+                       "trial":  2,
+                       "clearedOnFirstRead":  false,
+                       "observedMs":  54
+                   },
+                   {
+                       "trial":  3,
+                       "clearedOnFirstRead":  false,
+                       "observedMs":  82
+                   },
+                   {
+                       "trial":  4,
+                       "clearedOnFirstRead":  false,
+                       "observedMs":  52
+                   },
+                   {
+                       "trial":  5,
+                       "clearedOnFirstRead":  false,
+                       "observedMs":  35
+                   },
+                   {
+                       "trial":  6,
+                       "clearedOnFirstRead":  false,
+                       "observedMs":  34
+                   },
+                   {
+                       "trial":  7,
+                       "clearedOnFirstRead":  false,
+                       "observedMs":  30
+                   },
+                   {
+                       "trial":  8,
+                       "clearedOnFirstRead":  false,
+                       "observedMs":  27
+                   },
+                   {
+                       "trial":  9,
+                       "clearedOnFirstRead":  false,
+                       "observedMs":  33
+                   },
+                   {
+                       "trial":  10,
+                       "clearedOnFirstRead":  false,
+                       "observedMs":  28
+                   }
+               ]
+}

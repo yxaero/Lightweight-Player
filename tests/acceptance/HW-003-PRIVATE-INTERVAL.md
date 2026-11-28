@@ -1,0 +1,10 @@
+# HW-003 — Owner-selected private playback interval
+
+**Independent preimplementation verdict — APPROVE** for a bounded local technical smoke test under the owner's existing read-only selection and privacy decision. Initial status is **NOT_TESTED**. This is separate from the [generated QSV experiment and its full-sequence oracles](HW-003-004-MPV-QSV-D3D11.md).
+
+| ID / layer | Procedure and acceptance |
+| --- | --- |
+| PI-01 / L3 | Use only the previously authorized local selection, read-only, and the hash-pinned, separately staged SDR prototype. Use a clean local configuration, strict QSV selection and a fixed bounded interval (for example 12 seconds), including a startup timeout. Enable no captures, caches, persistent raw logs or network. Process only the minimum diagnostic observations in memory. Do not retain the source path, digest, format, codec, classification, geometry, timestamps, pixels, command line or raw log. A private receipt may retain prototype/observer hashes, generic pass/fail fields and the observation bound. |
+| PI-02 / L3 | For a passing interval, establish actual advancing frames in the strict route, the same physical renderer/device and mapped texture ownership, required read/direct map, supported SDR processing, completed video-processor GPU work and successful submissions to the intended visible window, using the generated experiment's established instrumentation. Detect copy-back, software substitution, mixed modes, loss of progress and early failure. Cleanly close the launched process and release its resources. Unsupported input or failed strict routing remains a generic outcome. Insufficient evidence leaves the corresponding observation unresolved. |
+
+The receipt is evidence only for the observed interval. The generated pixel/frame/PTS oracles, whole-file drain, private source classification, display output, hidden driver transfers, power, the independent VPL route and owner milestone approval remain separate. Owner sign-off is required for L3/G3 acceptance and any disclosure of private material. This limited, previously authorized local run does not itself require an architecture decision.

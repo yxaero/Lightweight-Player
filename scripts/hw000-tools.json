@@ -1,0 +1,9 @@
+{
+  "version": "8.1.1",
+  "purpose": "Private Windows x64 metadata collection and synthetic controls",
+  "archiveUrl": "https://github.com/GyanD/codexffmpeg/releases/download/8.1.1/ffmpeg-8.1.1-essentials_build.zip",
+  "archiveSha256": "6F58CE889F59C311410F7D2B18895B33C03456463486F3B1EBC93D97A0F54541",
+  "pinSource": "https://raw.githubusercontent.com/microsoft/winget-pkgs/master/manifests/g/Gyan/FFmpeg/Essentials/8.1.1/Gyan.FFmpeg.Essentials.installer.yaml",
+  "ffprobe": "ffmpeg-8.1.1-essentials_build/bin/ffprobe.exe",
+  "ffmpeg": "ffmpeg-8.1.1-essentials_build/bin/ffmpeg.exe"
+}

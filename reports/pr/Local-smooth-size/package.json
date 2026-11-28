@@ -1,0 +1,36 @@
+{
+    "status":  "PASS",
+    "windows":  "10.0.26300.0",
+    "utc":  "2026-11-27T10:14:08.7337847Z",
+    "player":  "373982B37070BBF504470E1D992875BA20674602D013113699965ECC6FD8DA76",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "bytes":  37901824,
+    "packageSha256":  "9E4E46C4324B4338DF055A0D6655EA73F3A59B53D2CDE016B09E4004434BF3B3",
+    "buildA":  "9E4E46C4324B4338DF055A0D6655EA73F3A59B53D2CDE016B09E4004434BF3B3",
+    "buildB":  "9E4E46C4324B4338DF055A0D6655EA73F3A59B53D2CDE016B09E4004434BF3B3",
+    "deliveredEntries":  1,
+    "caseResults":  {
+                        "concurrentCold":  "PASS",
+                        "playback":  "PASS",
+                        "missing":  "PASS",
+                        "altered":  "PASS"
+                    },
+    "presentedRgb":  [
+                         "C94333",
+                         "2CA85C",
+                         "2F68AD"
+                     ],
+    "cachePayloadBytes":  125058560,
+    "generatedSha256":  [
+                            "5C6C85872EF68434B55B3DAF93FF041E24256770A27687DA6E5A1B7FBF499291",
+                            "6FD833B599BBE62D0C43ED1A1385A2C4997EDD57D06D382B9EC3B4CC6B4D1A8D"
+                        ],
+    "elevatedToken":  false,
+    "testSha256":  "3E83AFDD5EF3C251AF63D472BF9FF63649B36726EBCDBD6025BA0697749051A6",
+    "rawLogSha256":  "7500D5F2E41C78044CE76DCDD2C39F8B698C8338DDB4FA970A30C5D9A545A059",
+    "localShortcut":  {
+                          "status":  "PASS",
+                          "player":  "373982B37070BBF504470E1D992875BA20674602D013113699965ECC6FD8DA76",
+                          "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85"
+                      }
+}

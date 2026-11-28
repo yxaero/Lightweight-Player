@@ -1,0 +1,23 @@
+# HW-004 — Static overlay composition
+
+**Independent preimplementation verdict — APPROVE.** The Phase 0 comparison covers HW-AC-05 and the SDR presentation portions of DEC-04, COL-01 and PWR-02. L2 covers evidence interpretation and L3 covers execution on the physical Windows target. Initial status is `NOT_TESTED`. [Phase 0 investigation](../../docs/PHASE_0.md) · [Existing SDR oracle](HW-AC-03-SDR.md)
+
+## Pair the paths
+
+Use a verified generated SDR BT.709 video with known changing frame markers and source timestamps. Fix a rectangular patch wholly inside the video, its target color, opacity, coordinates, interior sample sites, and sites outside the patch before inspecting results. An opaque patch permits a direct color comparison. For a translucent patch, declare the blend equation, color space and tolerance first. Keep frame markers visible outside the patch. The original video and any captured pixels remain local.
+
+Collect the ordinary synchronized presenter as the reference and compare four conditions on the same generated input. The same-surface path draws the static patch into the video target when visible. The separate-visual path presents video through its composition swap chain and places a distinct static visual above it when visible. Exercise hidden and visible states on each path, in matched runs or in identified intervals. If swap-chain type or window setup differs between paths, retain that difference in the report. Match output, client geometry, video processor, format, color transform, crop, source timing and sync policy.
+
+## Verify routing and submission
+
+- Identify the build, source digest, output, adapter, D3D device, negotiated swap chain and target window. Preserve the strict decoder/resource checks. Bind the same-surface draw to the video buffer passed to Present. For the separate path, verify the video visual references the submitted chain and record the distinct overlay content, visual order, hidden/shown operation and successful scene commit. Record failures with stage and HRESULT.
+- For each condition record decoded frame count, source timestamps, successful blits and normal presentations, and any occlusion, error or cancellation. Require the expected sequence and count for a successful complete run. Keep overlay initialization, per-frame draws, scene updates, explicit copies, uploads and CPU readbacks distinguishable. Record validation transfers separately. The static visual may retain its content between video frames.
+- Ordinary playback and existing SDR checks must still run through their established entry points. Keep the experiment bounded and opt-in, handle window closure and release scene, surfaces, presentation resources and observer.
+
+## Verify what reached each observation point
+
+- Compare same-surface back-buffer samples against the independent software-decoded marker/SDR reference. When hidden, interior and exterior sites match video. When shown, interior sites match the declared patch and exterior sites still match the same source frame. Reuse the existing flat-interior tolerance (three 8-bit codes per channel) for 1:1 pre-compositor SDR comparisons. For the separate path, the video buffer retains the unmodified video in both states.
+- To verify visible composition, capture only the owned diagnostic window using the generated fixture. Establish the client-to-capture mapping, frame marker and expected inside/outside sites independently of renderer-reported colors. Use flat interior sites away from scaling and border edges. Record the color/provenance limits and declare any capture-domain tolerance before comparing. Observe the expected patch presence or absence alongside progressing video markers, including at least two distinct marker states per condition claimed. A video-buffer readback alone cannot establish the separate visual reached the visible result. If the observer cannot resolve the target, retain the submission result and mark the affected observation `BLOCKED` with its reason.
+- Exercise generated negative controls that would detect a missing or misplaced visible patch, a patch leaking into a hidden interval, and damaged video outside the patch. A confidently observed wrong result is `FAIL`. Record data for each condition separately and retain unknowns.
+
+Flip-model submission, a composition commit and window capture each have their own evidence. Physical scanout, independent flip and hardware multiplane overlay use require corresponding presentation telemetry; otherwise report them as unknown. Whole-device watts and battery comparisons remain under the [matched power protocol](PERF-AC-00-BATTERY.md).

@@ -1,0 +1,12 @@
+# M0 clean build of the pinned Windows VPL dispatcher
+
+Independent preimplementation verdict on 26 November 2026: **APPROVE**. Execution is **NOT_TESTED** until evidence from the changed build is available. This contract covers the compiler-warning part of [G0](../../docs/SELF_CHECK_METHODOLOGY.md) for Phase 0.
+
+| ID | Acceptance check |
+| --- | --- |
+| VPL-B01 | Retain the baseline clean Release log for libvpl revision `c45b5d786bf7cdabbe49ff1bab78693ad78feb78`. Locate all five diagnostics in the pinned sources. Record the identities of the four affected upstream files before and after configure and build. The upstream bytes and archive pin must match. Apply changes only to build-tree copies, and reject an unexpected source revision or source content at the affected sites before compiling a replacement. Exercise this rejection using a disposable copy. |
+| VPL-B02 | Compare the four compiled translations with upstream. The initializers must produce the same API versions 1.255 and 1.0 and a zero-initialized DXGI adapter description. Preserve the optional function descriptors when compiled with their existing experimental consumer. Verify the Windows registry lookup and runtime selection code keep the same behavior. Check the compile commands and link inputs. Each affected translation is compiled exactly once for VPL with its normal definitions, include paths and enabled warning level. The probe links the resulting dispatcher. Preserve upstream notices. |
+| VPL-B03 | From an empty build directory, run the ordinary pinned Windows Release build and its CTest suite. Repeat with Debug and AddressSanitizer. Retain full configure, compile, link and test logs including stderr. Require zero compiler warnings, successful linkage and all configured tests passing in both builds. Source edits must address the diagnostics without adding warning suppression or lowering the agreed warning level. |
+| VPL-B04 | Reconfigure and rebuild in the same directory with unchanged inputs. Confirm successful tests, identical generated source contents and no duplicate patching. Exercise the new probe through a preexisting non-help VPL path and compare the observable outcome with the unmodified same-configuration probe on the same runner and input. Keep the accepted hardware criteria and decoder verdict separate from this build check. |
+
+Record the toolchain, build and evidence digests, test counts, inspected warnings and individual case statuses. Owner hardware, power, architecture and later milestone approvals retain their existing gates.

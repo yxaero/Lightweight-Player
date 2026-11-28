@@ -1,0 +1,75 @@
+{
+    "release":  "F9355286166C97017CBC8F036AE1A6FA673DDA029B29C550242D8F049966F7F9",
+    "observer":  "F57666A6E7240C5CF035B4467FA7F14F27B32E78C55682F9FD6FEAEDE67822FD",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "status":  "PASS",
+    "suites":  [
+                   {
+                       "suite":  "Explicit playlist",
+                       "utc":  "2026-11-27T12:34:49.3468174Z",
+                       "status":  "PASS",
+                       "cases":  [
+                                     {
+                                         "id":  "DROP-CALIBRATION",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "id":  "LIST-OPEN",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "id":  "LIST-PANEL",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "id":  "LIST-NAV",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "id":  "LIST-REPLACE",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "id":  "LIST-INPUT",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "id":  "LIST-PRESETS",
+                                         "status":  "PASS"
+                                     }
+                                 ]
+                   },
+                   {
+                       "suite":  "Folder navigation",
+                       "utc":  "2026-11-27T12:36:14.6310792Z",
+                       "status":  "PASS",
+                       "cases":  [
+                                     {
+                                         "id":  "NAV-ORDER-FILTER-COMMAND",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "id":  "NAV-FOLDER-PICK-CANCEL-EMPTY",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "id":  "NAV-SINGLE-EOF",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "id":  "NAV-REMOVED",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "id":  "NAV-REPLACE-AND-CLOSE",
+                                         "status":  "PASS"
+                                     },
+                                     {
+                                         "id":  "NAV-SOURCE-INTEGRITY",
+                                         "status":  "PASS"
+                                     }
+                                 ]
+                   }
+               ],
+    "earlierInvocation":  "An earlier run passed the isolated observer as the primary executable. The protected preset test rejected the build identity. The full repeat used the staged shipping executable and a separate fresh observer for presets."
+}

@@ -1,0 +1,19 @@
+{
+  "issue":"LOCAL-001",
+  "requirements":["PLAY-08","AUD-01"],
+  "runner":"Dell XPS, Windows x64 10.0.26300.0",
+  "toolchain":"LLVM-MinGW 20250826 UCRT, Clang 21.1.0, CMake 3.31.8",
+  "toolchainLockSha256":"0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "runtimeSha256":"3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "criteriaSha256":"0433492309E3674AAE35F3A809177EE855DDA18DE88FF53A611677D5C6926DB5",
+  "builds":[
+    {"configuration":"Release","launcherSha256":"D3CF14C2825AB1C23F1150763ABFDFA2FDBC58B9F1F6A33C27041099A166BB6D","passed":26,"skipped":1,"failed":0,"ctestLogSha256":"08804B132B580D49C5559D4970E537EF3D922BE19B45BD16624A8EFD3D63C498"},
+    {"configuration":"Debug AddressSanitizer","launcherSha256":"BA7DE8FC968E39C1E9FB444A77A3FEF095D01400637EDD5E9DEA9CEA6D7785BF","passed":26,"skipped":1,"failed":0,"ctestLogSha256":"DFB9B5CDF0AB5AF149E86BFF6FD8A3D51CBF600C71C3EA5926F3968AEDD6C4D9"}
+  ],
+  "staticAnalysis":{"status":"PASS","formatFiles":17,"translationUnits":9},
+  "audioGui":{"status":"PASS","scope":"Applied track, delay and source-local state","receipt":"gui.json","sha256":"9447412EDCD313BBF555572A57A962EBA349F1BF461C274BBA9B699F4A04BD42"},
+  "physicalAudio":{"status":"BLOCKED","reason":"Default WASAPI clock stalled."},
+  "installedPreview":{"status":"PASS","launcherSha256":"D3CF14C2825AB1C23F1150763ABFDFA2FDBC58B9F1F6A33C27041099A166BB6D","scope":"Project shortcut resolved to the verified launcher and pinned runtime after installation."},
+  "combinedPlayback":{"status":"PASS","groupsPassed":18,"receipt":"../Local-srt-sidecar/final-regression.json","sha256":"A950B4969B13DAA3C7E7A19F214685ED994E2D05169CF7CDD60DE9EF66941A3D"},
+  "gates":{"G0":"PASS","G1":"BLOCKED","G1Reason":"Physical audio progress, external renderer checks and isolated clipboard are outstanding.","G2":"NOT_TESTED","G3":"BLOCKED","G3Reason":"Production distribution and clean-recipient approval remain open."}
+}

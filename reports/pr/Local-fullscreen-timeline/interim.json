@@ -1,0 +1,34 @@
+{
+    "release":  "0D16D01CD8533FCF4AE23C1AF3B2C08C307EE3E5485A7CC2B130EE97D2D02F41",
+    "observer":  "9922DEFBE13EF9DA392A50A0ED39FBAE1AE1B40919F4B3873069A684713C8689",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "utc":  "2026-11-27T14:44:52.8850129Z",
+    "dpi":  168,
+    "cases":  [
+                  {
+                      "id":  "SPEED-TOUCH",
+                      "status":  "FAIL",
+                      "reason":  "The seek hint remains over the visible speed chooser."
+                  },
+                  {
+                      "id":  "SPEED-PORTRAIT",
+                      "status":  "FAIL",
+                      "reason":  "Portrait touch speed target falls outside the visible dock."
+                  }
+              ],
+    "portrait":  {
+                     "client":  [
+                                    293,
+                                    1512
+                                ],
+                     "dpi":  168,
+                     "rateVisible":  false,
+                     "rate":  [
+                                  -110,
+                                  161,
+                                  85,
+                                  77
+                              ]
+                 },
+    "hintVisible":  true
+}

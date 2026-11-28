@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "change": "Stable centered playback dock across source states",
+  "requirements": [
+    "UI-01",
+    "UI-03",
+    "PLAY-02",
+    "DEC-05"
+  ],
+  "build": {
+    "commit": null,
+    "buildId": "81222490BCF107A68C6A0F1DFA12E8373D3DF8E65CF4DDF6BEEC81B363985D96",
+    "comparisonBuild": "3D4BC2CF61CB3FD7103CBC5297FF802FFE9264B2C5BE95034FBE33A41678B5AA",
+    "compiler": "llvm-mingw 20250826 x64, C++20",
+    "windowsSdk": "mingw-w64 headers from locked toolchain",
+    "depsManifestHash": "25EF73C7AD9A41D44A884C76A28213F937423781721D76F5CF7DE46AD5628988"
+  },
+  "machine": {
+    "id": "windows-local-ui-01",
+    "osBuild": "10.0.26300 x64",
+    "gpu": null,
+    "driver": null,
+    "adapterLuid": null,
+    "runtime": "mpv v0.42.0-38-gbcde6b93c",
+    "dpi": 168
+  },
+  "gates": {
+    "G0": "PASS",
+    "G1": "BLOCKED",
+    "G2": "NOT_TESTED",
+    "G3": "NOT_TESTED"
+  },
+  "results": [
+    {
+      "test": "Prior-build negative control",
+      "requirements": [
+        "UI-01"
+      ],
+      "status": "FAIL",
+      "layer": "L2",
+      "sampleId": "generated-timeline",
+      "durationMs": null,
+      "expected": "Dock remains compact from launch to playback.",
+      "actual": "3D4BC2CF changed from 1617x154 to 682x112 at 168 DPI; control edge shift reached 536 pixels.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "Release / ASan CTest",
+      "requirements": [
+        "UI-01",
+        "UI-03"
+      ],
+      "status": "PASS",
+      "layer": "L1",
+      "sampleId": null,
+      "durationMs": null,
+      "expected": "All configured tests pass.",
+      "actual": "11/11 on each configuration. Layout regression covered four widths by five DPIs by two modalities by nine states.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "DK-01",
+      "requirements": [
+        "UI-01",
+        "PLAY-02"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-timeline",
+      "durationMs": null,
+      "expected": "Dock and all corresponding targets stay fixed through idle, opening, playback, pause, close and reopen.",
+      "actual": "629 samples; 299 opening samples; all edges identical. Mouse dock 432x64 DIP with 12 DIP bottom inset.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "DK-02 codec",
+      "requirements": [
+        "UI-01",
+        "DEC-05"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-dock-long",
+      "durationMs": null,
+      "expected": "Narrow viewport holds its controls through changes of codec and profile width.",
+      "actual": "327 samples; zero edge movement. H.264 High 4:4:4 Predictive fully accessible via name and menu.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "DK-02 audio",
+      "requirements": [
+        "UI-01"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-61m",
+      "durationMs": null,
+      "expected": "Audio-only source and long duration do not reposition controls.",
+      "actual": "106 samples; zero edge movement. Actual 1:01:01 duration and No video displayed.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "DK-03",
+      "requirements": [
+        "UI-01",
+        "UI-03",
+        "PLAY-02"
+      ],
+      "status": "PASS",
+      "layer": "L2",
+      "sampleId": "generated-timeline",
+      "durationMs": null,
+      "expected": "Touch remains enlarged and stable while closing and reopening. Mouse returns to compact dock and normal hover.",
+      "actual": "223 samples; 16 opening samples. Zero edge movement with touch at 432x100 DIP. Play target 44x44 DIP. Device mouse restored initial mouse geometry.",
+      "log": "controls.log",
+      "reason": null
+    },
+    {
+      "test": "Physical UX and release",
+      "requirements": [
+        "UI-01",
+        "UI-03"
+      ],
+      "status": "NOT_TESTED",
+      "layer": "L3/L5",
+      "sampleId": null,
+      "durationMs": null,
+      "expected": "Owner checks real-device interaction and release evidence.",
+      "actual": null,
+      "log": "controls.log",
+      "reason": "Outside the scoped L2 geometry test."
+    }
+  ],
+  "protectedAcceptanceChanges": [
+    "Added UI-LOCAL-DOCK.md before implementation; existing acceptance contracts preserved."
+  ],
+  "fallbacks": [
+    "Long visible codec/profile text uses ellipsis; full text remains accessible via button name and decoder details.",
+    "Audio-only playback reports No video; empty transport controls are disabled."
+  ],
+  "knownIssues": [
+    "Global G1 still requires external-renderer D3D11 debug-layer and shutdown live-object receipts.",
+    "The L2 GUI sampler covers observed states at approximately four-millisecond sampling intervals. It does not certify every compositor frame or physical touchscreen behavior."
+  ],
+  "reviewVerdict": "APPROVE local preview",
+  "ownerApproval": null
+}

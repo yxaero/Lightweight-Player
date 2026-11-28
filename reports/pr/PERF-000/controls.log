@@ -1,0 +1,129 @@
+PERF-000 synthetic controls and native CTest runs
+Windows x64 local diagnostic runner
+No physical battery or owner-media results appear in this log.
+
+PASS arithmetic/known-energy
+PASS arithmetic/relative-gauge
+PASS arithmetic/ac-transition
+PASS arithmetic/stale
+PASS arithmetic/lost-endpoint
+PASS arithmetic/saver-change
+PASS log-close/no observations=10 exit=0
+PASS log-close/qsv-copy observations=9 exit=0
+PASS atomic-publish targetLength=237 legacyTempLength=274 preserve=PASS tempCleanup=PASS
+release 1/6 Test #1: probe_core .......................   Passed    0.01 sec
+release 2/6 Test #2: vpl_help .........................   Passed    0.02 sec
+release 3/6 Test #3: mf_help ..........................   Passed    0.02 sec
+release 4/6 Test #4: vpl_invalid_mode .................   Passed    0.01 sec
+release 5/6 Test #5: probe_help .......................   Passed    0.01 sec
+release 6/6 Test #6: bad_dimensions ...................   Passed    0.01 sec
+release 100% tests passed, 0 tests failed out of 6
+asan 1/6 Test #1: probe_core .......................   Passed    0.02 sec
+asan 2/6 Test #2: vpl_help .........................   Passed    0.03 sec
+asan 3/6 Test #3: mf_help ..........................   Passed    0.02 sec
+asan 4/6 Test #4: vpl_invalid_mode .................   Passed    0.02 sec
+asan 5/6 Test #5: probe_help .......................   Passed    0.02 sec
+asan 6/6 Test #6: bad_dimensions ...................   Passed    0.02 sec
+asan 100% tests passed, 0 tests failed out of 6
+Independent generated controls
+PASS publishes 240-character target; conflicting publication preserves existing bytes and leaves no .tmp
+PASS unavailable validated gauge/summary JSON and 3 W control
+PASS outside-range validated gauge/summary JSON and 3 W control
+PASS known validated gauge/summary JSON and 3 W control
+Final analyzer and unit-control source digests
+scripts/Measure-Phase0Battery.ps1 76968CBAACF5B11E3C217DF020D5916EDB077BAF5214BBFAD8E16374A0570357
+scripts/Compare-Phase0Battery.ps1 6E141028D7C178C67EE204581A7C5FF9BFA8AA3A5CDCD2050C81CC2B6C94388E
+scripts/Phase0.Common.ps1 D73AD1BE5B903A4E09C29E4A9A0CCAA6837DC629B569422E3D8849DBA77DC96F
+tests/native/Test-BatteryArithmetic.ps1 43B487D490821D7A4316B470B9CF837BF9EC3A7DA2899CCE57C05F75978181A0
+Final synthetic arithmetic suite
+PASS arithmetic/known-energy
+PASS arithmetic/relative-gauge
+PASS arithmetic/ac-transition
+PASS arithmetic/stale
+PASS arithmetic/lost-endpoint
+PASS arithmetic/saver-change
+PASS arithmetic/duplicate-slot
+PASS arithmetic/out-of-plan
+PASS arithmetic/unknown-mode
+PASS arithmetic/partial-scale
+Independent final analyzer cases
+paired-calculation PASS
+single-block PASS
+ordered-matrix PASS
+legacy-duplicate PASS
+legacy-block4 PASS
+signed-mode PASS
+declared-one PASS
+rejected-extra PASS
+active-partial-scale PASS
+
+Polling and post-endpoint playback validation
+final collector 574E56FC32B3376546C26BD140EFAB8D0646925284481CD7F2E85B4C0AFDBEDA
+playback validator 42C086E47429985CED07D5658BA05217EF1A03868C4173DDF4D8F278171AB4A5
+playback control 5C417FD22A2F3897C963B1A26DD8B4C452C4565B4A4F9D932C67863F38EB884F
+poll/same PASS
+poll/inactive-rows-ignored PASS
+poll/changed-guid-only PASS
+poll/native-error PASS
+poll/null-native-output PASS
+poll/empty-guid PASS
+poll/native-free-failure PASS
+poll/changed-brightness PASS
+poll/changed-width PASS
+poll/changed-height PASS
+poll/changed-hz PASS
+poll/missing-brightness PASS
+poll/missing-width PASS
+poll/missing-height PASS
+poll/missing-hz PASS
+poll/multiple-brightness PASS
+poll/multiple-controllers PASS
+poll/no-active-brightness PASS
+poll/cim-read-failure PASS
+poll/changed-pack-only PASS
+poll/zero-brightness-valid PASS
+poll/matching-label PASS
+poll/mismatched-label PASS
+poll/label-without-guid PASS
+poll/nonzero-label-query PASS
+playback/no PASS input-hash-verified=True
+playback/qsv-long-log PASS input-hash-verified=True
+playback/loop-reset PASS input-hash-verified=True
+playback/untrusted-events PASS input-hash-verified=True
+playback/exact-eight-second-gaps PASS input-hash-verified=True
+playback/no-in-window-frames PASS input-hash-verified=True
+playback/foreign-frame-producer PASS input-hash-verified=True
+playback/wrong-frame-severity PASS input-hash-verified=True
+playback/embedded-frame PASS input-hash-verified=True
+playback/missing-leading-coverage PASS input-hash-verified=True
+playback/missing-trailing-coverage PASS input-hash-verified=True
+playback/missing-interior-coverage PASS input-hash-verified=True
+playback/insufficient-samples PASS input-hash-verified=True
+playback/warmup-fallback PASS input-hash-verified=True
+playback/transient-fallback PASS input-hash-verified=True
+playback/fallback-at-end PASS input-hash-verified=True
+playback/wrong-frame-mode PASS input-hash-verified=True
+playback/wrong-output PASS input-hash-verified=True
+playback/paused PASS input-hash-verified=True
+playback/minimized PASS input-hash-verified=True
+playback/frozen-frame PASS input-hash-verified=True
+playback/frozen-time PASS input-hash-verified=True
+playback/local-time-stall PASS input-hash-verified=True
+playback/missing-frame-number PASS input-hash-verified=True
+playback/null-frame-number PASS input-hash-verified=True
+playback/negative-frame-number PASS input-hash-verified=True
+playback/nonfinite-frame-number PASS input-hash-verified=True
+playback/numeric-frame-overflow PASS input-hash-verified=True
+playback/nonfinite-time PASS input-hash-verified=True
+playback/malformed-observation PASS input-hash-verified=True
+playback/missing-drop-count PASS input-hash-verified=True
+playback/null-drop-count PASS input-hash-verified=True
+playback/dropped PASS input-hash-verified=True
+playback/negative-counter PASS input-hash-verified=True
+playback/empty-dimensions PASS input-hash-verified=True
+playback/missing-quality-field PASS input-hash-verified=True
+playback/unknown-quality PASS input-hash-verified=True
+playback/changed-quality PASS input-hash-verified=True
+playback/different-matched-quality PASS input-hash-verified=True
+poll and playback revision release CTest 6/6 PASS
+poll and playback revision asan CTest 6/6 PASS

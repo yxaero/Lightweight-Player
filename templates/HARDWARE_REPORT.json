@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "NOT_TESTED",
+  "build": {
+    "commit": null,
+    "buildId": null,
+    "compiler": null,
+    "windowsSdk": null,
+    "depsManifestHash": null
+  },
+  "machine": {
+    "id": null,
+    "osBuild": null,
+    "gpu": null,
+    "driver": null,
+    "adapterLuid": null,
+    "runtime": null
+  },
+  "sampleInventory": null,
+  "profiles": [
+    {
+      "adapterLuid": null,
+      "guid": null,
+      "formats": {},
+      "status": "NOT_TESTED",
+      "log": null
+    }
+  ],
+  "results": [
+    {
+      "sampleId": null,
+      "classification": null,
+      "requestedPath": null,
+      "actualPath": null,
+      "strictHardware": null,
+      "dxva_profile_guid": null,
+      "mf_decoder_clsid": null,
+      "vplImplementation": null,
+      "negotiated_output_format": null,
+      "surfaceType": null,
+      "decodeAdapterLuid": null,
+      "renderAdapterLuid": null,
+      "queryStatus": "NOT_TESTED",
+      "initStatus": "NOT_TESTED",
+      "decodeStatus": "NOT_TESTED",
+      "renderStatus": "NOT_TESTED",
+      "fidelityStatus": "NOT_TESTED",
+      "transferStatus": "NOT_TESTED",
+      "status": "NOT_TESTED",
+      "outcome": "not_tested",
+      "errorCode": null,
+      "reason": null,
+      "decodedFrames": null,
+      "presentedFrames": null,
+      "droppedFrames": null,
+      "cpuReadbacks": null,
+      "cpuUploads": null,
+      "gpuCopies": null,
+      "steadyIntervalSeconds": null,
+      "presentationMode": null,
+      "outputColor": null,
+      "referenceComparison": null,
+      "logs": []
+    }
+  ],
+  "ownerApproval": null
+}

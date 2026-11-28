@@ -1,0 +1,221 @@
+{
+    "utc":  "2026-11-26T14:11:06.3810037Z",
+    "runner":  "Dell XPS",
+    "windows":  "10.0.26300.0",
+    "scope":  "Ordinary native menu, pointer and keyboard, isolated settings",
+    "shipping":  "F09B7DAC0CAC59D94362AA355A1E1F66286475BA622A61EB9AA86C8B14C6F3D0",
+    "fixtureExecutable":  "5896358FD96E50D2940814C4808A2E31C4D637626DF03151164AB3270D996877",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "rawSha256":  "220B8A90384D9A336D3AB66D9CD1B2479FBC9C8546B211B0C9EBF3B0624C6BC0",
+    "cases":  [
+                  {
+                      "id":  "POS-MENU",
+                      "status":  "PASS",
+                      "error":  null
+                  },
+                  {
+                      "id":  "POS-SRT",
+                      "status":  "PASS",
+                      "error":  null
+                  },
+                  {
+                      "id":  "POS-ASS",
+                      "status":  "PASS",
+                      "error":  null
+                  },
+                  {
+                      "id":  "POS-BOUNDS",
+                      "status":  "PASS",
+                      "error":  null
+                  },
+                  {
+                      "id":  "SOURCE-INTEGRITY",
+                      "status":  "PASS",
+                      "error":  null
+                  }
+              ],
+    "positionSettingsObserved":  [
+                                     0,
+                                     5,
+                                     10,
+                                     15,
+                                     20,
+                                     25,
+                                     30,
+                                     35,
+                                     40,
+                                     45,
+                                     50,
+                                     55,
+                                     60,
+                                     65,
+                                     70,
+                                     75,
+                                     80,
+                                     85,
+                                     90,
+                                     95,
+                                     100
+                                 ],
+    "glyphDisplacements":  [
+                               {
+                                   "from":  "srt baseline",
+                                   "to":  "srt raise 95",
+                                   "deltaYpx":  -45,
+                                   "oracle":  "raise"
+                               },
+                               {
+                                   "from":  "srt raise 95",
+                                   "to":  "srt lower 100",
+                                   "deltaYpx":  45,
+                                   "oracle":  "lower"
+                               },
+                               {
+                                   "from":  "srt lower 100",
+                                   "to":  "srt raise 95",
+                                   "deltaYpx":  -45,
+                                   "oracle":  "raise"
+                               },
+                               {
+                                   "from":  "srt baseline",
+                                   "to":  "srt restore 100",
+                                   "deltaYpx":  0,
+                                   "oracle":  "restore"
+                               },
+                               {
+                                   "from":  "ass baseline",
+                                   "to":  "ass raise 95",
+                                   "deltaYpx":  -36,
+                                   "oracle":  "raise"
+                               },
+                               {
+                                   "from":  "authored sign baseline",
+                                   "to":  "authored sign raise 95",
+                                   "deltaYpx":  0,
+                                   "oracle":  "restore"
+                               },
+                               {
+                                   "from":  "ass raise 95",
+                                   "to":  "ass lower 100",
+                                   "deltaYpx":  36,
+                                   "oracle":  "lower"
+                               },
+                               {
+                                   "from":  "authored sign baseline",
+                                   "to":  "authored sign lower 100",
+                                   "deltaYpx":  0,
+                                   "oracle":  "restore"
+                               },
+                               {
+                                   "from":  "ass lower 100",
+                                   "to":  "ass raise 95",
+                                   "deltaYpx":  -36,
+                                   "oracle":  "raise"
+                               },
+                               {
+                                   "from":  "authored sign baseline",
+                                   "to":  "authored sign raise 95",
+                                   "deltaYpx":  0,
+                                   "oracle":  "restore"
+                               },
+                               {
+                                   "from":  "ass baseline",
+                                   "to":  "ass restore 100",
+                                   "deltaYpx":  0,
+                                   "oracle":  "restore"
+                               },
+                               {
+                                   "from":  "authored sign baseline",
+                                   "to":  "authored sign restore 100",
+                                   "deltaYpx":  0,
+                                   "oracle":  "restore"
+                               },
+                               {
+                                   "from":  "srt baseline",
+                                   "to":  "srt raise 95",
+                                   "deltaYpx":  -45,
+                                   "oracle":  "raise"
+                               },
+                               {
+                                   "from":  "srt raise 95",
+                                   "to":  "srt lower 100",
+                                   "deltaYpx":  45,
+                                   "oracle":  "lower"
+                               },
+                               {
+                                   "from":  "srt lower 100",
+                                   "to":  "srt raise 95",
+                                   "deltaYpx":  -45,
+                                   "oracle":  "raise"
+                               },
+                               {
+                                   "from":  "srt baseline",
+                                   "to":  "srt restore 100",
+                                   "deltaYpx":  0,
+                                   "oracle":  "restore"
+                               },
+                               {
+                                   "from":  "custom style before placement",
+                                   "to":  "custom style after reset",
+                                   "deltaYpx":  0,
+                                   "oracle":  "restore"
+                               }
+                           ],
+    "sourceHashesAndTimestampsStable":  true,
+    "windowExits":  [
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  86,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  133,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  163,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  173,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        }
+                    ],
+    "earlierRuns":  [
+                        {
+                            "rawSha256":  "20FD2DC70B3A357162E14503BE1095B01F89639ADC276F0ED22F29177E862955",
+                            "status":  "FAIL",
+                            "reason":  "The observer required an authored-sign note with no selected track."
+                        },
+                        {
+                            "rawSha256":  "B1CC23D99CDCAF5D9969E68358A6216778F2E5849B2F45F602168B5B998C973A",
+                            "status":  "FAIL",
+                            "reason":  "The test attempted Enter on a pointer-focused menu button. SRT, ASS, bounds and source integrity passed."
+                        },
+                        {
+                            "rawSha256":  "58F3E9360AE1AE3EF1AA06DE8F88C31A76305F3AB143E68127D80883BED2CF1E",
+                            "status":  "PASS",
+                            "reason":  "Focused menu and source integrity passed with actual keyboard traversal."
+                        }
+                    ],
+    "referenceViewportPixels":  [
+                                    1680,
+                                    945
+                                ],
+    "generatedInputDigests":  {
+                                  "movie":  "EB836A7F0DB58695901E5B7C71D6A00225E3391BCBAE1A75A6D0974D2DAB98BB",
+                                  "srt":  "5CF2C19A600F02868429FFA4F0ACDFFF60CE1292AFB34D184D382AA2B6CAC11C",
+                                  "ass":  "391770A6C7DD0AE4BCB98BED9D57FCEC09F8613EB8D0FAA1462056F51BDF4B9E"
+                              }
+}

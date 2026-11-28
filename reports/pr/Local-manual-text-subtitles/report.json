@@ -1,0 +1,41 @@
+{
+  "issue": "MEDIA-002",
+  "requirements": ["SUB-01", "SUB-02", "AC-11"],
+  "scope": "Manual selection of local WebVTT, ASS and SSA alongside SubRip",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0, generated inputs",
+  "toolchain": "CMake 3.31.8, LLVM-MinGW 20250826 UCRT, Clang 21.1.0",
+  "toolchainLockSha256": "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "criteria": "../../../tests/acceptance/LOCAL-MANUAL-TEXT-SUBTITLES.md",
+  "criteriaSha256": "7E4E1AF089000A783B94052E6AD9D248FEB281122F776FDD742D08BC55C63F9C",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "installedPreview": {
+    "status":"PASS","observedUtc":"2026-11-26T13:14:50.7942446Z",
+    "method":"After the normal Install-LocalPlayer deployment, independently resolved the project shortcut in its intended Windows profile and hashed its executable and adjacent runtime without launching them.",
+    "shortcutSha256":"7C4675A62A8982F0120E0A8752981FCAFA281495F37B7BF7881E15327E8F6D18",
+    "targetInsideVersionedPreview":true,"shortcutHasArguments":false,
+    "launcherSha256":"5FCE0F8FD5FAF30A408EE58C6F0830B1FCCBB5846651993EBC87927A63F74FB2","launcherBytes":3002368,
+    "runtimeSha256":"3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85","runtimeBytes":121794560
+  },
+  "staticAnalysis": {"status":"PASS","configuration":"manual-subtitles-release","checks":"Pinned clang-format and clang-tidy using each translation unit's actual compile command","exitCode":0,"logSha256":"BFF0CD8C521083FAE2DF8F3DA0220C76A204F007E04532ADA497CEEF4B9097D7"},
+  "nativeSuites": [
+    {"configuration":"Release","launcherSha256":"5FCE0F8FD5FAF30A408EE58C6F0830B1FCCBB5846651993EBC87927A63F74FB2","passed":27,"skipped":1,"failed":0,"ctestLogSha256":"F3512335B83358C62524DDE8E2B8A09D57A48E909C93450FC915ED612C7CA65F"},
+    {"configuration":"Debug AddressSanitizer","launcherSha256":"278C501C5AD35AB5B0064A599C953CF135C964BE19646DCD636EF3F344EABF37","passed":27,"skipped":1,"failed":0,"ctestLogSha256":"20B1860D0A08BD03464930C02BE743D1B219112719275BB6AF60ABBD600CCEF7"}
+  ],
+  "nativeInput": {"status":"PASS","layer":"L1","receipt":"file-admission.json","sha256":"791C6F80D1CF14F83589132319A8F64D1B5505AD5DE61284ABA0BF6BA6BCAC57"},
+  "ordinaryPlayer": {
+    "status":"PASS","layer":"L2","receipt":"gui.json","sha256":"55C1A45F1A56708A3F088D9AFAEF66E17AF70C34C750B7D6596C09BEAA3683F6",
+    "shippingReleaseSha256":"5FCE0F8FD5FAF30A408EE58C6F0830B1FCCBB5846651993EBC87927A63F74FB2",
+    "windowObserverExeSha256":"9681E9E122366774ABFBA2B49DAF61CBD8708E7FA3446EE749207AB642C720F4",
+    "settingsIsolation":"The observer exercised the ordinary player UI and playback engine with the disposable settings-directory resolver.",
+    "privateReceiptSha256":"7A90EF03DDB93FD06ED16F885355E6DCE9D98EB9FCEC79D83C4CFB94D0FEF97E",
+    "cases":{"TEXT-PICK":"PASS","TEXT-VTT":"PASS","TEXT-STYLES":"PASS","TEXT-SOURCE":"PASS","TEXT-INPUT":"PASS","SIDECAR-MATCH":"PASS","SIDECAR-PRECEDENCE":"PASS","SIDECAR-RELOAD":"PASS","SOURCE-INTEGRITY":"PASS"},
+    "observations":{"nativeTrackSnapshots":18,"visibleRegions":32,"additionalSrtControls":21,"sourceHashesAndWriteTimesUnchanged":true}
+  },
+  "priorPlayer": {"status":"FAIL","scope":"Expected negative control on the earlier A01B4B7A Release. Its ordinary subtitle picker omitted WebVTT. Fixture integrity passed.","receipt":"gui.json","privateReceiptSha256":"562AD50A85042839C1F5C3A77166A8CB4EC2B51A7895F4C28B8E8D8D393A5A79"},
+  "rendererControls": {
+    "status":"PASS","layer":"L2, standalone pinned runtime with generated local media","receipt":"renderer.json","sha256":"CDFC94C2AF549051F378D0B1D060D987B8B43F9B2E49BFFB14DFDA398D7742D8",
+    "observation":"At 1.2 seconds the independent reader counted 128 white WebVTT pixels, 812 red ASS pixels in the upper left and 980 green SSA pixels in the lower right. The corresponding counts at 3.3 seconds were all zero. ASS scale 1, 1.3 and reset gave 812, 1350, 812 red pixels; initial and reset PNG hashes matched."
+  },
+  "gates": {"G0":"PASS","G1":"BLOCKED","G1Reason":"External renderer debug and shutdown live-object diagnostics and the isolated clipboard test remain open for the broader preview.","G2":"NOT_TESTED","G3":"BLOCKED","G3Reason":"Licensing, signed codec updates, recipient testing and owner release approval remain open."},
+  "limits": ["Embedded fonts", "WebVTT CSS fidelity", "Image-based subtitles", "Language-suffix discovery", "External network tracing", "Owner hardware and release acceptance"]
+}

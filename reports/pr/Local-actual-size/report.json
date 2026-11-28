@@ -1,0 +1,20 @@
+{
+  "issue":"LOCAL-001",
+  "requirements":["PLAY-10","AC-09"],
+  "machine":"Dell XPS, Windows x64 10.0.26300.0",
+  "compiler":"LLVM-MinGW 20250826, Clang 21.1.0, CMake 3.31.8",
+  "toolchainLockSha256":"0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "runtimeSha256":"3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "acceptanceSha256":"42F54D7F77C458AE6257DA5B9C1234BFBB6EF4185B52DC23B1D50C9C2004A266",
+  "builds":[
+    {"configuration":"Release","sha256":"B3A27330E0A855018C1CE6AF1040E89D823168F8118523452A80C02C936AD725","passed":23,"skipped":1,"failed":0,"ctestLogSha256":"05F61D0F9D0D4FFC0CB5CF77EDB1371A568BF976603B118EF32E6369770066DF"},
+    {"configuration":"Debug AddressSanitizer","sha256":"1FEA0C0DC7D7EF5D1E57F8212B0530D002B55A1DD2740A973B0A8F35F1C1C9B0","passed":23,"skipped":1,"failed":0,"ctestLogSha256":"7FFFE341FE8C10FE8E1228D6D62288765DE2B91547845EBBB19A6EE7EC75EDD5"}
+  ],
+  "groups":["PIXEL-MAP","PIXEL-RESIZE","PIXEL-FRAMING","PIXEL-SOURCE"],
+  "visibleTestStatus":"PASS",
+  "observations":"gui.json",
+  "observationsSha256":"B3E7A9CE7B1F6C588E0EFB46704DD028FD62E5C1633F09A22F8A679DE830229C",
+  "cumulativeG0":{"status":"PASS","launcherSha256":"AEE72DBD2DFAE7C44CEADD597D2E7CC2CB70D0D7630A36993DF93A437202161E","receipt":"../Local-seek-history/report.json"},
+  "installed":{"status":"PASS","scope":"Verified shortcut target, tested Release launcher digest and locked runtime digest immediately after local activation."},
+  "gates":{"G1":"BLOCKED","G1Reason":"Existing external renderer/debug evidence and isolated clipboard test outstanding","G2":"NOT_TESTED","G3":"BLOCKED","G3Reason":"Reproducible runtime, clean recipient installation and owner acceptance outstanding"}
+}

@@ -1,0 +1,28 @@
+{
+  "issue": "MEDIA-002",
+  "requirements": ["SUB-01", "SUB-02"],
+  "date": "2026-11-26",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0, local NTFS",
+  "layer": "L1, actual Windows filesystem and handles",
+  "test": "player_local_srt_sidecar",
+  "status": "PASS",
+  "contractSha256": "7E4E1AF089000A783B94052E6AD9D248FEB281122F776FDD742D08BC55C63F9C",
+  "sourceSha256": {
+    "local_file.hpp": "57DD9462B7F36E098B0520D5BE0F4E82E06EC4B46F42510E0441A1EF0B18FC80",
+    "engine.cpp": "34E98BC4C9A5ECE637FB20FA2066B96F30DA6E6FF306530F4FE64986A81347B5",
+    "test_player_sidecar.cpp": "0618EF0E9B4B6EF413B7ADEA94E7A51394A419FDB3C2179ACB4F04270520AD62"
+  },
+  "configurations": [
+    {"name":"Release","status":"PASS","exeSha256":"35DBA13DE1EA83A82011E3CB2D20720503E7801F31EB34F57C5845650D0AE475","ctestLogSha256":"6BC6C4349E786319494E1460BDF6ED7F5B66CEA86DBBA742175B389C55686FF8"},
+    {"name":"Debug AddressSanitizer","status":"PASS","exeSha256":"E5E1791678DB4B7C2C6FE3AEB15D016310D4B91D587E7DC51CBBD46C6B863D7F","ctestLogSha256":"499DBE0F228ECDC596A47CC1C8E590908743FFED7BAB929A1A9688BA78190C08","asanDllSha256":"0F708F9A833A55D323C50A51144C1AD8BB1E4A1A0C650117A9AAD36ED440CC7D","options":"halt_on_error=1"}
+  ],
+  "observed": [
+    "Admitted generated UTF-8 WebVTT with BOM and a Unicode filename, ASS v4+, SSA v4 and existing SubRip. A fresh UTF-16LE SubRip with BOM also passed.",
+    "Read from byte zero of every admitted handle. Attempts to write or delete the admitted file from a competing handle failed with ERROR_SHARING_VIOLATION for each extension.",
+    "Accepted a valid WebVTT at exactly 4,194,304 bytes and rejected the one-byte-over input. Rejected empty, missing, locked, wrong-content, malformed, invalid UTF-8 WebVTT, directory-shaped and unsupported candidates.",
+    "Rejected URL, UNC, device, alternate-stream and embedded-NUL paths. A valid regular VTT admitted through its own directory was rejected through a real NTFS junction.",
+    "The existing exact-stem SRT discovery cases passed, including same names in separate directories, false matches, size and input errors. Windows denied file and directory symbolic-link fixture creation with error 1314; those two cases were SKIPPED."
+  ],
+  "codeInspection": "Manual requests retain one read-only file lease until the correlated renderer reply or source teardown. At most one further picker path waits. A newer explicit track selection cancels the deferred reload selection. Opening a replacement creates a separate session. The worker bounds admission to 4 MiB. The filename and lightweight text checks precede the pinned renderer's full subtitle parser.",
+  "qualifications": "The native admission target does not decode media, access owner files, render a cue or measure network activity. An initial Debug test process could not start because its pinned ASan runtime DLL was missing from the process PATH; the listed successful run used that DLL. clang-format --dry-run --Werror passed for the changed worker, local file helper and test."
+}

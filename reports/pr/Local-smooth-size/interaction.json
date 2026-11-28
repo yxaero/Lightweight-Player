@@ -1,0 +1,115 @@
+{
+    "machine":  "XPS Windows x64",
+    "release":  "373982B37070BBF504470E1D992875BA20674602D013113699965ECC6FD8DA76",
+    "observer":  "FDC5D5AC53682A7352004A97CA1180154A0FACE1CEC30C7BA68488E6C36C5E23",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "aspect":  [
+                   {
+                       "id":  "ASPECT-DEFAULT empty",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-DRAG empty",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN/FIT wide",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN/FIT standard",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-DRAG all",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN/FIT tall",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN/FIT anamorphic",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN/FIT rotatedAnamorphic",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN/FIT rotated",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-FIT controls",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-SYSTEM maximize",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-SYSTEM fullscreen",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-DEFAULT audio and close",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-SYSTEM snap",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN command line",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "source integrity",
+                       "status":  "PASS"
+                   }
+               ],
+    "aspectLogSha256":  "FF475E013ADFE7269CE7B882B12DC06D450A3F23764A768E7F5956D363D676D3",
+    "fineScrub":  [
+                      {
+                          "mode":  "mouse",
+                          "pressedFraction":  0.3693467336683417,
+                          "movedFraction":  0.82914572864321612,
+                          "verticalDip":  82,
+                          "expectedRate":  0.5,
+                          "initial":  11.08,
+                          "afterBandChange":  11.08,
+                          "expected":  17.977386934673369,
+                          "preview":  17.977,
+                          "released":  18,
+                          "hintVisibleWidthPx":  283,
+                          "targetedPaint":  {
+                                                "darkFraction":  0.8629,
+                                                "paleFraction":  0.0613
+                                            },
+                          "hintExpired":  true,
+                          "paused":  true
+                      },
+                      {
+                          "mode":  "Windows-injected touch",
+                          "pressedFraction":  0.23115577889447236,
+                          "movedFraction":  0.71105527638190957,
+                          "verticalDip":  139,
+                          "expectedRate":  0.25,
+                          "initial":  6.9350000000000005,
+                          "afterBandChange":  6.9350000000000005,
+                          "expected":  10.53391959798995,
+                          "preview":  10.534,
+                          "released":  10.53,
+                          "hintVisibleWidthPx":  323,
+                          "targetedPaint":  {
+                                                "darkFraction":  0.8664,
+                                                "paleFraction":  0.0556
+                                            },
+                          "hintExpired":  true,
+                          "paused":  true
+                      }
+                  ],
+    "scrubStatus":  "PASS",
+    "scrubLogSha256":  "BB15F8B8284891F6B9B8EA263F2B04BCAB2A00F7EC514960CA891CD22674160A"
+}

@@ -1,0 +1,209 @@
+{
+    "utc":  "2026-11-27T11:10:09.2072439Z",
+    "machine":  "XPS",
+    "os":  "10.0.26300.0",
+    "release":  "77A9ACA86A385B81CF721DF79DE67AF3A1D6675F6E63EB401BC1050E939253BD",
+    "observer":  "EC5C275332DB43E58212BAB285B7AF4D61B0DC8C7B17CBE34F03C59A39880608",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "contract":  "278408074B4C4EFF4A78609518A35C8FA7770CA0DEEE000A96ACF24F81D7B289",
+    "harness":  "F53A149FD18164A6B870380600AA57E9FDE98E6A4CB21EE233B30002DAC8F7B1",
+    "surfaces":  {
+                     "files":  {
+                                   "source":  "native menu paint",
+                                   "width":  385,
+                                   "height":  108,
+                                   "dark":  0.9408,
+                                   "png":  "00712E65E9A1A174C1AE461BCC10EAE166311B6E502D294F211A3C167DFE9DAC"
+                               },
+                     "playback":  {
+                                      "source":  "native menu paint",
+                                      "width":  568,
+                                      "height":  991,
+                                      "dark":  0.9607,
+                                      "png":  "8BA65B7B2A59BD2A1975A6BFFA1DA3A203A9A8E55C82D9078B6BF2AB75A4CFB2"
+                                  },
+                     "range":  {
+                                   "source":  "native menu paint",
+                                   "width":  514,
+                                   "height":  650,
+                                   "dark":  0.9652,
+                                   "png":  "25F526452377F514C68A6E8DDD01B3A11FDBFD649C7E3E598D1A892FC0AC0D57"
+                               },
+                     "capture":  {
+                                     "source":  "native menu paint",
+                                     "width":  547,
+                                     "height":  328,
+                                     "dark":  0.9447,
+                                     "png":  "5B71FEC8FA628200803B925022069F7266CDAC22BFA944CE291EEDBB0CB96CDF"
+                                 },
+                     "audio":  {
+                                   "source":  "native menu paint",
+                                   "width":  499,
+                                   "height":  328,
+                                   "dark":  0.9432,
+                                   "png":  "70387BD9FE61A0EC4AE336C74946B49165B7B87CE61FAF8A013899299E178C16"
+                               },
+                     "subtitles":  {
+                                       "source":  "native menu paint",
+                                       "width":  515,
+                                       "height":  446,
+                                       "dark":  0.9601,
+                                       "png":  "CE7B02C2E9BAC0CF0D43FA8B8F5909FE88834B372C5FA638000D9FEC70786C82"
+                                   },
+                     "framing":  {
+                                     "source":  "native menu paint",
+                                     "width":  530,
+                                     "height":  414,
+                                     "dark":  0.946,
+                                     "png":  "7847A5F255628A1F14380FB1672FA69BEAED40C69DF683A27AB3BA506D342DE3"
+                                 },
+                     "size":  {
+                                  "source":  "native menu paint",
+                                  "width":  447,
+                                  "height":  261,
+                                  "dark":  0.9276,
+                                  "png":  "2C3BD479640157807448686CCC88F7E8F5955F3C3763BFCE6BADECD4D33ED231"
+                              },
+                     "shortcuts":  {
+                                       "source":  "native menu paint",
+                                       "width":  373,
+                                       "height":  226,
+                                       "dark":  0.9467,
+                                       "png":  "8F3E6013054480D5C4496F49A1E162E35A8F645DCEF1B58FDB248B01982E70E3"
+                                   },
+                     "settings":  {
+                                      "source":  "native menu paint",
+                                      "width":  438,
+                                      "height":  242,
+                                      "dark":  0.9409,
+                                      "png":  "7C63753281EC822BE8B63F90E1616490818BE292EFF9DD4C50B4C619C7D2EA26"
+                                  },
+                     "language":  {
+                                      "source":  "native menu paint",
+                                      "width":  345,
+                                      "height":  108,
+                                      "dark":  0.9491,
+                                      "png":  "D3D839049599CA3AEA65E0DC07C59BB2F50A42071922F81612B6CC308AB81817"
+                                  },
+                     "timing":  {
+                                    "source":  "native menu paint",
+                                    "width":  356,
+                                    "height":  210,
+                                    "dark":  0.9479,
+                                    "png":  "924C756AD951418B39BB14BA634377041988DE0D9F359F8B138635FD38FC668D"
+                                },
+                     "style":  {
+                                   "source":  "native menu paint",
+                                   "width":  398,
+                                   "height":  261,
+                                   "dark":  0.9474,
+                                   "png":  "47D971FEB33092CFB39AC0505D011CA2ADFA7118D0A61E96B50AB0DB184F2978"
+                               },
+                     "position":  {
+                                      "source":  "native menu paint",
+                                      "width":  345,
+                                      "height":  159,
+                                      "dark":  0.9538,
+                                      "png":  "B75E227F2560936F4CC4CE187CAD6A482129D1B5AA4DF32D91ECC1593EFD7D9B"
+                                  },
+                     "output":  {
+                                    "source":  "native menu paint",
+                                    "width":  582,
+                                    "height":  226,
+                                    "dark":  0.9372,
+                                    "png":  "51C590456A2B14F0D3323A0AC6B691818AB5D8891AB294F3D762B4DB374F4CAF"
+                                },
+                     "track":  {
+                                   "source":  "native menu paint",
+                                   "width":  345,
+                                   "height":  108,
+                                   "dark":  0.9574,
+                                   "png":  "4E6091397CF73091B0C483241B1B89C49826EBF62B7EBB1A3A44377D19A9E829"
+                               },
+                     "thumbnail":  {
+                                       "source":  "composed screen",
+                                       "width":  378,
+                                       "height":  258,
+                                       "png":  "403037306D08097C3C4CD41401C57015A5D1D5B3CE008457C0647131A0122B16"
+                                   },
+                     "player":  {
+                                    "source":  "composed screen",
+                                    "width":  1656,
+                                    "height":  921,
+                                    "png":  "0D6E6A89155D56E75E0E6FE1856579A3233C0838191C7B1ED137AF903261FFA3"
+                                },
+                     "hint":  {
+                                  "source":  "composed screen",
+                                  "width":  583,
+                                  "height":  62,
+                                  "png":  "78351D2D9485228365B54E65C7251C4AF62FD739B967F71B4E28501F6016BF73"
+                              },
+                     "badge":  {
+                                   "source":  "composed screen",
+                                   "width":  91,
+                                   "height":  38,
+                                   "png":  "39CD9A1DB9A65B678DCCC5B7B359EB931F0B8E66B7121B201E22687282AA8077"
+                               }
+                 },
+    "status":  "PASS",
+    "fixture":  "0E2AB38E4386B49343FF095B7DAA24B6CC1F210EE7075752DFDCC5ACD6B92718",
+    "menuFrames":  {
+                       "main-menu-frame":  {
+                                               "dwmPreference":  3,
+                                               "corners":  {
+                                                               "TL":  {
+                                                                          "firstPixel":  "182028",
+                                                                          "outside":  "192129",
+                                                                          "png":  "091EC01CDF267570854424394D86A23E724224E4DCFE1A030CFD9331C0FD5E6B"
+                                                                      },
+                                                               "TR":  {
+                                                                          "firstPixel":  "161E26",
+                                                                          "outside":  "171E27",
+                                                                          "png":  "B933DC158AB6173276152863678EADD07CAE9ECC605ECBBA8E6A4CCD256351AB"
+                                                                      }
+                                                           }
+                                           },
+                       "audio-frame":  {
+                                           "dwmPreference":  3,
+                                           "corners":  {
+                                                           "TL":  {
+                                                                      "firstPixel":  "171E26",
+                                                                      "outside":  "171E26",
+                                                                      "png":  "4B94F537F65E040E79D4DEFD899A1DF75521894CA9C7556B1FD71CDCDF5B9382"
+                                                                  }
+                                                       }
+                                       },
+                       "output-frame":  {
+                                            "dwmPreference":  3,
+                                            "corners":  {
+
+                                                        }
+                                        },
+                       "decoder-frame":  {
+                                             "dwmPreference":  3,
+                                             "corners":  {
+                                                             "TL":  {
+                                                                        "firstPixel":  "00C08A",
+                                                                        "outside":  "00C08A",
+                                                                        "png":  "A2463AE19861AC1B4E7D0D24CD50477392A16F2E4142318075FB34D91BC621AE"
+                                                                    },
+                                                             "TR":  {
+                                                                        "firstPixel":  "00BF89",
+                                                                        "outside":  "00C08A",
+                                                                        "png":  "1C268064C00F869960631EC591F2BBD0DF5D3BB25F324DBE94F0F5A7F4E50E80"
+                                                                    },
+                                                             "BL":  {
+                                                                        "firstPixel":  "193739",
+                                                                        "outside":  "19373A",
+                                                                        "png":  "713ABF36F192FBF75B1B604E61CB524F973CA1F4D0A72B4D752E88DF51DDB507"
+                                                                    },
+                                                             "BR":  {
+                                                                        "firstPixel":  "193739",
+                                                                        "outside":  "19373A",
+                                                                        "png":  "F16BBF1637F0037DE386B0E08C0DB9B51CCA390DA5D221ACC4F001ECD1F122C5"
+                                                                    }
+                                                         }
+                                         }
+                   },
+    "dpi":  168
+}

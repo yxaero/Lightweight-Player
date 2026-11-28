@@ -1,0 +1,48 @@
+{
+  "case": "LOCAL-RESUME independent concurrent-writer regression in the existing native store test",
+  "status": "PASS",
+  "platform": "Windows 11 build 26300, x64 XPS, local NTFS",
+  "contract": "tests/acceptance/LOCAL-RESUME.md",
+  "independentCompanion": "../Local-direct-url/resume-atomic.json",
+  "oldProductionSha256": "5833100D91FE1CF7B03F17B6056C3820E5703977F6D450A7D7A3312FA05D0F4F",
+  "fixedProductionSha256": "E9DA1C5CF480365C397AC126ADB07651339BACE02426B81E0B6E5BAD66E3986C",
+  "testSha256": "9F3F954617B7D3C8BBDC3F8E21F85193EA0B2AEF77D316911784A318308D8A34",
+  "diagnosis": {
+    "originalFullSuiteFailReceiptSha256": "FF7676C22067793B8659B8CC48332C5F41B901EA73CA7AAB55AB413362B09469",
+    "originalRepeatFailureReceiptSha256": "96A410F98DEA590AA1A123FDB6E0081B53198C008E868120EA815856D2F0352E",
+    "precedingCandidate": "The earlier subtitle-position build failed 4 of 10 repetitions of the original test.",
+    "precedingCandidateReceiptSha256": "6248D019C06B95EC1DD35A39FF6EA7ABCE4CC279A4C73848C0D9B4C1230D6A01",
+    "instrumentedNativeTest": "Four consecutive ASan passes preceded a failure on attempt 5. Writer 0 exited with code 1 on its first save, with enabled preference and an unchanged nonzero epoch.",
+    "instrumentedNativeReceiptSha256": "35B7B5CFCF13EC6F5A2049BF1A7FDE5C064A3342250AD800FF81FFBBFF058882",
+    "privateStageProbe": "On attempt 9, the same save failure was traced to MoveFileExW returning Win32 error 5. A separate held-reader check reproduced this with FILE_SHARE_READ and FILE_SHARE_DELETE.",
+    "privateStageFailureSha256": "4D4FD0286A14341C30CAC4C665F01B35FC9326C2E1306E6BE1DEBEEF79607DFC",
+    "privateStageProbeSha256": "41B8A89640FC196827AE777D3708518AECA57C49343C00AD04777C30A7B794A2"
+  },
+  "change": "Publish the completely written and flushed staging file using FileRenameInfoEx with POSIX replacement. A compatible reader can finish reading the preceding snapshot while new readers open the newly committed file. A reader denying delete sharing still prevents publication.",
+  "runs": [
+    {
+      "configuration": "AddressSanitizer",
+      "passed": 30,
+      "failed": 0,
+      "msRangePerOriginalRun": [
+        2367,
+        3389
+      ],
+      "testBinarySha256": "5D3B1C33FB436F98AE5B2052BF2AB301A1DA79E1A13170BACE2DA7363AB3AE3E",
+      "privateLogSha256": "060C90158F2DB250768AE3BDBCAC2636146A7AEB1DB49DE056B3882ABA77BD6A"
+    },
+    {
+      "configuration": "Release",
+      "passed": 30,
+      "failed": 0,
+      "msRangePerOriginalRun": [
+        1618,
+        2500
+      ],
+      "testBinarySha256": "32B5508945A5D1FC7213AB4FF235E379E58E78EBE67399854D61E9E566312B43",
+      "privateLogSha256": "CD3E240B0825A29E87B8968F77DFDB43F0B4C3085477A702B0D46A5A978F108C"
+    }
+  ],
+  "coverage": "Each original test run used a new temporary profile, four independent writers with eight distinct saves each, two delayed-process privacy checks, and the preexisting bounded-store, failed-replacement, corrupt-profile, identity and duration checks. Timeout and assertion limits remain as in the preceding test.",
+  "limits": "The extended rename and its concurrent-reader guarantees were observed on local NTFS. Other filesystems, storage faults and sudden device power loss were not tested."
+}

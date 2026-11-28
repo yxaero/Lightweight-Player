@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "classificationStatus": "NOT_TESTED",
+  "private": true,
+  "note": "Local owner-only template; never commit raw paths, media or unredacted metadata.",
+  "samples": [
+    {
+      "id": "sample-001",
+      "localPath": null,
+      "sha256": null,
+      "kind": "unknown",
+      "source": "real_owner_clip",
+      "codec": null,
+      "profile": null,
+      "level": null,
+      "pixelFormat": null,
+      "chroma": null,
+      "bitDepth": null,
+      "gop": null,
+      "fieldOrder": null,
+      "width": null,
+      "height": null,
+      "frameRate": null,
+      "timeBase": null,
+      "captureRate": null,
+      "conformed": null,
+      "bitrate": null,
+      "duration": null,
+      "color": {
+        "range": null,
+        "matrix": null,
+        "transfer": null,
+        "primaries": null,
+        "chromaLocation": null
+      },
+      "sidecarLocalPath": null,
+      "proxyLocalPath": null,
+      "ffprobeLocalReport": null,
+      "mediaInfoLocalReport": null,
+      "notes": null
+    }
+  ]
+}

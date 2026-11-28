@@ -1,0 +1,33 @@
+{
+    "title": "Review fixes and open-time reductions",
+    "utc": "2026-11-28T06:20:00Z",
+    "status": "PASS_WITH_EXCEPTIONS",
+    "scope": "Local Windows preview",
+    "machine": "XPS Windows x64, Intel Core Ultra 7 355",
+    "os": "10.0.26300.0",
+    "release": "6D79B3074987E9D954DD7E9F035C5001538DF9D31237FFD1467091B844A5DF95",
+    "observer": "BB3F40D248B5 (staged resume-ui-observer, see review-fixes-after.json)",
+    "runtime": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "compiler": "pinned LLVM-MinGW 20250826 clang, CMake 3.31.8, Ninja (lp-glass-build pinned-tools copy)",
+    "acceptance": "tests/acceptance/LOCAL-REVIEW-FIXES-1128.md",
+    "acceptanceReview": "Drafted by the implementer after owner approval of scope. Independent review pending.",
+    "requirements": ["KB-01", "UI-03", "PLAY-06", "NET-01", "PERF (open time)"],
+    "builds": [
+        {"configuration": "Release", "asan": false, "passed": 38, "skipped": 1, "failed": 0, "skippedTest": "player_frame_clipboard_isolated"},
+        {"configuration": "Debug", "asan": true, "passed": 38, "skipped": 1, "failed": 0, "skippedTest": "player_frame_clipboard_isolated"}
+    ],
+    "cases": [
+        {"id": "SPEED-FOCUS", "status": "PASS", "evidence": "review-fixes-after.json", "before": "review-fixes-before.json (FAIL: focus stayed on hidden control 331)", "notTested": "Alt+Tab deactivation path (unchanged behaviour: no focus move)"},
+        {"id": "SPEED-REPEAT", "status": "PASS", "evidence": "review-fixes-after.json", "before": "Not isolated: the before run failed earlier in the same session because focus was already stuck."},
+        {"id": "MENU-GREYED", "status": "PASS", "evidence": "review-fixes-after.json", "before": "review-fixes-before.json (0 changed pixels)", "notTested": "High-contrast appearance"},
+        {"id": "SHARE-NEXT", "status": "PASS", "evidence": "share-handoff-after.json (loopback SMB, held oplock 2.9 s)", "before": "share-handoff-before.json (FAIL: replacement never played)", "notTested": "Owner NAS over Wi-Fi; 20 s budget expiry path"},
+        {"id": "AVC-ORDER", "status": "PASS", "evidence": "Unit test player_avc_format; runtime log on generated 4:2:2 10-bit clip: tries h264_qsv-qsv-copy only, same active decoder, first frame 0.79-0.82 s vs 0.88-0.91 s"},
+        {"id": "SHADER-CACHE", "status": "PASS", "evidence": "Observer profile ShaderCache/3EA89FE7A4284B25 held 7 shader files after first open; first-picture.csv"},
+        {"id": "OPEN-TIME", "status": "PASS", "evidence": "first-picture.csv, medians of 5 interleaved runs: camera 1288->1135 ms, generated 4:2:2 978->867 ms, generated 4:2:0 617->501 ms"}
+    ],
+    "regressions": [
+        {"suite": "Test-LocalDockControls", "status": "PASS", "cases": 8, "evidence": "dock-controls.json"},
+        {"suite": "Test-LocalDockControls -FullscreenTimeline", "status": "PASS", "cases": 10, "evidence": "fullscreen-timeline.json"},
+        {"suite": "Test-LocalSelectedShare", "status": "FAIL (environment)", "evidence": "selected-share-run1..3.json", "note": "7 of 8 PASS on both builds. MISSING-SHARE-RECOVER failed identically on the baseline at the screenshot precondition 'Player bounds not entirely exposed'."}
+    ]
+}

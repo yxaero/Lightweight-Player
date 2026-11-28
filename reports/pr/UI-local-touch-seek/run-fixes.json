@@ -1,0 +1,62 @@
+{
+    "test":  "UI-LOCAL-TOUCH-SEEK (draft)",
+    "layer":  "L2",
+    "input":  "InjectTouchInput",
+    "utc":  "2026-11-27T02:17:57.9569487Z",
+    "os":  "10.0.26300.0",
+    "playerSha256":  "69D408B5727DDAE7818384E8B8DC86FC0ED426A99986E489CF69641FD1C1C05F",
+    "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "acceptanceSha256":  "04B9F1F52F37A5137E666EFE0D0D45A6E0544F2E1AFAA177F45FE1E8022F93E9",
+    "cases":  [
+                  {
+                      "id":  "TS-01",
+                      "status":  "PASS",
+                      "observed":  "x=0.5 title+dock shown, playback unchanged; x=0.85 title+dock shown, playback unchanged"
+                  },
+                  {
+                      "id":  "TS-02",
+                      "status":  "PASS",
+                      "observed":  "moved 160,90, size 1680x945"
+                  },
+                  {
+                      "id":  "TS-03",
+                      "status":  "PASS",
+                      "observed":  "2 taps x=0.85: jump 4.81 s"
+                  },
+                  {
+                      "id":  "TS-04",
+                      "status":  "PASS",
+                      "observed":  "3 taps x=0.85: jump 9.81 s"
+                  },
+                  {
+                      "id":  "TS-03",
+                      "status":  "PASS",
+                      "observed":  "2 taps x=0.15: jump -5.29 s"
+                  },
+                  {
+                      "id":  "TS-04",
+                      "status":  "PASS",
+                      "observed":  "4 taps x=0.15: jump -15.26 s"
+                  },
+                  {
+                      "id":  "TS-05",
+                      "status":  "PASS",
+                      "observed":  "1680x945 -\u003e 2560x1600 -\u003e 1680x945, playback unchanged"
+                  },
+                  {
+                      "id":  "TS-06",
+                      "status":  "PASS",
+                      "observed":  "toggled once, jump 0.12 s"
+                  },
+                  {
+                      "id":  "TS-07",
+                      "status":  "PASS",
+                      "observed":  "jump 5.04 s, playback unchanged"
+                  },
+                  {
+                      "id":  "TS-08",
+                      "status":  "NOT_TESTED",
+                      "reason":  "Needs a camera or live source."
+                  }
+              ]
+}

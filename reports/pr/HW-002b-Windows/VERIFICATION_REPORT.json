@@ -1,0 +1,194 @@
+{
+    "schemaVersion":  1,
+    "change":  "HW-002b Windows decoder output, adapter-scoped registration and generated MP4 clocks",
+    "requirements":  [
+                         "DEC-01",
+                         "DEC-02",
+                         "DEC-05"
+                     ],
+    "build":  {
+                  "commit":  null,
+                  "buildId":  "6381A5D0658A8CA884080D313AFC859526DB04DA14B41794E706C16C5C23F669",
+                  "compiler":  "clang version 21.1.0 (https://github.com/llvm/llvm-project.git 3623fe661ae35c6c80ac221f14d85be76aa870f1)",
+                  "windowsSdk":  "mingw-w64 headers shipped in pinned LLVM-MinGW archive",
+                  "depsManifestHash":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+                  "asanBuildId":  "297A70DEE503868FCDB29771CDDA73A0D683D596B16A5F9206955CFD48954AA6",
+                  "adapterProbeId":  "1584A4A211FFF6FA8FE9DD91EBA5F4DA1E6543141A0ADE1504BDFFA00DF44587",
+                  "fileSha256":  {
+                                     "CMakeLists.txt":  "506548404FC1EFE5CBBD41C1CB35BFC40D299EABECCE0A6BE0197D9B5213FE20",
+                                     "src/mf_probe.cpp":  "124A273EEE1287AAD36F397A44125A231CC4190870F99A079654CC3DC6580F9B",
+                                     "src/mf_reader_probe.cpp":  "304B4A9D035FBAB15F67DD594B264F4EC0E7AFE49EEF70A7EFC4B8DA8EB3A123",
+                                     "src/mf_sample_pixels.hpp":  "F2C069D5258C10DBF27E5E1E965EB8F91523A8696897E7800870374A3309494A",
+                                     "scripts/Build-Phase0.ps1":  "CFBD0EF48B92CB73A06C2398D28377EB8928B49B5D6DA549162045C050899888",
+                                     "scripts/Test-WindowsDecoder.ps1":  "89E07D0DCEB0CA95D1439015C724933C755AA046121A521242E01DB9ADF09CB7",
+                                     "scripts/Compare-MfEditTiming.ps1":  "748B30E0354AF25666D12C12F40B67236402027686C3342081892AB712383111",
+                                     "scripts/MfEditTiming.Common.ps1":  "5E81F9CA84FCFFB2701C32E52C951DC1F70DC68E677DE170504A7D5A6F92CCAE",
+                                     "tests/acceptance/HW-002b-WINDOWS-OUTPUT.md":  "8CDC3F662FFBA8B1229EB00E01964E3274B018B4EFD17C562C643C0B17787177",
+                                     "tests/acceptance/HW-002b-EDIT-TIMING.md":  "56199D28D47ECC8BBFE61BD445F51AB2EBDBCAD78F989A8E0C4C08AEF138920E",
+                                     "tests/acceptance/Compare-MfReaderOutput.ps1":  "E50E163BA0D5500FA560673D571F9B22FAA71CEB43B201552BC53649B8379399",
+                                     "tests/acceptance/Hw002bAdapterReference.cpp":  "764DECDC1C4FEB3FC220C2A568FAFC96A1DCC160C32AF31F8FD9AE6FB96FB2F3",
+                                     "tests/native/Compare-MfAdapterDiscovery.ps1":  "E6AD577F3F6D46F927D1B7D882DD049420A4F5CD1689E64F58A035C3CA963489",
+                                     "tests/native/Test-MfReaderOutput.ps1":  "10EB5C0401CACCCF71CD88F534A7B44B2411F116DD7AFBEF506560E55E9145EA",
+                                     "tests/native/Test-MfEditTiming.ps1":  "33FC0BD539D01CD50113A5E2DA577017A44543E39B1E29A947538F37D121EC10",
+                                     "tests/native/Test-MfEditParserStress.ps1":  "7EE31D37B4F71BABAC82ADCF69366C6CD206CEF3B3C69D827DF2396421494A21",
+                                     "tests/native/test_mf_sample_pixels.cpp":  "3A3D735F836C7D60A8A64DB9E4CFD581EDD6FA4A1FD0FCD78D22E0EF59E9B7AA"
+                                 }
+              },
+    "machine":  {
+                    "id":  "Windows x64 local diagnostic runner",
+                    "osBuild":  null,
+                    "gpu":  null,
+                    "driver":  null,
+                    "adapterLuid":  null,
+                    "runtime":  null
+                },
+    "gates":  {
+                  "G0":  "BLOCKED",
+                  "G1":  "BLOCKED",
+                  "G2":  "BLOCKED",
+                  "G3":  "NOT_TESTED"
+              },
+    "results":  [
+                    {
+                        "test":  "MF/Release-ASan",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L1/L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Build both configurations and run the native suite.",
+                        "actual":  "9/9 CTest cases passed on both builds.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "HW-002b/receipt-controls",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Correctly distinguish complete output, unavailable evidence and contradictions.",
+                        "actual":  "38/38 independent controls returned expected results.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "HW-002b/clock-controls",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Check selected track, rational clocks, edit lists and input bindings.",
+                        "actual":  "42/42 independent controls returned expected results.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "HW-002b/adapter-receipts",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Accept matched registration evidence and reject mismatches.",
+                        "actual":  "10/10 generated control outcomes matched.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "HW-002b/owner-hardware-acceptance",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "BLOCKED",
+                        "layer":  "L3",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Owner reviews the private generated sources, results and limits alongside remaining M0 inputs.",
+                        "actual":  "Machine-specific media and adapter data stay in the private packet.",
+                        "log":  "controls.log",
+                        "reason":  "Machine-specific media and adapter data stay in the private packet."
+                    },
+                    {
+                        "test":  "HW-002b/power",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "NOT_TESTED",
+                        "layer":  "L4",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Compare energy independently on matched systems.",
+                        "actual":  "This diagnostic covers decoder output and timing.",
+                        "log":  "controls.log",
+                        "reason":  "This diagnostic covers decoder output and timing."
+                    },
+                    {
+                        "test":  "HW-002b/reader-receipt-stress",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  300022,
+                        "expected":  "Generated reference verdicts distinguish correct, contradicted and missing measurements.",
+                        "actual":  "5263 generated cases, zero verdict mismatches.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "HW-002b/edit-parser-stress",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02",
+                                             "DEC-05"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  300033,
+                        "expected":  "Bounded version-0 parser returns independently generated fields or rejects unsupported graphs.",
+                        "actual":  "14276 inputs across 19 families, zero mismatches.",
+                        "log":  "controls.log",
+                        "reason":  null
+                    }
+                ],
+    "protectedAcceptanceChanges":  [
+                                       "New independently authored output and edit-clock contracts and add-only oracles; existing hardware registration contract retained."
+                                   ],
+    "fallbacks":  [
+                      "Attempts request an explicit output. Reduced-fidelity output has its own row. Unknown exact decoder identity blocks attribution."
+                  ],
+    "knownIssues":  [
+                        "Diagnostic is restricted to five generated, single-stream 384x64 inputs.",
+                        "The supplemental edit parser handles the simple version-0 single-edit input structure only.",
+                        "Project warning disposition, graphics debug-layer coverage, real sources, hardware and owner milestone approval remain open."
+                    ],
+    "reviewVerdict":  "APPROVE for the generated Windows output runner and clock interpretation, independent normal-entry and receipt review. Owner acceptance remains pending.",
+    "ownerApproval":  null
+}

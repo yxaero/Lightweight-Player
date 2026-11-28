@@ -1,0 +1,59 @@
+Local Windows x64 runner. Synthetic controls and native regression only.
+FFmpeg diagnostic SHA256 58623895B96960ADA94DBF4D6D20662811E53B26D7B7F5886590B1DA56F9C347
+Independent reviewer synthetic classifier
+stock PASS
+other-stream-format PASS
+mixed-output PASS
+missing-sink PASS
+wrong-decoder PASS
+short-sink PASS
+zero-decoded PASS
+decode-error PASS
+wrong-device PASS
+wrong-memory PASS
+mixed-memory PASS
+unknown-pattern PASS
+timed-out-evidence PASS
+truncated-evidence PASS
+Independent reviewer stderr and child process controls
+empty PASS chars=0 timedOut=False truncated=False exited=True ms=53
+ordinary PASS chars=22 timedOut=False truncated=False exited=True ms=43
+nonzero PASS chars=16 timedOut=False truncated=False exited=True ms=41
+exact-cap PASS chars=4194304 timedOut=False truncated=False exited=True ms=104
+over-cap PASS chars=4194304 timedOut=False truncated=True exited=True ms=92
+long-output PASS chars=4194304 timedOut=False truncated=True exited=True ms=91
+idle PASS chars=0 timedOut=True truncated=False exited=True ms=763
+periodic PASS chars=12 timedOut=True truncated=False exited=True ms=1111
+eof-then-hang PASS chars=10 timedOut=True truncated=False exited=True ms=759
+Independent reviewer multi-stream synthetic, video stream 1
+software PASS output=16 observed=software exactRecords=16
+d3d11-native FAIL output= observed=software exactRecords=
+d3d11-download FAIL output= observed=software exactRecords=
+qsv-native PASS output=16 observed=qsv exactRecords=
+qsv-download PASS output=16 observed=qsv exactRecords=16
+changed-reference PASS
+software FAIL output=16 exactRecords=11
+d3d11-native PASS output=16 exactRecords=
+d3d11-download FAIL output=16 exactRecords=11
+qsv-native PASS output=16 exactRecords=
+qsv-download FAIL output=16 exactRecords=11
+wrong-pci PASS
+software PASS output=16 exactRecords=16
+d3d11-native FAIL output=16 exactRecords=
+d3d11-download FAIL output=16 exactRecords=16
+qsv-native FAIL output=16 exactRecords=
+qsv-download FAIL output=16 exactRecords=16
+build-release
+1/6 Testing: probe_core PASS
+2/6 Testing: vpl_help PASS
+3/6 Testing: mf_help PASS
+4/6 Testing: vpl_invalid_mode PASS
+5/6 Testing: probe_help PASS
+6/6 Testing: bad_dimensions PASS
+build-asan
+1/6 Testing: probe_core PASS
+2/6 Testing: vpl_help PASS
+3/6 Testing: mf_help PASS
+4/6 Testing: vpl_invalid_mode PASS
+5/6 Testing: probe_help PASS
+6/6 Testing: bad_dimensions PASS

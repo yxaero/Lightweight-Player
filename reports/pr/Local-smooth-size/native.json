@@ -1,0 +1,91 @@
+{
+    "machine":  "XPS Windows x64",
+    "os":  "10.0.26300.0",
+    "toolchain":  "LLVM-MinGW clang 21.1.0, CMake 3.31.8, Ninja 1.13.1, pinned MinGW-w64 SDK",
+    "lockSha256":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+    "builds":  [
+                   {
+                       "configuration":  "Release",
+                       "asan":  false,
+                       "player":  "373982B37070BBF504470E1D992875BA20674602D013113699965ECC6FD8DA76",
+                       "passed":  32,
+                       "failed":  0,
+                       "skipped":  "player_frame_clipboard_isolated",
+                       "skipReason":  "Requires an isolated Windows clipboard session.",
+                       "panels":  "PASS",
+                       "logs":  {
+                                    "final-ctest.log":  "6F7EC134DAA1E6ACD335BB70AE5866FF2934D99D860175366A47A5957BCB6386",
+                                    "final-ctest.xml":  "88C71F29EA27CEBA9781FAE396B25C523E838DA225D364D0E09AFEDF62F93414",
+                                    "final-build.log":  "F6BFCC39A23CFF813E4A69DB53A0D63F1F1E8239CF2792500B43948EF97F47E3",
+                                    "test_player_playlist_panel.log":  "FD47546A819A0E23A821F3412FCFF373C5D271C1B1DB18CD6A828B9911CC9F80",
+                                    "test_player_inspector_panel.log":  "CE29461941F1257471A2436A8BB9D2C7C582516AA07818161170C7402B34918D"
+                                }
+                   },
+                   {
+                       "configuration":  "Debug",
+                       "asan":  true,
+                       "player":  "968EB558D5DD04B201BD42FCF3B382519ECB0E4ABD54A4188233D17CEC675341",
+                       "passed":  32,
+                       "failed":  0,
+                       "skipped":  "player_frame_clipboard_isolated",
+                       "skipReason":  "Requires an isolated Windows clipboard session.",
+                       "panels":  "PASS",
+                       "logs":  {
+                                    "final-ctest.log":  "9641919F126A36A290A34249756C54E1B50C4997B14F492F5AEF1916751FB2F2",
+                                    "final-ctest.xml":  "23AB3659E5AC6E7DBFA8380749E36A4F74291363DA903062E00C505080088413",
+                                    "final-build.log":  "753AF0D11C1428F2E0DFB2F5F36660E2510CE7812968C8DB420EDA358467BECB",
+                                    "test_player_playlist_panel.log":  "FD47546A819A0E23A821F3412FCFF373C5D271C1B1DB18CD6A828B9911CC9F80",
+                                    "test_player_inspector_panel.log":  "CE29461941F1257471A2436A8BB9D2C7C582516AA07818161170C7402B34918D"
+                                }
+                   }
+               ],
+    "sourceFiles":  {
+                        "chrome.cpp":  "935FF5E687ABC41C231ED76CE26A4AD15BBE68DBB77001777D7015832D986A94",
+                        "chrome.hpp":  "4166F61FD6220E8E1EB931F18CE5392DBCA8838D1C5486AB271DD2482BD0353C",
+                        "commands.hpp":  "01F7CAB343F7F9E57008A726AABA94A898232998F41E97C69888D0457B8EFFF6",
+                        "dialog_style.hpp":  "45B1C8F01EF99C1CCCAA6281AED529BF939D94365055C2D6DA7F72F2EF0E8511",
+                        "hint_toast.cpp":  "05112A568BD52DE30D5B8B24E47350772B124CD7255F7501C399877BED62FE4D",
+                        "main.cpp":  "84A4312C8D83979D5E96DEB15DADE57AB1A4B744A657621D37F12A9ACD67F164",
+                        "player_theme.cpp":  "DD6964AE1A5C672116731F81F9A328CDA4CA271BD13F2BD8D66EB7DBCC560E0E",
+                        "player_theme.hpp":  "E817748E0FFD42C491B3C008F4CA6933C81E4CFA8FBF0E4D99B0D3294B469468",
+                        "playlist_panel.cpp":  "1C4253FBD8BEE58F5196B8DAA75BEBE8870E92D6308B1801B24B0D22206147B5",
+                        "popup_menu.cpp":  "1274D83F27C06B3426014947EEA2820F3F94C0DEEAAF47D833C200BFE52D6D5D",
+                        "rounded_path.hpp":  "C44BA6080CF6BF1171FD63639B84821DF5FDE0169FE15F9FE0DD8BA3410C6FDC",
+                        "shortcuts.cpp":  "E8BBC80FF0B19A27E9E288FDB0C303A25D318FC5549296C4E9F86F899087EF2E",
+                        "shortcut_editor.cpp":  "941C169AC9EEC18D8F4957841A6ED73D14B6D1D210917D4422F4DFB5EF8CA383",
+                        "timeline_preview.cpp":  "7C5F93B083DD14A7F876FDC1763B4CABF8E439C81C9D8ACBC6589E63A2ED0008",
+                        "vertical_scroll.hpp":  "4CFE7C5E963CCE7878F60BD1F669D520E7C77F2F662E22713D002542C3A38DBB"
+                    },
+    "observer":  "FDC5D5AC53682A7352004A97CA1180154A0FACE1CEC30C7BA68488E6C36C5E23",
+    "formatAndAnalysis":  {
+                              "formatFiles":  15,
+                              "formatExit":  0,
+                              "translationUnits":  9,
+                              "failures":  [
+
+                                           ]
+                          },
+    "analysisLogSha256":  {
+                              "chrome.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "format.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "hint_toast.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "main.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "player_theme.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "playlist_panel.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "popup_menu.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "shortcuts.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "shortcut_editor.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "test_player_shortcuts.cpp.format.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "test_player_shortcuts.cpp.tidy.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "test_player_theme_coverage.cpp.format.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "test_player_theme_coverage.cpp.tidy.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                              "timeline_preview.log":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                          },
+    "tests":  [
+                  "player_theme_coverage",
+                  "player_shortcut_profiles"
+              ],
+    "shortcutCorpus":  "Checked 1086236 generated and mutated shortcut profiles in 300 seconds. Seed 20261126.",
+    "shortcutMutationLogSha256":  "1581B981BC2068DC58AC47F85B85AB1D7DE53364606353B282F133B2AB5D219F",
+    "cmakeSha256":  "4569FF57455510F9D1349A56270469581C8AD51F5D1A5B579CD285230B97CCEB"
+}

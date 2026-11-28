@@ -1,0 +1,37 @@
+{
+  "issue": "MEDIA-001",
+  "requirement": "PLAY-02",
+  "independentObserver": "Generated-media review, Windows 10.0.26300.0 x64, local XPS",
+  "contract": "tests/acceptance/LOCAL-FILE-REPEAT.md",
+  "contractSha256": "42964D0A44C87D9CB1CD39CBEED706559A3ADFE07AAC3A98ECAA80BE5623EAD5",
+  "playerSha256": "A0BB6C0301BA3E2B3D9870557B5DBC9958FDD1E06A1B4CC73EFE1007CBD87CD7",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "fixtures": {
+    "sixPicturesAtTwoFps": "5DA7B891F232B046B373B4AAA725EEE8277E10DB22C722C471708DE1B9DF9DD3",
+    "threeSecondSilentPcm": "CB827087C0AC925FA980FF79C6D3C9F3CF463731A381A65C3641F2651EEBEA2B"
+  },
+  "verdict": "FAIL",
+  "scope": "The candidate passed the video and failure-recovery observations. Audio-only end-to-end acceptance remains open on this output device.",
+  "ordinaryGuiReceiptSha256": "5CB0819E8F43CD7441C9690BB8059313D8A6AC5AD9C4F3C96BADE17E0A0CE72D",
+  "timeoutRetestReceiptSha256": "51829F621E5E6623D270EB8C5AF83056706E6F119B32F5465F5F628AFD7E6B92",
+  "cases": [
+    {"id":"REPEAT-CONTROL","layer":"L2","status":"PASS","observed":"File starts unchecked. Six consecutive R key-downs in one press enabled once. Clicking the menu item disabled it. Both kept the paused first picture. The empty-source menu was disabled after close. Camera/unseekable availability is code-inspected only."},
+    {"id":"REPEAT-EOF","layer":"L2","status":"PASS","pictureTransitions":[0,1,2,3,4,5,0,1,2,3,4,5,0],"terminalFrame":5,"heldMs":1098},
+    {"id":"REPEAT-RANGE","layer":"L2","status":"PASS","rangeTransitions":[1,2,3,1,2,3,1],"afterRange":"Observed all six pictures, two last-to-first wraps, and file repeat remained checked."},
+    {"id":"REPEAT-SOURCE","layer":"L2","status":"PASS","observed":"Replaced a repeating video with audio; audio began unchecked. Tested immediate repeat then replacement and repeat then close. Reopen began unchecked. Player and playback helpers exited."},
+    {"id":"REPEAT-AUDIO","layer":"L2","status":"FAIL","observed":"Repeat applied, but the normal audio-only GUI rail remained at zero over 13.5 seconds. No wrap or terminal EOF was verified on the default output."},
+    {"id":"REPEAT-FAILURE","layer":"L2","status":"PASS","observed":"Suspended only the verified generated-fixture playback child before pressing R. Child exited after 4005 ms, repeat became disabled and unchecked, the canvas displayed File repeat timed out. Reopen this source. Reopening and enabling repeat succeeded. The distinct explicit negative reply branch was inspected only.","privateFailureCanvasSha256":"DEF1C72C11C7023B6C87A0156BFB718D8C5EF73EFCAE21B922DA6AB3A492D6D2"},
+    {"id":"SOURCE-INTEGRITY","layer":"L2","status":"PASS","observed":"Both generated sources retained their SHA-256 and last-write timestamps."}
+  ],
+  "controlEvidence": {
+    "headlessVideoReceiptSha256":"526FE96D6FB1781188034F60A3BAAF0FB7A62C88B795D1414B098B4EAAC5221A",
+    "nativeVideo":"JSON IPC returned false, inf, then false for the current loop-file node. Observed two whole-file wraps, two exclusive range wraps, two whole-file wraps after disabling the range, then terminal EOF at 2.5 seconds.",
+    "nativeAudioReceiptSha256":"F5CEEF4F117BF8613BB07874762183D3361561D47C12F78B3324F36F7781ED9A",
+    "nativeAudio":"Same silent PCM in the pinned runtime. Default WASAPI ranged from 0.0000 to 0.0320 s in 12.5 s, zero wraps, no EOF. Null output wrapped twice and reached EOF after disabling repeat. Physical audio verification remains open."
+  },
+  "previousObservations": [
+    {"playerSha256":"CF582F38CFDF2A9D8A364366D6E3338234CB26CB46587D0DF5565EE5111E4196","receiptSha256":"3F3C93E243358533F1757075B8BD3877230DFCF8580D3D3D8DDAEB5C08479C09","observed":"The prior player's Playback submenu lacked Repeat current file."},
+    {"playerSha256":"B20ECA1EDE532ABADAF4F70A150546A70B376875E4479D451A885A41A27EF56B","receiptSha256":"4640B7B1D7DC98AC202BBEB995EB64A24F72EC1D6F49B3061A218F2185A02402","observed":"EOF and range passed. The first observer clicked a submenu that Windows had already opened on hover, and checked a replacement during startup. The subsequent observer verified existing sibling actions, full popup dismissal and loaded audio before checking repeat."},
+    {"playerSha256":"A0BB6C0301BA3E2B3D9870557B5DBC9958FDD1E06A1B4CC73EFE1007CBD87CD7","observed":"The first fault run observed helper termination at 4009 ms. It opened the menu before the closed-source UI snapshot. The focused retest waited for the ordinary decoder control to report the new state."}
+  ]
+}

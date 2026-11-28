@@ -1,0 +1,81 @@
+{
+    "issue":  "MEDIA-002",
+    "scope":  "SUB-02 vertical placement of selected text subtitles in local preview",
+    "requirements":  [
+                         "SUB-02",
+                         "AC-11"
+                     ],
+    "runner":  "Dell XPS",
+    "windows":  "10.0.26300.0",
+    "toolchain":  "LLVM-MinGW Clang 21.1.0 and CMake 3.31.8",
+    "toolchainLockSha256":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+    "contractSha256":  "212AE67A817B4573508359E279A0926C125653084E029C9CF87258BCD9FCB7AA",
+    "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "nativeBuilds":  [
+                         {
+                             "configuration":  "release",
+                             "exeSha256":  "F09B7DAC0CAC59D94362AA355A1E1F66286475BA622A61EB9AA86C8B14C6F3D0",
+                             "ctestSha256":  "66D5CC6B053CB67A9E31B0810CFCD1281BEA9AD2D1C5BE981B4C6D6F0D3ADE2A",
+                             "passes":  27,
+                             "skips":  1,
+                             "failures":  0,
+                             "skippedTest":  "player_frame_clipboard_isolated",
+                             "extraNativePanelStatus":  "PASS",
+                             "extraNativePanelLogSha256":  "CE29461941F1257471A2436A8BB9D2C7C582516AA07818161170C7402B34918D"
+                         },
+                         {
+                             "configuration":  "asan",
+                             "exeSha256":  "D85C37F02FBED454C80C6C5A3B9FADA8378EE70617F25640CEF0BA644AF975A2",
+                             "ctestSha256":  "01E701499B8E3C35BC122F868163C1EA4D2424F7EE485905A874F710548635A6",
+                             "passes":  27,
+                             "skips":  1,
+                             "failures":  0,
+                             "skippedTest":  "player_frame_clipboard_isolated",
+                             "extraNativePanelStatus":  "PASS",
+                             "extraNativePanelLogSha256":  "CE29461941F1257471A2436A8BB9D2C7C582516AA07818161170C7402B34918D"
+                         }
+                     ],
+    "unittests":  "Selected track eligibility, validated property data, position domain and steps, custom key binding, migration and native panel regressions",
+    "staticAnalysis":  {
+                           "status":  "PASS",
+                           "sourceCount":  8,
+                           "tidyCompileVariants":  7,
+                           "logSha256":  "A2CD99816765E92C7261A065D1DE25CF925139507ECEF8361BC9D108A49CC6D1",
+                           "initialResult":  "FAIL",
+                           "initialReason":  "Padding warning in App resolved by grouping private flags.",
+                           "initialLogSha256":  "F282F252272D4880A2D8CE175CBFCAB5FD3DBE1D695A53F3D7C04D62AAFB73DD",
+                           "sourceManifestSha256":  "5B5ACF7C87BBF5608A559E3FBC1F0FC737B87FC9451A379EC2B71AD798FEE8C0"
+                       },
+    "independentRenderer":  {
+                                "status":  "PASS",
+                                "receipt":  "renderer.json",
+                                "sha256":  "9422EFE45EE78AD5040E648B6C91FED364E0F1AECD4D0814062245ED681D36CA"
+                            },
+    "gates":  {
+                  "G0":  "PASS",
+                  "G1":  "BLOCKED",
+                  "G1Reason":  "The full player lacks isolated system clipboard proof and D3D debug-layer/live-object verification.",
+                  "G2":  "NOT_TESTED",
+                  "G3":  "BLOCKED"
+              },
+    "selectionRegression":  {
+                                "status":  "PASS",
+                                "scope":  "Pending selection dispatch, superseded replies, delayed reload and queued manual add, timeout, failed track read and recovery",
+                                "standaloneExeSha256":  "3F1FC52084334B7AD0B5D6B1E57186A24C097EFF2707174CC248426E8AFF59B6",
+                                "sourceReview":  "Independent review approved the corrected selection and position request sequence."
+                            },
+    "gui":  {
+                "receipt":  "gui.json",
+                "sha256":  "4E7F0C58FAF41A47CCBCB81FF0CDC70C0B31A55E74816F8795F21CE311BA27D9",
+                "overall":  "PASS"
+            },
+    "installedPreview":  {
+                             "status":  "PASS",
+                             "observedUtc":  "2026-11-26T14:15:59.1452441Z",
+                             "method":  "Resolved existing project shortcut and checked adjacent runtime after normal versioned installation",
+                             "shortcutSha256":  "25F10DECF469DB90A9C83F8545E21D7CCA092E6F50E67D6B4E68A0FBCF85C12E",
+                             "launcherSha256":  "F09B7DAC0CAC59D94362AA355A1E1F66286475BA622A61EB9AA86C8B14C6F3D0",
+                             "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                             "shortcutHasArguments":  false
+                         }
+}

@@ -1,0 +1,35 @@
+# Early playback of a direct MP4
+
+**M3 · NET-001 · NET-01, NET-02 · AC-12.** The Open URL dialog has a per-open **Play available part early** checkbox. For eligible files, the player can show approximately the first three seconds and seek within that section while the original GET continues. The dock shows the last available picture time and changes to **Waiting** when playback reaches it. The complete movie opens in the same renderer at the user's position. A paused picture stays paused. The default remains a complete download. [Independent acceptance contract](../../../tests/acceptance/LOCAL-DIRECT-URL-PROGRESSIVE.md)
+
+## What the XPS showed
+
+The generated movie has 24 individually identifiable pictures at two frames per second. The loopback server withheld its tail halfway through a later sample. The player showed motion, accepted a seek to the one-second picture, and constrained a seek past the available section to the picture at 2.500 seconds. After the server released the tail, the paused picture remained at one second on the 12-second timeline. Seeking into the last quarter showed a different reference picture and the complete movie reached its normal end. In a separate run the player waited on the last available picture, then continued playing when the file arrived. [Visible checks and build identities](gui.json)
+
+Release and Debug/AddressSanitizer each passed 29 native tests. The isolated Windows clipboard test was skipped. Two five-minute sanitizer campaigns exercised 9,021,827 generated inputs against the new parsers. An independent offline build reproduced the final executable. [Build and test record](report.json) · [Parser results](native.json) · [Independent rebuild](static.json)
+
+The disposable-profile player paired with the installed executable passed all 19 visible checks in a single run. Separate hidden-window tests covered seven source and shutdown scenarios in each native configuration. The independent reviewer approved this feature for the local XPS preview. G1 remains blocked on outstanding integration evidence, G2 is untested and G3 awaits release verification and owner approval. [Independent review](REVIEW.md) · [Gate record](report.json)
+
+The sanitizer suite exposed an intermittent error message at the network deadline. With a 900 ms budget and a fine-resolution timer, two of 24 trials on the intermediate build reported a generic connection failure. The corrected client checks the absolute deadline again if a Windows wait expires and recognizes WinHTTP's explicit timeout result. All 48 subsequent trials reported the timeout correctly, finishing in 901–951 ms. [Deadline measurements](report.json)
+
+| Acceptance case | Layer | What was checked |
+|---|---|---|
+| PROGRESS-OFF, PROGRESS-START | L2 | Default guarded open, distinct rendered pictures while the origin held back actual samples, one original request. |
+| PROGRESS-SEEK, PROGRESS-FINISH | L2 | Ordinary controls, available time, paused and playing handoffs, late picture, final EOF. |
+| PROGRESS-ADMIT | L1/L2 | A cut through initialization data, a cut through a sample, complete sample boundaries, unsafe offsets/references, unknown length and movie metadata at the end of a file. [Native checks](native.json) |
+| PROGRESS-LIFETIME, PROGRESS-PRIVACY | L2 | Cancel, local replacement, close, exit and a changed server validator. The observer checked the generated source, temporary-file cleanup, a sentinel, UI labels, renderer arguments and the disposable settings directory. [Visible checks](gui.json) |
+
+## Implementation and review
+
+1. Early playback requires a known-length, self-contained MP4 with initialization before a single final media box. The supported track is constant-frame-rate AVC with a contiguous sample mapping, ordinary forward timestamps and a compatible edit timeline. Other admitted files take the usual complete-download path. The player rebuilds timing, sizes and offsets for one short local MP4 and validates it before starting the renderer.
+2. The evidence covers generated HTTP on this XPS. Trusted HTTPS, proxy configurations, live and adaptive streaming, physical touch and assistive-technology use remain open. [Gate record](report.json)
+3. A preview that cannot be constructed leaves the complete transfer running. Unsafe final structure, an invalid recovery response or a stalled renderer handoff produces an error. The dock and native seek control report the available endpoint, and the decoder badge continues to report the active renderer's observations.
+4. The WinHTTP worker checks the file and copies complete samples. The engine worker processes transport and renderer events together. Once the download completes, it samples the current playback clock and pause state through IPC. It keeps the previous presentation state visible until the renderer confirms playback of the full file. [mpv loadfile and per-file options](https://mpv.io/manual/stable/#command-interface-loadfile)
+5. The original 64 MiB transfer cap and 30-second network deadline span all attempts. The additional file holds at most 8 MiB of sample payload. Movie metadata is capped at 4 MiB, top-level scanning at 128 boxes and the sample table at one million entries. Data is copied in blocks up to 64 KiB. Full-file handoff bounds the wait for pending transport actions and the wait for renderer restart to 20 seconds each.
+6. Replacement and shutdown cancel the fetch. Generation checks discard results for an old source. Windows delete-on-close handles keep temporary media alive for the renderer and release them after use.
+7. The independent reviewer froze a supplemental contract before implementation. Existing complete-download and reconnection acceptance criteria continue to apply. The new harness uses the normal window, controls, codec process and a disposable settings resolver. [Original contract](../../../tests/acceptance/LOCAL-DIRECT-URL.md) · [Reconnection contract](../../../tests/acceptance/LOCAL-DIRECT-URL-RECOVERY.md)
+8. The available section grows to the whole movie at completion. Files with audio, B-frame composition offsets, fragmented layouts or other unsupported timing need additional work for early playback. The source clip's trusted network origin, private footage, hardware decode and power efficiency are separate claims. [Traceability](../../../docs/TRACEABILITY.md)
+
+## Repeat the checks
+
+Build Release and Debug/ASan with `scripts/Build-Phase0.ps1` and the cached toolchain. CTest runs the native transport cases. The focused entry points are `test_player_direct_url.exe --prefix-only` and `test_player_direct_url.exe --fuzz-prefix-seconds 300`. For the visible suite, build `resume_ui_observer` beside its matching player and call `tests/native/New-LocalSettingsObserver.ps1` with the build directory, locked runtime and a private output directory. Pass the returned observer path to `tests/native/Test-LocalPresentedRange.ps1 -Executable`, together with the locked FFmpeg directory, a private output directory, `-VideoOnlyControl` and the seven `PROGRESS-*` case names above as a comma-separated `-Only` value. [Builds, logs and gate status](report.json)

@@ -1,0 +1,146 @@
+{
+  "date": "2026-11-26",
+  "scope": "Local software review features on the Windows XPS. Synthetic media only.",
+  "machine": "Windows x64 10.0.26300.0",
+  "compiler": "Clang 21.1.0, LLVM-MinGW 20250826 UCRT, CMake 3.31.8",
+  "toolLockSha256": "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "runtime": {
+    "version": "v0.42.0-38-gbcde6b93c",
+    "sha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85"
+  },
+  "builds": [
+    {
+      "configuration": "Release",
+      "launcherSha256": "E22FC3C07F3C899E8AFE1A15751D76EC09924E79ABEF441D83F1E110A54CA3BB",
+      "logSha256": "CCA652E67A303AC1D05AFA2CF00B1A33A6366C6F01F018C64FF506E57B330E95",
+      "ctestLogSha256": "E4EE02EEC462D577F959BB87C1DA81B4F9423D677C469DD507F01BA0F5AE247C",
+      "passed": 16,
+      "failed": 0,
+      "skipped": [
+        "player_frame_clipboard_isolated"
+      ]
+    },
+    {
+      "configuration": "Debug AddressSanitizer",
+      "launcherSha256": "E7125EF6F74AE8BE693A53722872C6ECDF25376CC161036F283BD994C8B6742D",
+      "logSha256": "7BAD68E287171BB1FC2E6D8C6786C9DAB756A5F2D618723160C3611F5C315737",
+      "ctestLogSha256": "C79C49DC03C294EBDC03D57A9354E059D1E0E41403308DE4CAF654FCC22287B3",
+      "passed": 16,
+      "failed": 0,
+      "skipped": [
+        "player_frame_clipboard_isolated"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "static-analysis",
+      "status": "PASS",
+      "tool": "clang-tidy, warnings as errors",
+      "diagnostics": 0,
+      "logSha256": "7511A9B2B2205BA46AF2544FBEC015358ABA72511CDCD95A5DDA77672533B17B"
+    },
+    {
+      "id": "format",
+      "status": "PASS",
+      "tool": "pinned clang-format --dry-run --Werror on integrated source and shortcut tests"
+    },
+    {
+      "id": "shortcut-parser-mutation",
+      "layer": "L1",
+      "status": "PASS",
+      "inputCount": 3903264,
+      "seconds": 300,
+      "seed": 20261126,
+      "addressSanitizer": true,
+      "logSha256": "A88529B3B492E8B483DC5BA9F28461F02F8C7F5EF5DE31A334836F0F7D83C68E",
+      "executableSha256": "2CCEB3346FC9959D7CD177EDD02A3B3522D94805FEE7DE040F4118809E5ADFCA"
+    },
+    {
+      "id": "transport-source-fences",
+      "layer": "L2",
+      "status": "PASS",
+      "target": "Production engine on generated 24 fps media. Includes source replacement, forward/backward frame steps and ordered relative seeks.",
+      "harness": "tests/native/test_player_rate_engine.cpp",
+      "probeSha256": "2B3AF64FE90781E339221EEC3254870E1E314CCA1C09E254BAFDE693F86182A0",
+      "logSha256": "D121611C564940E481FF508B82DD44138E9D24447F2908CB2B9E3DC58E90358D",
+      "oneXMeasured": 0.993494,
+      "twoXMeasured": 2.00947
+    },
+    {
+      "id": "independent-gui",
+      "layer": "L2",
+      "status": "PASS",
+      "launcherSha256": "E22FC3C07F3C899E8AFE1A15751D76EC09924E79ABEF441D83F1E110A54CA3BB",
+      "passed": 23,
+      "evidence": "../Local-review-GUI/report.json"
+    },
+    {
+      "id": "CLOSE-01-CLOSE-03",
+      "layer": "L2",
+      "status": "PASS",
+      "cases": 13,
+      "launcherSha256": "E22FC3C07F3C899E8AFE1A15751D76EC09924E79ABEF441D83F1E110A54CA3BB",
+      "generatedFixturesManifestSha256": "E0AE475F80D121040FE5A6682FC5E37488E7C83C9F3034BBFE98F682C80408E1",
+      "receiptSha256": "C1BC54EBB782C3607D5FFB1AE1402EE732592C8B7D0EC4D5FF06773D77FC741C",
+      "harness": "tests/native/Test-LocalPlayerClose.ps1"
+    },
+    {
+      "id": "asan-gui-first-run",
+      "configuration": "Debug AddressSanitizer",
+      "layer": "L2",
+      "passed": 19,
+      "failed": 2,
+      "receiptSha256": "AF0D113DF9CA049CE729CF5E6EC7D645848F96C1E361E64AE272E52E2CD61D37",
+      "failures": {
+        "CODEC-REPAIR-GUI": "The observer refused to send Ctrl+O because the tested launcher did not have keyboard focus.",
+        "CODEC-REJECT-GUI": "The observer refused to confirm a window it could not identify as the owned foreground notice."
+      }
+    },
+    {
+      "id": "asan-gui-codec-retest",
+      "configuration": "Debug AddressSanitizer",
+      "layer": "L2",
+      "status": "PASS",
+      "passed": ["CODEC-REPAIR-GUI", "CODEC-REJECT-GUI"],
+      "launcherSha256": "E7125EF6F74AE8BE693A53722872C6ECDF25376CC161036F283BD994C8B6742D",
+      "receiptSha256": "95FB91012F3B6AC69EA8DDF8D9EEF81A36DEFC9D3CDEB665443E144708443ACF",
+      "runtimeOption": "halt_on_error=1",
+      "launcherExitCode": 0
+    },
+    {
+      "id": "capture-raster-and-clipboard",
+      "evidence": "../Local-frame-capture/evidence.json"
+    },
+    {
+      "id": "matroska-long-cue",
+      "evidence": "../Local-matroska-cue/evidence.json"
+    },
+    {
+      "id": "verified-install-and-retained-restore",
+      "evidence": "../Local-codec-install/report.json"
+    }
+  ],
+  "outstanding": [
+    {
+      "id": "CAP-COPY-windows-clipboard",
+      "status": "BLOCKED",
+      "reason": "CreateWindowStationW returned ERROR_ACCESS_DENIED for an isolated test clipboard. The actual DIBV5 data object was read and compared independently."
+    },
+    {
+      "id": "G1-renderer-debug",
+      "status": "BLOCKED",
+      "reason": "The out-of-process stock renderer requires a debug-layer and shutdown live-object receipt."
+    },
+    {
+      "id": "G2-external-gpu-and-energy",
+      "status": "NOT_TESTED",
+      "reason": "No external GPU or controlled battery run in this feature pass."
+    },
+    {
+      "id": "G3-private-distribution",
+      "status": "BLOCKED",
+      "reason": "Two approved codec packages, corresponding source/notices review, clean recipient verification and owner acceptance remain open."
+    }
+  ]
+}

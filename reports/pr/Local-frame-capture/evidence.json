@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "date": "2026-11-26",
+  "scope": "Local preview frame capture worker and production playback-engine path",
+  "requirements": ["CAP-01", "CAP-02", "AC-08", "KB-014", "KB-015", "KB-016", "KB-017"],
+  "acceptance": "tests/acceptance/CAP-001.md",
+  "machine": "XPS local Windows runner",
+  "windows": "10.0.26300",
+  "build": {
+    "configuration": "Release, clang 21.1.0, LLVM-MinGW 20250826 UCRT x86_64, CMake 3.31.8",
+    "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "independentFfmpegSha256": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+    "reviewHarnessSha256": "AB43CC68EFFB3307C614AA84B286DACC423DFF62ACD6D15985DFE9544D380E25",
+    "engineObjectSha256": "D9765A17C4D9BBF8614DEE2E8CD26366B093A8F8F5B789AF56DB91B5A69E8727",
+    "captureObjectSha256": "95595834A88E9AA940C8E2E6433902CC168F52E1B5D698E4A92DA04EEE15BF4C",
+    "workerTestSha256": "74A9864425C5A839E6104EDFD6CB23E5C8395BD2781F58643F3BFD9288951F42"
+  },
+  "privateRunId": "lp-capture-content-73cc86d981a245a0b0b59814249d9a0d",
+  "gateResults": {"G0":"PASS", "G1":"PASS", "G2":"BLOCKED", "G3":"NOT_TESTED"},
+  "native": [
+    {"id":"player_frame_capture","layer":"L1","status":"PASS","log":"final-native.log","checks":["three reservations and fourth rejected","cancel and recover","failed engine response","missing destination","no overwrite on occupied candidate","three unique complete sRGB PNGs","actual CF_DIBV5 object readback","RGB samples and orientation"]},
+    {"id":"player_frame_capture_asan","layer":"L1","status":"PASS","log":"final-asan.log","runs":5,"asanFlags":"-fsanitize=address -fno-omit-frame-pointer","exeSha256":"241DC3DB7FE7C31C19360EF5B2B6C89CE91D5B5B0A806CB09F725B30F981C285","asanRuntimeSha256":"0F708F9A833A55D323C50A51144C1AD8BB1E4A1A0C650117A9AAD36ED440CC7D"},
+    {"id":"player_frame_clipboard_isolated","layer":"L2","status":"BLOCKED","log":"final-native.log","ctest":"Skipped, exit 77","reason":"CreateWindowStationW returned ERROR_ACCESS_DENIED (5) outside the filesystem sandbox before any clipboard operations."}
+  ],
+  "presentation": {
+    "id":"CAP-FILE/engine",
+    "layer":"L2",
+    "status":"PASS",
+    "action":"Pause after playback starts, observe owned-window patch, set zoom to 2x, save clean frame through Engine::capture to a custom directory",
+    "common":{"size":[160,96],"outputDepth":8,"pngCountPerRequest":1,"positionDeltaSeconds":0,"pausePreserved":true,"ownedWindowPatchMatched":true,"maxPermittedChannelError":3},
+    "sampleCoordinates":[[8,8],[152,8],[8,88],[152,88]],
+    "runs":[
+      {"id":"generated-srgb","receipt":"proof-srgb-7c4f2d3460754451987b9255c1878e43","fixtureSha256":"742E1634A51C3D50194E2D97B66AE5EE7C8931867678688D0D582B82A829A4E5","referenceRawRgbSha256":"EAC17E0C60A218208E9F420A16570648F991A7EB52FD34DF8C5078B086E335C6","outputPngSha256":"91BDB062A23233B969669AD8F26D0C5933B22E348CF13044866D9B6A7C44D095","source":"FFV1 bgr0, full range, BT.709 primaries, IEC 61966-2-1","expected":[[32,66,129],[211,53,73],[54,181,93],[193,173,57]],"observed":[[32,66,129],[211,53,73],[54,181,93],[193,173,57]],"maxChannelError":0},
+      {"id":"generated-bt709-yuv","receipt":"proof-bt1886-7ac005b156274398bab98a8482485bc5","fixtureSha256":"E77FCA4639BDB802D8B1E4F19520C2446D3DA0EE088F95E26AD7B8D537E02636","referenceRawRgbSha256":"EFFE69E15C346E558782751A129D774DA20DDFB46A04F0E72278791AABB71E2F","outputPngSha256":"C24386B32ED9D69ED4394AD5C0A405615E23BD9547B96EAEF5CD789284D6B6E0","source":"FFV1 YUV420p, limited range, BT.709 matrix/primaries/transfer tags interpreted as display-referred BT.1886","referenceConversion":"ideal-black BT.1886 x^2.4, then IEC 61966-2-1 sRGB OETF","expected":[[17,53,120],[206,41,63],[42,175,83],[187,167,45]],"observed":[[18,56,121],[208,43,64],[43,177,84],[190,168,46]],"maxChannelError":3}
+    ]
+  },
+  "independentApproval":"NOT_TESTED",
+  "ownerHardwareApproval":"NOT_TESTED"
+}

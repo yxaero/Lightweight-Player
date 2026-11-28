@@ -1,0 +1,129 @@
+{
+  "scope": "Player-owned surfaces in the local Windows preview",
+  "requirements": [
+    "UI-01",
+    "UI-02"
+  ],
+  "dateLocal": "2026-11-27",
+  "machine": "XPS, Windows x64 10.0.26300.0",
+  "acceptance": "tests/acceptance/UI-LOCAL-CONSISTENCY.md",
+  "acceptanceSha256": "D166D192B262CC2559C0DC403E008BDA66CF8306B7FC26040980B891942A8EDF",
+  "build": {
+    "releaseSha256": "66DE79885F1CDCCC6CD100274EAA611AD9C0B4CD6BA277B7299CD726D9CD5FB5",
+    "asanSha256": "D0CD7B4C435103A3C292A679253ADA3290D4815A74A228A21FB469AFE72691AE",
+    "disposableSettingsObserverSha256": "7445888B5A2B903FBF494E27F0C9684AD39B76098B0B474B2BF766A9279DC47E",
+    "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "projectShortcut": "Lightweight Player.lnk",
+    "installedShortcutTargetAndRuntimeVerified": true
+  },
+  "cases": [
+    {
+      "id": "VIS-URL",
+      "status": "PASS",
+      "layer": "L2",
+      "evidence": "gui.json"
+    },
+    {
+      "id": "VIS-MENU",
+      "status": "PASS",
+      "layer": "L2",
+      "evidence": "gui.json"
+    },
+    {
+      "id": "VIS-PANELS",
+      "status": "PASS",
+      "layer": "L2",
+      "evidence": "gui.json"
+    },
+    {
+      "id": "VIS-LAYOUT",
+      "status": "PASS",
+      "layer": "L2",
+      "evidence": "gui.json"
+    }
+  ],
+  "native": {
+    "release": {
+      "passed": 29,
+      "skipped": 1,
+      "failed": 0,
+      "junitSha256": "3CDBF6A7104FEE0717A8DD44C8E0306D67ACDDD25096891268F1E2A5BC2C3F49"
+    },
+    "asan": {
+      "passed": 29,
+      "skipped": 1,
+      "failed": 0,
+      "junitSha256": "1F8904E5CBE1FDDFF6541C3AC9CBB001CD219D452B6AEF0F7F9A8CC653EE5806"
+    },
+    "skipped": "player_frame_clipboard_isolated requires a disposable Windows clipboard session.",
+    "populatedPlaylist": {
+      "status": "PASS",
+      "configurations": [
+        "Release",
+        "AddressSanitizer"
+      ],
+      "logSha256Both": "FD47546A819A0E23A821F3412FCFF373C5D271C1B1DB18CD6A828B9911CC9F80"
+    },
+    "inspector": {
+      "status": "PASS",
+      "configurations": [
+        "Release",
+        "AddressSanitizer"
+      ],
+      "logSha256Both": "CE29461941F1257471A2436A8BB9D2C7C582516AA07818161170C7402B34918D"
+    }
+  },
+  "playbackRegression": {
+    "harness": "tests/native/Test-LocalPresentedRange.ps1",
+    "generatedSources": true,
+    "cases": [
+      {
+        "id": "DIRECT-ENTRY",
+        "status": "PASS"
+      },
+      {
+        "id": "PROGRESS-FINISH",
+        "status": "PASS"
+      },
+      {
+        "id": "AUDIO-TRACK",
+        "status": "PASS"
+      },
+      {
+        "id": "SOURCE-INTEGRITY",
+        "status": "PASS"
+      }
+    ],
+    "privateResultSha256": "F15164664E084C4AED6E655457AB9524EBB8F6CAE86677377DCFAF3A1E76BAB0"
+  },
+  "evidence": {
+    "checks.json": "9425A48B3FA2D73434D70C63CD4520321B511118AE9D812123D171747CBB0F3B",
+    "dialogs.json": "7845D260734F8DFD74E6C393E065130B2A740EAC4E448D74F95A611E69F09408",
+    "gui.json": "012AF4893B99FC70DF0EC1A75F13DA113FCA2334BD45F6950DF5104F98C5F76D",
+    "REVIEW.md": "9E0DDA89AC819F62994BC6172657C041D54D6E88C92D63A189D0CFA85A185ABB"
+  },
+  "gates": {
+    "G0": {
+      "status": "PASS",
+      "evidence": "Warnings-as-errors build, formatter, static analysis and L1."
+    },
+    "G1": {
+      "status": "BLOCKED",
+      "reason": "External D3D11 debug-layer and DXGI shutdown evidence and a disposable clipboard session remain outstanding."
+    },
+    "G2": {
+      "status": "NOT_TESTED",
+      "reason": "Local appearance issue."
+    },
+    "G3": {
+      "status": "BLOCKED",
+      "reason": "Release gates and owner signoff remain open."
+    }
+  },
+  "physical": {
+    "touch": "NOT_TESTED",
+    "screenReader": "NOT_TESTED",
+    "activeWindowsHighContrast": "NOT_TESTED"
+  },
+  "review": "Independent approval for the local preview. Owner appearance signoff remains open."
+}

@@ -1,0 +1,177 @@
+{
+    "utc":  "2026-11-28T06:07:49.1610588Z",
+    "windows":  "10.0.26300.0",
+    "launcher":  "4CE962E23D6FBF53C2D3EE4885A866509C257C70C94AF334BF3A53CEED44F03D",
+    "harness":  "42C8D55E63F6B173DA37C57FECA55B42538A9B53803E58EF446EFDFC976F41F0",
+    "acceptance":  "A75288FF79009D526A482483BF11C9FAD918815E30AA67F35E461197E7A46FC7",
+    "cases":  [
+                  {
+                      "id":  "LOCAL-CONTROL",
+                      "status":  "PASS",
+                      "observation":  {
+                                          "fixture":  "A",
+                                          "expectedRgb":  "C84232",
+                                          "actualRgb":  "C84232",
+                                          "clockAdvanced":  true
+                                      },
+                      "steps":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "UNC-COMMAND-LINE",
+                      "status":  "PASS",
+                      "observation":  {
+                                          "fixture":  "A",
+                                          "expectedRgb":  "C84232",
+                                          "actualRgb":  "C84232",
+                                          "clockAdvanced":  true
+                                      },
+                      "steps":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "UNC-PICKER",
+                      "status":  "PASS",
+                      "observation":  {
+                                          "fixture":  "B",
+                                          "expectedRgb":  "3072A5",
+                                          "actualRgb":  "2F72A4",
+                                          "clockAdvanced":  true
+                                      },
+                      "steps":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "UNC-ORDERED-DROP",
+                      "status":  "PASS",
+                      "observation":  {
+                                          "pictures":  [
+                                                           {
+                                                               "fixture":  "B",
+                                                               "expectedRgb":  "3072A5",
+                                                               "actualRgb":  "2F72A4",
+                                                               "clockAdvanced":  true
+                                                           },
+                                                           {
+                                                               "fixture":  "A",
+                                                               "expectedRgb":  "C84232",
+                                                               "actualRgb":  "C84232",
+                                                               "clockAdvanced":  true
+                                                           }
+                                                       ],
+                                          "selectedOrderPreserved":  true,
+                                          "rows":  2
+                                      },
+                      "steps":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "MAPPED-DRIVE",
+                      "status":  "PASS",
+                      "observation":  {
+                                          "fixture":  "B",
+                                          "expectedRgb":  "3072A5",
+                                          "actualRgb":  "2F72A4",
+                                          "clockAdvanced":  true
+                                      },
+                      "steps":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "MISSING-SHARE-RECOVER",
+                      "status":  "FAIL",
+                      "error":  "Player bounds not entirely exposed.",
+                      "line":  207,
+                      "steps":  [
+
+                                ]
+                  },
+                  {
+                      "id":  "STALLED-SMB-REPLACE",
+                      "status":  "PASS",
+                      "observation":  {
+                                          "confirmedOplockBreak":  true,
+                                          "respondedWithinMs":  150,
+                                          "replacementWhileHeld":  {
+                                                                       "fixture":  "B",
+                                                                       "expectedRgb":  "3072A5",
+                                                                       "actualRgb":  "2F72A4",
+                                                                       "clockAdvanced":  true
+                                                                   },
+                                          "afterRelease":  {
+                                                               "fixture":  "B",
+                                                               "expectedRgb":  "3072A5",
+                                                               "actualRgb":  "2F72A4",
+                                                               "clockAdvanced":  true
+                                                           }
+                                      },
+                      "steps":  [
+                                    {
+                                        "step":  "oplock-granted",
+                                        "ms":  33
+                                    },
+                                    {
+                                        "step":  "read-pending",
+                                        "ms":  351
+                                    },
+                                    {
+                                        "step":  "responded",
+                                        "ms":  367
+                                    },
+                                    {
+                                        "step":  "local-drop-delivered",
+                                        "ms":  1068
+                                    },
+                                    {
+                                        "step":  "local-picture",
+                                        "ms":  1355
+                                    }
+                                ]
+                  },
+                  {
+                      "id":  "STALLED-SMB-CLOSE",
+                      "status":  "PASS",
+                      "observation":  {
+                                          "confirmedOplockBreak":  true,
+                                          "respondedWithinMs":  150,
+                                          "closedWhileHeld":  true,
+                                          "closeMs":  53
+                                      },
+                      "steps":  [
+                                    {
+                                        "step":  "oplock-granted",
+                                        "ms":  15
+                                    },
+                                    {
+                                        "step":  "read-pending",
+                                        "ms":  222
+                                    },
+                                    {
+                                        "step":  "responded",
+                                        "ms":  241
+                                    },
+                                    {
+                                        "step":  "close-posted",
+                                        "ms":  242
+                                    }
+                                ]
+                  }
+              ],
+    "status":  "FAIL",
+    "mappingHelper":  "83875546DA9D14AA472F97A05D0FDB65B690E932EDC6B55461E6E8E5D748013C",
+    "stallHelper":  "07B74BED6CD4B648D587F514847F5B8CC21FC95B141FD05CC2CEB729A49EFF13",
+    "release":  "2A84F9FEAAF22771844933E17E0505C7CB6A870A321A8DF862F262D0CAA9887A",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "generatedSha256":  [
+                            "EAFEBF3EF43E7BB0C2AFD66B19217EDEE00867B9D36C29B808405EA653E2B69E",
+                            "D2BCE91D3C56C7BE7528870CF841809C459CAEF5C0C5B4AE8545BF4A778BE861"
+                        ],
+    "loopbackReadVerified":  true,
+    "sourceIntact":  true,
+    "mappingReleased":  true
+}

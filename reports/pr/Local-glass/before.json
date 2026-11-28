@@ -1,0 +1,176 @@
+{
+    "mode":  "baseline",
+    "utc":  "2026-11-27T09:52:06.3390590Z",
+    "os":  "10.0.26300.0",
+    "shipping":  "D5EDA9E1113C761D2121B8FF6E844F2736C6E1D89E0CE7C7E28D1BB8A8886DF5",
+    "observer":  "612AB52C00C2E5755B5AF76B5827B6DFB2DDEBABF5F72F0C5A8AF48E49E020B4",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "highContrast":  false,
+    "controlPaint":  {
+                         "openRest":  {
+                                          "name":  "Open file",
+                                          "colors":  43,
+                                          "sha256":  "B608D1A2F21AAD5860A711A78893001CAB1175E26C5F4F1CD738F9ECEDD0F4D2",
+                                          "untouched":  0,
+                                          "pale":  0,
+                                          "dark":  0.0648
+                                      },
+                         "menuRest":  {
+                                          "name":  "Player menu",
+                                          "colors":  40,
+                                          "sha256":  "8ABD16388884E23A52116A7E32826C1C26DCE5ED6F8D2E33A495240C50F21B3D",
+                                          "untouched":  0,
+                                          "pale":  0.0188,
+                                          "dark":  0.9174
+                                      },
+                         "disabledSeek":  {
+                                              "name":  "Seek",
+                                              "colors":  3,
+                                              "sha256":  "1F35EEFAF9F9A244B1417B14D4C813763736A283FC8607374294068F14E47288",
+                                              "untouched":  0,
+                                              "pale":  0,
+                                              "dark":  1
+                                          },
+                         "menuHover":  {
+                                           "name":  "Player menu",
+                                           "colors":  39,
+                                           "sha256":  "525581ABADDABEBDFC30BF80A1695513ECA443CBBC834E32F24C60329D34F574",
+                                           "untouched":  0,
+                                           "pale":  0.0188,
+                                           "dark":  0.9174
+                                       },
+                         "menuPressed":  {
+                                             "name":  "Player menu",
+                                             "colors":  2,
+                                             "sha256":  "5AB7BFEB9BCCD0DEF107A50684490CEDA1E6A09018B261ADEE801EB8DBABE100",
+                                             "untouched":  0,
+                                             "pale":  0.941,
+                                             "dark":  0.059
+                                         },
+                         "menuKeyboardFocus":  {
+                                                   "name":  "Player menu",
+                                                   "colors":  40,
+                                                   "sha256":  "8756C54A31036DDCB50F9C6F83579A471E6E7C8E7951DB344F37F8DF01866485",
+                                                   "untouched":  0,
+                                                   "pale":  0.0188,
+                                                   "dark":  0.9174
+                                               },
+                         "urlCancel":  {
+                                           "name":  "Cancel",
+                                           "colors":  36,
+                                           "sha256":  "69E585F4C5ACD00ADEACF65B4506A9D8A8FA3FC590D22AC0750605382B53D146",
+                                           "untouched":  0,
+                                           "pale":  0.0228,
+                                           "dark":  0.9519
+                                       },
+                         "urlCancelPressed":  {
+                                                  "name":  "Cancel",
+                                                  "colors":  36,
+                                                  "sha256":  "F176498D3938D6FC457E1C9FBE966EE8BB14875DA280FD145EB4F0076FA64C6F",
+                                                  "untouched":  0,
+                                                  "pale":  0.0228,
+                                                  "dark":  0.9519
+                                              },
+                         "urlOpenDisabled":  {
+                                                 "name":  "Open",
+                                                 "colors":  33,
+                                                 "sha256":  "4FF57776AE4D3C1CED6B14B5FF7523089048A0EE14C923BD4A69565AEB1CCF6F",
+                                                 "untouched":  0,
+                                                 "pale":  0,
+                                                 "dark":  0.9681
+                                             },
+                         "decoderHover":  {
+                                              "name":  "Decoder details, H/W · H.264 Constrained Baseline",
+                                              "colors":  72,
+                                              "sha256":  "08CFBF774E3CFC3A1F7FD60AFAE1B8B75FD1CB6FCFA6D7181BE3D73A93A6443F",
+                                              "untouched":  0,
+                                              "pale":  0.0808,
+                                              "dark":  0.8611
+                                          },
+                         "decoderPressed":  {
+                                                "name":  "Decoder details, H/W · H.264 Constrained Baseline",
+                                                "colors":  2,
+                                                "sha256":  "504813135D7B255629B2F7B9D395A103D0E34C63EE3893A50369583AF2C8A716",
+                                                "untouched":  0,
+                                                "pale":  0.9314,
+                                                "dark":  0.0686
+                                            }
+                     },
+    "display":  {
+                    "empty":  {
+                                  "width":  1416,
+                                  "height":  786,
+                                  "sha256":  "45E9644B99C9ECCD3EDAD6CC98287C9E79AF7DC0276B57D5B66AC151447110DA"
+                              },
+                    "frame":  {
+                                  "clientInsets":  [
+                                                       0,
+                                                       0,
+                                                       0,
+                                                       0
+                                                   ],
+                                  "brightStraightEdgeSamples":  0,
+                                  "samples":  1500,
+                                  "dwmQuery":  -2147024809,
+                                  "dwmBorderColor":  0
+                              },
+                    "url":  {
+                                "width":  1416,
+                                "height":  786,
+                                "sha256":  "8F8B5C8F73FBD9ED7D796AE154A394135B2BE9D1481E48EA500A8662A16A1059"
+                            },
+                    "playback":  {
+                                     "width":  1656,
+                                     "height":  921,
+                                     "sha256":  "E65F00AAD5EAA1250FBD224908C63882E5F6E71119AE4844A56BBB52BB638D99"
+                                 },
+                    "aspect":  1.7778,
+                    "transfer":  {
+                                     "red":  {
+                                                 "clear":  [
+                                                               203,
+                                                               64,
+                                                               52
+                                                           ],
+                                                 "dock":  [
+                                                              28,
+                                                              35,
+                                                              41
+                                                          ]
+                                             },
+                                     "blue":  {
+                                                  "clear":  [
+                                                                50,
+                                                                134,
+                                                                204
+                                                            ],
+                                                  "dock":  [
+                                                               28,
+                                                               35,
+                                                               41
+                                                           ]
+                                              }
+                                 },
+                    "redTransmission":  0,
+                    "blueTransmission":  0,
+                    "hiddenDock":  [
+                                       51,
+                                       135,
+                                       205
+                                   ],
+                    "hiddenSource":  [
+                                         50,
+                                         134,
+                                         204
+                                     ],
+                    "hiddenPixelsOutsideSourcePalette":  0,
+                    "clearPatchColorCount":  5
+                },
+    "cropInsetPhysicalPixels":  12,
+    "status":  "PASS",
+    "generated":  [
+                      "5D4D844F4203F60851791D3374471A4424780DDCCBBF6FF7608FCAADCE17C3CA",
+                      "217F269DD994B59B03468E2B5674F83EF8E00A07FE19F7BF965C0CC64C4B10B0"
+                  ],
+    "dpi":  168
+}

@@ -1,0 +1,47 @@
+{
+    "test":  "LOCAL-SUBTITLE-LANGUAGE (draft)",
+    "layer":  "L2",
+    "utc":  "2026-11-27T04:21:27.0296943Z",
+    "os":  "10.0.26300.0",
+    "playerSha256":  "0F30F0E358C7022D6EF5FD1F4A28A5FFEFCD2D650F41D51C0C3F5F8A01C30E70",
+    "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "acceptanceSha256":  "A60C7CA9CDB222E4893DB7345518C6715C03400D989743E9CD604998CEA38D8E",
+    "cases":  [
+                  {
+                      "id":  "SL-01 default",
+                      "status":  "PASS",
+                      "preference":  "",
+                      "observed":  "TL=4585 TR=0 BL=0"
+                  },
+                  {
+                      "id":  "SL-01 preferred",
+                      "status":  "PASS",
+                      "preference":  "ja",
+                      "observed":  "TL=0 TR=4585 BL=0"
+                  },
+                  {
+                      "id":  "SL-02 equivalent",
+                      "status":  "PASS",
+                      "preference":  "en",
+                      "observed":  "TL=4585 TR=0 BL=0"
+                  },
+                  {
+                      "id":  "SL-03 language sidecar",
+                      "status":  "PASS",
+                      "preference":  "ja",
+                      "observed":  "TL=0 TR=469 BL=0"
+                  },
+                  {
+                      "id":  "SL-04 exact sidecar",
+                      "status":  "PASS",
+                      "preference":  "",
+                      "observed":  "TL=0 TR=0 BL=399"
+                  },
+                  {
+                      "id":  "SL-04 missing language sidecar",
+                      "status":  "PASS",
+                      "preference":  "en",
+                      "observed":  "TL=0 TR=0 BL=399"
+                  }
+              ]
+}

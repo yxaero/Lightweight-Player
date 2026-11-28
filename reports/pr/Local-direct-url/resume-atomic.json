@@ -1,0 +1,107 @@
+{
+  "scope": "Independent G1 Windows resume-store regression with isolated generated local profiles.",
+  "verdict": "PASS",
+  "windows": "10.0.26300.0",
+  "configurations": [
+    "Release",
+    "Debug with AddressSanitizer"
+  ],
+  "contract": "tests/acceptance/LOCAL-RESUME.md",
+  "contractSha256": "ED00103DE0D15FA576F4281F48688E0E8062B51405B3D417BB0FE5F7F8CBEDE2",
+  "existingNativeTestSha256": "9F3F954617B7D3C8BBDC3F8E21F85193EA0B2AEF77D316911784A318308D8A34",
+  "independentTest": "tests/native/test_player_resume_atomic.cpp",
+  "preFixStoreSha256": "5833100D91FE1CF7B03F17B6056C3820E5703977F6D450A7D7A3312FA05D0F4F",
+  "correctedStoreSha256": "E9DA1C5CF480365C397AC126ADB07651339BACE02426B81E0B6E5BAD66E3986C",
+  "beforeFormattingTestSha256": "27C0237B8E74638BDCC5D16EA4E497022F006D133932EB88D48D9EC563468686",
+  "finalTestSha256": "F0E17686A4AA697D18F600169610ED8C86A22051CD4A76255CD8ADDDF8BE312A",
+  "identicalTestAfterWhitespaceRemoval": true,
+  "setup": "Every invocation creates a fresh temporary directory and explicitly supplies it to the production ResumeStore. No settings profile belonging to a user is opened.",
+  "observations": [
+    "An existing GENERIC_READ handle allows FILE_SHARE_READ and FILE_SHARE_DELETE during a save. The held handle retains the exact seeded bytes, while a fresh handle sees the new complete JSON at the same pathname.",
+    "A handle denying delete sharing causes the save to return false. The prior bytes stay identical. Staging is absent and a fresh save succeeds after the reader closes.",
+    "Four synchronized child processes each call save eight times. An independent reader validates bounded, complete, monotonic snapshots with the original epoch, a checkpoint after four first writes, all 32 final distinct values and no remaining staging file."
+  ],
+  "runs": [
+    {
+      "phase": "baseline",
+      "configuration": "release",
+      "executableSha256": "010093631EEE3C4CCF5049B8C792801CAB253109EBCA9EED4637E743768CBF50",
+      "rawReceiptSha256": "24EE4A14BF3CB8CD35F5D795B37192AD8835AF080460BDD7F65E5E1DE90F196B",
+      "exitCodes": [
+        1,
+        1,
+        1
+      ],
+      "status": "FAIL",
+      "repeatedFailure": "save failed while a reader permitted delete sharing"
+    },
+    {
+      "phase": "baseline",
+      "configuration": "asan",
+      "executableSha256": "4CAB74FA30399D17286FBFA20F74235C690E91205AF8CDFEF330224E457E2EAE",
+      "rawReceiptSha256": "96234861503DA499BC0D39EE0C0FDB8FEC055AD50A38C41F8963FF1DCBA64C34",
+      "exitCodes": [
+        1,
+        1,
+        1
+      ],
+      "status": "FAIL",
+      "repeatedFailure": "save failed while a reader permitted delete sharing"
+    },
+    {
+      "phase": "fixed",
+      "configuration": "release",
+      "executableSha256": "FBEEDBE8AFD4E82DBACD9B1859465027F3809E8EDA2FE8021C4CF6094F7A87F6",
+      "rawReceiptSha256": "57C6719C47761D5A3517AA6A8D58F01D118B8898C8C036A0EF361D97A8F9A173",
+      "exitCodes": [
+        0,
+        0,
+        0
+      ],
+      "status": "PASS",
+      "denyDeleteMilliseconds": [
+        3,
+        4,
+        3
+      ],
+      "snapshotsValidated": [
+        39,
+        41,
+        36
+      ],
+      "finalProfileBytes": [
+        2512,
+        2512,
+        2512
+      ]
+    },
+    {
+      "phase": "fixed",
+      "configuration": "asan",
+      "executableSha256": "3CCB0A26DC4FCFDDD4DEB0AD865C6677E73C0430644A96AC2234580A6B1DCBF7",
+      "rawReceiptSha256": "DDED6B10A976114521154F767821510372D98087E6A0C8F5DC760D4B61867A9B",
+      "exitCodes": [
+        0,
+        0,
+        0
+      ],
+      "status": "PASS",
+      "denyDeleteMilliseconds": [
+        3,
+        3,
+        3
+      ],
+      "snapshotsValidated": [
+        35,
+        43,
+        37
+      ],
+      "finalProfileBytes": [
+        2512,
+        2511,
+        2512
+      ]
+    }
+  ],
+  "limits": "The observations cover local Windows file replacement and reader/writer sharing on this machine. The permanent-denial watchdog is a test bound. The change adds no retry policy."
+}

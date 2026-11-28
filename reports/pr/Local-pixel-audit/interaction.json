@@ -1,0 +1,149 @@
+{
+    "release":  "77A9ACA86A385B81CF721DF79DE67AF3A1D6675F6E63EB401BC1050E939253BD",
+    "observer":  "EC5C275332DB43E58212BAB285B7AF4D61B0DC8C7B17CBE34F03C59A39880608",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "aspect":  [
+                   {
+                       "id":  "ASPECT-DEFAULT empty",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-DRAG empty",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN/FIT wide",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN/FIT standard",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-DRAG all",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN/FIT tall",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN/FIT anamorphic",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN/FIT rotatedAnamorphic",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN/FIT rotated",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-FIT controls",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-SYSTEM maximize",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-SYSTEM fullscreen",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-DEFAULT audio and close",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-SYSTEM snap",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "ASPECT-OPEN command line",
+                       "status":  "PASS"
+                   },
+                   {
+                       "id":  "source integrity",
+                       "status":  "PASS"
+                   }
+               ],
+    "scrub":  {
+                  "case":  "HC-SCRUB",
+                  "status":  "PASS",
+                  "utc":  "2026-11-27T11:08:32.3165376Z",
+                  "windows":  "10.0.26300.0",
+                  "player":  "77A9ACA86A385B81CF721DF79DE67AF3A1D6675F6E63EB401BC1050E939253BD",
+                  "observer":  "EC5C275332DB43E58212BAB285B7AF4D61B0DC8C7B17CBE34F03C59A39880608",
+                  "clientAreaAnimation":  true,
+                  "highContrast":  false,
+                  "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                  "fixture":  "5A5F3338A57F5917CBE4237139AB9BCC2F5046B5BEAC9062EF2A92C54EC4ABA6",
+                  "durationSeconds":  30,
+                  "test":  "4CFD098D1B7B529D4D68925DFCC454FBD9B32149FEB3DAC25E340893C4447C94",
+                  "observerWindows":  "A97367D1D79D49130A7384D017B4508010CEB4DB31DA954ABD3543BA668C3DC1",
+                  "acceptance":  "16C8EDDE0F99F73037A5F57157ACCF6A47611177AE12569DB5DA3AE0EAD3A427",
+                  "input":  [
+                                {
+                                    "mode":  "mouse",
+                                    "pressedFraction":  0.3693467336683417,
+                                    "movedFraction":  0.82914572864321612,
+                                    "verticalDip":  82,
+                                    "expectedRate":  0.5,
+                                    "initial":  11.08,
+                                    "afterBandChange":  11.08,
+                                    "expected":  17.977386934673369,
+                                    "preview":  17.977,
+                                    "released":  18,
+                                    "hintVisibleWidthPx":  283,
+                                    "targetedPaint":  {
+                                                          "darkFraction":  0.8328,
+                                                          "paleFraction":  0.057
+                                                      },
+                                    "hintExpired":  true,
+                                    "paused":  true
+                                },
+                                {
+                                    "mode":  "Windows-injected touch",
+                                    "pressedFraction":  0.23115577889447236,
+                                    "movedFraction":  0.71105527638190957,
+                                    "verticalDip":  139,
+                                    "expectedRate":  0.25,
+                                    "initial":  6.9350000000000005,
+                                    "afterBandChange":  6.9350000000000005,
+                                    "expected":  10.53391959798995,
+                                    "preview":  10.534,
+                                    "released":  10.53,
+                                    "hintVisibleWidthPx":  323,
+                                    "targetedPaint":  {
+                                                          "darkFraction":  0.8234,
+                                                          "paleFraction":  0.0612
+                                                      },
+                                    "hintExpired":  true,
+                                    "paused":  true
+                                }
+                            ]
+              },
+    "codecCases":  [
+                       {
+                           "id":  "CODEC-REPAIR-GUI",
+                           "status":  "PASS",
+                           "observation":  {
+                                               "missingInitially":  true,
+                                               "verifiedInSameLauncher":  true,
+                                               "imageSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                                               "progressSlider":  10,
+                                               "repairedImageActive":  true
+                                           }
+                       },
+                       {
+                           "id":  "CODEC-REJECT-GUI",
+                           "status":  "PASS",
+                           "observation":  {
+                                               "invalidSelected":  true,
+                                               "originalRuntimePreserved":  true,
+                                               "progressAfterRejection":  9
+                                           }
+                       }
+                   ]
+}

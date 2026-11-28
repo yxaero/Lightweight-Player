@@ -1,0 +1,117 @@
+{
+    "scope":  "Integrated controls with generated clips and an isolated settings folder",
+    "runner":  "Dell XPS",
+    "windows":  "10.0.26300.0",
+    "utc":  "2026-11-26T13:11:40.3817265Z",
+    "release":  "5FCE0F8FD5FAF30A408EE58C6F0830B1FCCBB5846651993EBC87927A63F74FB2",
+    "fixtureExecutable":  "9681E9E122366774ABFBA2B49DAF61CBD8708E7FA3446EE749207AB642C720F4",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "rawSha256":  "2B2A2ECCB4B24769559DAD6F9C934D0C9C2783EF877D58CA2D24FBA61AB73B5A",
+    "cases":  [
+                  {
+                      "id":  "INFO-KEYS",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "INFO-MEDIA",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "INFO-PRESETS",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SIDECAR-RELOAD",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "HISTORY-KEYS",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "STEP-SLOW",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RANGE-LOOP",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SOURCE-INTEGRITY",
+                      "status":  "PASS"
+                  }
+              ],
+    "loop":  {
+                 "completed":  100,
+                 "requested":  100,
+                 "observations":  2988,
+                 "maxPollGapMs":  84,
+                 "elapsedMs":  92713,
+                 "permittedFrames":  [
+                                         1,
+                                         2
+                                     ],
+                 "outFrame":  3
+             },
+    "windowExits":  [
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  106,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  42,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  143,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  102,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  117,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  217,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  148,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  109,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        }
+                    ],
+    "overall":  "PASS",
+    "priorRun":  "combined-baseline.json",
+    "qualification":  "The earlier final process exit timeout remains unexplained."
+}

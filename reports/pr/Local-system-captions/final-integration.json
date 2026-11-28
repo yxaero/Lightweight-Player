@@ -1,0 +1,82 @@
+{
+    "utc":  "2026-11-26T14:14:24.5317192Z",
+    "runner":  "Dell XPS",
+    "windows":  "10.0.26300.0",
+    "scope":  "Same final product as vertical placement, with isolated settings and generated clips",
+    "shipping":  "F09B7DAC0CAC59D94362AA355A1E1F66286475BA622A61EB9AA86C8B14C6F3D0",
+    "fixtureExecutable":  "5896358FD96E50D2940814C4808A2E31C4D637626DF03151164AB3270D996877",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "rawSha256":  "4AB2881CDDA8246731CADBCBA39A51DFB4361A02001EDBAA0C011CF11B07E28D",
+    "cases":  [
+                  {
+                      "id":  "CAPTION-POINTER",
+                      "status":  "PASS",
+                      "error":  null
+                  },
+                  {
+                      "id":  "CAPTION-KEYBOARD",
+                      "status":  "PASS",
+                      "error":  null
+                  },
+                  {
+                      "id":  "CAPTION-RESERVED",
+                      "status":  "PASS",
+                      "error":  null
+                  },
+                  {
+                      "id":  "TEXT-SOURCE",
+                      "status":  "PASS",
+                      "error":  null
+                  },
+                  {
+                      "id":  "SIDECAR-RELOAD",
+                      "status":  "PASS",
+                      "error":  null
+                  },
+                  {
+                      "id":  "SOURCE-INTEGRITY",
+                      "status":  "PASS",
+                      "error":  null
+                  }
+              ],
+    "windowExits":  [
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  139,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  145,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  59,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  90,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        },
+                        {
+                            "posted":  true,
+                            "exitedWithin7s":  true,
+                            "elapsedMs":  137,
+                            "windowAtCheck":  false,
+                            "exitCode":  0
+                        }
+                    ],
+    "captionSourcesUnchanged":  true,
+    "priorBuildReceipt":  "gui.json",
+    "overall":  "PASS"
+}

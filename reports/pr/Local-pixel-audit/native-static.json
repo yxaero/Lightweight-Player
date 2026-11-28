@@ -1,0 +1,124 @@
+{
+    "verification":  "G0",
+    "date":  "2026-11-27",
+    "machine":  "XPS Windows x64",
+    "configuration":  "Release",
+    "status":  "PASS",
+    "toolchain":  "LLVM-MinGW 20250826, Clang 21.1.0",
+    "buildSha256":  "77A9ACA86A385B81CF721DF79DE67AF3A1D6675F6E63EB401BC1050E939253BD",
+    "format":  {
+                   "tool":  "clang-format --dry-run --Werror",
+                   "files":  25,
+                   "exitCode":  0,
+                   "outputBytes":  0
+               },
+    "analysis":  {
+                     "tool":  "clang-tidy --warnings-as-errors=* with a project-header filter",
+                     "compileCommands":  "One Release player command per production translation unit, or the matching native test command.",
+                     "translationUnits":  15,
+                     "failures":  0,
+                     "diagnosticOutputBytes":  0,
+                     "successfulExitCodes":  [
+                                                 0
+                                             ],
+                     "files":  [
+                                   "src/player/chrome.cpp",
+                                   "src/player/hint_toast.cpp",
+                                   "src/player/inspector.cpp",
+                                   "src/player/main.cpp",
+                                   "src/player/notice_dialog.cpp",
+                                   "src/player/panel_corners.cpp",
+                                   "src/player/player_theme.cpp",
+                                   "src/player/playlist_panel.cpp",
+                                   "src/player/popup_menu.cpp",
+                                   "src/player/shortcut_editor.cpp",
+                                   "src/player/timeline_preview.cpp",
+                                   "src/player/url_panel.cpp",
+                                   "tests/native/test_player_chrome_edges.cpp",
+                                   "tests/native/test_player_panel_corners.cpp",
+                                   "tests/native/test_player_picture_edges.cpp"
+                               ]
+                 },
+    "resourceProbe":  {
+                          "status":  "PASS",
+                          "scope":  "Hidden native Windows child shell",
+                          "cyclesAfterWarmup":  80,
+                          "GdiObjectCounts":  [
+                                                  6,
+                                                  6
+                                              ],
+                          "userObjectCounts":  [
+                                                   4,
+                                                   4
+                                               ],
+                          "exercise":  "Each cycle covers create, five DPI sizes, move, reorder, a real compositing API failure, recovery, hide, reopen and destruction.",
+                          "bound":  "Four input-transparent windows, at most four 96 by 96 BGRA surfaces and one temporary raster of the same size per visible panel. At 168 DPI, each raster is 21 by 21 physical pixels. Sizes describe BGRA pixel payloads. Windows manages its compositor overhead.",
+                          "rasterBytesAt168Dpi":  7056,
+                          "scratchBytesAt168Dpi":  1764,
+                          "maximumTileBytes":  147456,
+                          "maximumScratchBytes":  36864,
+                          "probeSourceSha256":  "F45FF0BBA90F3B70D3C462DCFD08E722C8B119E87AC475FFAC8D134B742F50DB",
+                          "logSha256":  "063B64C9BA60D0CB649D4085DFE2D86AC23AB44199A786F105A6F546C4C4BBF2"
+                      },
+    "resourcesSha256":  {
+                            "src/player/player.rc":  "04A715AD5868E20BE0792E7BB4FE7CC03061DB6654DCF1619F6CD4E2AB017070"
+                        },
+    "checkedHeaderConsumers":  [
+                                   "src/player/inspector.cpp",
+                                   "src/player/playlist_panel.cpp",
+                                   "src/player/shortcut_editor.cpp",
+                                   "src/player/url_panel.cpp"
+                               ],
+    "sourceSha256":  {
+                         "src/player/chrome.cpp":  "B3AA8A4AF4C01D994EC21BD17935551BEB7A6E75148DEFB9F7B6580E70222198",
+                         "src/player/corner_metrics.hpp":  "E0090E16C5003D92EAD3E2A61B3369A4E2C6EE3B94A98962AAF7CF6C8589D6CA",
+                         "src/player/dialog_style.hpp":  "B9A3E0BBC64301CD70C5A3FA81500BA9CDF311C138BBB6AC34F054C0469779A7",
+                         "src/player/hint_toast.cpp":  "D5F47C269A01C3BEFA929025FB58900952DA20EA84A1EB2F21F34F25DACD1866",
+                         "src/player/hint_toast.hpp":  "8A522440B24FD8EB31A414AFE348C9CD84E3ACA9A393451BFD516FFE07A95E5C",
+                         "src/player/inspector.cpp":  "D7F753A5441930F23F67CFBD3AADC1773914149CFB7CAD2E47027280F6FEF610",
+                         "src/player/inspector.hpp":  "D6979399E0B0BFE0378DDD7B48E984DCD1DBD047A96A61AFF8AF58155CB943B6",
+                         "src/player/main.cpp":  "5226254BBA931317F63EE83143BE7A10842FDB1C4B525733D7D2E66C113322BC",
+                         "src/player/notice_dialog.cpp":  "867876B20249313839B47ED9357D7D1623849DA845B99517F46330B7402156DB",
+                         "src/player/notice_dialog.h":  "299FB7D2C2B4667F0AF8D7AD3CD7DBF825995BDC812E8821244BEA90820EAE8D",
+                         "src/player/panel_corner_coverage.hpp":  "E0E137E07B65BE9E09AF669D1C40EB9EF57D883C8A8BDF25AD748EB09389FCB9",
+                         "src/player/panel_corners.cpp":  "FD447FB358B80D5C05110DEB4AB7F2D90665896C3CBBF6545F86175782496B4E",
+                         "src/player/player_theme.cpp":  "3B4B517F79F3E7146D5B72EDABE17C0DFEF0F7BD9D3CF88090D38C5D545927D0",
+                         "src/player/playlist_panel.cpp":  "DB1E74E0EA6EC8782D2465E867E2AF710B9A23E1B77BD2A8663D94D7B52E081A",
+                         "src/player/playlist_panel.hpp":  "615D0C2F05DCA84CF1C7F33EBC910C5FE1D822EE491F4F1D6021A8D27ABA71CA",
+                         "src/player/popup_menu.cpp":  "EB4CF6202E98E5F1D95D1820396A2412E3E3ECD64205385BE474B2C178D0FA63",
+                         "src/player/rounded_path.hpp":  "F5ED7C09A2CEB4427A785C3F76609348CC30D81E1F6F36BDED381F491776F27B",
+                         "src/player/shortcut_editor.cpp":  "88A6AE44DEB21123C45BF7BAB2E64C3D6AEC5376D10F24C113BCAF6F2072D9C5",
+                         "src/player/timeline_preview.cpp":  "B0A46AC6B918E08F3F0DBBC37F6E4F35A111F84325E2751998B449B955E1BEA0",
+                         "src/player/url_panel.cpp":  "09E3650193DAEEB5F8977DE0D315D2E0B674B6171875A12B5A4FC1336C103D0B",
+                         "src/player/url_panel.hpp":  "BDB81B30985F4B4A45F24E8C8EF3888816B4DFA90F6AE88A620517B39B405A69",
+                         "src/player/vertical_scroll.hpp":  "8D505CD0838968EE0E1386230B7C38C4493352759D2A46797E714D116EEF9C65",
+                         "tests/native/test_player_chrome_edges.cpp":  "990CC5566124A7B52D960E1A069C393809B28AE8E03101E98F6CCDF5657B8547",
+                         "tests/native/test_player_panel_corners.cpp":  "1C447B8473EE26EC3ACEC45D193B25422D3F44C72D47B6E8DE9D490D30E31044",
+                         "tests/native/test_player_picture_edges.cpp":  "1FC2356BA9B90F7045F737D3DF9CD06AE6BD3BFCDBE4D326578652056BC984B0"
+                     },
+    "sourceChangesDuringRun":  [
+
+                               ],
+    "accessibilityHarness": {
+        "status": "PASS",
+        "source": "tests/native/pixel_audit_accessibility.cpp",
+        "sourceSha256": "74867A4740F97B4A986016069E26BF5628F643C09FC15C4E6A447DC410549DBC",
+        "driver": "tests/native/Test-LocalPixelNotices.ps1",
+        "driverSha256": "86F198D3E65342A8E5D2D124C3209B61936F5DE657D7DA98F1C5D339B8EE5752",
+        "format": {"tool": "clang-format --dry-run --Werror", "exitCode": 0, "diagnosticBytes": 0},
+        "build": {
+            "tool": "Pinned clang++ with the compiler and frontend hashes checked against the driver.",
+            "flags": "-std=c++20 -municode -static -O2 -Wall -Wextra -Wpedantic -Werror",
+            "libraries": ["ole32", "oleaut32", "uuid"],
+            "exitCode": 0,
+            "diagnosticBytes": 0
+        },
+        "analysis": {
+            "tool": "clang-tidy --warnings-as-errors=* using the driver's compilation flags",
+            "initialInvocation": "Passing the three linker inputs to static analysis produced three unused-input errors. The compile-only database carries the driver flags and the full build checks the linked libraries.",
+            "exitCode": 0,
+            "diagnosticBytes": 0
+        },
+        "liveValidation": {"report": "notices.json", "status": "PASS", "matchingSourceAndDriverHashes": true}
+    }
+}

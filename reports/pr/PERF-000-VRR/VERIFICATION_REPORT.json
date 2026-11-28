@@ -1,0 +1,138 @@
+{
+    "schemaVersion":  1,
+    "change":  "PERF-000 opt-in windowed VRR presentation and media-timestamp pacing",
+    "requirements":  [
+                         "PWR-02",
+                         "COL-01"
+                     ],
+    "build":  {
+                  "commit":  null,
+                  "buildId":  "84843DFB84F96D8D7482B4CB71D6C0D955AD3B4CCA651549EAC761F082E19985",
+                  "compiler":  "clang version 21.1.0 (https://github.com/llvm/llvm-project.git 3623fe661ae35c6c80ac221f14d85be76aa870f1)",
+                  "windowsSdk":  "mingw-w64 headers shipped in pinned LLVM-MinGW archive",
+                  "depsManifestHash":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+                  "asanBuildId":  "5C63E6AE981F03046CD5ECF7A65FE3DE72273EA0D3DF0DD75C8411D16F5F075F",
+                  "fileSha256":  {
+                                     "src/sdr_presenter.hpp":  "B3C68D613936C4E185130D847B0829229DCD44946D00C5675B1F5E0829A6166D",
+                                     "src/vpl_probe.cpp":  "B5243D765861B779EA2D15DC1ADFF925FE7744559CB774E7835A46C6389982F0",
+                                     "scripts/Test-VplDecode.ps1":  "2584287FEAF2BCB43EED733191CB545F1A7AC9947845221BC444C57BCAFA79E2",
+                                     "tests/native/Test-VariableRefreshReceipts.ps1":  "EB0F5D8C3A15E2DB2DD3677B400A7B12632FA009BA512DF60F20FB8DD3D0C4A2",
+                                     "tests/acceptance/PERF-AC-00-VRR.md":  "900C5BF1636577AE7083191F8470942F8A3858270A69CC3E2EEDDCDF45268674"
+                                 }
+              },
+    "machine":  {
+                    "id":  "Windows x64 local diagnostic runner",
+                    "osBuild":  null,
+                    "gpu":  null,
+                    "driver":  null,
+                    "adapterLuid":  null,
+                    "runtime":  null
+                },
+    "gates":  {
+                  "G0":  "BLOCKED",
+                  "G1":  "BLOCKED",
+                  "G2":  "BLOCKED",
+                  "G3":  "NOT_TESTED"
+              },
+    "results":  [
+                    {
+                        "test":  "PERF-AC-00-VRR/receipt-controls",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "sampleId":  "synthetic",
+                        "durationMs":  null,
+                        "expected":  "Separate candidate submission and matched timing, reject invalid receipts",
+                        "actual":  "61 of 61 generated controls passed, all inputs preserved",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "native-release",
+                        "requirements":  [
+                                             "PWR-02",
+                                             "COL-01"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L1/L2",
+                        "sampleId":  null,
+                        "durationMs":  null,
+                        "expected":  "Existing native CTest suite passes",
+                        "actual":  "6 of 6",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "native-asan",
+                        "requirements":  [
+                                             "PWR-02",
+                                             "COL-01"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L1/L2",
+                        "sampleId":  null,
+                        "durationMs":  null,
+                        "expected":  "Existing native CTest suite passes under AddressSanitizer",
+                        "actual":  "6 of 6",
+                        "log":  "controls.log",
+                        "reason":  null
+                    },
+                    {
+                        "test":  "PERF-AC-00-VRR/owner-review",
+                        "requirements":  [
+                                             "PWR-02",
+                                             "COL-01"
+                                         ],
+                        "status":  "BLOCKED",
+                        "layer":  "L3",
+                        "sampleId":  null,
+                        "durationMs":  null,
+                        "expected":  "Owner reviews physical evidence",
+                        "actual":  null,
+                        "log":  null,
+                        "reason":  "Physical diagnostic and RGB records retained privately pending owner approval"
+                    },
+                    {
+                        "test":  "PERF-AC-00-VRR/physical-scanout",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "BLOCKED",
+                        "layer":  "L3",
+                        "sampleId":  null,
+                        "durationMs":  null,
+                        "expected":  "Independent target-specific per-frame evidence of adaptive scanout",
+                        "actual":  null,
+                        "log":  null,
+                        "reason":  "The available observations cannot confirm adaptive panel timing"
+                    },
+                    {
+                        "test":  "PERF-AC-00-VRR/power",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "NOT_TESTED",
+                        "layer":  "L4",
+                        "sampleId":  null,
+                        "durationMs":  null,
+                        "expected":  "Matched whole-device energy comparison",
+                        "actual":  null,
+                        "log":  null,
+                        "reason":  "This experiment measured submission times on AC"
+                    }
+                ],
+    "protectedAcceptanceChanges":  [
+                                       "New independently authored tests/acceptance/PERF-AC-00-VRR.md. Existing SDR oracle exercised without modification."
+                                   ],
+    "fallbacks":  [
+                      "The explicit candidate reports unsupported hardware, unavailable timer or failed presentation. The synchronized mode has an independent verdict."
+                  ],
+    "knownIssues":  [
+                        "Actual panel scanout, physical smoothness, audio synchronization and energy benefit remain unverified.",
+                        "The current feature is a Phase 0 diagnostic. Owner sign-off and the product backend decision are pending."
+                    ],
+    "reviewVerdict":  "Independent review approved candidate submission rules, matched evidence, monotonic timestamps and the window-owned deadline timer.",
+    "ownerApproval":  null
+}

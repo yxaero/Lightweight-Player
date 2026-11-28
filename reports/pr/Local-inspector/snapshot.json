@@ -1,0 +1,38 @@
+{
+  "issue": "DIAG-001",
+  "requirements": ["META-01", "UI-02"],
+  "date": "2026-11-26",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0, LLVM-MinGW 20250826 UCRT, C++20 Release",
+  "contract": "tests/acceptance/LOCAL-INSPECTOR.md",
+  "contractSha256": "E00832C4C35A4F12F7C5E57075FE63CD20BE5A76B17C5470C8D9EB8627D04029",
+  "engineCppSha256": "EFA8D503895C737C065682232A2DDA74DC6FB7264F377773803530F8FBBB23D6",
+  "engineHeaderSha256": "8C2D03E6A768B943D2A0129A296EEE7DA5C46539379BFBCB9A580FD63BEDFF5E",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "ffprobeSha256": "0FDE260F5ABD35C9CAFD96F594CC76365A780C1B73A90E35B6A3409EA1DB1BF0",
+  "privateRun": "inspector-snapshot-8eaab51392c64958a4e9fb3ac5b66b77",
+  "observer": {
+    "sourceSha256": "BFE70E7CEEBD06436719C7D2E5E0BB87B4E05E402879F8D1DF707DC93401E078",
+    "exeSha256": "100DE344076319EBEBCDD099C2277636289F217F9C31D0A1F954B634B181DEE8",
+    "method": "The native harness exercises typed metadata directly, then uses the ordinary asynchronous Engine in a hidden Win32 host with an explicit disposable settings directory and its adjacent hash-locked runtime. Each complete sequence ran in a fresh process. FFprobe identifies fixture streams; a separate mpv process queries which source declarations the pinned runtime provides.",
+    "passedRuns": 3,
+    "identicalLogSha256ForAllThreeRuns": "13F238C3DB0BF177FADD992CC15E15017B74FECD0BC68CC49D0382E388FC3BA4"
+  },
+  "cases": [
+    {"id":"INFO-STATE","layer":"L1","status":"PASS","observed":"Explicit zero output drops and three decoder drops were accepted independently. Null, boolean, string, negative, fractional and overflowing counts yielded unknown. Unavailable and disabled track IDs were distinguished, absent subtitle visibility stayed unknown, oversized and malformed source dimensions were rejected, and absent video output cleared the recorded format and geometry."},
+    {"id":"INFO-DETAIL","layer":"L1","status":"PASS","observed":"Software playback of independently generated and probed AVC High and HEVC Main 10 tracked the source, demux dimensions, current decoder and post-filter renderer input. A separate raw-video control exercised an actual demux-declared pixel format."},
+    {"id":"INFO-STATE","layer":"L1","status":"PASS","observed":"AVC exposed selected audio ID 1 and subtitle ID 1. HEVC video alone exposed neither track. Replacing with silent WAV retained only audio ID 1 and cleared published video dimensions, renderer input and video counters. Closing reset all selections and counter validity."},
+    {"id":"INFO-COST","layer":"L1","status":"PASS","method":"Source inspection","observed":"Each added field comes from source, track, output or drop properties already subscribed to for playback controls, video sizing or transport. The guard uses the existing playback-restart event. The Inspector backend schedules zero additional timers, property subscriptions or IPC commands."}
+  ],
+  "fixtures": [
+    {"name":"Generated AVC MP4 with silent AAC and timed text","sha256":"DDA5785F475B9C0221C079C22702E0690F8679717BE655C420C4DBF70EEFA2E9","ffprobeSha256":"152A32649BE211C212647E722B13F394E51F98D01F93C288E70D5BED3131A9F8","ffprobe":"h264, High, 320x180, yuv420p","engine":{"codec":"h264","profile":"High","containerDimensions":[320,180],"displayDimensions":[320,180],"declaredPixelFormat":null,"backend":"no","decoder":"h264","rendererInput":"yuv420p","outputDrops":0,"decoderDrops":0}},
+    {"name":"Generated HEVC MP4","sha256":"B29A18BD27CEE07DD235F48043740636C5460D2A77AFACD4E383E4F8CE583D84","ffprobeSha256":"79AC68C8BDA5E1C8A94DE33CA32D784BA2211670A4DF7BD1C4EA86788F18740B","ffprobe":"hevc, Main 10, 256x144, yuv420p10le","engine":{"codec":"hevc","profile":"Main 10","containerDimensions":[256,144],"displayDimensions":[256,144],"declaredPixelFormat":null,"backend":"no","decoder":"hevc","rendererInput":"yuv420p10","outputDrops":0,"decoderDrops":0}},
+    {"name":"Generated raw Y4M","sha256":"9F3D6845A0849801DF0597A85B19BB54E558E6FCC17B1BB8EA91A07267859F98","ffprobeSha256":"F8C0BE0CF9DDAF45CE2B4EEBBF125FB0E04815DBD698EFC23136E2A211DD47C4","engine":{"codec":"rawvideo","containerDimensions":[128,72],"displayDimensions":[128,72],"declaredPixelFormat":"yuv420p","rendererInput":"yuv420p"}},
+    {"name":"Generated silent WAV","sha256":"CB827087C0AC925FA980FF79C6D3C9F3CF463731A381A65C3641F2651EEBEA2B","ffprobeSha256":"6C6016EFF27A646942B62D4675E90D63036D74140347CFA5E9965116EF0183F4","ffprobe":"pcm_s16le audio only","engine":{"selectedAudio":1,"video":false,"rendererInput":null,"displayDimensions":null,"outputDrops":null,"decoderDrops":null}}
+  ],
+  "findings": [
+    "The demux track omitted format-name on both MP4s. The separate runtime process confirmed that omission. Its output-format properties were available. Raw Y4M furnished the positive source-declaration control.",
+    "The runtime can publish a 960x540 RGBA placeholder while opening a video and on an audio-only file. The source snapshot withholds output geometry, renderer input and both video counter flags until a video is selected and the first playback-restart event arrives.",
+    "The renderer input value is the pixel format after mpv video filters. Physical output format, transfer count, panel scanout, active hardware adapter and power require other instrumentation."
+  ],
+  "upstreamPropertyReference": "https://github.com/mpv-player/mpv/blob/bcde6b93cc/DOCS/man/input.rst"
+}

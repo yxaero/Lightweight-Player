@@ -1,0 +1,57 @@
+{
+    "scope":  "Integrated generated-only control regression",
+    "windows":  "10.0.26300.0",
+    "utc":  "2026-11-26T13:05:48.7142142Z",
+    "release":  "A01B4B7A8ECC5A82A8DCB310719792B05CBA7F6FBD2A69F834B6C7071B37EDDB",
+    "fixtureExecutable":  "0B17F4562E51E93CF3100A4231FC58333559990B84E46B3F15155498D75E7BB1",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "rawSha256":  "48112DAAAC2D529A58E0FA5CC486A8892912DB58AC3DC9EFA7EC4ABAAB5FE6BD",
+    "cases":  [
+                  {
+                      "id":  "INFO-KEYS",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "INFO-MEDIA",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "INFO-PRESETS",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SIDECAR-RELOAD",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "HISTORY-KEYS",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "STEP-SLOW",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RANGE-LOOP",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SOURCE-INTEGRITY",
+                      "status":  "PASS"
+                  }
+              ],
+    "loop":  {
+                 "completed":  100,
+                 "requested":  100,
+                 "observations":  3059,
+                 "maxPollGapMs":  88,
+                 "elapsedMs":  92583,
+                 "permittedFrames":  [
+                                         1,
+                                         2
+                                     ],
+                 "outFrame":  3
+             },
+    "overall":  "FAIL",
+    "reason":  "The observer timed out waiting seven seconds for its final process to exit after the individual checks completed. A subsequent check found no remaining test-owned player."
+}

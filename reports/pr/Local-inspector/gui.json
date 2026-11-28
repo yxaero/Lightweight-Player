@@ -1,0 +1,107 @@
+{
+    "scope":  "Visible ordinary Windows player UI, isolated shortcut and resume directory",
+    "runner":  "Dell XPS",
+    "windows":  "10.0.26300.0",
+    "utc":  "2026-11-26T13:03:05.9941104Z",
+    "comparison":  "A01B4B7A8ECC5A82A8DCB310719792B05CBA7F6FBD2A69F834B6C7071B37EDDB",
+    "observer":  "0B17F4562E51E93CF3100A4231FC58333559990B84E46B3F15155498D75E7BB1",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "criteria":  "E00832C4C35A4F12F7C5E57075FE63CD20BE5A76B17C5470C8D9EB8627D04029",
+    "capsCriteria":  "652968FC794287DA50D795A227930879B6D9A861398329F9417811291D1A4B63",
+    "testHelper":  "FD2F0BC13CF45D04EF961524AD73F29505CAC8A644C8E04D8500AAE4B379A0B0",
+    "testScript":  "839B12B53CFAA5CAA056B329980270E01BE60C979B5BFA6EEEEAB8A939663970",
+    "rawSha256":  "D6513961CFF5FB7758E46DDF28C1C9B27785FDB9C216713D9143F796755B06D7",
+    "generatedAvc":  "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+    "generatedHevc":  "A2366F25720BC2BF225AF0DB2AC9EBA5FBB4FB421F05A6AE5FE859AC9683DBD7",
+    "cases":  [
+                  {
+                      "id":  "INFO-KEYS",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "INFO-MEDIA",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "INFO-PRESETS",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "SOURCE-INTEGRITY",
+                      "status":  "PASS"
+                  }
+              ],
+    "samples":  [
+                    {
+                        "compact":  "Video information\r\nH/W · H.264 High\r\nDisplay   384 × 216 px\r\nClose information\r\n",
+                        "button":  "Decoder details, H/W · H.264 High",
+                        "focusBefore":  0,
+                        "focusAfter":  0,
+                        "viewportStable":  true,
+                        "heldDowns":  4
+                    },
+                    {
+                        "controlTraversal":  [
+                                                 102,
+                                                 111,
+                                                 112,
+                                                 113,
+                                                 106,
+                                                 104,
+                                                 103,
+                                                 105,
+                                                 107,
+                                                 108
+                                             ],
+                        "destination":  109
+                    },
+                    {
+                        "pointerControlFocus":  108,
+                        "capsOpenedInspector":  false
+                    },
+                    {
+                        "source":  "generated AVC",
+                        "details":  "Media information\r\nSource\r\nType   Local file\r\nTitle   Generated frame identity control\r\nVideo track   1\r\nStream codec ID   h264\r\nProfile   High\r\nSource dimensions   384 × 216 px\r\nDisplay dimensions   384 × 216 px\r\nSource pixel format   Unknown\r\n\r\nDecode and output\r\nObserved decoder mode   S/W · H.264 High\r\nDecoder   h264\r\nHardware API   None\r\nDecode preference   Use software\r\nFrame transfer   Unknown\r\nRenderer input pixel format   yuv420p\r\nNegotiated display output   Unknown\r\n\r\nAudio and subtitles\r\nAudio   None selected\r\nSubtitles   None selected\r\n\r\nDropped frames\r\nDecoder   0\r\nOutput   0\r\nClose information\r\n"
+                    },
+                    {
+                        "source":  "generated HEVC",
+                        "details":  "Media information\r\nSource\r\nType   Local file\r\nTitle   Generated HEVC timing\r\nVideo track   1\r\nStream codec ID   hevc\r\nProfile   Main\r\nSource dimensions   384 × 216 px\r\nDisplay dimensions   Unknown\r\nSource pixel format   Unknown\r\n\r\nDecode and output\r\nObserved decoder mode   Detecting · HEVC Main\r\nDecoder   Detecting\r\nHardware API   Detecting\r\nDecode preference   Use software\r\nFrame transfer   Unknown\r\nRenderer input pixel format   Unknown\r\nNegotiated display output   Unknown\r\n\r\nAudio and subtitles\r\nAudio   Track 1\r\nAudio delay   0 ms\r\nSubtitles   None selected\r\n\r\nDropped frames\r\nDecoder   Unknown\r\nOutput   Unknown\r\nClose information\r\n"
+                    },
+                    {
+                        "compact":  "Video information\r\nH/W · H.264 High\r\nDisplay   384 × 216 px\r\nClose information\r\n",
+                        "button":  "Decoder details, H/W · H.264 High",
+                        "focusBefore":  0,
+                        "focusAfter":  0,
+                        "viewportStable":  true,
+                        "heldDowns":  4
+                    },
+                    {
+                        "preset":  "player",
+                        "checked":  true,
+                        "defaultObservedBeforeSwitch":  true
+                    },
+                    {
+                        "compact":  "Video information\r\nH/W · H.264 High\r\nDisplay   384 × 216 px\r\nClose information\r\n",
+                        "button":  "Decoder details, H/W · H.264 High",
+                        "focusBefore":  0,
+                        "focusAfter":  0,
+                        "viewportStable":  true,
+                        "heldDowns":  4
+                    },
+                    {
+                        "preset":  "editor",
+                        "checked":  true,
+                        "persisted":  "editor"
+                    },
+                    {
+                        "restoredPreset":  "player",
+                        "checked":  true,
+                        "persisted":  "player"
+                    },
+                    {
+                        "customEndOpensCompactOnSurface":  true,
+                        "detailedCaretFrom":  0,
+                        "detailedCaretTo":  6
+                    }
+                ]
+}

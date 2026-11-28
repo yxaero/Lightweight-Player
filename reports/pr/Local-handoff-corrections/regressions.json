@@ -1,0 +1,91 @@
+{
+  "scope": "Generated-only playback regressions, Dell XPS and disposable settings observer. Physical listening and continuous recovery on a stalled device require separate evidence.",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "runs": [
+    {
+      "stage": "intermediate release candidate",
+      "shippingSha256": "19EA481C60E6CA2D44C6A280C51233551A071DE7BF2B83D9D95E6075763C5B44",
+      "observerSha256": "D32E251F4591153F475076B88664315059862CF5B7DEB13ADFC7646F20365EE2",
+      "harness": "tests/native/Test-LocalFileRepeat.ps1",
+      "harnessSha256": "FE1D48887348C1D81EA23AFA06982576DF5BCDD76D7884DEB734160F25DF762E",
+      "privateResultSha256": "3B0BB5F12E4532FAB0CE3D260A0FCB0F80705E0F4A68545E0E06346D7F2D97C8",
+      "cases": {
+        "REPEAT-CONTROL": "PASS",
+        "REPEAT-EOF": "PASS",
+        "REPEAT-RANGE": "PASS",
+        "REPEAT-SOURCE": "PASS",
+        "REPEAT-AUDIO": "PASS",
+        "REPEAT-FAILURE": "PASS",
+        "SOURCE-INTEGRITY": "PASS"
+      },
+      "observation": "The generated silent WAV wrapped twice on the default Windows output and reached end of file with repeat disabled during this run. A deliberately stalled test-only helper was stopped and the generated source reopened."
+    }
+  ],
+  "finalShippingSha256": "D5EDA9E1113C761D2121B8FF6E844F2736C6E1D89E0CE7C7E28D1BB8A8886DF5",
+  "finalObserverSha256": "612AB52C00C2E5755B5AF76B5827B6DFB2DDEBABF5F72F0C5A8AF48E49E020B4",
+  "finalObserverRuns": [
+    {
+      "harness": "tests/native/Test-LocalPresentedRange.ps1",
+      "harnessSha256": "D712B6C46CB5F708E7836C965C7C11368BC482DDBA684B35FA7F53DA7A41E2DB",
+      "privateResultSha256": "FF221ECABDB02964D49B8CD088AC2DD7046D8EC56C31D1D0EFCDAC4F766BBD3D",
+      "frameChecksMode": "ordinary video with AAC",
+      "cases": {
+        "ORACLE-BASELINE": "PASS",
+        "PTS-PICTURE": "PASS",
+        "PTS-TRANSITION": "PASS",
+        "RANGE-MOVING-GUARD": "PASS",
+        "RANGE-EDIT": "PASS",
+        "RANGE-LOOP": "PASS",
+        "PTS-FINAL-PICTURE": "PASS",
+        "RANGE-MENU-EOS": "PASS",
+        "PTS-AUDIO-TAIL": "PASS",
+        "RANGE-SOURCE": "PASS",
+        "RANGE-FRACTIONAL": "PASS",
+        "PTS-UNINDEXED-MOVIE": "PASS",
+        "PTS-HEVC": "PASS",
+        "SOURCE-INTEGRITY": "PASS"
+      }
+    },
+    {
+      "harness": "tests/native/Test-LocalFileRepeat.ps1",
+      "harnessSha256": "FE1D48887348C1D81EA23AFA06982576DF5BCDD76D7884DEB734160F25DF762E",
+      "privateResultSha256": "F18D06E86F3B1BD25B8C249873F0E21BBAACA0835E392605627EA7A163BA4701",
+      "cases": {
+        "REPEAT-CONTROL": "PASS",
+        "REPEAT-EOF": "PASS",
+        "REPEAT-RANGE": "PASS",
+        "REPEAT-SOURCE": "PASS",
+        "REPEAT-AUDIO": "PASS",
+        "REPEAT-FAILURE": "PASS",
+        "SOURCE-INTEGRITY": "PASS"
+      }
+    },
+    {
+      "harness": "tests/native/Test-LocalExplicitPlaylist.ps1",
+      "harnessSha256": "E73B81C7735484171B29BF7C044750D341823E26526C9585E78ED6EB7077D7E0",
+      "privateResultSha256": "A605C8EF78E656D8F5D1BD156CEA50A9315F60AFDB40B3D79A5C22381BB0524B",
+      "fixturesUnchanged": true,
+      "cases": {
+        "LIST-PANEL": "PASS",
+        "LIST-NAV": "PASS"
+      }
+    },
+    {
+      "harness": "tests/native/Test-LocalFolderNavigation.ps1",
+      "harnessSha256": "C35712AB6EF2869EF3DCB6B4E7D93B91B11ACDC958B89144BD81C50229FC73A4",
+      "privateResultSha256": "C0A911D524F305491DF39B78189E7BF1E06A6D5851F1D636E598C2C40F625DAE",
+      "completedSwitches": 100,
+      "allChildrenExited": true,
+      "cases": {
+        "NAV-100-SWITCHES": "PASS",
+        "NAV-SOURCE-INTEGRITY": "PASS"
+      }
+    }
+  ],
+  "finalCasesPassed": 25,
+  "interpretation": [
+    "The ordinary generated AAC presented-range run exercised 100 A/B loop wraps, reordered picture timestamps, end-of-file marking and source integrity.",
+    "The generated silent WAV wrapped twice on the default Windows output and reached end-of-file after repeat was disabled in this session. This check does not establish continuous physical recovery from an intermittent endpoint stall.",
+    "Playlist scope covered the in-canvas panel and navigation. Folder scope covered all 100 requested source switches through the ordinary player. Preset edits, personal media and clipboard operations were outside these runs."
+  ]
+}

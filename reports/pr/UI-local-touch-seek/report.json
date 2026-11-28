@@ -1,0 +1,35 @@
+{
+  "change": "Touch side double-tap seek streaks, touch title drag, touch reveal shows title with dock",
+  "requirements": ["KEYBOARD_SHORTCUTS 4.5", "UI-LOCAL-TOUCH TC-01", "UI-LOCAL-TOUCH TC-04 (middle third)", "UI-LOCAL-TOUCH-SEEK (draft)"],
+  "build": {
+    "toolchain": "llvm-mingw 20250826 clang 21.1.0, CMake 3.31.8, Ninja 1.13.1, Release",
+    "playerSha256": "6133F35B428B607EF929867AE9B08239218AD9555BF4408ACF1697BB32088D24",
+    "observerSha256": "69D408B5727DDAE7818384E8B8DC86FC0ED426A99986E489CF69641FD1C1C05F",
+    "originalControlObserverSha256": "7445888B5A2B903FBF494E27F0C9684AD39B76098B0B474B2BF766A9279DC47E",
+    "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "testScriptSha256": "0D4BEACD0E123925BB6E5D673FEB8E013A06EEC517535E5D2B03413C4130433B",
+    "acceptanceSha256": "04B9F1F52F37A5137E666EFE0D0D45A6E0544F2E1AFAA177F45FE1E8022F93E9"
+  },
+  "machine": { "os": "10.0.26300", "display": "2560x1600 at 175%", "input": "InjectTouchInput (no physical touchscreen used)" },
+  "gates": { "G0": "BLOCKED", "G1": "BLOCKED", "G2": "NOT_TESTED", "G3": "NOT_TESTED" },
+  "tests": [
+    { "id": "CTest", "layer": "L1", "status": "PASS", "observed": "29 passed, 1 skipped (player_frame_clipboard_isolated)" },
+    { "id": "TS-01", "layer": "L2", "status": "PASS", "evidence": "run-fixes.json" },
+    { "id": "TS-02", "layer": "L2", "status": "PASS", "evidence": "run-fixes.json", "control": "passthrough disabled: 0,0 px twice; enabled: 160,90 px twice" },
+    { "id": "TS-03", "layer": "L2", "status": "PASS", "evidence": "run-fixes.json" },
+    { "id": "TS-04", "layer": "L2", "status": "PASS", "evidence": "run-fixes.json" },
+    { "id": "TS-05", "layer": "L2", "status": "PASS", "evidence": "run-fixes.json" },
+    { "id": "TS-06", "layer": "L2", "status": "PASS", "evidence": "run-fixes.json" },
+    { "id": "TS-07", "layer": "L2", "status": "PASS", "evidence": "run-fixes.json" },
+    { "id": "TS-08", "layer": "L2", "status": "NOT_TESTED", "reason": "needs a camera or live source" },
+    { "id": "Original-tree control TS-01..TS-07", "layer": "L2", "status": "FAIL", "expected": true, "evidence": "run-original-control.json", "note": "TS-05/TS-06 fail as a cascade of side double-taps toggling fullscreen in the original" },
+    { "id": "UI-LOCAL-TOUCH TC-02, TC-03, TC-05..TC-07", "status": "NOT_TESTED", "reason": "reviewer harness not in repository" },
+    { "id": "Debug/ASan", "status": "NOT_TESTED", "reason": "not rerun for this change" },
+    { "id": "Physical touchscreen", "layer": "L5", "status": "NOT_TESTED", "reason": "owner check" }
+  ],
+  "testChanges": { "added": ["tests/native/Test-LocalTouchSeek.ps1", "tests/acceptance/UI-LOCAL-TOUCH-SEEK.md (draft, unapproved)"], "protectedModified": [] },
+  "resourceBounds": "three integers of streak state; one engine command per tap",
+  "fallback": "none; an unavailable step shows the existing reason",
+  "reviewer": "pending",
+  "ownerApproval": "pending"
+}

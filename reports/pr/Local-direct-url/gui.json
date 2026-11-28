@@ -1,0 +1,224 @@
+{
+  "scope": "Independent L2 observation of the Windows player opening a generated direct MP4 over IPv4 loopback HTTP.",
+  "verdict": "PASS",
+  "utc": "2026-11-26T15:22:03.3120642Z",
+  "machine": {
+    "windowsVersion": "10.0.26300.0",
+    "settings": "Disposable settings resolver, ordinary player commands and pinned playback child"
+  },
+  "sha256": {
+    "releasePlayer": "982EC1773802D89D131895729EA573E49F17A87BCF4B6B95FEC2B2A9CDF27619",
+    "isolatedPlayer": "05C1137323D5F078513CABD7BDA4BBEB56C8B77B8F79209E6CB90447519AAD48",
+    "playbackRuntime": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "acceptance": "389C8CF0F6E30ABD5EA26E44B09FEA52F582E408E4E8C0F29A4A3B6E97A30320",
+    "runner": "364EC01669F65AE4BDC2DDF6233B9D6C208AED46286BBE910104156A876C9A07",
+    "caseScript": "8C7AA6A29C92F3A986B557EDA3841D8F5408849DE830373249B2345AB941B3B0",
+    "server": "239375EC144883C42045BF4C132636B59BA443BE1D966C87F7ECF9F73173D114",
+    "windowObserver": "D49AEA24A25F6143E650FB22552BA1A45CA39CE8C1F3F6A9527D1D72371A26AB",
+    "ffmpeg": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+    "ffprobe": "0FDE260F5ABD35C9CAFD96F594CC76365A780C1B73A90E35B6A3409EA1DB1BF0",
+    "firstGeneratedFile": "F202C611CFAAE1A2A4D599E0598ADAC79494C63F8EBB8DBB8C7B8BBD8E98E81A",
+    "secondGeneratedFile": "9A8A1DB79922D71AE3686B366FBE6E180A6E890D73AC26EED52A1672539C8BE0",
+    "finalPrivateReceipt": "DDA1BA7A5399214F028997F6D462B67FA27C58E6408E6AB15715F73D9D612E9A"
+  },
+  "cases": [
+    {
+      "id": "DIRECT-ENTRY",
+      "status": "PASS",
+      "observed": "Pointer and Ctrl+U opened the in-canvas panel. It disclosed a complete temporary download before playback. A/I/J/Space, Ctrl+A/Backspace, Clear and Cancel worked. The same paused frame and playhead were retained.",
+      "pausedFrame": 2,
+      "monitoredRequestsBeforeSubmit": 0
+    },
+    {
+      "id": "DIRECT-HTTP",
+      "status": "PASS",
+      "observed": "The held response remained pending after 96 bytes. Both completed files then showed advancing pictures. The second file was seekable after the server stopped.",
+      "completedResponseBytes": [
+        3896,
+        5476
+      ],
+      "decodedPictures": [
+        {
+          "advancedToFrame": 2,
+          "seekFrame": 17,
+          "seekPtsSeconds": 7.48,
+          "softwareRgbReferenceSha256": "E3AFB4F0FD41E935425C6485F56923563F711580CC7CE2D0C1264F41542F74AE"
+        },
+        {
+          "advancedToFrame": 2,
+          "seekFrame": 17,
+          "seekPtsSeconds": 7.48,
+          "softwareRgbReferenceSha256": "181C6D7CE1681D20F9C22E4F41636E6ECC6E26463E10238E19E4813B13F38355"
+        }
+      ],
+      "totalRequests": 2
+    },
+    {
+      "id": "DIRECT-REJECT",
+      "status": "PASS",
+      "observed": "Malformed, credentialed, FTP, manifest, page and local-path entries were rejected before network access. HTTP 403/404, HTML, a playlist response, a short body, invalid bytes, an empty response and a stopped server showed errors. The generated local file reopened and advanced.",
+      "recognizedInvalidRequests": 0,
+      "errorEndpointRequests": 7,
+      "playlistTargetRequests": 0
+    },
+    {
+      "id": "DIRECT-REDIRECT",
+      "status": "PASS",
+      "requestsToRedirect": 1,
+      "requestsToDestination": 0,
+      "observed": "An actionable redirect message left the editor usable."
+    },
+    {
+      "id": "DIRECT-BOUNDS",
+      "status": "PASS",
+      "advertisedOverLimitBytes": 67108865,
+      "advertisedResponseBodyBytes": 0,
+      "unknownLengthSentBytes": 67108865,
+      "stagedBytesBeforeExtraByte": 67108864,
+      "stagedBytesAfterSizeError": 67108864,
+      "maximumObservedStagedBytes": 67108864,
+      "stalledResponseBytes": 96,
+      "stalledOperationSeconds": 30.0766871,
+      "declaredDeadlineSeconds": 30,
+      "observationToleranceSeconds": 2,
+      "observed": "A read-only shared handle measured the same temporary file across the extra byte. Both size failures and the timeout returned to the editor. Owned temporary files disappeared after cleanup."
+    },
+    {
+      "id": "DIRECT-CANCEL",
+      "status": "PASS",
+      "observed": "Escape, another URL, a local file, closing the source and exiting the player each closed a held connection. The replacement remote file displayed the expected later picture. The local replacement advanced after the previous server gate was released.",
+      "disconnectedHeldResponses": 5,
+      "bytesSentPerHeldResponse": 96,
+      "temporaryFilesAfterCleanup": 0
+    },
+    {
+      "id": "DIRECT-PRIVACY",
+      "status": "PASS",
+      "observed": "Synthetic path and query markers were absent from the main title, inspected information, temporary filename and observed child command line.",
+      "observedPlaybackChildren": 1,
+      "disposableProfileFilesPresent": 0,
+      "monitoredRequestsAfterLocalReopen": 0
+    },
+    {
+      "id": "SOURCE-INTEGRITY",
+      "status": "PASS",
+      "generatedInputsUnchanged": true
+    }
+  ],
+  "ordinaryExits": {
+    "milliseconds": [
+      120,
+      32,
+      104,
+      65,
+      38,
+      81,
+      36,
+      97
+    ],
+    "codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "earlierRuns": {
+    "releasePlayerSha256": "CBE6E9A4B1AD47A1C53ADC97642B6343C0B9EE87D594BECBB766E08F8C42EF67",
+    "firstReceiptSha256": "4AB40A2733044461290C628F8A96128F0A54673CC41B240D080CBDFAD86018CC",
+    "firstOutcome": "DIRECT-ENTRY failed an immediate read after asynchronous key input. The six other GUI cases and source integrity passed.",
+    "editorRepeatSha256": "E718631EE8B8CEAE9E1D70372C9A98F8247D08D71094E2279860B978C16F834A",
+    "repeatOutcome": "DIRECT-ENTRY and source integrity passed with up to 1.2 seconds for the individual key to reach the edit field. The same observer ran on the final release with the additional unknown-length size control.",
+    "previousFullCandidates": [
+      {
+        "releasePlayerSha256": "D6BB2C6B76CF29402EA743928AC4D701681AFC42F55A5F98B2443B5CFEDD462D",
+        "receiptSha256": "AA3A1865B2E58075D61EA80CFA52680DA99D013300014C95BC391852BCFDD9A4",
+        "status": "PASS",
+        "cases": 8,
+        "unknownLengthSentBytes": 67108865,
+        "stagedBytesAfterSizeError": 67108864,
+        "stalledOperationSeconds": 30.0734002
+      },
+      {
+        "releasePlayerSha256": "76E4B8912E9720E1FE28E6A3596C695FAFACE452280A3631AD49B5F7F7184460",
+        "receiptSha256": "B4D38014482BF95DA834C82131F3470FD389AE0EE626808D7E90A4078A298849",
+        "status": "PASS",
+        "cases": 8,
+        "stalledOperationSeconds": 30.0352801,
+        "localRegressionReceiptSha256": "EB7F148C31C4BA90A4CF51849E49DAECACC9F3F034379B46088465A4CE48B582"
+      }
+    ]
+  },
+  "unmeasuredHere": [
+    "System clipboard paste and IME",
+    "TLS trust and positive HTTPS playback",
+    "Process-wide socket auditing outside the monitored endpoints",
+    "Internet/range/live/adaptive playback and broader release assurance"
+  ],
+  "localRegression": {
+    "status": "PASS",
+    "releasePlayerSha256": "982EC1773802D89D131895729EA573E49F17A87BCF4B6B95FEC2B2A9CDF27619",
+    "receiptSha256": "1EC4D3732B81CFF5267B29C4C317510F3790799E4B533DB5AAC29C08359C7062",
+    "cases": [
+      {
+        "id": "CAPTION-KEYBOARD",
+        "status": "PASS"
+      },
+      {
+        "id": "SIDECAR-RELOAD",
+        "status": "PASS"
+      },
+      {
+        "id": "SOURCE-INTEGRITY",
+        "status": "PASS"
+      }
+    ],
+    "captionKeyboardObserverSha256": "D01ECC6F783E76AA0C2A35D9A1240BE5477B80C5157F393EEC2943A954783801",
+    "sidecarObserverSha256": "CB4F4FEA1C0DA123A37B25046585FD858BF1E7082A410F40408932FAE8749783",
+    "ordinaryExitMilliseconds": [
+      105,
+      112
+    ],
+    "ordinaryExitCodes": [
+      0,
+      0
+    ]
+  },
+  "resumeSettingsRegression": {
+    "status": "PASS",
+    "isolatedStage": "New-LocalSettingsObserver staged the ordinary player against a fresh, previously unused test profile.",
+    "releasePlayerSha256": "982EC1773802D89D131895729EA573E49F17A87BCF4B6B95FEC2B2A9CDF27619",
+    "receiptSha256": "557FBE1023D8F58DC22FE7692CECE31DFE5943065050220A06C74C65824A7B56",
+    "cases": [
+      {
+        "id": "RESUME-SETTINGS",
+        "status": "PASS"
+      },
+      {
+        "id": "SOURCE-INTEGRITY",
+        "status": "PASS"
+      }
+    ],
+    "resolverSha256": "BB3AE8B9B31303D0C7E373A0CA58E60FCACB5645180B4A561B43B72DC49A397B",
+    "caseObserverSha256": "74F03543D8F1D8B61E05DBF18E8ED466B7088A9553C04DB0C57703EC0AA52DF5",
+    "protectedContractSha256": "ED00103DE0D15FA576F4281F48688E0E8062B51405B3D417BB0FE5F7F8CBEDE2",
+    "ordinaryExitMilliseconds": [
+      104,
+      195,
+      125,
+      105,
+      113
+    ],
+    "ordinaryExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+    "os":  "10.0.26300.0",
+    "utc":  "2026-11-27T12:32:36.9392960Z",
+    "status":  "PASS",
+    "release":  "F9355286166C97017CBC8F036AE1A6FA673DDA029B29C550242D8F049966F7F9",
+    "observer":  "F57666A6E7240C5CF035B4467FA7F14F27B32E78C55682F9FD6FEAEDE67822FD",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "package":  "02D0D1F69B25E3F0B8DB8714896A59BF0A6E0FA6B8E6F7A4C5EDDA4555FC51DE",
+    "bytes":  37912064,
+    "buildA":  "02D0D1F69B25E3F0B8DB8714896A59BF0A6E0FA6B8E6F7A4C5EDDA4555FC51DE",
+    "buildB":  "02D0D1F69B25E3F0B8DB8714896A59BF0A6E0FA6B8E6F7A4C5EDDA4555FC51DE",
+    "delivered":  "02D0D1F69B25E3F0B8DB8714896A59BF0A6E0FA6B8E6F7A4C5EDDA4555FC51DE",
+    "entries":  1,
+    "cases":  {
+                  "concurrentCold":  "PASS",
+                  "playback":  "PASS",
+                  "missing":  "PASS",
+                  "altered":  "PASS"
+              },
+    "presentedRgb":  [
+                         "C94333",
+                         "2CA85C",
+                         "2F68AD"
+                     ],
+    "cachePayloadBytes":  125085696,
+    "shortcut":  {
+                     "status":  "PASS",
+                     "player":  "F9355286166C97017CBC8F036AE1A6FA673DDA029B29C550242D8F049966F7F9",
+                     "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85"
+                 }
+}

@@ -1,0 +1,478 @@
+{
+  "test": "Local presented frames and review ranges, independent Windows GUI",
+  "status": "PASS",
+  "scope": "Local preview on generated media",
+  "layer": "L2",
+  "utc": "2026-11-26T10:22:28.1442706Z",
+  "windows": "10.0.26300.0",
+  "configuration": "Release",
+  "requirements": [
+    "PLAY-04 local frame identity subset",
+    "PLAY-05 local paused markers",
+    "AC-05 visual interval",
+    "KB-009/010/011/047 local subset"
+  ],
+  "acceptance": "../../../tests/acceptance/LOCAL-PRESENTED-RANGE.md",
+  "acceptanceSha256": "CA0320E9C25518C9E1E8C78C81CD67BD672BCD0EACA43EC440E780687D4AE1DC",
+  "driver": "../../../tests/native/Test-LocalPresentedRange.ps1",
+  "observers": {
+    "Test-LocalPresentedRange.ps1": "16B872FF54CF561767282451F19425A8ACC587969308135FB274243722898169",
+    "RangeReviewWindows.cs": "B634915903DD4961CBE33894880AE5B7527DC572757B1C57A2D71E6722A81AA1",
+    "PlayerReviewWindows.cs": "924A064C7D8C416D67E4AE76692F9EC43E5E88B36C4941CFF1CE0E2FA7E8D5F7",
+    "SeekPreviewWindows.cs": "936C9FF7061EBA9187C09467ABDF997C367992B0F694727EA20C498E6E6DFDE8",
+    "FolderNavigationMenu.cs": "0B0EB5E04F1E617074B15D6D2E7F77D184D69646C13E0E25A9BCD2220EC191DD"
+  },
+  "playerSha256": "59246AB6441B3C1625D06495F19CB51BE40335BE9AB3CA39545B132611F44452",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "ffmpegSha256": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+  "ffprobeSha256": "0FDE260F5ABD35C9CAFD96F594CC76365A780C1B73A90E35B6A3409EA1DB1BF0",
+  "privateReceiptSha256": "1CFC525FA5F694AD9ADC794066C86204683BFAE544AA9D46CCEF731652E073A0",
+  "cases": [
+    {
+      "id": "ORACLE-BASELINE",
+      "status": "PASS"
+    },
+    {
+      "id": "PTS-PICTURE",
+      "status": "PASS"
+    },
+    {
+      "id": "PTS-TRANSITION",
+      "status": "PASS"
+    },
+    {
+      "id": "RANGE-MOVING-GUARD",
+      "status": "PASS"
+    },
+    {
+      "id": "RANGE-EDIT",
+      "status": "PASS"
+    },
+    {
+      "id": "RANGE-LOOP",
+      "status": "PASS"
+    },
+    {
+      "id": "PTS-FINAL-PICTURE",
+      "status": "PASS"
+    },
+    {
+      "id": "RANGE-MENU-EOS",
+      "status": "PASS"
+    },
+    {
+      "id": "PTS-AUDIO-TAIL",
+      "status": "PASS"
+    },
+    {
+      "id": "RANGE-SOURCE",
+      "status": "PASS"
+    },
+    {
+      "id": "RANGE-FRACTIONAL",
+      "status": "PASS"
+    },
+    {
+      "id": "PTS-UNINDEXED-MOVIE",
+      "status": "PASS"
+    },
+    {
+      "id": "PTS-HEVC",
+      "status": "PASS"
+    },
+    {
+      "id": "SOURCE-INTEGRITY",
+      "status": "PASS"
+    }
+  ],
+  "ordinaryLoop": {
+    "completed": 100,
+    "requested": 100,
+    "observations": 3387,
+    "maxPollGapMs": 58,
+    "elapsedMs": 92812,
+    "permittedFrames": [
+      1,
+      2
+    ],
+    "outFrame": 3
+  },
+  "fractionalLoop": {
+    "cycles": 6,
+    "expectedSequence": [
+      1,
+      2,
+      3
+    ],
+    "excludedFrame": 4,
+    "samples": 210,
+    "maxPollGapMs": 34,
+    "elapsedMs": 6082
+  },
+  "fileEndLoops": {
+    "normal": {
+      "observedWrapsIncludingLastPicture": 2,
+      "picture22Samples": 174,
+      "picture23Samples": 2,
+      "maxPollGapMs": 11,
+      "elapsedMs": 1466,
+      "transitions": [
+        {
+          "id": 23,
+          "ms": 724
+        },
+        {
+          "id": 22,
+          "ms": 733
+        },
+        {
+          "id": 23,
+          "ms": 1457
+        },
+        {
+          "id": 22,
+          "ms": 1466
+        }
+      ]
+    },
+    "slow": {
+      "observedWrapsIncludingLastPicture": 2,
+      "picture22Samples": 187,
+      "picture23Samples": 2,
+      "maxPollGapMs": 9,
+      "elapsedMs": 1574,
+      "transitions": [
+        {
+          "id": 23,
+          "ms": 83
+        },
+        {
+          "id": 22,
+          "ms": 91
+        },
+        {
+          "id": 23,
+          "ms": 1566
+        },
+        {
+          "id": 22,
+          "ms": 1574
+        }
+      ]
+    }
+  },
+  "lastOrdinaryPicture": {
+    "visibleFrame": 23,
+    "referencePts": "10.160000",
+    "transport": "Play",
+    "range": "Seek, In 00:00.360, Out 00:10.160, Loop off",
+    "status": "PASS"
+  },
+  "audioTail": {
+    "requestedFraction": 0.8190954773869347,
+    "railPermille": 819,
+    "visibleFrame": 23,
+    "lastPresentation": "10.160000",
+    "afterIn": "Seek, In 00:00.000, Out Unset, Loop off",
+    "afterOut": "Seek, In 00:00.000, Out Unset, Loop off"
+  },
+  "hevc": {
+    "inTicks": 4608,
+    "outTicks": 61440,
+    "inPicture": 1,
+    "outPicture": 11,
+    "nativeRange": "Seek, In 00:00.360, Out 00:04.800, Loop off"
+  },
+  "unsupportedMatroska": {
+    "inRejected": true,
+    "outRejected": true,
+    "visibleFrameAfterSeek": 16,
+    "visibleReason": "Frame marking needs a supported local MP4 video timing table."
+  },
+  "movingFrameMarking": {
+    "status": "BLOCKED",
+    "reason": "Pinned player offers frame marking while paused. Four ordinary marker keys left the stored range intact while the visible video advanced.",
+    "visibleReason": "Pause to set a frame marker."
+  },
+  "nativeAutomationName": "Seek, In 00:00.360, Out 00:09.800, Loop off",
+  "pixelAndLabelObservations": [
+    {
+      "action": "step oracle",
+      "frame": 0,
+      "referencePTS": "0.000000",
+      "observedRGB": "D87E24",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 1,
+      "referencePTS": "0.360000",
+      "observedRGB": "7DD97F",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek"
+    },
+    {
+      "action": "step oracle",
+      "frame": 3,
+      "referencePTS": "1.280000",
+      "observedRGB": "D8247E",
+      "range": "Seek"
+    },
+    {
+      "action": "backstep oracle",
+      "frame": 3,
+      "referencePTS": "1.280000",
+      "observedRGB": "D8247E",
+      "range": "Seek"
+    },
+    {
+      "action": "A at start",
+      "frame": 0,
+      "referencePTS": "0.000000",
+      "observedRGB": "D87E24",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "I after seek to 4.0236 s",
+      "frame": 10,
+      "referencePTS": "4.440000",
+      "observedRGB": "7DD824",
+      "range": "Seek, In 00:04.440, Out Unset, Loop off"
+    },
+    {
+      "action": "O after forward step",
+      "frame": 11,
+      "referencePTS": "4.800000",
+      "observedRGB": "2323D9",
+      "range": "Seek, In 00:04.440, Out 00:04.800, Loop off"
+    },
+    {
+      "action": "A after backward step",
+      "frame": 10,
+      "referencePTS": "4.440000",
+      "observedRGB": "7DD824",
+      "range": "Seek, In 00:04.440, Out 00:04.800, Loop off"
+    },
+    {
+      "action": "I after seek to 7.4578 s",
+      "frame": 17,
+      "referencePTS": "7.480000",
+      "observedRGB": "227E24",
+      "range": "Seek, In 00:07.480, Out Unset, Loop off"
+    },
+    {
+      "action": "O after forward step",
+      "frame": 18,
+      "referencePTS": "8.040000",
+      "observedRGB": "D97E7D",
+      "range": "Seek, In 00:07.480, Out 00:08.040, Loop off"
+    },
+    {
+      "action": "A after backward step",
+      "frame": 17,
+      "referencePTS": "7.480000",
+      "observedRGB": "227E24",
+      "range": "Seek, In 00:07.480, Out 00:08.040, Loop off"
+    },
+    {
+      "action": "I immediately after pending step",
+      "before": 0,
+      "after": 0,
+      "range": "Seek"
+    },
+    {
+      "action": "I immediately after pending step",
+      "before": 1,
+      "after": 1,
+      "range": "Seek"
+    },
+    {
+      "action": "I immediately after pending step",
+      "before": 2,
+      "after": 2,
+      "range": "Seek"
+    },
+    {
+      "action": "I immediately after pending step",
+      "before": 3,
+      "after": 3,
+      "range": "Seek"
+    },
+    {
+      "action": "A during playback",
+      "before": 1,
+      "after": 1,
+      "referencePTS": "0.360000",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "B during playback",
+      "before": 2,
+      "after": 2,
+      "referencePTS": "0.840000",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "I during playback",
+      "before": 3,
+      "after": 3,
+      "referencePTS": "1.280000",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "O during playback",
+      "before": 4,
+      "after": 4,
+      "referencePTS": "1.760000",
+      "range": "Seek, In 00:00.000, Out Unset, Loop off"
+    },
+    {
+      "action": "I after stepping an enabled range",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek, In 00:00.840, Out 00:01.280, Loop on"
+    },
+    {
+      "action": "O suspends equal range",
+      "frame": 2,
+      "referencePTS": "0.840000",
+      "observedRGB": "232323",
+      "range": "Seek, In 00:00.840, Out 00:00.840, Loop off"
+    },
+    {
+      "action": "Menu selects exclusive end of media",
+      "lastFrame": 23,
+      "lastFramePts": "10.160000",
+      "containerEnd": "10.200000",
+      "range": "Seek, In 00:00.360, Out 00:10.200 (end of file), Loop off"
+    },
+    {
+      "action": "I on generated hvc1",
+      "frame": 1,
+      "referencePTS": "0.360000",
+      "observedRGB": "7CD87C",
+      "range": "Seek, In 00:00.360, Out Unset, Loop off"
+    },
+    {
+      "action": "O after HEVC seek",
+      "frame": 11,
+      "referencePTS": "4.800000",
+      "observedRGB": "2323D9",
+      "range": "Seek, In 00:00.360, Out 00:04.800, Loop off"
+    }
+  ],
+  "generatedFixtures": {
+    "vfrAvc": {
+      "sha256": "2E4682161498499B1D815294CEA1808C65BEB629521CCAE588F199C2E8515E60",
+      "timeBase": "1/12800",
+      "rgbReferenceSha256": "181C6D7CE1681D20F9C22E4F41636E6ECC6E26463E10238E19E4813B13F38355",
+      "frameCount": 24,
+      "duration": "10.200000"
+    },
+    "fractionalAvc": {
+      "sha256": "024DD28C25A00C5F4AA89BACF8E6DF0958AD1A04AE21EEED5E72948F658E0468",
+      "timeBase": "1/30000",
+      "rgbReferenceSha256": "181C6D7CE1681D20F9C22E4F41636E6ECC6E26463E10238E19E4813B13F38355",
+      "exclusiveOutTicks": 40040
+    },
+    "hevc": {
+      "sha256": "A2366F25720BC2BF225AF0DB2AC9EBA5FBB4FB421F05A6AE5FE859AC9683DBD7",
+      "tag": "hvc1",
+      "timeBase": "1/12800",
+      "rgbReferenceSha256": "4E5C2CF4C46A01CE56B5448A4D1CD538EBD343E3E2F6D42F02F303590525A21D"
+    },
+    "matroskaRemux": "3498F6F6F6C12B7EB688673100BC3A2CEA11297DCE33B20C31EAF03F46C6409F",
+    "audioOnly": "3A678C244C2EF003678ECDD04351D249C6407BBD9039A5E9373545AA8FD0C439",
+    "audioTail": {
+      "sha256": "84C302962A29EFBFFACADBFBF380CF37DCAC83B39CD19D4DD3C03780E53613AF",
+      "videoSeconds": 10.2,
+      "audioSeconds": 18
+    }
+  },
+  "earlierAttempts": [
+    {
+      "receiptSha256": "6FED21193EAC4FDDF9CBAFAF63B70125753C00206D3C13B140CCA64F1A7B0ABD",
+      "playerSha256": "5E8011F8BA4A6DE47817B7E44A3556B7B75FCBD65C42B9B6068FC2F81A933583",
+      "cases": 2,
+      "passed": 2,
+      "observation": "Prior installed preview showed the independently coded successive frames during pause/stepping."
+    },
+    {
+      "receiptSha256": "2BB8510C5F6188F2762CF79814BD0ACC47B774E29D7EDFDA2E8DA31D6125BFEA",
+      "playerSha256": "28537CDA5E5E9C6F8E4DD2B3C4C4D47071D525C8277510C73F91AE31FE4AFADD",
+      "cases": 11,
+      "passed": 5,
+      "observation": "First integrated run saw the exclusive fractional out picture. Several sequential cases also hit pause/step errors; each GUI group was subsequently isolated in its own player process."
+    },
+    {
+      "receiptSha256": "71A7955E72658B437D73342A3FA0D0279EADE48D1141B2740012435A3F69E405",
+      "playerSha256": "28537CDA5E5E9C6F8E4DD2B3C4C4D47071D525C8277510C73F91AE31FE4AFADD",
+      "cases": 5,
+      "passed": 4,
+      "observation": "Isolated positive pixel match for frame 2 at 0.840000 seconds, but active-range In incorrectly became 0.822. Moving refusal and three regular loops passed."
+    },
+    {
+      "receiptSha256": "F454A5C14FF2320966BA9880800E128A7BE5793E1F39AFF9053B805C20CF0786",
+      "playerSha256": "75571BD53026DA01B7CFCED7CCC145625B3F2E8095E3C4BA7287970F8D6423A2",
+      "cases": 12,
+      "passed": 9,
+      "observation": "The fractional out-picture regression was fixed. A paused visible 0.840000-second picture still yielded In 0.832, and setting Out on the 10.160000-second final picture did not take effect. The end-of-file test observed one complete wrap in five seconds with coarse polling."
+    },
+    {
+      "receiptSha256": "64246B043190F30328FA51E408881397D9CF32C3469FF0E0A6CB8D9DBD9A4C62",
+      "playerSha256": "75571BD53026DA01B7CFCED7CCC145625B3F2E8095E3C4BA7287970F8D6423A2",
+      "cases": 2,
+      "passed": 2,
+      "observation": "Faster owned-pixel polling verified two last-picture wraps at ordinary and quarter speed. This observer change retained the earlier failure receipt."
+    },
+    {
+      "receiptSha256": "2ED1F48A311E5744A56E82E473CB849C171CA12460FD9C7B67E4662C9CB015FD",
+      "playerSha256": "691CE99C76E47521CA3659287571D624502B23AB49D4836212F867917DF2D33B",
+      "cases": 14,
+      "passed": 14,
+      "observation": "The first build combining MP4 timing, paused loop editing and held-frame protection passed all fourteen groups, with three ordinary and six fractional cycles."
+    }
+  ],
+  "measurement": [
+    "Each GUI group launches the ordinary staged player into a fresh process and uses ordinary shortcuts, a native popup or seek rail. The source has a distinct color per video picture. A separate ffmpeg software decoder produced the RGB reference and ffprobe supplied presentation timestamps from decoded frames. The observer samples one covered-by-player screen pixel and rejects ambiguous colors. It records no screen images.",
+    "The ordinary loop polls displayed pictures and counts transitions from its last included frame back to its first. The fractional out time rounds upward in a six-decimal representation. Gaps in visual sampling are reported per case. A fleeting out picture between two observations or a physical scanout artifact is outside this observation.",
+    "The last video picture is distinguishable from the file-end value even when the audio span differs. Short last-picture visibility was observed at both tested rates; dwell fidelity and audio-gap timing were not measured.",
+    "The installed OS accessibility provider exposed the native seek slider role and range name. Physical screen-reader review, hardware color, power and owner milestone gates remain separate."
+  ],
+  "independentReview": {
+    "verdict": "APPROVE",
+    "scope": "Paused frame marking, range editing and visual loop membership on the tested local Windows preview. Formal milestone acceptance remains open.",
+    "findings": [
+      {
+        "source": "src/player/main.cpp:1039",
+        "review": "Menu availability, keyboard commands and the slider name describe the same paused range state. The verified moving and unsupported-source messages tell the user how frame marking is limited."
+      },
+      {
+        "source": "src/player/mp4_frame_times.cpp:160",
+        "review": "The parser requires a self-contained, supported video track and validates each table's shape before building ordered source timestamps. The movie box, total boxes and timestamp counts have explicit caps. Close and source changes invalidate the timing worker revision before prior work can publish."
+      },
+      {
+        "source": "src/player/engine.cpp:646",
+        "review": "Sample, clock and confirmation requests are matched to the current command and picture revision. The engine uses the MP4 timestamps for marks and manages native clipping separately while paused. The two earlier audio-clock substitutions and fractional out-point leak have matching positive regressions on the frozen build."
+      },
+      {
+        "source": "tests/native/Test-LocalPresentedRange.ps1",
+        "review": "The two final-picture appearances per speed on the end-of-file fixture were each brief in this observer. The run establishes inclusion and wrap order. Exact dwell and audio gaps, physical scanout and screen-reader use, broader media and owner approval remain open."
+      }
+    ],
+    "checked": [
+      "Frozen Release raw GUI receipt and observer hashes",
+      "Independent generated frame timestamps, RGB and source integrity",
+      "Historical raw failures and focused diagnostic receipts",
+      "Protected acceptance contract, command registry, range model, parser worker, seek and response lifetimes",
+      "Project report gate declarations and milestone roadmap"
+    ]
+  }
+}

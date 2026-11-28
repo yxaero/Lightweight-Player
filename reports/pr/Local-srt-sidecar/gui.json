@@ -1,0 +1,547 @@
+{
+  "issue": "MEDIA-002",
+  "requirement": "SUB-02",
+  "acceptance": "AC-11",
+  "review": "APPROVE",
+  "scope": "Automatic loading of the exact-basename local SRT on opening video; track selection, cue rendering and file replacement.",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "contract": "../../../tests/acceptance/LOCAL-SRT-SIDECAR.md",
+  "contractSha256": "98462D3FFDFDA23F561665DEC3C9E378C6A6174DE2356BF3191B0E10688415E0",
+  "observer": "../../../tests/native/Test-LocalPresentedRange.ps1",
+  "observerHashes": {
+    "Test-LocalPresentedRange.ps1": "EF1BC70D580AA65399CC7AABFBDF7F8497A5131319AB48E7A70491176470843F",
+    "RangeReviewWindows.cs": "B46F3140600664149877D8B47E92AD2E519750ECE09C23ACB03DA1F9901E5393",
+    "PlayerReviewWindows.cs": "EF9D43B70A50B7759A85A8088549B4C541C176CD436F32D868CEF086CB9799EF",
+    "SeekPreviewWindows.cs": "936C9FF7061EBA9187C09467ABDF997C367992B0F694727EA20C498E6E6DFDE8",
+    "FolderNavigationMenu.cs": "68669E117E4321AAF3EAB9BE9ECD4A328353D06D56B042A5B0F7471ED4517DAA",
+    "SrtSidecarCases.ps1": "A30D7D862A0F3A349C16052CD7FE7749D5ED033B80A9A490F04AC319BA045477"
+  },
+  "fixtureHashes": {
+    "pairedVideo": "AD9C4CC4BC0ECF4760F62CFC91481B74CDC819BA4EC1580E85BA059DD9FC5F38",
+    "pairedSrt": "D05EFC0FE71E73EAA2477220A0C3D27E635BC526AF8D0C61EF90D40A13B51754",
+    "replacementVideo": "D06BF897FACA3390EB0C0890D57B7557501663B14048F72C13E12379369DD6D0",
+    "nearMissSrt": "CBF38FFE5FA77359EC44C32FB6EC0F8FC246E6F64B225B743F32E5E43C1D468E",
+    "missingVideo": "4D57DDA5C559D9383880FE02E5B4F541B0E4EA3B1C7DE276D92C624001C036C2",
+    "invalidVideo": "B02E7EA4522758E1A638FBE3FEC9632B94B3A0755702130E1CAF61E5EFA69707",
+    "embeddedVideo": "D8204447328B46B99942E70A97617FB2CAD31A4BE9272B6CC87B21A6AB37089D",
+    "embeddedSibling": "D05EFC0FE71E73EAA2477220A0C3D27E635BC526AF8D0C61EF90D40A13B51754",
+    "manualSrt": "CBF38FFE5FA77359EC44C32FB6EC0F8FC246E6F64B225B743F32E5E43C1D468E",
+    "embeddedSourceSrt": "CBF38FFE5FA77359EC44C32FB6EC0F8FC246E6F64B225B743F32E5E43C1D468E",
+    "oversizedVideo": "5A45E99403767A5A9A5A7009B01770C4EEBA08E7A8D86909E715A35160604163",
+    "oversizedSrt": "9EF6CC5EA0FA3D21B8A6E4EF61EE0F2A66E9ABDDCA1E2577B636576454F3F006",
+    "unreadableVideo": "E6A81B9B7684723482CCE6CA3001426003E954A42D487D3A2D6DC17D5A5A652F",
+    "lockedSrt": "D05EFC0FE71E73EAA2477220A0C3D27E635BC526AF8D0C61EF90D40A13B51754"
+  },
+  "tools": {
+    "ffmpegSha256": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+    "ffprobeSha256": "0FDE260F5ABD35C9CAFD96F594CC76365A780C1B73A90E35B6A3409EA1DB1BF0"
+  },
+  "observations": {
+    "oracle": "Paired generated 384×216 AVC VFR originals, known text cues and independently authored narrow and wide references. Read actual presentation pixels in a bounded band of the owned visible window. The source colors do not reach the white threshold. Native track menus identify the selected row independently.",
+    "release": [
+      {
+        "action": "bare reference",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1 · manual independent.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "manual narrow reference",
+        "whiteSamples": 84,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1 · manual independent.srt",
+          "Track 2 · cut · review.海 Ω.cut.srt"
+        ],
+        "selected": 2
+      },
+      {
+        "action": "manual wide reference",
+        "whiteSamples": 1733,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1 · cut · review.海 Ω.cut.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "matched launcher at cue start",
+        "whiteSamples": 1733,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1 · cut · review.海 Ω.cut.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "same original with None",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1 · cut · review.海 Ω.cut.srt"
+        ],
+        "selected": 0
+      },
+      {
+        "action": "matched track reselected",
+        "whiteSamples": 1733,
+        "frame": 0
+      },
+      {
+        "action": "after cue ends",
+        "whiteSamples": 0,
+        "frame": 12
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1",
+          "Track 2 · embedded.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "selected embedded narrow cue",
+        "whiteSamples": 84,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1",
+          "Track 2 · embedded.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "selected exact wide sidecar",
+        "whiteSamples": 1733,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1",
+          "Track 2 · embedded.srt"
+        ],
+        "selected": 2
+      },
+      {
+        "action": "None on dual-track movie",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1",
+          "Track 2 · embedded.srt"
+        ],
+        "selected": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1 · cut · review.海 Ω.cut.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "other directory same stem with only language-suffixed near miss",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1 · manual independent.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "manually loaded narrow cue",
+        "whiteSamples": 84,
+        "frame": 0
+      },
+      {
+        "action": "missing after manual SRT",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "directory in place of SRT",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "valid wide cue followed by padding to 4 MiB + 1",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "exclusively locked valid SRT",
+        "whiteSamples": 0,
+        "frame": 0
+      }
+    ],
+    "debugAddressSanitizer": [
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1 · cut · review.海 Ω.cut.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "matched launcher at cue start",
+        "whiteSamples": 1733,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1 · cut · review.海 Ω.cut.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "same original with None",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1 · cut · review.海 Ω.cut.srt"
+        ],
+        "selected": 0
+      },
+      {
+        "action": "matched track reselected",
+        "whiteSamples": 1733,
+        "frame": 0
+      },
+      {
+        "action": "after cue ends",
+        "whiteSamples": 0,
+        "frame": 12
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1",
+          "Track 2 · embedded.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "selected embedded narrow cue",
+        "whiteSamples": 84,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1",
+          "Track 2 · embedded.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "selected exact wide sidecar",
+        "whiteSamples": 1733,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1",
+          "Track 2 · embedded.srt"
+        ],
+        "selected": 2
+      },
+      {
+        "action": "None on dual-track movie",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1",
+          "Track 2 · embedded.srt"
+        ],
+        "selected": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1 · cut · review.海 Ω.cut.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "other directory same stem with only language-suffixed near miss",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "track menu",
+        "labels": [
+          "None",
+          "Track 1 · manual independent.srt"
+        ],
+        "selected": 1
+      },
+      {
+        "action": "manually loaded narrow cue",
+        "whiteSamples": 84,
+        "frame": 0
+      },
+      {
+        "action": "missing after manual SRT",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "directory in place of SRT",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "valid wide cue followed by padding to 4 MiB + 1",
+        "whiteSamples": 0,
+        "frame": 0
+      },
+      {
+        "action": "exclusively locked valid SRT",
+        "whiteSamples": 0,
+        "frame": 0
+      }
+    ]
+  },
+  "runs": [
+    {
+      "stage": "baseline-observer-calibration",
+      "utc": "2026-11-26T12:13:22.6474903Z",
+      "rawReportSha256": "2FAB6C03658968A19B55B2CC9D974706E71E190EE3F32C6CF978F820765EA3D9",
+      "launcherSha256": "AEE72DBD2DFAE7C44CEADD597D2E7CC2CB70D0D7630A36993DF93A437202161E",
+      "codecSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "caseObserverSha256": "502AD027EA9EAC7ED2E54C097E94B0A07165EA2127B102A9381822E9B223D734",
+      "notes": "Absent menu on the exact pair. Opening a second menu by hover also failed; subsequent observations waited for its normal sibling commands and used a click if hover did not open it.",
+      "cases": [
+        {
+          "id": "SIDECAR-MATCH",
+          "status": "FAIL",
+          "error": "Expected 1 subtitle tracks but the Track submenu is absent."
+        },
+        {
+          "id": "SIDECAR-INPUT",
+          "status": "FAIL",
+          "error": "Subtitles controls did not open. "
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "stage": "reviewed-negative-control",
+      "utc": "2026-11-26T12:14:22.5668361Z",
+      "rawReportSha256": "1A2A899AFCE8DB824A9790FE2EF53E0B25ED07CBF3508E38920EFD8A7633C36D",
+      "launcherSha256": "AEE72DBD2DFAE7C44CEADD597D2E7CC2CB70D0D7630A36993DF93A437202161E",
+      "codecSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "caseObserverSha256": "921AD507F0D5BB497F27BF0E53E5FFBBD398142AA2B9D61B0658CE08A4769601",
+      "notes": "The manually loaded narrow and wide references rendered. The exact automatically discovered track was absent. Invalid directory and input integrity passed.",
+      "cases": [
+        {
+          "id": "SIDECAR-REFERENCE",
+          "status": "PASS"
+        },
+        {
+          "id": "SIDECAR-MATCH",
+          "status": "FAIL",
+          "error": "Expected 1 subtitle tracks but the Track submenu is absent."
+        },
+        {
+          "id": "SIDECAR-INPUT",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "stage": "interim-observer-calibration",
+      "utc": "2026-11-26T12:15:10.9625260Z",
+      "rawReportSha256": "1B04B5C1105D06B06D8AC0B9F36D17B9534D89336786B2197BC32D5E7A4CA085",
+      "launcherSha256": "B680B4FBE0193819C44BFBA444FB38CB01AC0068EE066BB964667369FD0C26E2",
+      "codecSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "caseObserverSha256": "921AD507F0D5BB497F27BF0E53E5FFBBD398142AA2B9D61B0658CE08A4769601",
+      "notes": "The viewer rendered the initially selected sibling and respected the embedded default. The observer cancelled some outstanding native menu clicks and reused an ambiguous source title.",
+      "cases": [
+        {
+          "id": "SIDECAR-REFERENCE",
+          "status": "PASS"
+        },
+        {
+          "id": "SIDECAR-MATCH",
+          "status": "FAIL",
+          "error": "Matched subtitle pixels disagree with the clean reference: on=1733, off=0, restored=0, past=0."
+        },
+        {
+          "id": "SIDECAR-PRECEDENCE",
+          "status": "FAIL",
+          "error": "Expected 2 subtitle tracks, selected 0; observed 2, selected 2."
+        },
+        {
+          "id": "SIDECAR-SOURCE",
+          "status": "FAIL",
+          "error": "Paused frame 0 did not stay visible."
+        },
+        {
+          "id": "SIDECAR-INPUT",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "stage": "interim-corrected-observer",
+      "utc": "2026-11-26T12:16:12.9127123Z",
+      "rawReportSha256": "714E502A8C87C34958F8B269E96483C1238886D0BA72352F3340AC3F8FF5810C",
+      "launcherSha256": "B680B4FBE0193819C44BFBA444FB38CB01AC0068EE066BB964667369FD0C26E2",
+      "codecSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "caseObserverSha256": "620C7274A71A8EF265AA2DD8CF019558AE0F832FE0BB7D4C55C9FE9F064FA75E",
+      "notes": "After native menu commit and with distinct source titles, all matched, precedence and replacement behaviors passed.",
+      "cases": [
+        {
+          "id": "SIDECAR-MATCH",
+          "status": "PASS"
+        },
+        {
+          "id": "SIDECAR-PRECEDENCE",
+          "status": "PASS"
+        },
+        {
+          "id": "SIDECAR-SOURCE",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "stage": "final-release",
+      "utc": "2026-11-26T12:17:52.1673124Z",
+      "rawReportSha256": "18D2BC1912FD593C6BA427F77B9AC2CD4C47BC936588C82B38EE10577BE911EC",
+      "launcherSha256": "909337A69E36A57DB682288330250C5CBD4BD959AA4C0898D18C5BD83A030D09",
+      "codecSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "caseObserverSha256": "A30D7D862A0F3A349C16052CD7FE7749D5ED033B80A9A490F04AC319BA045477",
+      "notes": "Six GUI checks passed. Added unreadable and >4 MiB ordinary-player controls alongside the directory case.",
+      "cases": [
+        {
+          "id": "SIDECAR-REFERENCE",
+          "status": "PASS"
+        },
+        {
+          "id": "SIDECAR-MATCH",
+          "status": "PASS"
+        },
+        {
+          "id": "SIDECAR-PRECEDENCE",
+          "status": "PASS"
+        },
+        {
+          "id": "SIDECAR-SOURCE",
+          "status": "PASS"
+        },
+        {
+          "id": "SIDECAR-INPUT",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "stage": "final-debug-address-sanitizer",
+      "utc": "2026-11-26T12:18:49.4109074Z",
+      "rawReportSha256": "F76443C2771CE220E8340C5CDEB2282EE14029D19362D9C015FCFFA7A1D7ABE2",
+      "launcherSha256": "E93EA3855F2C025CFEED5101F48C01CBB35BC45BDF204C5A134B8EF4DE59F7C5",
+      "codecSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+      "caseObserverSha256": "A30D7D862A0F3A349C16052CD7FE7749D5ED033B80A9A490F04AC319BA045477",
+      "notes": "Five GUI checks passed with halt_on_error=1 and the pinned LLVM sanitizer runtime.",
+      "cases": [
+        {
+          "id": "SIDECAR-MATCH",
+          "status": "PASS"
+        },
+        {
+          "id": "SIDECAR-PRECEDENCE",
+          "status": "PASS"
+        },
+        {
+          "id": "SIDECAR-SOURCE",
+          "status": "PASS"
+        },
+        {
+          "id": "SIDECAR-INPUT",
+          "status": "PASS"
+        },
+        {
+          "id": "SOURCE-INTEGRITY",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "limits": "Tests cover an exact basename, conventional local SubRip and generated video. Language-suffix matching and additional subtitle formats are outside this preview slice. Non-local and link rejection have separate native evidence."
+}

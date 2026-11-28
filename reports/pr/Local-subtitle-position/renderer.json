@@ -1,0 +1,360 @@
+{
+    "scope":  "Independent rendering of generated sources on the XPS",
+    "status":  "PASS",
+    "rawSha256":  "FE7F99333CDD29729F4A16EF57C6DE5B08E461201ADDA154C944CF1DC4A683CF",
+    "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "property":  {
+                     "name":  "sub-pos",
+                     "runtimeType":  "Float",
+                     "default":  100,
+                     "min":  0,
+                     "max":  150,
+                     "subAssOverride":  "scale"
+                 },
+    "observations":  [
+                         {
+                             "case":  "srt-first",
+                             "size":  "640x360",
+                             "rgbaSelector":  "R,G,B\u003e150",
+                             "captures":  [
+                                              {
+                                                  "setting":  100,
+                                                  "pixels":  511,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 328,
+                                                                 396,
+                                                                 339
+                                                             ],
+                                                  "pngSha256":  "DDBA0D99955326A440521F90A4DD1C48AAE6D7E3A9287F5EE653CCF1B2B32C05"
+                                              },
+                                              {
+                                                  "setting":  95,
+                                                  "pixels":  514,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 311,
+                                                                 396,
+                                                                 322
+                                                             ],
+                                                  "pngSha256":  "02302DD8E9CC5292808025E8B2D550805EAA084B6E85DBEE0AC5D2F48FC3152C"
+                                              },
+                                              {
+                                                  "setting":  90,
+                                                  "pixels":  534,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 293,
+                                                                 396,
+                                                                 305
+                                                             ],
+                                                  "pngSha256":  "C79DD98D7225714608242E7317CD5B654809A22876EBA3CA1EF4F4F52FA3D242"
+                                              },
+                                              {
+                                                  "setting":  95,
+                                                  "pixels":  514,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 311,
+                                                                 396,
+                                                                 322
+                                                             ],
+                                                  "pngSha256":  "02302DD8E9CC5292808025E8B2D550805EAA084B6E85DBEE0AC5D2F48FC3152C"
+                                              },
+                                              {
+                                                  "setting":  100,
+                                                  "pixels":  511,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 328,
+                                                                 396,
+                                                                 339
+                                                             ],
+                                                  "pngSha256":  "DDBA0D99955326A440521F90A4DD1C48AAE6D7E3A9287F5EE653CCF1B2B32C05"
+                                              },
+                                              {
+                                                  "setting":  0,
+                                                  "pixels":  554,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 3,
+                                                                 396,
+                                                                 14
+                                                             ],
+                                                  "pngSha256":  "216374D90B61C4C0B47790F63E3630F1B3A9DB1460A5C434EBBFECCB61C609C4"
+                                              },
+                                              {
+                                                  "setting":  100,
+                                                  "pixels":  511,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 328,
+                                                                 396,
+                                                                 339
+                                                             ],
+                                                  "pngSha256":  "DDBA0D99955326A440521F90A4DD1C48AAE6D7E3A9287F5EE653CCF1B2B32C05"
+                                              }
+                                          ]
+                         },
+                         {
+                             "case":  "ass-dialogue",
+                             "size":  "640x360",
+                             "rgbaSelector":  "G\u003e120 R,B\u003c64",
+                             "captures":  [
+                                              {
+                                                  "setting":  100,
+                                                  "pixels":  1956,
+                                                  "bounds":  [
+                                                                 197,
+                                                                 316,
+                                                                 442,
+                                                                 334
+                                                             ],
+                                                  "pngSha256":  "D3E2F578B85D8260F9F21375E43C9EF653C230DEC4CE1B2BADD7E5484794DFB4"
+                                              },
+                                              {
+                                                  "setting":  95,
+                                                  "pixels":  1966,
+                                                  "bounds":  [
+                                                                 197,
+                                                                 300,
+                                                                 441,
+                                                                 317
+                                                             ],
+                                                  "pngSha256":  "B3525C991532D8D6D0215497FEF0278C9F5D16502BFF48E78FB1203EDAA12183"
+                                              },
+                                              {
+                                                  "setting":  90,
+                                                  "pixels":  1951,
+                                                  "bounds":  [
+                                                                 197,
+                                                                 282,
+                                                                 442,
+                                                                 300
+                                                             ],
+                                                  "pngSha256":  "321E884B95F1E86CB4C68E9811DAFE72DE0A39C8D3F524B85A604C3D43AED008"
+                                              },
+                                              {
+                                                  "setting":  95,
+                                                  "pixels":  1966,
+                                                  "bounds":  [
+                                                                 197,
+                                                                 300,
+                                                                 441,
+                                                                 317
+                                                             ],
+                                                  "pngSha256":  "B3525C991532D8D6D0215497FEF0278C9F5D16502BFF48E78FB1203EDAA12183"
+                                              },
+                                              {
+                                                  "setting":  100,
+                                                  "pixels":  1956,
+                                                  "bounds":  [
+                                                                 197,
+                                                                 316,
+                                                                 442,
+                                                                 334
+                                                             ],
+                                                  "pngSha256":  "D3E2F578B85D8260F9F21375E43C9EF653C230DEC4CE1B2BADD7E5484794DFB4"
+                                              },
+                                              {
+                                                  "setting":  0,
+                                                  "pixels":  1955,
+                                                  "bounds":  [
+                                                                 197,
+                                                                 4,
+                                                                 442,
+                                                                 22
+                                                             ],
+                                                  "pngSha256":  "E9AA4350E216D76FFD945BFF9073575E66F5EAF3E9FF94661EECC1F713CBB42E"
+                                              },
+                                              {
+                                                  "setting":  100,
+                                                  "pixels":  1956,
+                                                  "bounds":  [
+                                                                 197,
+                                                                 316,
+                                                                 442,
+                                                                 334
+                                                             ],
+                                                  "pngSha256":  "D3E2F578B85D8260F9F21375E43C9EF653C230DEC4CE1B2BADD7E5484794DFB4"
+                                              }
+                                          ]
+                         },
+                         {
+                             "case":  "ass-sign",
+                             "size":  "640x360",
+                             "rgbaSelector":  "R\u003e120 G,B\u003c64",
+                             "captures":  [
+                                              {
+                                                  "setting":  100,
+                                                  "pixels":  1825,
+                                                  "bounds":  [
+                                                                 75,
+                                                                 74,
+                                                                 285,
+                                                                 92
+                                                             ],
+                                                  "pngSha256":  "1A5FAC290A2AF4B5747FFF9456891CF790273BB50E08C4DF92209AEDFDA61FFD"
+                                              },
+                                              {
+                                                  "setting":  95,
+                                                  "pixels":  1825,
+                                                  "bounds":  [
+                                                                 75,
+                                                                 74,
+                                                                 285,
+                                                                 92
+                                                             ],
+                                                  "pngSha256":  "1A5FAC290A2AF4B5747FFF9456891CF790273BB50E08C4DF92209AEDFDA61FFD"
+                                              },
+                                              {
+                                                  "setting":  90,
+                                                  "pixels":  1825,
+                                                  "bounds":  [
+                                                                 75,
+                                                                 74,
+                                                                 285,
+                                                                 92
+                                                             ],
+                                                  "pngSha256":  "1A5FAC290A2AF4B5747FFF9456891CF790273BB50E08C4DF92209AEDFDA61FFD"
+                                              },
+                                              {
+                                                  "setting":  95,
+                                                  "pixels":  1825,
+                                                  "bounds":  [
+                                                                 75,
+                                                                 74,
+                                                                 285,
+                                                                 92
+                                                             ],
+                                                  "pngSha256":  "1A5FAC290A2AF4B5747FFF9456891CF790273BB50E08C4DF92209AEDFDA61FFD"
+                                              },
+                                              {
+                                                  "setting":  100,
+                                                  "pixels":  1825,
+                                                  "bounds":  [
+                                                                 75,
+                                                                 74,
+                                                                 285,
+                                                                 92
+                                                             ],
+                                                  "pngSha256":  "1A5FAC290A2AF4B5747FFF9456891CF790273BB50E08C4DF92209AEDFDA61FFD"
+                                              },
+                                              {
+                                                  "setting":  0,
+                                                  "pixels":  1825,
+                                                  "bounds":  [
+                                                                 75,
+                                                                 74,
+                                                                 285,
+                                                                 92
+                                                             ],
+                                                  "pngSha256":  "1A5FAC290A2AF4B5747FFF9456891CF790273BB50E08C4DF92209AEDFDA61FFD"
+                                              },
+                                              {
+                                                  "setting":  100,
+                                                  "pixels":  1825,
+                                                  "bounds":  [
+                                                                 75,
+                                                                 74,
+                                                                 285,
+                                                                 92
+                                                             ],
+                                                  "pngSha256":  "1A5FAC290A2AF4B5747FFF9456891CF790273BB50E08C4DF92209AEDFDA61FFD"
+                                              }
+                                          ]
+                         },
+                         {
+                             "case":  "srt-last",
+                             "size":  "640x360",
+                             "rgbaSelector":  "R,G,B\u003e150",
+                             "captures":  [
+                                              {
+                                                  "setting":  100,
+                                                  "pixels":  511,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 328,
+                                                                 396,
+                                                                 339
+                                                             ],
+                                                  "pngSha256":  "DDBA0D99955326A440521F90A4DD1C48AAE6D7E3A9287F5EE653CCF1B2B32C05"
+                                              },
+                                              {
+                                                  "setting":  95,
+                                                  "pixels":  514,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 311,
+                                                                 396,
+                                                                 322
+                                                             ],
+                                                  "pngSha256":  "02302DD8E9CC5292808025E8B2D550805EAA084B6E85DBEE0AC5D2F48FC3152C"
+                                              },
+                                              {
+                                                  "setting":  90,
+                                                  "pixels":  534,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 293,
+                                                                 396,
+                                                                 305
+                                                             ],
+                                                  "pngSha256":  "C79DD98D7225714608242E7317CD5B654809A22876EBA3CA1EF4F4F52FA3D242"
+                                              },
+                                              {
+                                                  "setting":  95,
+                                                  "pixels":  514,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 311,
+                                                                 396,
+                                                                 322
+                                                             ],
+                                                  "pngSha256":  "02302DD8E9CC5292808025E8B2D550805EAA084B6E85DBEE0AC5D2F48FC3152C"
+                                              },
+                                              {
+                                                  "setting":  100,
+                                                  "pixels":  511,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 328,
+                                                                 396,
+                                                                 339
+                                                             ],
+                                                  "pngSha256":  "DDBA0D99955326A440521F90A4DD1C48AAE6D7E3A9287F5EE653CCF1B2B32C05"
+                                              },
+                                              {
+                                                  "setting":  0,
+                                                  "pixels":  554,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 3,
+                                                                 396,
+                                                                 14
+                                                             ],
+                                                  "pngSha256":  "216374D90B61C4C0B47790F63E3630F1B3A9DB1460A5C434EBBFECCB61C609C4"
+                                              },
+                                              {
+                                                  "setting":  100,
+                                                  "pixels":  511,
+                                                  "bounds":  [
+                                                                 243,
+                                                                 328,
+                                                                 396,
+                                                                 339
+                                                             ],
+                                                  "pngSha256":  "DDBA0D99955326A440521F90A4DD1C48AAE6D7E3A9287F5EE653CCF1B2B32C05"
+                                              }
+                                          ]
+                         }
+                     ],
+    "codecIds":  {
+                     "srt":  "subrip",
+                     "vtt":  "webvtt",
+                     "ass":  "ass",
+                     "ssa":  "ass"
+                 },
+    "trackMetadataLogSha256":  "C9448D48E72A5A973E48DA0E234FF842C338605FB13F56C34AFB9FCA999F97A0",
+    "masksSha256":  "61D7B91E99F543962A6D421CD0B2285EA65BB2D7E2C5DE3967D1836C26CF3292"
+}

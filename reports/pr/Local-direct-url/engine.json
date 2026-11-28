@@ -1,0 +1,163 @@
+{
+  "acceptance": "tests/acceptance/LOCAL-DIRECT-URL.md",
+  "contractSha256": "389C8CF0F6E30ABD5EA26E44B09FEA52F582E408E4E8C0F29A4A3B6E97A30320",
+  "date": "2026-11-26",
+  "machine": "XPS, Windows 10.0.26300.0",
+  "status": "PASS",
+  "layer": "L2 integration using production Engine and the pinned renderer inside a test-owned hidden Win32 host. Each phase used a new process, settings directory and temporary directory.",
+  "primaryCoverage": [
+    "URL-PLAY",
+    "URL-LIFETIME",
+    "URL-PRIVACY"
+  ],
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "generatedFixtureSha256": "8714D67C5A16C8A9AA1BC674F27A433C5EBEB32ABE07CF2EA918E43DC798A300",
+  "hostSourceSha256": "EC21EDF8C3165512584716CC702AEBA209735D7C0537DDF29A3B9BDC8BE50AC3",
+  "runnerSha256": "977EC46EF4DB50E69EC671FFB693936E0DD2DDED30E27A28D47D623CC32891DF",
+  "listenerSourceSha256": "239375EC144883C42045BF4C132636B59BA443BE1D966C87F7ECF9F73173D114",
+  "variants": {
+    "Release": {
+      "shippingSha256": "982EC1773802D89D131895729EA573E49F17A87BCF4B6B95FEC2B2A9CDF27619",
+      "hostSha256": "5780BA14E39CE20F56E6DA36DE73679D005B41F589D23C31EBCBE98DAF25BE8E",
+      "receiptSha256": "851CA1D6A6139013D0DFFF36BD336B863568F88ECCBC61F088C0D63D4C799C53"
+    },
+    "AddressSanitizer": {
+      "shippingSha256": "47EADC662EA5DC90D99A26E64BC2FE02C12806F0348669B1F18873601BA8AE28",
+      "hostSha256": "BA1EB6B7AFD10A650F14E78951BFD40BB0D6FA71D957CE60644ABBA8D95AFB85",
+      "receiptSha256": "534103421BEEA1C84B95490B268CEBA3DCD232A0A0ECD30D4AA44DFBB8E45845"
+    }
+  },
+  "checks": [
+    {
+      "phase": "local",
+      "observation": "A generated local video advanced without contacting the fixture server.",
+      "status": "PASS",
+      "requestsPerBuild": 0,
+      "remainingStagedFilesPerBuild": 0,
+      "shutdownMs": {
+        "Release": 99,
+        "AddressSanitizer": 76
+      }
+    },
+    {
+      "phase": "replace",
+      "observation": "A local open superseded the transfer after the server sent its first 96 bytes.",
+      "status": "PASS",
+      "requestsPerBuild": 1,
+      "remainingStagedFilesPerBuild": 0,
+      "peerDisconnectsPerBuild": 1,
+      "shutdownMs": {
+        "Release": 82,
+        "AddressSanitizer": 97
+      }
+    },
+    {
+      "phase": "stop",
+      "observation": "Closing the pending source disconnected the server and the next local file advanced.",
+      "status": "PASS",
+      "requestsPerBuild": 1,
+      "remainingStagedFilesPerBuild": 0,
+      "peerDisconnectsPerBuild": 1,
+      "shutdownMs": {
+        "Release": 95,
+        "AddressSanitizer": 62
+      }
+    },
+    {
+      "phase": "exit",
+      "observation": "The process exited during a pending transfer and the server observed the disconnect.",
+      "status": "PASS",
+      "requestsPerBuild": 1,
+      "remainingStagedFilesPerBuild": 0,
+      "peerDisconnectsPerBuild": 1,
+      "shutdownMs": {
+        "Release": 32,
+        "AddressSanitizer": 40
+      }
+    },
+    {
+      "phase": "play",
+      "observation": "The staged video advanced and sought to 3.0 seconds after the server stopped. Closing the source removed the temporary file while the process stayed open.",
+      "status": "PASS",
+      "requestsPerBuild": 1,
+      "remainingStagedFilesPerBuild": 0,
+      "liveLeaseBytesPerBuild": 93861,
+      "liveLeaseDigestMatchedFixtureBothBuilds": true,
+      "releasedWhileHostRunningBothBuilds": true,
+      "enabledResumeEntriesPerBuild": 0,
+      "shutdownMs": {
+        "Release": 32,
+        "AddressSanitizer": 32
+      }
+    },
+    {
+      "phase": "replace-complete",
+      "observation": "Replacing the completed remote video with a local file removed the staging file while the new source played.",
+      "status": "PASS",
+      "requestsPerBuild": 1,
+      "remainingStagedFilesPerBuild": 0,
+      "liveLeaseBytesPerBuild": 93861,
+      "liveLeaseDigestMatchedFixtureBothBuilds": true,
+      "releasedWhileHostRunningBothBuilds": true,
+      "shutdownMs": {
+        "Release": 80,
+        "AddressSanitizer": 95
+      }
+    },
+    {
+      "phase": "exit-complete",
+      "observation": "Exiting during playback of the completed remote video released its temporary file.",
+      "status": "PASS",
+      "requestsPerBuild": 1,
+      "remainingStagedFilesPerBuild": 0,
+      "liveLeaseBytesPerBuild": 93861,
+      "liveLeaseDigestMatchedFixtureBothBuilds": true,
+      "shutdownMs": {
+        "Release": 120,
+        "AddressSanitizer": 66
+      }
+    }
+  ],
+  "integrity": "The original generated local copy retained its hash and last-write time. The unrelated temporary sentinel survived each phase. Host stderr was empty on both final builds.",
+  "priorObservation": {
+    "shippingSha256": "CBE6E9A4B1AD47A1C53ADC97642B6343C0B9EE87D594BECBB766E08F8C42EF67",
+    "initialStatus": "FAIL",
+    "receiptSha256": "694CEDACF6E16440550FE53FA6A46DE89018B96FC9B49822D1F49DB0D52BBF65",
+    "reason": "Directory enumeration returned a zero length while the new file's write handle remained open. Four other phases passed.",
+    "correction": "The observer opened the identified staging file for reading with read, write and delete sharing, then checked its live length and SHA-256.",
+    "correctedFivePhaseStatus": "PASS",
+    "correctedReceiptSha256": "11B885F48D623B08F38D4B0B4BF00AFEF6A7B9BC61C9547E13B60132A0610A48"
+  },
+  "limits": [
+    "Hidden-host checks used the real transport, engine state and staging files. Visible pixels, shortcut routing and dialogs have separate ordinary GUI tests.",
+    "Network counts cover only this generated HTTP loopback server. These runs do not establish HTTPS trust, external network silence or owner release approval."
+  ],
+  "previousSevenPhaseBuilds": [
+    {
+      "reason": "Both prior candidates passed all seven phases before the PlayerState field layout changed.",
+      "Release": {
+        "shippingSha256": "D6BB2C6B76CF29402EA743928AC4D701681AFC42F55A5F98B2443B5CFEDD462D",
+        "hostSha256": "BD0D2EEB84DEE64F3172B7598C424BBC0ADC714BE65E7B51B812EED50197F46A",
+        "receiptSha256": "8D14DBD625AA953CB04D611DFB123E5FD8D6BCD945CAE2E411AF32EE7D873D16"
+      },
+      "AddressSanitizer": {
+        "shippingSha256": "9D1C5D662DDA911D36214FEEFD7ED5EE1D4010650AE46738246E60202592C55A",
+        "hostSha256": "1A99D6141C666781F1DFAC7209B09DD21D58A6C1EE383A04079612343E8F5E9C",
+        "receiptSha256": "1A0B6A9913B0DAE307DB7E862233BBEED60FD95021D288294BF40E35EDC86037"
+      }
+    },
+    {
+      "reason": "Both candidates passed before the independent resume-store writer repair.",
+      "Release": {
+        "shippingSha256": "76E4B8912E9720E1FE28E6A3596C695FAFACE452280A3631AD49B5F7F7184460",
+        "hostSha256": "76B48089E38694DBE7FF61A73A0D136C6E6245C5A99A80BB5DD9335815CCFA1B",
+        "receiptSha256": "CA301647D02A57EE9AAA9018D237219A39F8DF47A69DDEE39B4DE08A9FFBBAFD"
+      },
+      "AddressSanitizer": {
+        "shippingSha256": "67CFCBFD73E53496FAA11E2AD7A8EE6C9C43BF3E19BBE1801D54E7179627F068",
+        "hostSha256": "3ABB56A325E07DD965B9B1268E4A81C7D82F8740AE21324D0CD99A19D41CC760",
+        "receiptSha256": "9422E0E0BEF08D2D76AABB74545AFB662EE93D6696B9A8656ED41D2FBE23D918"
+      }
+    }
+  ]
+}

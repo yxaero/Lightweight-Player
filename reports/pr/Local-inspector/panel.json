@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-26",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "build": "Configured Windows Release CMake target test_player_inspector_panel, generated state, pinned llvm-mingw",
+  "method": "Created a new non-interactive desktop without switching the input desktop. The hidden host instantiated the production InspectorPanel, read native control text, selection, scroll position and window rectangles. This process did not construct the playback engine or open media or settings.",
+  "sha256": {
+    "observerExe": "36C9FB873147B66AB2652463718C1D2DF3CB76B4DDE4A3F27F80FC1EFE1F8AC8",
+    "observerSource": "92A6BCD2A87D51C133D85243ABAAD5F7BFBDD9316C0782ECE4D63B2EFFE0158A",
+    "inspectorSource": "24CBA5141C6E9B9537F5395CDB48665858E3F139A6C1CE7851482C896D0C6F14",
+    "inspectorHeader": "5E613534C5D935182795E75A36FEFCDFCF3C208D5E1EC38179F3AC40CC5FFAEE",
+    "inspectorAcceptance": "E00832C4C35A4F12F7C5E57075FE63CD20BE5A76B17C5470C8D9EB8627D04029",
+    "shortcutAcceptance": "652968FC794287DA50D795A227930879B6D9A861398329F9417811291D1A4B63"
+  },
+  "cases": [
+    {"id":"INFO-SURFACE-control","status":"PASS","observed":"Compact opening retained the thread's original focus. It contained the supplied S/W · HEVC Main 10 label and 1440 × 1080 px display size."},
+    {"id":"INFO-DETAIL-control","status":"PASS","observed":"Detailed readout distinguished generated 1920 × 1080 source and 1440 × 1080 display dimensions, unknown source pixel format, known yuv420p10 renderer input and unknown negotiated display output. Negative 100 ms audio delay and hidden selected subtitle track 4 were present. Metadata line and bidirectional controls could not inject new rows."},
+    {"id":"INFO-STATE-control","status":"PASS","observed":"Unknown drop counts initially read Unknown; subsequent known 3 decoder and 0 output were shown. Replacing video with audio cleared the former codec and all video counters."},
+    {"id":"INFO-COST-control","status":"PASS","observed":"After a later event the output count reached 6 with the selected text and scrolled first visible line preserved. Hiding emptied both native bodies, and update with different synthetic data while hidden left them empty. Source inspection found no inspector polling timer or runtime query."},
+    {"id":"INFO-LAYOUT-control","status":"PASS","observed":"The detailed panel stayed inside both 240 × 135 and 960 × 540 client rectangles at requested layout DPI 96 and 192."}
+  ],
+  "earlierObserver": "The initial observer stopped at a generic common-control class initialization preflight. This panel uses built-in User32 static, edit and button controls. The revised observer directly verified creation and all native control behavior.",
+  "limits": "This control-only result uses supplied state. Ordinary shortcut dispatch, hardware decode, track truth from real media, physical monitor/keyboard, screen reader and visual output are separate."
+}

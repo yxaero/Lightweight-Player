@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "change": null,
+  "requirements": [],
+  "build": {
+    "commit": null,
+    "buildId": null,
+    "compiler": null,
+    "windowsSdk": null,
+    "depsManifestHash": null
+  },
+  "machine": {
+    "id": null,
+    "osBuild": null,
+    "gpu": null,
+    "driver": null,
+    "adapterLuid": null,
+    "runtime": null
+  },
+  "gates": {
+    "G0": "NOT_TESTED",
+    "G1": "NOT_TESTED",
+    "G2": "NOT_TESTED",
+    "G3": "NOT_TESTED"
+  },
+  "results": [
+    {
+      "test": null,
+      "requirements": [],
+      "status": "NOT_TESTED",
+      "layer": null,
+      "sampleId": null,
+      "durationMs": null,
+      "expected": null,
+      "actual": null,
+      "log": null,
+      "reason": null
+    }
+  ],
+  "protectedAcceptanceChanges": [],
+  "fallbacks": [],
+  "knownIssues": [],
+  "reviewVerdict": null,
+  "ownerApproval": null
+}

@@ -1,0 +1,76 @@
+{
+    "title":  "Player interface and pixel audit",
+    "date":  "2026-11-27",
+    "requirements":  [
+                         "UI-01",
+                         "UI-02",
+                         "UI-03"
+                     ],
+    "machine":  "XPS Windows x64",
+    "os":  "10.0.26300.0",
+    "dpi":  168,
+    "release":  "77A9ACA86A385B81CF721DF79DE67AF3A1D6675F6E63EB401BC1050E939253BD",
+    "observer":  "EC5C275332DB43E58212BAB285B7AF4D61B0DC8C7B17CBE34F03C59A39880608",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "package":  "7C55553E6CF1D9AE98199C2CF52FDA7016F971E44F3931228B672AB706EFF58F",
+    "bytes":  37907456,
+    "sourceTree":  "fixes",
+    "acceptance":  "tests/acceptance/UI-LOCAL-PIXEL-AUDIT.md",
+    "acceptanceSha256":  "278408074B4C4EFF4A78609518A35C8FA7770CA0DEEE000A96ACF24F81D7B289",
+    "cases":  {
+                  "PX-INVENTORY":  "PASS",
+                  "PX-EDGES":  "PASS",
+                  "PX-ALIGN":  "PASS",
+                  "PX-REGRESSION":  "PASS",
+                  "PX-NOTICES":  "PASS",
+                  "PX-MENU-FRAME":  "PASS",
+                  "ONE-FILE/PLAY/REPEAT":  "PASS"
+              },
+    "gates":  {
+                  "G0":  "PASS",
+                  "G1":  "BLOCKED",
+                  "G2":  "NOT_TESTED",
+                  "G3":  "BLOCKED"
+              },
+    "coverage":  {
+                     "physicalDpi":  [
+                                         168
+                                     ],
+                     "rasterDpi":  [
+                                       96,
+                                       120,
+                                       144,
+                                       168,
+                                       192,
+                                       288
+                                   ],
+                     "touch":  "injected",
+                     "crossPc":  "NOT_TESTED",
+                     "physicalTouch":  "NOT_TESTED",
+                     "liveHighContrast":  "NOT_TESTED"
+                 },
+    "evidence":  [
+                     "clear-clicks.json",
+                     "corners-before-after.png",
+                     "dwm-experiment.json",
+                     "icon.json",
+                     "interaction.json",
+                     "interiors.json",
+                     "measured-corners.json",
+                     "menu-corners.png",
+                     "native.json",
+                     "native-menu-frames.json",
+                     "native-menus.json",
+                     "native-static.json",
+                     "native-static-429718fa.json",
+                     "notice-before-accessibility.json",
+                     "notices.json",
+                     "package.json",
+                     "player.png",
+                     "player-surfaces.png",
+                     "previous-corners.json",
+                     "previous-corners.png",
+                     "regressions.json",
+                     "REVIEW.md"
+                 ]
+}

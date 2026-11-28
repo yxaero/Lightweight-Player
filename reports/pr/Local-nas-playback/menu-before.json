@@ -1,0 +1,37 @@
+{
+    "utc":  "2026-11-27T12:24:04.9657848Z",
+    "os":  "10.0.26300.0",
+    "release":  "77A9ACA86A385B81CF721DF79DE67AF3A1D6675F6E63EB401BC1050E939253BD",
+    "observer":  "EC5C275332DB43E58212BAB285B7AF4D61B0DC8C7B17CBE34F03C59A39880608",
+    "baseline":  true,
+    "rows":  {
+                 "root-rest":  {
+                                   "source":  "composed pixels inside verified native popup",
+                                   "bright":  62,
+                                   "darkWedge":  49,
+                                   "maxBrightRow":  4,
+                                   "rowsOfInk":  20,
+                                   "rightwardTipPixels":  8.75
+                               },
+                 "root-selected":  {
+                                       "source":  "composed pixels inside verified native popup",
+                                       "bright":  120,
+                                       "darkWedge":  0,
+                                       "maxBrightRow":  9,
+                                       "rowsOfInk":  20,
+                                       "rightwardTipPixels":  5
+                                   },
+                 "nested-rest":  {
+                                     "source":  "composed pixels inside verified native popup",
+                                     "bright":  62,
+                                     "darkWedge":  49,
+                                     "maxBrightRow":  4,
+                                     "rowsOfInk":  20,
+                                     "rightwardTipPixels":  8.75
+                                 }
+             },
+    "contract":  "A75288FF79009D526A482483BF11C9FAD918815E30AA67F35E461197E7A46FC7",
+    "harness":  "8C9025C88A89FF9DD5274E0389650E68FA9F26B24FD16587EE46A5E1EF9405A7",
+    "status":  "PASS",
+    "dpi":  168
+}

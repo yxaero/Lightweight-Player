@@ -1,0 +1,62 @@
+{
+    "test":  "UI-LOCAL-TOUCH-SEEK (draft)",
+    "layer":  "L2",
+    "input":  "InjectTouchInput",
+    "utc":  "2026-11-27T02:17:26.0025014Z",
+    "os":  "10.0.26300.0",
+    "playerSha256":  "7445888B5A2B903FBF494E27F0C9684AD39B76098B0B474B2BF766A9279DC47E",
+    "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "acceptanceSha256":  "04B9F1F52F37A5137E666EFE0D0D45A6E0544F2E1AFAA177F45FE1E8022F93E9",
+    "cases":  [
+                  {
+                      "id":  "TS-01",
+                      "status":  "FAIL",
+                      "reason":  "Tap at x=0.5 showed title=False dock=True."
+                  },
+                  {
+                      "id":  "TS-02",
+                      "status":  "FAIL",
+                      "reason":  "No title point hit-tests as caption."
+                  },
+                  {
+                      "id":  "TS-03",
+                      "status":  "FAIL",
+                      "reason":  "2 taps at x=0.85: jump 0.18 s, expected 5."
+                  },
+                  {
+                      "id":  "TS-04",
+                      "status":  "FAIL",
+                      "reason":  "3 taps at x=0.85: jump 0.18 s, expected 10."
+                  },
+                  {
+                      "id":  "TS-03",
+                      "status":  "FAIL",
+                      "reason":  "2 taps at x=0.15: jump 0.00 s, expected -5."
+                  },
+                  {
+                      "id":  "TS-04",
+                      "status":  "FAIL",
+                      "reason":  "4 taps at x=0.15: jump 0.00 s, expected -15."
+                  },
+                  {
+                      "id":  "TS-05",
+                      "status":  "FAIL",
+                      "reason":  "Fullscreen size 1680x945, monitor 2560x1600."
+                  },
+                  {
+                      "id":  "TS-06",
+                      "status":  "FAIL",
+                      "reason":  "A single tap after the streak did not toggle playback."
+                  },
+                  {
+                      "id":  "TS-07",
+                      "status":  "FAIL",
+                      "reason":  "Jump 0.00 s, expected 5."
+                  },
+                  {
+                      "id":  "TS-08",
+                      "status":  "NOT_TESTED",
+                      "reason":  "Needs a camera or live source."
+                  }
+              ]
+}

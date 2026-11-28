@@ -1,0 +1,40 @@
+{
+    "scope":  "Isolated Debug / AddressSanitizer build of the single-file wrapper",
+    "dateUtc":  "2026-11-27T09:21:15.2638984Z",
+    "sourceSha256":  "901BA45F6EC346CBC8510384FA12D8D10FF6BC8EDA8FA30BEC699CEF6EA12A88",
+    "acceptanceSha256":  "E55535727EFEA79F8799CF0248F061D49C9004845B6427EFF664E67F0C21FE5F",
+    "compilerSha256":  "539645F7B9C9135F9CAEA0FA72763418E44EB4220B8A332DD77AC1BE0506B210",
+    "payloadHeaderSha256":  "B0847845726572F0AE6F075C3EF8F0A3D69E2AABA103FCE7292A3307051F8155",
+    "releasePackageSha256":  "9B5A8980323740B67DF7A28ECC4B5B212D10D3A29ED5B1D1F12A4ED5BF39A324",
+    "compressedResourceSha256":  {
+                                     "player.lzms":  "4512E28E080F65466980298E5169B0F2B9E925ADB79B3174C9EDACE9CA83BEA0",
+                                     "mpv.lzms":  "1D7D1F2162264A5EA0FD11F3CC6DB16B9E9DBC0C18BC9BFF334A1AF69A3403AD"
+                                 },
+    "asanRuntimeSha256":  "0F708F9A833A55D323C50A51144C1AD8BB1E4A1A0C650117A9AAD36ED440CC7D",
+    "compilerFlags":  "-O0 -g -fsanitize=address -fno-omit-frame-pointer -Wall -Wextra -Wpedantic -Werror",
+    "normalInput":  "--help, without opening media or changing settings",
+    "limits":  "The debug wrapper adds the ASan runtime and omits the release icon and dependency-search linker option so the sanitizer can be loaded. The two compressed playback resources are identical to the release resources.",
+    "buildSha256":  "779BD65D12A137FBE4DCECA6F7EEA33DF3358684419413A00DD5B2A1AC06D88D",
+    "buildLogSha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "runs":  [
+                 {
+                     "cache":  "cold",
+                     "wrapperExit":  0,
+                     "stderrBytes":  0,
+                     "stdoutBytes":  0,
+                     "asanFindings":  0,
+                     "playerSha256":  "D5EDA9E1113C761D2121B8FF6E844F2736C6E1D89E0CE7C7E28D1BB8A8886DF5",
+                     "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85"
+                 },
+                 {
+                     "cache":  "warm",
+                     "wrapperExit":  0,
+                     "stderrBytes":  0,
+                     "stdoutBytes":  0,
+                     "asanFindings":  0,
+                     "playerSha256":  "D5EDA9E1113C761D2121B8FF6E844F2736C6E1D89E0CE7C7E28D1BB8A8886DF5",
+                     "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85"
+                 }
+             ],
+    "status":  "PASS"
+}

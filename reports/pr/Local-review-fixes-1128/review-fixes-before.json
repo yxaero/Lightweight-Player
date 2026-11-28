@@ -1,0 +1,40 @@
+{
+    "utc":  "2026-11-28T05:45:38.1055728Z",
+    "windows":  "10.0.26300.0",
+    "release":  "2A84F9FEAAF22771844933E17E0505C7CB6A870A321A8DF862F262D0CAA9887A",
+    "observer":  "E28032518630142222865D1D8CA2E1805CE70BACAEB4AEC73DA39323A3D139DF",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "acceptance":  "E054DF3A570473430EE5D6CA01F31197ACA0103F5F4F1781386BFE16F5A4C98D",
+    "cases":  [
+                  {
+                      "id":  "SPEED-FOCUS-F11",
+                      "status":  "FAIL",
+                      "reason":  "Focus stayed on a hidden speed-panel button."
+                  },
+                  {
+                      "id":  "SPEED-REPEAT",
+                      "status":  "FAIL",
+                      "reason":  "Tab did not reach the speed control."
+                  },
+                  {
+                      "id":  "SPEED-FOCUS-CLOSE",
+                      "status":  "FAIL",
+                      "reason":  "Tab did not reach the speed control."
+                  },
+                  {
+                      "id":  "MENU-GREYED",
+                      "status":  "FAIL",
+                      "reason":  "The highlighted unavailable row looks the same as when it is not highlighted."
+                  }
+              ],
+    "evidence":  {
+                     "focusAfterF11":  331,
+                     "greyedRow":  {
+                                       "index":  19,
+                                       "pixels":  31977,
+                                       "changedWhenHighlighted":  0
+                                   }
+                 },
+    "generatedSha256":  "DFAF81C1D3753E5CEB497D42736D4F5913A33E3939114BA10B36137A5F31D2E9",
+    "status":  "FAIL"
+}

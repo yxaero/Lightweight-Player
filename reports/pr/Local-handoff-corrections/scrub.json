@@ -1,0 +1,97 @@
+{
+  "case": "HC-SCRUB",
+  "status": "PASS",
+  "utc": "2026-11-27T07:32:23.8750780Z",
+  "windows": "10.0.26300.0",
+  "player": "D5EDA9E1113C761D2121B8FF6E844F2736C6E1D89E0CE7C7E28D1BB8A8886DF5",
+  "observer": "612AB52C00C2E5755B5AF76B5827B6DFB2DDEBABF5F72F0C5A8AF48E49E020B4",
+  "clientAreaAnimation": true,
+  "highContrast": false,
+  "runtime": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "fixture": "5A5F3338A57F5917CBE4237139AB9BCC2F5046B5BEAC9062EF2A92C54EC4ABA6",
+  "durationSeconds": 30,
+  "test": "4CFD098D1B7B529D4D68925DFCC454FBD9B32149FEB3DAC25E340893C4447C94",
+  "observerWindows": "A97367D1D79D49130A7384D017B4508010CEB4DB31DA954ABD3543BA668C3DC1",
+  "acceptance": "16C8EDDE0F99F73037A5F57157ACCF6A47611177AE12569DB5DA3AE0EAD3A427",
+  "input": [
+    {
+      "mode": "mouse",
+      "pressedFraction": 0.3693467336683417,
+      "movedFraction": 0.8291457286432161,
+      "verticalDip": 82,
+      "expectedRate": 0.5,
+      "initial": 11.08,
+      "afterBandChange": 11.08,
+      "expected": 17.97738693467337,
+      "preview": 17.977,
+      "released": 18,
+      "hintVisibleWidthPx": 283,
+      "targetedPaint": {
+        "darkFraction": 0.9215,
+        "paleFraction": 0.05
+      },
+      "hintExpired": true,
+      "paused": true
+    },
+    {
+      "mode": "Windows-injected touch",
+      "pressedFraction": 0.23115577889447236,
+      "movedFraction": 0.7110552763819096,
+      "verticalDip": 139,
+      "expectedRate": 0.25,
+      "initial": 6.9350000000000005,
+      "afterBandChange": 6.9350000000000005,
+      "expected": 10.53391959798995,
+      "preview": 10.534,
+      "released": 10.53,
+      "hintVisibleWidthPx": 323,
+      "targetedPaint": {
+        "darkFraction": 0.9257,
+        "paleFraction": 0.05
+      },
+      "hintExpired": true,
+      "paused": true
+    }
+  ],
+  "alsoCovers": [
+    "HC-HINT"
+  ],
+  "machine": "Dell XPS",
+  "layer": "L2",
+  "rawSha256": "37EC925CD4CE29A9B151B65B166906B3A1775040312C8E1645B933FF70A7F6A7",
+  "method": "Input used normal SendInput and InjectTouchInput after checking foreground ownership. The independent oracle derived target seconds from the native seek rail bounds and the generated clip duration. The targeted paint reads used PrintWindow only on the identified player's own hint window. No screen capture or media from the owner was used.",
+  "previousRuns": [
+    {
+      "status": "FAIL",
+      "kind": "Pre-fix negative control",
+      "player": "66DE79885F1CDCCC6CD100274EAA611AD9C0B4CD6BA277B7299CD726D9CD5FB5",
+      "rawSha256": "418DA10A620380317682B868FFAE909F378194B28EF0D4235A06423F46F0257B",
+      "result": "Source opened and mouse drag began. The older player showed no reduced-rate hint."
+    },
+    {
+      "status": "FAIL",
+      "kind": "Observer input failure",
+      "player": "7D0A186DA1CD1B143D5EEDF362460E6053A453F5E00C7C619A9EE194D12368D5",
+      "rawSha256": "4EFC495F4FE72358B305EBCBEBB3F3EE59586C9B5B0B9A90D790491C62A68037",
+      "result": "Mouse passed. Windows expired the stationary injected contact. The harness now emits continued touch contact frames during the hold."
+    },
+    {
+      "status": "PASS",
+      "kind": "Superseded candidate",
+      "player": "7D0A186DA1CD1B143D5EEDF362460E6053A453F5E00C7C619A9EE194D12368D5",
+      "rawSha256": "6D7258FACB6581B484084FDF452A8AD023B45EA9DEEC7ABA35F803C01BF9E769",
+      "result": "Mouse and injected touch both passed before the snapshot layout correction."
+    },
+    {
+      "status": "PASS",
+      "kind": "Superseded candidate",
+      "player": "19EA481C60E6CA2D44C6A280C51233551A071DE7BF2B83D9D95E6075763C5B44",
+      "rawSha256": "5D6CE9235CA46AF1B854323A2DAA7E278E5AB40BBFB9D76A28749950D6E87936",
+      "result": "Mouse and injected touch passed before the remaining UI state layout correction. Final-build input, hint paint and expiry measurements were repeated."
+    }
+  ],
+  "limits": [
+    "Physical finger feel and appearance with live high contrast or disabled animations were not exercised. Source review checked the system palette, animation preference, static timer and hide paths.",
+    "Targeted paint fractions establish foreground and background ink. The observer did not use OCR or a display colorimeter."
+  ]
+}

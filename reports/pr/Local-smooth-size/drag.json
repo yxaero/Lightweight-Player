@@ -1,0 +1,98 @@
+{
+    "utc":  "2026-11-27T10:16:09.8264622Z",
+    "machine":  "XPS",
+    "os":  "10.0.26300.0",
+    "release":  "373982B37070BBF504470E1D992875BA20674602D013113699965ECC6FD8DA76",
+    "observer":  "FDC5D5AC53682A7352004A97CA1180154A0FACE1CEC30C7BA68488E6C36C5E23",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "harness":  "EBB30E54EEC03975BD1F42DBBF5C9CA6BEF3FFC9C7BC0B34B5D29EACB03AFE9B",
+    "status":  "PASS",
+    "rows":  [
+                 {
+                     "sample":  "initial",
+                     "activeMouseSizingLoop":  false,
+                     "client":  [
+                                    1272,
+                                    715
+                                ],
+                     "checkbox":  {
+                                      "IntermediatePixels":  38,
+                                      "Levels":  10,
+                                      "DarkPixels":  74,
+                                      "LightPixels":  243,
+                                      "Width":  32,
+                                      "Height":  32
+                                  },
+                     "sampleSha256":  "D9FC92CF3A57218693BA930826DEF776EFA0A65F8DDB3FAF6C22BBBC84F46A60"
+                 },
+                 {
+                     "sample":  "held-96",
+                     "activeMouseSizingLoop":  true,
+                     "client":  [
+                                    1368,
+                                    769
+                                ],
+                     "checkbox":  {
+                                      "IntermediatePixels":  38,
+                                      "Levels":  10,
+                                      "DarkPixels":  74,
+                                      "LightPixels":  243,
+                                      "Width":  32,
+                                      "Height":  32
+                                  },
+                     "sampleSha256":  "040C7DCA2DFD657C63D3335A64FDCF1B6B4AB5C764C3A02BBC643CCD4F30D03E"
+                 },
+                 {
+                     "sample":  "held-210",
+                     "activeMouseSizingLoop":  true,
+                     "client":  [
+                                    1482,
+                                    833
+                                ],
+                     "checkbox":  {
+                                      "IntermediatePixels":  38,
+                                      "Levels":  10,
+                                      "DarkPixels":  74,
+                                      "LightPixels":  243,
+                                      "Width":  32,
+                                      "Height":  32
+                                  },
+                     "sampleSha256":  "040C7DCA2DFD657C63D3335A64FDCF1B6B4AB5C764C3A02BBC643CCD4F30D03E"
+                 },
+                 {
+                     "sample":  "held-60",
+                     "activeMouseSizingLoop":  true,
+                     "client":  [
+                                    1332,
+                                    749
+                                ],
+                     "checkbox":  {
+                                      "IntermediatePixels":  38,
+                                      "Levels":  10,
+                                      "DarkPixels":  74,
+                                      "LightPixels":  243,
+                                      "Width":  32,
+                                      "Height":  32
+                                  },
+                     "sampleSha256":  "040C7DCA2DFD657C63D3335A64FDCF1B6B4AB5C764C3A02BBC643CCD4F30D03E"
+                 },
+                 {
+                     "sample":  "released",
+                     "activeMouseSizingLoop":  false,
+                     "client":  [
+                                    1332,
+                                    749
+                                ],
+                     "checkbox":  {
+                                      "IntermediatePixels":  38,
+                                      "Levels":  10,
+                                      "DarkPixels":  74,
+                                      "LightPixels":  243,
+                                      "Width":  32,
+                                      "Height":  32
+                                  },
+                     "sampleSha256":  "040C7DCA2DFD657C63D3335A64FDCF1B6B4AB5C764C3A02BBC643CCD4F30D03E"
+                 }
+             ],
+    "dpi":  168
+}

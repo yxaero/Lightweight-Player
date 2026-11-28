@@ -1,0 +1,256 @@
+{
+    "schemaVersion":  1,
+    "change":  "Phase 0 native probes, synthetic SDR validation, stock observers and battery protocol",
+    "requirements":  [
+                         "DEC-01",
+                         "DEC-02",
+                         "DEC-04",
+                         "COL-01",
+                         "PWR-02"
+                     ],
+    "build":  {
+                  "commit":  null,
+                  "buildId":  "770392F82C187A6254138C00FF3CD5BAC9E7B6D89F8411F8F8C02FDFE2D64327",
+                  "compiler":  "clang version 21.1.0 (https://github.com/llvm/llvm-project.git 3623fe661ae35c6c80ac221f14d85be76aa870f1)",
+                  "windowsSdk":  "mingw-w64 headers shipped in pinned LLVM-MinGW archive",
+                  "depsManifestHash":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249"
+              },
+    "machine":  {
+                    "id":  "Windows x64 local diagnostics runner",
+                    "osBuild":  null,
+                    "gpu":  null,
+                    "driver":  null,
+                    "adapterLuid":  null,
+                    "runtime":  null
+                },
+    "gates":  {
+                  "G0":  "BLOCKED",
+                  "G1":  "BLOCKED",
+                  "G2":  "BLOCKED",
+                  "G3":  "NOT_TESTED"
+              },
+    "results":  [
+                    {
+                        "test":  "Core parsing and HRESULT representation",
+                        "requirements":  [
+                                             "DEC-01"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L1",
+                        "actual":  "probe_core passed in Release and ASan.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "Windows CLI help and rejection",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "actual":  "Five subprocess checks passed in Release and ASan.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "Format and static analysis",
+                        "requirements":  [
+
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "G0",
+                        "actual":  "All owned native sources and core unit test passed. See build identity.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-001-FIXTURES",
+                        "requirements":  [
+                                             "DEC-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "actual":  "Five synthetic inputs and all 80 marker frames passed fixture checks.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-002a-QUERY and ADAPTER",
+                        "requirements":  [
+                                             "DEC-01"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L3 observed; owner sign-off pending",
+                        "actual":  "Independent observer and native probe agreed on query tuples; private machine and dimension-specific counts retained locally.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-002b-DISCOVERY",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L3 observed; owner sign-off pending",
+                        "actual":  "Independent hardware MFT query matched the production query. Decoder negotiation has its own status.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-002b-DECODE",
+                        "requirements":  [
+                                             "DEC-02"
+                                         ],
+                        "status":  "BLOCKED",
+                        "layer":  "L3",
+                        "actual":  "Requires a suitable hardware MFT registration on the selected runner.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-002-VPL-ORACLE",
+                        "requirements":  [
+                                             "DEC-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2/L3 synthetic",
+                        "actual":  "All seven negative controls passed in Release and ASan. Synthetic hashes and PTS were checked separately.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-003-CLASSIFICATION",
+                        "requirements":  [
+                                             "DEC-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "actual":  "Progress, zero frames and conflicting transitions exercised. Ten stored stock mpv observations reproduced their original classifications.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-003-MPV / HW-003-FFMPEG",
+                        "requirements":  [
+                                             "DEC-02",
+                                             "DEC-04"
+                                         ],
+                        "status":  "BLOCKED",
+                        "layer":  "L3 observed; owner sign-off pending",
+                        "actual":  "Per-path stock results retained privately. Remaining real inputs and owner acceptance outstanding.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-004-SDR-PIXELS",
+                        "requirements":  [
+                                             "DEC-04",
+                                             "COL-01"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2 oracle / L3 synthetic",
+                        "actual":  "Reference compared processed SDR controls; duplication, wrong range and collapsed chroma rejected.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "HW-004-INTERVAL",
+                        "requirements":  [
+                                             "DEC-04"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2 / L3 synthetic",
+                        "actual":  "Eight preflight decisions and five native CLI submission/failure cases passed.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "PERF-000-METER arithmetic",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "actual":  "Six labeled generated controls passed; 250 mWh in 300 s equals 3 W.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "G1 graphics debug and live objects",
+                        "requirements":  [
+                                             "DEC-01",
+                                             "DEC-04"
+                                         ],
+                        "status":  "BLOCKED",
+                        "layer":  "L2",
+                        "actual":  "Missing Windows graphics debug-layer support.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "G1 parser fuzz coverage",
+                        "requirements":  [
+
+                                         ],
+                        "status":  "NOT_TESTED",
+                        "layer":  "G1",
+                        "actual":  "No fuzz campaign recorded.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "PERF-AC-00-BATTERY",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "NOT_TESTED",
+                        "layer":  "L4",
+                        "actual":  "Published owner acceptance pending.",
+                        "log":  "controls.log"
+                    },
+                    {
+                        "test":  "PERF-000-MATCH and ANALYSIS independent controls",
+                        "requirements":  [
+                                             "PWR-02"
+                                         ],
+                        "status":  "PASS",
+                        "layer":  "L2",
+                        "actual":  "Seven synthetic energy-analysis and seven synthetic playback-predicate cases passed.",
+                        "log":  "controls.log"
+                    }
+                ],
+    "protectedAcceptanceChanges":  [
+                                       "Independent reviewer authored HW-001, HW-002a, VPL, MF, HW-003, SDR, interval and battery criteria and comparison oracles."
+                                   ],
+    "fallbacks":  [
+                      "Hardware probe rejects software adapters and flagged full-source runs. Stock copy-back is observed separately."
+                  ],
+    "knownIssues":  [
+                        "Full M0 matrix and owner acceptance outstanding.",
+                        "Debug-layer component unavailable; upstream warnings and fuzz coverage require disposition."
+                    ],
+    "reviewVerdict":  "APPROVE scoped diagnostic tooling and verification package, independent reviewer, 2026-11-26. Hardware/battery owner acceptance and all overall gates are separate.",
+    "ownerApproval":  null,
+    "sourceSha256":  {
+                         "decode_probe.cpp":  "9EB39F8E5FC3C0552BF37264EF7AAD966070A2C8E8805A0C4B8C0FFA8EF4BB14",
+                         "mf_probe.cpp":  "47AFC8BA55625892148D9848A69C1E383924906CF42B4D4BB9F7B69FC2508605",
+                         "probe_report.hpp":  "56A3E9EFA3DF3F3C4FC91EF6920E8695772E5A8F67E2BC29001A7FF4C4B8E425",
+                         "sdr_presenter.hpp":  "31FF347F999E762387858B2C8DA5CD481CD2E9EDB8FD5CEE086017F857F1D5D6",
+                         "vpl_pixels.hpp":  "287A1ED82648CF790093797BA9A6C53BF1013E321F2FC2126C773BB4FC393370",
+                         "vpl_probe.cpp":  "0F6462B452AB2A934AEAB87C68ED337099DB5F4109BFB2DDA0CCEEF8677281CC",
+                         "Build-Phase0.ps1":  "9D939C976F6FCB34CCEEBCA3FCE619AEA7EB8E03B2AF0068BEDA54C925291F68",
+                         "Collect-Hw000.ps1":  "B46CFA05D5560F796623E5E651E05CCE2451C530953368FA093FFAEC0E570C1E",
+                         "Collect-Hw001.ps1":  "81D1AC063DCADFCCEB9F4EEC7D13D515D1E008D23CFBB32F10670F51929556EF",
+                         "Compare-Phase0Battery.ps1":  "2A5886D4EBB8032FA9A0AB03B5EEF31F68E478D7987E2BE516B0D03B72B29AB2",
+                         "Compare-VplFrames.ps1":  "66A46578DB2E7C93833D3B0F41ED5874353A3314FD487E0E4A7788A3A2116C5F",
+                         "Get-Phase0BuildTools.ps1":  "31D61EF6271E5B145CCF0706C32F65432013B9480F9B1170B10E39F770895E0E",
+                         "Invoke-NativeProbe.ps1":  "02C96B2A1D2ED944D9EC915B65EFF5D3799E944B12FE6A1EF4014A4D8E600D73",
+                         "Measure-Phase0Battery.ps1":  "DD038AF14171C1179C6DAA611183775AE827863BD0DC18B93AAB0179168012DE",
+                         "Phase0.Common.ps1":  "69218A6B366A02056B52CDE0BBA98E2DC6348961166650D08F9362F02A3914AF",
+                         "Read-StockMpvMode.ps1":  "BE58F3C2AD3ED9F86A8B308A59C910850E2D0548431EBC6B2D29F9FEB3BD410C",
+                         "Test-KeyframeInterval.ps1":  "A7325F22B6154B72CFE4705720E13B74850DC4F262ADBE912C257CB556708AEF",
+                         "Test-StockMpv.ps1":  "EFAAAFB28AA6F06FEA41FF97B0157888716F7EC27E1A9F9E2F5E2D0EA3E179C5",
+                         "Test-VplDecode.ps1":  "FBB7B5B362BF7E24B0D6967ED14525A8923DC498ACC40AACBD7CFCBA3456B96C",
+                         "mpv-observe.lua":  "CE333A1DE9911BB77B5B98AA58F77077C773C28AA6C1FB50804B5AA69BF06D50",
+                         "mpv-power-observe.lua":  "2B78326D95286736B8971AD97AB3D0ADDF4FD54CA20B5AD470B0B524025F391B"
+                     },
+    "releaseBinaries":  {
+                            "configuration":  "Release",
+                            "asan":  false,
+                            "compiler":  "clang version 21.1.0 (https://github.com/llvm/llvm-project.git 3623fe661ae35c6c80ac221f14d85be76aa870f1)",
+                            "cmake":  "cmake version 3.31.8",
+                            "ninja":  "1.13.1",
+                            "toolLockSha256":  "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+                            "sdk":  "mingw-w64 headers shipped in pinned LLVM-MinGW archive",
+                            "probeSha256":  "AC4DFE075D6F5B85502933C01F65BEE147F016EA1F378BA1C0199CFB3B7416AB",
+                            "vplProbeSha256":  "770392F82C187A6254138C00FF3CD5BAC9E7B6D89F8411F8F8C02FDFE2D64327",
+                            "mfProbeSha256":  "8BA416C9CC342DD78472DC8C6B349B14566628AABF8C8378547C49CFA0E7320F"
+                        }
+}

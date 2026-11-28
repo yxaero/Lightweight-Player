@@ -1,0 +1,67 @@
+{
+  "scope": "REL-01 local preview installer and pinned component status",
+  "runner": "Windows x64 10.0.26300.0",
+  "compiler": "project-pinned LLVM-MinGW 20250826 UCRT x64",
+  "runtime": {
+    "version": "v0.42.0-38-gbcde6b93c",
+    "sha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85"
+  },
+  "installer": {
+    "layer": "L2",
+    "status": "PASS",
+    "firstLauncherSha256": "24B4A63662E9978E73EDAD4DE6892217938E3F29EFD9799FF898F0E6088D0BA7",
+    "secondLauncherSha256": "81222490BCF107A68C6A0F1DFA12E8373D3DF8E65CF4DDF6BEEC81B363985D96",
+    "installerSha256": "21FEC86ED396A068131277C031E2C251253B22D6A683150E2692F40A9AF273DE",
+    "receiptSha256": "C2C85C2CB47668F6F90124BE08264F43C54FEBB85809654FB065943C13F24253",
+    "cases": [
+      "clean install",
+      "repeat install",
+      "reject corrupt input",
+      "failed Windows shortcut activation preserves first pair",
+      "retry activates second pair",
+      "restore from retained first pair",
+      "reject damaged retained second pair",
+      "staging cleanup"
+    ]
+  },
+  "worker": {
+    "buildSha256": "BFF5887CB2F18ECC8113FC52C56DFA58903E8790EE8D48ED583835B784CEBB1D",
+    "repairLogSha256": "B320B4E14313ED537A19B8C3908324290FB4ED7C07984F6CE75D5F9701EB7F8E",
+    "observerLogSha256": "E4F04C79B71A594D7D7C5EB35025B42B98F596A586C1C63105CA11BE59BDE631",
+    "independentComponentObjectSha256": "642706863895F7BD6814DA89AAC612FCC6097EDF2680094162A109CC7251D7EA",
+    "independentComponentReceiptSha256": "F39B8BA9026C7405484F94540E3DE78D0567FF4B71B10E5EFFB5EFB4231DA362",
+    "overlappingRechecks": 20,
+    "cases": [
+      {"id":"CODEC-IDENTITY","scope":"worker","layer":"L1","status":"PASS"},
+      {"id":"CODEC-REPAIR","scope":"worker and installer","layer":"L1","status":"PASS"},
+      {"id":"CODEC-REJECT","scope":"worker and installer, invalid selection","layer":"L1","status":"PASS"},
+      {"id":"CODEC-CROSS-LAUNCHER","scope":"two engine host processes","layer":"L2","status":"PASS"}
+    ]
+  },
+  "settingsCases": {
+    "scope":"ordinary Settings and file chooser",
+    "layer":"L2",
+    "buildSha256":"525F40ACDB0DDD60318B26876531626B7E26CC220228499C85859A78C0BBE37E",
+    "reviewerReport":"../Local-review-GUI/report.json",
+    "receiptSha256":"5AFDBB70B55BFCF5E9C9177CFC7AB855A454A5FD54AA85693D4A92808EF3A776",
+    "repairMissingThenPlay":"PASS",
+    "rejectWrongFileAndContinuePlaying":"PASS",
+    "cancel":"NOT_TESTED",
+    "alteredAtStart":"NOT_TESTED"
+  },
+  "settingsSupplement": {
+    "scope":"ordinary codec settings, isolated installations and independently sampled displayed pictures",
+    "layer":"L2",
+    "buildSha256":"AEE72DBD2DFAE7C44CEADD597D2E7CC2CB70D0D7630A36993DF93A437202161E",
+    "receiptSha256":"591021EB55256F3CEFAACFEECF282EA96F4AAB3036B35144137212761B893E6E",
+    "results":"settings-status.json",
+    "repairMissingThenPlay":"PASS",
+    "rejectWrongFileAndContinuePlaying":"PASS",
+    "cancel":"PASS",
+    "alteredAtStartThenRepairAndPlay":"PASS"
+  },
+  "releaseUpdate": {"id":"REL-AC-03","status":"BLOCKED","dependency":"two compatible, approved publisher-signed codec packages and release trust configuration"},
+  "cleanRecipientOs": "NOT_TESTED",
+  "externalNetworkObservation": "NOT_TESTED",
+  "ownerSignoff": "NOT_TESTED"
+}

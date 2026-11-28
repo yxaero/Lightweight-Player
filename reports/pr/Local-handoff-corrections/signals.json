@@ -1,0 +1,90 @@
+{
+  "test": "Local signal and audio inspector corrections",
+  "machine": "XPS, Windows x64 10.0.26300.0",
+  "localDate": "2026-11-27",
+  "status": "PASS",
+  "requirements": [
+    "META-01",
+    "COL-01",
+    "COL-02",
+    "AUD-01"
+  ],
+  "build": {
+    "configuration": "Release, warnings as errors, targeted native tests",
+    "compilerSha256": "539645F7B9C9135F9CAEA0FA72763418E44EB4220B8A332DD77AC1BE0506B210",
+    "buildLogSha256": "E7779D55BD12620A2BB3C02825B6F818B59D4BF0936AC79D396CE3C42A6FF34D",
+    "watchdogObserverSha256": "C960CD79CC4A5EA8C6F658D63DD390DA123468E10D9AF3327F7EB414E2CF617A",
+    "nativePanelTestSha256": "B6D244A7042B0411098C4A56AB11EC5E9F89505DD7ED613DEA0AC9C84C3B1C47",
+    "mpvSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "sourceSha256": {
+      "src/player/video_signal.hpp": "22BEE847EFCC9A80F08FB84B188B7B9DD6364805ACDE089C3BBB8FD674548E5B",
+      "src/player/engine.cpp": "3A45D5D0DBB6ED2A1441602FE47D41E9F6A279B2B6FECED2E13F992BE8E012BD",
+      "src/player/engine.hpp": "4047B1ED8B02AFE58996B3E7C1EC43B954A7BF0044560D234D2BC484371AFE4E",
+      "src/player/inspector.cpp": "80A7E1BE9543D957832EFA93695B4D4A010E9CCDE9EC70ACA816F3A17B497995",
+      "tests/native/test_player_engine_watchdog.cpp": "A322CFDB78CC8468FED66BCB66F86C0BB03B7D2625CC0531C1A93AA63D217B8C",
+      "tests/native/test_player_inspector_panel.cpp": "71A68AEE45FA48A8A21F74C3AE79AFF2A3C94E7345BE48F37A000974C4E07DC1",
+      "CMakeLists.txt": "9B8C68067D125C95702155D990E8B4361B558BB9262E244D27916B63A92CC762",
+      "tests/acceptance/LOCAL-HANDOFF-CORRECTIONS.md": "16C8EDDE0F99F73037A5F57157ACCF6A47611177AE12569DB5DA3AE0EAD3A427"
+    },
+    "snapshotLayoutAnalysis": {
+      "status": "PASS",
+      "check": "clang-analyzer-optin.performance.Padding, project-header filter and warnings as errors",
+      "logSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "change": "Moved the range timing availability flag beside other transport state flags. Sources and tests use defaults and named field access."
+    },
+    "priorRun": {
+      "observerSha256": "58C998C9420CDEFE7B3B4F87432BD96E581CCB12E3AD3C1F2E4D156AB0392AF3",
+      "controlledStepLogSha256": "BDE08BDBB0A0DD3704FF479376DDFD8274F1E0383EA1682F67BDB1372BE91FC8",
+      "signalLogSha256": "03961CDEC9068F4CA9FC991E99CC0BC1F03DF655BAC82994DD1225A19CD74672",
+      "reason": "Passed before cumulative snapshot-layout correction. All three applicable cases reran after the header change."
+    }
+  },
+  "generatedFixtures": {
+    "ffmpegSha256": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+    "ffprobeSha256": "0FDE260F5ABD35C9CAFD96F594CC76365A780C1B73A90E35B6A3409EA1DB1BF0",
+    "tagVerification": "ffprobe confirmed BT.709/BT.709, SMPTE 2084/BT.2020, and ARIB STD-B67/BT.2020 on the final generated sources.",
+    "sourceSha256": {
+      "sdrSilent51": "718A5E117D6260DC130734497D35A934469EEBD4C9944A2E9462C27DF8920628",
+      "pq": "42EB7BBC6EF30CE167F5A17134B7F2989C8A33E40BB3231D072EC472C2E4349A",
+      "hlg": "CBF23674ED274D034F69FF1D71163921FAF15115C862D7DF1856814C08BEE7AD",
+      "slowSilent2fps": "26FA9BE191FF7A1E897824D81DE2BFAEC07A0F990F4831775E3CEF37D7C77F3C"
+    }
+  },
+  "tests": [
+    {
+      "id": "HC-SIGNAL",
+      "layer": "L2",
+      "status": "PASS",
+      "observerPhase": "test_player_engine_watchdog signal",
+      "logSha256": "25DD696E490C39583A92B14C5E8CC68C1C8513590617627FA355035792E3F3E9",
+      "observed": "The production Engine read all three sources. The native inspector showed source transfer and primaries, a separate renderer target, and unknown negotiated display output. On the two BT.2020 fixtures the renderer reported gamma2.2 and bt.709. Switching to video-only input cleared the prior audio fields.",
+      "intermediate": "The first generated pair lacked source transfer and primaries and correctly failed the PQ expectation. Both were regenerated with frame and codec tags. Test expectations were unchanged for the rerun.",
+      "initialLogSha256": "1C35FA7D4398781126AE08F3BEAEA192091C1EA3C3E84EC9977AB3C8FDFCAAD9",
+      "exitCode": 0
+    },
+    {
+      "id": "HC-SIGNAL / HC-AUDIO",
+      "layer": "L2",
+      "status": "PASS",
+      "observerPhase": "test_player_inspector_panel on a private non-input desktop",
+      "logSha256": "CE29461941F1257471A2436A8BB9D2C7C582516AA07818161170C7402B34918D",
+      "observed": "Real native controls presented literal camera Log, linear and unrecognized transfer values, missing fields, pending exclusive and passthrough requests, observed downmix and bitstream states, and unknown device mode. Clearing values removed prior signal data. The default displayed shared as a request. The generated audio runtime check reported actual 5.1 PCM at 48 kHz through WASAPI.",
+      "exitCode": 0
+    },
+    {
+      "id": "WD-STEP-STALL",
+      "layer": "L2",
+      "status": "PASS",
+      "observerPhase": "test_player_engine_watchdog step-stall",
+      "logSha256": "216D00790EBB135309514820FCA5EDE3FDAD5A4794B8BF87FE3E4537BDEE7303",
+      "stderrSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "observed": "The actual playing endpoint met the healthy-start precondition. Suspending only the owned runtime's audio threads during native frame steps first triggered a restart notice at 2595 ms. A repeated stall triggered the loss-of-audio notice at 2565 ms. The audio track cleared and successive frame steps advanced 1.5 to 2.0 to 2.5 to 3.0 seconds.",
+      "exitCode": 0
+    }
+  ],
+  "testChangeRationale": "Two implementer native tests had required a PQ-only HDR10 label and inferred tone mapping. They now check the independently frozen HC-SIGNAL and HC-AUDIO contract using actual inspector text and cover observed formats and pending preferences. Their playback progress, PCM validation and other watchdog and panel assertions remain.",
+  "limits": [
+    "Physical HDR/scanout, applied tone mapping, receiver negotiation, audible A/V, and recovery from a naturally recurring endpoint fault remain unverified.",
+    "Production and observer share engine and inspector sources. The generated fixture tests use a separate disposable observer executable. No user media or settings were used."
+  ]
+}

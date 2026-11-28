@@ -1,0 +1,40 @@
+{
+    "kind":  "generated-local-review",
+    "createdUtc":  "2026-11-26T08:12:41.3049056Z",
+    "os":  "Microsoft Windows NT 10.0.26300.0",
+    "fixtureSha256":  "9AFCDFE6AF7D1FF02877391BB9E1387BD54E80CD290D897CAEBDCA02D2682546",
+    "externalSrtSha256":  "7219CD82910047093DAD0DCE7FCCA91975B33DFC8F4CDDE0FAFD8218BFEC0F29",
+    "harnessSha256":  "1C4F7EBE3583570599197D24D988D11890228BF87890D6CC1EAAD5AEA871719F",
+    "windowObserverSha256":  "924A064C7D8C416D67E4AE76692F9EC43E5E88B36C4941CFF1CE0E2FA7E8D5F7",
+    "cases":  [
+                  {
+                      "id":  "CODEC-REPAIR-GUI",
+                      "status":  "PASS",
+                      "observation":  {
+                                          "missingInitially":  true,
+                                          "verifiedInSameLauncher":  true,
+                                          "imageSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+                                          "progressSlider":  8,
+                                          "repairedImageActive":  true
+                                      }
+                  },
+                  {
+                      "id":  "CODEC-REJECT-GUI",
+                      "status":  "PASS",
+                      "observation":  {
+                                          "invalidSelected":  true,
+                                          "originalRuntimePreserved":  true,
+                                          "progressAfterRejection":  9
+                                      }
+                  }
+              ],
+    "executableSha256":  "E7125EF6F74AE8BE693A53722872C6ECDF25376CC161036F283BD994C8B6742D",
+    "runtimeSha256":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "instrumentation":  {
+                            "asanOptions":  "halt_on_error=1",
+                            "loadedAsanDllSha256":  "0F708F9A833A55D323C50A51144C1AD8BB1E4A1A0C650117A9AAD36ED440CC7D",
+                            "exitCode":  0
+                        },
+    "sourceLogSha256":  "95FB91012F3B6AC69EA8DDF8D9EEF81A36DEFC9D3CDEB665443E144708443ACF",
+    "configuration":  "Debug ASan"
+}

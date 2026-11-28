@@ -1,0 +1,11 @@
+# Single-file local Windows player
+
+Independent preimplementation acceptance for the owner's minimal, single-EXE local preview. Initial status for each case is NOT_TESTED. The current approved player and pinned runtime define expected playback. Record the actual package size, hashes of all three binaries, and any disk space used on first launch. Private sharing and release qualification retain their existing gates.
+
+| ID | Expected result and evidence |
+|---|---|
+| ONE-FILE | Place only the final EXE in a fresh folder. An ordinary non-elevated launch opens the existing player without setup, an adjacent runtime, or an existing player installation. Starting in a separate working directory is supported. Check the actual process image and runtime location for a media launch and compare their hashes with the approved inputs. The package path never needs a writable sibling and the launch does not require a network fetch. |
+| ONE-PLAY | Open the package against generated local video using a relative filename with spaces and Unicode. Observe two distinct reference pictures presented in its own visible window, or timestamp progression together with an independently recognizable reference picture. Confirm ordinary close and eventual exit of the owned playback processes. Check that media bytes remain unchanged. Multiple media arguments retain their original argument boundaries and order. |
+| ONE-REPEAT | Relaunch the same package. Overlapping opens and an interrupted or incomplete unpack must not execute a partial or mixed pair. If an executable cache is reused, test an incomplete or altered cached file in a disposable location and verify exact restoration or a clear safe failure. Temporary content, if used, must be contained in a package-owned location. Record cache/cleanup behavior and any untested failure modes. |
+
+Use disposable generated content and observe only the test player's processes and windows. Existing owner installations, personal media and settings must not be removed or modified to create a clean-start condition. On the XPS a fresh package directory and an independent private extraction location can establish local behavior. A clean second PC remains a separate test.

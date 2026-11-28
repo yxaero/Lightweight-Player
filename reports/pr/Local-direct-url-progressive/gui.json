@@ -1,0 +1,420 @@
+{
+  "scope": "Generated HTTP loopback, real visible playback and seeking on the XPS using an independently linked disposable settings resolver.",
+  "utc": "2026-11-26T16:17:01.7477871Z",
+  "windows": "10.0.26300.0",
+  "releasePlayer": "93330380769341F3548782B9D3CDE87C5AE51082AB75208CA41FE2C3496DF660",
+  "isolatedPlayer": "06FB32C2374F019A767057349029FEB028EEB46E25B49E266A95CC488323E134",
+  "isolatedSettingsResolver": "BB3AE8B9B31303D0C7E373A0CA58E60FCACB5645180B4A561B43B72DC49A397B",
+  "renderer": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "ffmpeg": "228D7A8556258DE907FDB55F36850078EBC7680B84EC30D84EA02E99BEC1D1EB",
+  "ffprobe": "0FDE260F5ABD35C9CAFD96F594CC76365A780C1B73A90E35B6A3409EA1DB1BF0",
+  "contract": "4493D254B4770164EEEFB04F74EC5FB15437A103E5E4176C4DED07358EB3D633",
+  "existingContracts": {
+    "completeFile": "389C8CF0F6E30ABD5EA26E44B09FEA52F582E408E4E8C0F29A4A3B6E97A30320",
+    "interruptedDownload": "BA9F239C88BB0D188BB6784D14AC05FD54CDEBBD2A856906102ACA4A8868697D"
+  },
+  "runner": {
+    "Test-LocalPresentedRange.ps1": "D712B6C46CB5F708E7836C965C7C11368BC482DDBA684B35FA7F53DA7A41E2DB",
+    "RangeReviewWindows.cs": "B46F3140600664149877D8B47E92AD2E519750ECE09C23ACB03DA1F9901E5393",
+    "PlayerReviewWindows.cs": "18425E1154E258BF19B8A30E78EF0F4012AC2BDE1045EE237D0A2830CB5F8492",
+    "SeekPreviewWindows.cs": "936C9FF7061EBA9187C09467ABDF997C367992B0F694727EA20C498E6E6DFDE8",
+    "FolderNavigationMenu.cs": "68669E117E4321AAF3EAB9BE9ECD4A328353D06D56B042A5B0F7471ED4517DAA",
+    "DirectUrlCases.ps1": "8C7AA6A29C92F3A986B557EDA3841D8F5408849DE830373249B2345AB941B3B0",
+    "DirectUrlLoopback.cs": "239375EC144883C42045BF4C132636B59BA443BE1D966C87F7ECF9F73173D114",
+    "DirectUrlWindows.cs": "01C63BF486CF61E4FC10436BE54EF8183C9ED3E2E79709211B3495C9BCD832E5",
+    "CaptionGuidanceWindows.cs": "C9D29B190E594B7AED340283F431516B12CF9A492B38C4E4FE8E389616BE2B1E",
+    "InspectorWindows.cs": "FD2F0BC13CF45D04EF961524AD73F29505CAC8A644C8E04D8500AAE4B379A0B0",
+    "DirectUrlRecoveryCases.ps1": "4A71FA4037EB0B8955CBAAA78C1CFB334391C51D801E8F08E7E7366EB50602D4",
+    "DirectUrlRecoveryLoopback.cs": "2B34E5766E2658AD9352451429A3595927EF4C539F200AE98205904BAF8E878F",
+    "DirectUrlProgressiveCases.ps1": "A18ED16272F961B834B6E5D6CA449180E0DBF9BA3C9A655697C482775270B78D"
+  },
+  "fixture": {
+    "sha256": "B4E1EF19167B57974F9615F4DCB84118BCFA5728F779D09CC967B22314749800",
+    "sourceLength": 137747,
+    "durationSeconds": 12,
+    "referenceSha256": "647041AD6903B461A2FAEF81BDA8C07659E31A49339B8D3A033B4EFF280C82E8",
+    "partialSampleIndex": 15,
+    "initialBytes": 89522
+  },
+  "finalReceipt": "9BE45E10441AFCBB0ED23624B3AF25AF8FD49A01EFE6E33726051C2FF224FC1D",
+  "previousPlayerBaseline": {
+    "releasePlayer": "2687CF4643113EF03A69113F5A39A3AB7CAF650148C4AA9B6FA344754CB055CB",
+    "receipt": "3EA0C48E568937B7A62AF6A2F1F24A151C2F6BEF722B24677B66CCBAF04CD62A",
+    "case": "PROGRESS-START",
+    "status": "FAIL",
+    "observation": "Previous preview had no early-playback control."
+  },
+  "cases": [
+    {
+      "id": "DIRECT-ENTRY",
+      "status": "PASS"
+    },
+    {
+      "id": "DIRECT-HTTP",
+      "status": "PASS"
+    },
+    {
+      "id": "DIRECT-REJECT",
+      "status": "PASS"
+    },
+    {
+      "id": "DIRECT-REDIRECT",
+      "status": "PASS"
+    },
+    {
+      "id": "DIRECT-BOUNDS",
+      "status": "PASS"
+    },
+    {
+      "id": "DIRECT-CANCEL",
+      "status": "PASS"
+    },
+    {
+      "id": "DIRECT-PRIVACY",
+      "status": "PASS"
+    },
+    {
+      "id": "RECOVER-PLAY",
+      "status": "PASS"
+    },
+    {
+      "id": "RECOVER-REJECT",
+      "status": "PASS"
+    },
+    {
+      "id": "RECOVER-LIFETIME",
+      "status": "PASS"
+    },
+    {
+      "id": "RECOVER-TIME",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-OFF",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-START",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-SEEK",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-FINISH",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-ADMIT",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-LIFETIME",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-PRIVACY",
+      "status": "PASS"
+    },
+    {
+      "id": "SOURCE-INTEGRITY",
+      "status": "PASS"
+    }
+  ],
+  "observed": {
+    "initialFrame": 0,
+    "laterFrame": 1,
+    "whileTailHeld": true,
+    "seekToSeconds": 1,
+    "seekFrame": 2,
+    "availableThroughSeconds": 2.5,
+    "frameAfterBeyondFrontierSeek": 5,
+    "pausedFrameAfterFullPromotion": 2,
+    "lateFrame": 21,
+    "normalFinalReplay": true,
+    "fullTimelineReferenceSeconds": 12,
+    "playingFrontierFrame": 5,
+    "advancedAfterRelease": true,
+    "admissionControls": [
+      {
+        "condition": "initialization",
+        "observedWithoutEarlyPicture": true,
+        "completedPicture": 0,
+        "requests": 1
+      },
+      {
+        "condition": "late-moov",
+        "observedWithoutEarlyPicture": true,
+        "completedPicture": 0,
+        "requests": 1
+      },
+      {
+        "condition": "unknown-length",
+        "observedWithoutEarlyPicture": true,
+        "completedPicture": 0,
+        "requests": 1
+      }
+    ],
+    "lifetimeRequests": [
+      {
+        "Label": "cancel.mp4",
+        "Attempt": 1,
+        "Sent": 89522,
+        "Held": true,
+        "PeerClosed": true,
+        "TargetMatched": true,
+        "HeadersMatched": true,
+        "PrivateHeadersAbsent": true
+      },
+      {
+        "Label": "replace.mp4",
+        "Attempt": 1,
+        "Sent": 89522,
+        "Held": true,
+        "PeerClosed": true,
+        "TargetMatched": true,
+        "HeadersMatched": true,
+        "PrivateHeadersAbsent": true
+      },
+      {
+        "Label": "close.mp4",
+        "Attempt": 1,
+        "Sent": 89522,
+        "Held": true,
+        "PeerClosed": true,
+        "TargetMatched": true,
+        "HeadersMatched": true,
+        "PrivateHeadersAbsent": true
+      },
+      {
+        "Label": "changed.mp4",
+        "Attempt": 1,
+        "Sent": 89522,
+        "Held": true,
+        "PeerClosed": false,
+        "TargetMatched": true,
+        "HeadersMatched": true,
+        "PrivateHeadersAbsent": true
+      },
+      {
+        "Label": "changed.mp4",
+        "Attempt": 2,
+        "Sent": 0,
+        "Held": false,
+        "PeerClosed": false,
+        "TargetMatched": true,
+        "HeadersMatched": true,
+        "PrivateHeadersAbsent": true
+      },
+      {
+        "Label": "exit.mp4",
+        "Attempt": 1,
+        "Sent": 89522,
+        "Held": true,
+        "PeerClosed": true,
+        "TargetMatched": true,
+        "HeadersMatched": true,
+        "PrivateHeadersAbsent": true
+      }
+    ],
+    "examinedChildCommandLines": 1,
+    "examinedDisposableProfileFiles": 0,
+    "previousRecoveryDeadlineSeconds": 30.1216427,
+    "ordinaryWindowExits": 19,
+    "maximumWindowExitMs": 164,
+    "allOrdinaryWindowsExitedWithin7Seconds": true,
+    "generatedSourcePreserved": true
+  },
+  "limits": [
+    "The early positive case used CFR 2 fps AVC, one video track and no composition offsets.",
+    "The source and addresses were generated. Clipboard paste, IME, real credentials, external TLS, real user settings, host-wide socket auditing and other network protocols were outside this run.",
+    "An empty disposable profile provides no persistent history file to inspect.",
+    "The timeout for a nonresponding renderer during handoff was not fault-injected. Hardware acceleration, performance, battery impact and release readiness require separate evidence."
+  ],
+  "combinedCases": [
+    {
+      "id": "DIRECT-ENTRY",
+      "status": "PASS"
+    },
+    {
+      "id": "DIRECT-HTTP",
+      "status": "PASS"
+    },
+    {
+      "id": "DIRECT-REJECT",
+      "status": "PASS"
+    },
+    {
+      "id": "DIRECT-REDIRECT",
+      "status": "PASS"
+    },
+    {
+      "id": "DIRECT-BOUNDS",
+      "status": "PASS"
+    },
+    {
+      "id": "DIRECT-CANCEL",
+      "status": "PASS"
+    },
+    {
+      "id": "DIRECT-PRIVACY",
+      "status": "PASS"
+    },
+    {
+      "id": "RECOVER-PLAY",
+      "status": "PASS"
+    },
+    {
+      "id": "RECOVER-REJECT",
+      "status": "PASS"
+    },
+    {
+      "id": "RECOVER-LIFETIME",
+      "status": "PASS"
+    },
+    {
+      "id": "RECOVER-TIME",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-OFF",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-START",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-SEEK",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-FINISH",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-ADMIT",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-LIFETIME",
+      "status": "PASS"
+    },
+    {
+      "id": "PROGRESS-PRIVACY",
+      "status": "PASS"
+    },
+    {
+      "id": "SOURCE-INTEGRITY",
+      "status": "PASS"
+    }
+  ],
+  "precedingBuild": {
+    "releasePlayer": "00365E2F2AF0F202927E931996765E98CCFC6D2FC6CF277CA4BB7DA86FF4E807",
+    "isolatedPlayer": "6B01284354E9E89AA96D111EDCDB7EB464DF850583DA46DA19D1E6B0A9C03CD9",
+    "receipt": "6658B37208C5D7D9BBB76080B5158C619419545FA827F65310D864A527FE89F2",
+    "focusedChecks": [
+      {
+        "releasePlayer": "00365E2F2AF0F202927E931996765E98CCFC6D2FC6CF277CA4BB7DA86FF4E807",
+        "runner": "D712B6C46CB5F708E7836C965C7C11368BC482DDBA684B35FA7F53DA7A41E2DB",
+        "receipt": "367D89DD6369CCFBFCF2B679CB61CA1F99FFA31CC31B445A0E09F326C6398F20",
+        "cases": [
+          {
+            "id": "DIRECT-REJECT",
+            "status": "PASS"
+          },
+          {
+            "id": "DIRECT-BOUNDS",
+            "status": "PASS"
+          },
+          {
+            "id": "SOURCE-INTEGRITY",
+            "status": "PASS"
+          }
+        ],
+        "reason": "The combined run lost foreground ownership during the local recovery picture check in DIRECT-REJECT and during status observation in DIRECT-BOUNDS. Both cases were repeated without changes, on the same binary and disposable resolver."
+      }
+    ],
+    "aggregateDigest": "F0F4E1BD397CD74CE428205A5A762D9F85418AFA29057DF29592D53BCE8A7070",
+    "cases": [
+      {
+        "id": "DIRECT-ENTRY",
+        "status": "PASS"
+      },
+      {
+        "id": "DIRECT-HTTP",
+        "status": "PASS"
+      },
+      {
+        "id": "DIRECT-REJECT",
+        "status": "PASS"
+      },
+      {
+        "id": "DIRECT-REDIRECT",
+        "status": "PASS"
+      },
+      {
+        "id": "DIRECT-BOUNDS",
+        "status": "PASS"
+      },
+      {
+        "id": "DIRECT-CANCEL",
+        "status": "PASS"
+      },
+      {
+        "id": "DIRECT-PRIVACY",
+        "status": "PASS"
+      },
+      {
+        "id": "RECOVER-PLAY",
+        "status": "PASS"
+      },
+      {
+        "id": "RECOVER-REJECT",
+        "status": "PASS"
+      },
+      {
+        "id": "RECOVER-LIFETIME",
+        "status": "PASS"
+      },
+      {
+        "id": "RECOVER-TIME",
+        "status": "PASS"
+      },
+      {
+        "id": "PROGRESS-OFF",
+        "status": "PASS"
+      },
+      {
+        "id": "PROGRESS-START",
+        "status": "PASS"
+      },
+      {
+        "id": "PROGRESS-SEEK",
+        "status": "PASS"
+      },
+      {
+        "id": "PROGRESS-FINISH",
+        "status": "PASS"
+      },
+      {
+        "id": "PROGRESS-ADMIT",
+        "status": "PASS"
+      },
+      {
+        "id": "PROGRESS-LIFETIME",
+        "status": "PASS"
+      },
+      {
+        "id": "PROGRESS-PRIVACY",
+        "status": "PASS"
+      },
+      {
+        "id": "SOURCE-INTEGRITY",
+        "status": "PASS"
+      }
+    ],
+    "reason": "Same generated suite on the preceding player, before the deadline error-reporting correction."
+  }
+}

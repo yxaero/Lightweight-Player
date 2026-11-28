@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-26",
+  "issue": "NAV-001",
+  "requirements": ["PLAY-07", "KB-019", "META-02 local proxy subset"],
+  "scope": "On-demand seek thumbnails on local generated videos in the Windows preview",
+  "runner": "Dell XPS, Windows x64 10.0.26300.0",
+  "compiler": "Clang 21.1.0 (LLVM-MinGW 20250826 UCRT), CMake 3.31.8",
+  "contract": "../../../tests/acceptance/LOCAL-SEEK-PREVIEW.md",
+  "contractSha256": "470C6A9FFD91FE57022199F049F8B02ED1781A86A6D5C5BC1D1E25DAF84BC254",
+  "nativeToolLockSha256": "0D7BD6FDDFB03BF8C6C200277DBF1C76A8648A35DA8AE96C027F2631D89AF249",
+  "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+  "builds": [
+    {"configuration": "Release", "launcherSha256": "5E8011F8BA4A6DE47817B7E44A3556B7B75FCBD65C42B9B6068FC2F81A933583", "native": {"passed": 20, "failed": 0, "skipped": 1}, "ctestLogSha256": "1FFBED21A4CDA4D67F5118D6AC2B0A2EB6D0EC5927391729DDAF09E57EC39697"},
+    {"configuration": "Debug AddressSanitizer", "launcherSha256": "87C3D750A34EB4DC217AB02590D2F2D0397EDAC2AE33434DF6A0C6BEED05B458", "native": {"passed": 20, "failed": 0, "skipped": 1}, "ctestLogSha256": "088A87343E2C027A24000FFE4B5975E0A39855CF270C8DC22B137CB31B8669CB"}
+  ],
+  "checks": [
+    {"test": "player_thumbnail_service", "layer": "L1", "status": "PASS", "cases": "One active decoder, burst coalescing, source changes, leave and return from cache, cancellation, LRU pixel budget, transient failure, rejection of oversized output and right-end time mapping.", "evidence": "Both native CTest logs"},
+    {"test": "player_thumbnail_proxy", "layer": "L1", "status": "PASS", "cases": "Matching embedded material, fixed cadence and offset, XML and MP4 bounds, self-contained data references, unsafe color and case-sensitivity decisions.", "evidence": "Both native CTest logs"},
+    {"test": "fuzz_thumbnail_proxy", "layer": "L1", "status": "PASS", "configuration": "AddressSanitizer", "seed": 20261126, "durationSeconds": 300, "inputCount": 12371135, "executableSha256": "1A1C6EDD1087C38554260DB2E6A850B1372D9BCB98FF60F1A998B6B0C30BFDC7", "focusedReceiptSha256": "348ABFA28F4DA4FB603321ED61D8FAF027953058CF5522BDE25BCAE82629D6FD"},
+    {"test": "test_player_thumbnail_decoder", "layer": "L2", "status": "PASS",
+      "cases": "Temporal pixels, explicitly selected alternate track, missing track, wrong geometry, PQ, unknown transfer, remote path refusal, real held/cancelled child, stalled-output timeout and recovery.",
+      "release": {"probeSha256": "22CB12AE71970AEB1DB805AB89CD6551E0650EF809783BDE9A3C9E08694DF2FC", "receiptSha256": "2C2F0F9D442E30C3954E7F4BD05D10364ED79A556D85BD80CE968651E5200AC5"},
+      "asan": {"probeSha256": "076C0963E99ADE5154F5C8A1E3B4B6ABEEDC9B004708F3154B90CAF1F12D7047", "receiptSha256": "10B35AFCA2CE6800D4C55311B6CA38B1C6490D22649CA16F564EA6162C8A5814"},
+      "earlierColdTimeoutReceipts": ["F5367F1BDBF3126AD44CE1A0B7DF833FFDBF444D168A81DE0BE16B2105FBDE57","E45347560EFD4049C2A05A3AC3CE0ABB2CF6C14CC38CA780B6BB83A3125840F1"],
+      "boundary": "The standalone probe verifies the copied runtime on its first call. This took 3342 ms in Release. The ordinary player can share its main decoder's verified file identity. A cold OS process launch is separate from the 2500 ms budget for prior-child retirement and output."},
+    {"test": "format-static-analysis", "status": "PASS", "tools": "Pinned clang-format --dry-run --Werror and clang-tidy --warnings-as-errors=* over changed C++ sources and native tests."},
+    {"test": "Test-LocalSeekPreview", "layer": "L2", "status": "PASS", "releaseCases": 10, "debugAsanCases": 10,
+      "releaseReceiptSha256": "B645CEFCC641C05E7E10E5B935FDF543DDF7EDE87438EDABA77D0F8FCC9DFC72", "debugAsanReceiptSha256": "3569445942EFBD69D8FF302AF85F6E84BCD215A9305B31B1723DCFDA1B19A978",
+      "releaseDetails": "gui.json", "releaseDetailsSha256": "25322F8DF2E6F5A7241EE3D0439C2C8F9C72D691B0D98E7265C1D27811041F7F",
+      "firstTargetCount": 4, "repeatTargetCount": 3, "firstTargetMedianMs": 209, "repeatTargetMedianMs": 32,
+      "measurement": "Pointer to visible target time and expected picture region on one generated, paused 384x216 SDR clip on the XPS. Historical attempts are recorded in gui.json."},
+    {"test": "Test-LocalSeekPreview -StartupOnly", "layer": "L2", "status": "PASS", "releaseFreshLaunches": 6, "timesMs": [252,220,227,193,191,182],
+      "receiptSha256": "8CCE95AC5524819A0B94138552E9866927D8D19B081502871877CFFFA0E86407"},
+    {"test": "Test-LocalFolderNavigation", "layer": "L2", "status": "PASS", "releaseCases": 6, "receiptSha256": "38FC6DC72CCB6B40A7421AD9E6A667B2353D5FC83177D494A1D5DE777585429B"},
+    {"test": "Test-LocalPlayerClose", "layer": "L2", "status": "PASS", "releaseCases": 13, "receiptSha256": "D7F03CEE2B82C72E7ACBE3A8054918DDD35033CE5D12512028736EE2420FAAEC"},
+    {"test": "player_frame_clipboard_isolated", "status": "BLOCKED", "evidence": "CTest skip 77. Windows denied creation of an isolated window station."}
+  ],
+  "installed": {"scope": "Project shortcut resolved in the owner's Windows profile; target and adjacent codec checked after installation", "launcherSha256": "5E8011F8BA4A6DE47817B7E44A3556B7B75FCBD65C42B9B6068FC2F81A933583", "runtimeSha256": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85", "secondReleaseBuildTreeLauncherSha256": "5E8011F8BA4A6DE47817B7E44A3556B7B75FCBD65C42B9B6068FC2F81A933583"},
+  "limits": {
+    "activeDecodes": 1, "pendingRequests": 1, "cacheEntries": 64, "cachePixelBytes": 16777216,
+    "thumbnailWidthMax": 256, "thumbnailHeightMax": 144, "bucketMs": 250, "hoverDebounceMs": 35,
+    "helperProcessCommitMiB": 768, "decodeDeadlineMs": 2500, "transientRetriesPerStationaryTarget": 1,
+    "proxyMovieBoxBytesPerFile": 4194304, "sidecarBytes": 65536
+  },
+  "gates": {
+    "G0": "PASS",
+    "G1": "BLOCKED", "G1Reason": "External D3D11 renderer debug-layer output and shutdown live-object report remain outstanding. The isolated clipboard regression also requires a separate window station.",
+    "G2": "NOT_TESTED",
+    "G3": "BLOCKED", "G3Reason": "Private-sharing package still needs reproducible codec, corresponding source and notices, clean recipient validation and owner signoff."
+  },
+  "independentReview": {"verdict": "APPROVE", "scope": "Local M2 timeline preview only", "evidence": "Reviewed player, UI and worker lifecycle and compared frozen Release, six fresh starts and Debug/ASan receipts with the reports.", "followUp": "Sony movie metadata is revalidated on each uncached target. Latency on real card media is NOT_TESTED."},
+  "openEvidence": ["Physical touchscreen and removable cards", "Real camera metadata variants, composition offsets and variable or ambiguous cadence", "Wider HDR/Log/color fidelity", "Physical power measurements"]
+}

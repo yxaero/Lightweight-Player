@@ -1,0 +1,119 @@
+Independent Windows local UI integration, generated video only.
+Source SHA256: 0F5A5F58AFCEA60FF24A2C8FB599005B0ED26CC00774ABF5ABEE292BA05DC515.
+ffprobe: H.264 High, 384x216 yuv420p, 12fps, 120 seconds, 1440 frames. The upper 48 source pixels are uniformly green.
+
+Original test receipt SHA256: 09B91D98C9274562E93CB9E22071399B443820E5CE96DEA4450A937EB28D2FA6
+BUILD A16CEF57777152C59F3D20F4E01D6F05A7C914168CF6379366AFA333DA59A390 mode=before
+viewport 1536 x 864 at 168 DPI
+Decoder Decoder details, H/W · H.264 High
+FAIL center-motion top=True bottom=True
+FAIL compact-centered-dock widthDIP=841.7 centerOffsetDIP=0.29
+Captured target window 1536x864
+PASS playing-idle top=False bottom=False
+FAIL playing-native-edge 384,0=3C3D3E 384,1=3C3D3D 384,2=00CC87 384,8=00CC87 384,32=00CB87 768,0=3C3D3D 768,1=3C3D3D 768,2=00CC87 768,8=00CC87 768,32=00CB87 1152,0=3C3D3E 1152,1=3C3D3D 1152,2=00CC87 1152,8=00CC87 1152,32=00CB87
+Captured target window 1536x864
+PASS top-edge-reveal top=True bottom=True
+FAIL leave-header top=True bottom=True
+FAIL hover-hold top=True bottom=True
+FAIL paused-idle top=True bottom=True seek=8.7
+FAIL paused-native-edge 384,0=3C3D3E 384,1=3C3D3D 384,2=171C21 384,8=171C21 384,32=171C21 768,0=3C3D3D 768,1=3C3D3D 768,2=171C21 768,8=171C21 768,32=171C21 1152,0=3C3D3E 1152,1=3C3D3D 1152,2=171C21 1152,8=171C21 1152,32=171C21
+Captured target window 1536x864
+SUMMARY 2 pass / 7 fail
+
+Original test receipt SHA256: 947536BE98F04F9F64D63412A8AF856E3203F9E7B993E0038799BC017A0887C7
+BUILD 4A5A9CC40E6E245A7D1993B4D1922FFA25E82383B08BC2D5E01F9DB3442A8206 mode=after
+viewport 1536 x 864 at 168 DPI
+Decoder Decoder details, H/W · H.264 High
+PASS center-motion top=False bottom=True
+PASS compact-centered-dock widthDIP=389.7 centerOffsetDIP=0.00
+Captured target window 1536x864
+PASS playing-idle top=False bottom=False
+PASS playing-native-edge 384,0=00CB87 384,1=00CC87 384,2=00CC87 384,8=00CC87 384,32=00CB87 768,0=00CB87 768,1=00CC87 768,2=00CC87 768,8=00CC87 768,32=00CB87 1152,0=00CB87 1152,1=00CC87 1152,2=00CC87 1152,8=00CC87 1152,32=00CB87
+Captured target window 1536x864
+PASS top-edge-reveal top=True bottom=False
+PASS leave-header top=False bottom=True
+PASS hover-hold top=False bottom=True
+PASS paused-idle top=False bottom=False seek=8.6
+PASS paused-native-edge 384,0=00CB86 384,1=00CC87 384,2=00CC87 384,8=00CC87 384,32=00CB86 768,0=00CB86 768,1=00CC87 768,2=00CC87 768,8=00CC87 768,32=00CB86 1152,0=00CB86 1152,1=00CC87 1152,2=00CC87 1152,8=00CC87 1152,32=00CB86
+Captured target window 1536x864
+UIA invoke ^Decoder details via ControlType.Button
+PASS open-menu-hold top=False bottom=True menu=H/W · H.264 High | Stream codec ID   h264 | Profile   High | Source pixel format   Unknown | Decoder   h264 | Hardware API   d3d11va | Frame transfer   Unknown |  | Decode preference | Automatic | Prefer hardware | Use software
+Activated visible menu item Use software
+PASS software-actual Decoder details, S/W · H.264 High position=8.6
+UIA invoke ^Decoder details via ControlType.Button
+Activated visible menu item Prefer hardware
+PASS hardware-actual Decoder details, H/W · H.264 High position=8.6
+PASS narrow-codec widthDIP=640 label=Decoder details, H/W · H.264 High
+Captured target window 1120x630
+PASS scrub-hold top=False bottom=True
+PASS scrub-commit seek=50.1
+Dispatched virtual key 9 through the target window
+PASS keyboard-focus-hold top=True bottom=False
+Dispatched virtual key 27 through the target window
+PASS return-to-pointer top=False bottom=False
+SUMMARY 17 pass / 0 fail
+
+Only target-owned screen coordinates were sampled. Each sample verified its top-level window before GetPixel. Picture capture was restricted to the new generated-fixture window.
+Local screenshot digests, SHA256:
+overlay-after-center.png BAEEDD267B3F5DDFA505325AC79C65D233493A065C2BA1265F9420C2A6CB225D
+overlay-after-clean.png 710FEADB84EECD2461D03E144B34BAC001CFF9299270FD37B9786659B57BD76B
+overlay-after-paused.png 7EE78995476C9436FA978112241357AAC0AA0F0DAC14B7C4211F1659433C6DA8
+overlay-after-narrow.png 2C9A83240744E60BA4FAD64EDDFC4424C6EE98267F4CE0E0E752146E7A627EED
+
+The first run of the final build ended when the harness could no longer resolve a child of its dedicated test window. It did not retain the process exit code. Its late observations cannot distinguish window loss, external interaction or an application defect. A fresh process repeated the test with pointer and window ownership checks and bounded waits for asynchronous hover transitions.
+Final repeat receipt SHA256 6DDB9C48F8C17630073D30FC9D9DD3D251CDB53600F1DE6CF8518EBBADAFE320
+BUILD 2B58A9C4CFC07EED6428C4BDA04D75F50C12DED501AA619B505EA77F9B9CA944 mode=after-2B58A9C4
+viewport 1536 x 864 at 168 DPI
+Decoder Decoder details, H/W · H.264 High
+PASS center-motion top=False bottom=True processExited=False hwndValid=True iconic=False pointerLocal=796,432 hitOwn=True
+PASS compact-centered-dock widthDIP=389.7 centerOffsetDIP=0.00
+Captured target window 1536x864
+PASS playing-idle top=False bottom=False processExited=False hwndValid=True iconic=False pointerLocal=796,432 hitOwn=True
+PASS playing-native-edge 384,0=00CB87 384,1=00CC87 384,2=00CC87 384,8=00CC87 384,32=00CB87 768,0=00CB87 768,1=00CC87 768,2=00CC87 768,8=00CC87 768,32=00CB87 1152,0=00CB87 1152,1=00CC87 1152,2=00CC87 1152,8=00CC87 1152,32=00CB87
+Captured target window 1536x864
+PASS top-edge-reveal top=True bottom=False processExited=False hwndValid=True iconic=False pointerLocal=1306,18 hitOwn=True
+PASS upper-picture-between-controls 676,22=00CC87 676,42=00CC87 768,22=00CC87 768,42=00CC87 860,22=00CC87 860,42=00CC87
+Captured target window 1536x864
+PASS leave-header top=False bottom=True processExited=False hwndValid=True iconic=False pointerLocal=768,380 hitOwn=True
+PASS hover-hold top=False bottom=True processExited=False hwndValid=True iconic=False pointerLocal=1009,802 hitOwn=True
+PASS paused-idle top=False bottom=False seek=8.8
+PASS paused-native-edge 384,0=00CB86 384,1=00CC87 384,2=00CC87 384,8=00CC87 384,32=00CB86 768,0=00CB86 768,1=00CC87 768,2=00CC87 768,8=00CC87 768,32=00CB86 1152,0=00CB86 1152,1=00CC87 1152,2=00CC87 1152,8=00CC87 1152,32=00CB86
+Captured target window 1536x864
+UIA invoke ^Decoder details via ControlType.Button
+PASS open-menu-hold top=False bottom=True menu=H/W · H.264 High | Stream codec ID   h264 | Profile   High | Source pixel format   Unknown | Decoder   h264 | Hardware API   d3d11va | Frame transfer   Unknown |  | Decode preference | Automatic | Prefer hardware | Use software
+Activated visible menu item Use software
+PASS software-actual Decoder details, S/W · H.264 High position=8.8
+UIA invoke ^Decoder details via ControlType.Button
+Activated visible menu item Prefer hardware
+PASS hardware-actual Decoder details, H/W · H.264 High position=8.8
+PASS narrow-codec widthDIP=640 label=Decoder details, H/W · H.264 High
+Captured target window 1120x630
+PASS scrub-hold top=False bottom=True
+PASS scrub-commit seek=50.1
+Dispatched virtual key 9 through the target window
+PASS keyboard-focus-hold top=True bottom=False
+Dispatched virtual key 13 through the target window
+PASS keyboard-open-decoder menu=H/W · H.264 High | Stream codec ID   h264 | Profile   High | Source pixel format   Unknown | Decoder   h264 | Hardware API   d3d11va | Frame transfer   Unknown |  | Decode preference | Automatic | Prefer hardware | Use software
+PASS keyboard-dismiss-decoder menus=0 focusId=109
+Dispatched virtual key 27 through the target window
+PASS return-to-pointer top=False bottom=False
+SUMMARY 20 pass / 0 fail
+Final build screenshot digests, SHA256:
+overlay-after-2B58A9C4-center.png BAEEDD267B3F5DDFA505325AC79C65D233493A065C2BA1265F9420C2A6CB225D
+overlay-after-2B58A9C4-clean.png 710FEADB84EECD2461D03E144B34BAC001CFF9299270FD37B9786659B57BD76B
+overlay-after-2B58A9C4-paused.png 0BFAEA52D26619CFD0454B86250473FC930A899FFCF16107C33502781305AB11
+overlay-after-2B58A9C4-top-hover.png 8F09BF56D8E42C5652146E8BB527D1E4ADF055A7B974B68AF2B5AA63F6618422
+overlay-after-2B58A9C4-narrow.png 19300184897282469A9C849D2F1F3AA151A6AE934292C5F4EEFF8BE978046708
+Real backend control receipt SHA256 7535C0C268D052D0E7B5730FD18430341B9209856BB18A95ABC3CD328B8748AF
+AVC default track PASS video=1 pending=0 t=0
+old selection cleared immediately PASS video=0 pending=1 t=0
+HEVC default track #2 PASS video=1 pending=0 t=0
+paused PASS video=1 pending=0 t=0
+actual software PASS video=1 pending=0 t=0
+actual hardware PASS video=1 pending=0 t=0
+software-only codec PASS video=1 pending=0 t=0
+preference with identical active backend PASS video=1 pending=0 t=0
+source format from transport stream PASS video=1 pending=1 t=0
+audio-only clears video metadata PASS video=0 pending=1 t=0
+CTest release 10/10 pass SHA256 981F0130EA32C93CE667038E092E23E900BDABDCA4AE7681DEF4296103B4140E
+CTest asan 10/10 pass SHA256 9B50AE9E200F2EE13163021733C296BA30BA08F820F524FA735E7B197B577205

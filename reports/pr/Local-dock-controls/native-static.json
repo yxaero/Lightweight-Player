@@ -1,0 +1,23 @@
+{
+    "status":  "PASS",
+    "release":  "D9E5CAF1F7198BB9E19838A145952598134E0D7500F21C9945AA099884215A1C",
+    "formatFiles":  8,
+    "tidyUnits":  5,
+    "warnings":  0,
+    "powershellParsed":  [
+                             "ReviewStepCases.ps1",
+                             "Test-LocalDockControls.ps1",
+                             "Test-LocalPlayerReview.ps1",
+                             "Test-LocalPresentedRange.ps1"
+                         ],
+    "sources":  {
+                    "src/player/chrome.cpp":  "B8FA2106870E0B71EDB3A257C4E3F674A6F8D3A18B918847F78935B6A8BC2411",
+                    "src/player/chrome.hpp":  "CE66FA603275ACDD0C243943144B7C2FE58C2BBB51437909CE24A7702711CCE4",
+                    "src/player/commands.hpp":  "D1C619338A8A4326855F5534D845E0E31238C1BAB0CB2E902FF5E05AF0888E9B",
+                    "src/player/main.cpp":  "93938D38B2B6C6F1F09BFE71967BED629E3FB2EA3F4047C74A8656F321ACD8B1",
+                    "src/player/playback_rate.hpp":  "2E9103F0B115F4D741B67874997CA40877E0C2E5D5770B482DD1EE0FE4B2FF84",
+                    "tests/native/test_player_chrome.cpp":  "51A8726E9DA222B1523B5822F03D5C5B7326A25D9320266A137097A2D402F20F",
+                    "tests/native/test_player_rate.cpp":  "B88C9F1BDD3CE6D53303A2E9111DDFF07CC4A9A5839B63E52BDC3D46C8075520",
+                    "tests/native/test_player_rate_engine.cpp":  "F5DBFC7CB3CAB4AD4587DCDE9CC9C9A4658FE4ACBDD0019094757DF8929B47EC"
+                }
+}

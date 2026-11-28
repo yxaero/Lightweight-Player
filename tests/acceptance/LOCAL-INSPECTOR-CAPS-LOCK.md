@@ -1,0 +1,11 @@
+# Owner-selected video information shortcut
+
+Independent preimplementation verdict **APPROVE** for the owner-selected Caps Lock shortcut in the private local player. All cases start **NOT_TESTED**. Caps Lock on the playback surface requests the compact inspector. Tab continues reaching playback controls. The earlier compact and detailed view cases still apply. [Inspector criteria](LOCAL-INSPECTOR.md) · [Keyboard operation of the decoder menu](UI-LOCAL-OVERLAY.md)
+
+| Case | Acceptance |
+| --- | --- |
+| INFO-CAPS / L2 | With the real local player foreground and the playback surface focused, use Caps Lock in each default shortcut preset. One press opens compact video information. Repeated key-down events before key-up cause no additional toggle, and the next deliberate press closes it. Verify playing or paused transport and playback-surface focus survive. Ctrl+I remains the compact alternate. Ctrl+Shift+I and its menu action open detailed information. |
+| INFO-TAB / L2 | With compact information both closed and open, use Tab to reach actual player controls. Verify the previously accepted post-scrub Tab / decoder Enter / Escape sequence and ordinary Shift+Tab in focused controls. Toggling compact information must preserve the title bar, dock geometry and working decoder button. |
+| INFO-CAPS-CONTEXT / L1, L2 | Focus a real editable shortcut field and a native file chooser. Caps Lock retains Windows text-entry behavior and sends no compact-inspector command. Exercise switching away from the player and returning. No global hotkey, keyboard hook, synthetic Caps Lock key event or OS indicator rewrite is installed for this action. Observe Caps Lock state before and after an ordinary physical or injected keyboard sequence and restore it in the test harness if the observer changed it. Distinguish a software-injected key observation from a physical keyboard/LED check. |
+
+This decision settles the default shortcut conflict described in the earlier inspector criteria. Keep normal command registration, modal and focused-control precedence, and existing shortcut migration behavior. Record foreground identity, source and build, observed view transitions, focus and transport. Use only generated local footage and a disposable settings profile.

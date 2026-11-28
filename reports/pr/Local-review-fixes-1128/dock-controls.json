@@ -1,0 +1,157 @@
+{
+    "utc":  "2026-11-28T05:42:14.4088875Z",
+    "windows":  "10.0.26300.0",
+    "release":  "6D79B3074987E9D954DD7E9F035C5001538DF9D31237FFD1467091B844A5DF95",
+    "observer":  "BB3F40D248B5CBA1349F8DBD9573253DCB7807594A520DF40FF6518FF87F358A",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "acceptance":  "676D698FF3B946E5C67653C16966A77AD15FCFC9EA3CEAE0C2B16EE1D6B58C5C",
+    "harness":  "02A1F413F585FCEF5A480F95F66FDE0A998D9E37B67C45EF442E7B4664F4C396",
+    "inputHelper":  "161BE9DF5E4DC9B60DF5AAFF6307304DE9691C52FF1E79603D0DB83CF6D6CA6B",
+    "baseline":  false,
+    "cases":  [
+                  {
+                      "id":  "DRAG-FOCUS",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "DRAG-EMPTY",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "DRAG-EMPTY-GESTURES",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "DRAG-TOUCH-INJECTED",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "DOCK-WIDTH",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RATE-STEP",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RATE-DIRECT",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RATE-TOUCH-INJECTED",
+                      "status":  "PASS"
+                  }
+              ],
+    "observations":  {
+                         "idle":  {
+                                      "clientWidth":  1440,
+                                      "clientHeight":  810,
+                                      "width":  980,
+                                      "height":  119,
+                                      "leftMargin":  230,
+                                      "rightMargin":  230,
+                                      "bottomMargin":  21
+                                  },
+                         "idleFocus":  {
+                                           "focusedControl":  101,
+                                           "afterBlankClick":  0
+                                       },
+                         "drag":  {
+                                      "pointer":  [
+                                                      66,
+                                                      42
+                                                  ],
+                                      "window":  [
+                                                     66,
+                                                     42
+                                                 ],
+                                      "sizeBefore":  [
+                                                         1440,
+                                                         810
+                                                     ],
+                                      "sizeAfter":  [
+                                                        1440,
+                                                        810
+                                                    ]
+                                  },
+                         "preTouch":  {
+                                          "clientWidth":  1440,
+                                          "clientHeight":  810,
+                                          "width":  980,
+                                          "height":  119,
+                                          "leftMargin":  230,
+                                          "rightMargin":  230,
+                                          "bottomMargin":  21
+                                      },
+                         "touch":  {
+                                       "injected":  [
+                                                        64,
+                                                        32
+                                                    ],
+                                       "window":  [
+                                                      64,
+                                                      32
+                                                  ]
+                                   },
+                         "playing":  {
+                                         "clientWidth":  1440,
+                                         "clientHeight":  810,
+                                         "width":  980,
+                                         "height":  119,
+                                         "leftMargin":  230,
+                                         "rightMargin":  230,
+                                         "bottomMargin":  21
+                                     },
+                         "narrow":  {
+                                        "clientWidth":  840,
+                                        "clientHeight":  630,
+                                        "width":  798,
+                                        "height":  119,
+                                        "leftMargin":  21,
+                                        "rightMargin":  21,
+                                        "bottomMargin":  21
+                                    },
+                         "widthRatio":  1.2962962962962963,
+                         "keyboardRates":  [
+                                               "Playback speed 1.1×",
+                                               "Playback speed 1.2×",
+                                               "Playback speed 1.1×",
+                                               "Playback speed 1×",
+                                               "Playback speed 0.9×",
+                                               "Playback speed 1×"
+                                           ],
+                         "rateBounds":  [
+                                            "0.05",
+                                            "8"
+                                        ],
+                         "directGeometry":  {
+                                                "clientWidth":  840,
+                                                "clientHeight":  630,
+                                                "width":  798,
+                                                "height":  119,
+                                                "leftMargin":  21,
+                                                "rightMargin":  21,
+                                                "bottomMargin":  21
+                                            },
+                         "menuEntries":  [
+                                             "−10%",
+                                             "+10%",
+                                             "Normal speed"
+                                         ],
+                         "afterEscapeFocus":  114,
+                         "returnedToNormal":  true,
+                         "firstTouchSpeedPixels":  [
+                                                       84,
+                                                       77
+                                                   ],
+                         "touchControlPixels":  [
+                                                    84,
+                                                    77
+                                                ]
+                     },
+    "status":  "PASS",
+    "generatedSha256":  "DFAF81C1D3753E5CEB497D42736D4F5913A33E3939114BA10B36137A5F31D2E9",
+    "squareSha256":  "0D0E647FD78F5F3618A4EE6A02F88CC4B7B40584551FF43228BAA0DC378A7B2A",
+    "dpi":  168,
+    "menuScreenshot":  "302898CCB45BA463D094B217645205BCD831297D8230CD55F309EF974CB32065"
+}
