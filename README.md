@@ -7,7 +7,7 @@ A video-first native Windows player with in-canvas controls, faithful playback, 
 
 ## Run the local Windows player
 
-For the single-file version, download `Lightweight Player.exe` from the [latest release](../../releases/latest) and double-click it. You can move the EXE to another folder or drop videos onto it. On first launch it extracts the bundled player and codecs into your local Windows profile and reuses them on later launches. [Fullscreen and playback controls](reports/pr/Local-fullscreen-timeline/VERIFICATION.md) · [NAS playback](reports/pr/Local-nas-playback/VERIFICATION.md) · [UI audit](reports/pr/Local-pixel-audit/VERIFICATION.md)
+For the single-file version, download `Lightweight-Player.exe` from the [latest release](../../releases/latest) and double-click it. You can move the EXE to another folder or drop videos onto it. On first launch it extracts the bundled player and codecs into your local Windows profile and reuses them on later launches. [Fullscreen and playback controls](reports/pr/Local-fullscreen-timeline/VERIFICATION.md) · [NAS playback](reports/pr/Local-nas-playback/VERIFICATION.md) · [UI audit](reports/pr/Local-pixel-audit/VERIFICATION.md)
 
 Double-click **Lightweight Player** in this folder. Choose **Open file** or drop a video from File Explorer. This works for local files, Windows network shares such as `\\server\share\movie.mp4`, and mapped drives such as `Z:\movie.mp4`. Move the pointer over the picture to show the compact playback dock at the bottom center. Hover over the dock to keep it open, or move to the top edge for the title, menu and window buttons. The overlays hide when the pointer rests over the picture, including while paused. Tab reveals the focused control.
 
