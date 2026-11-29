@@ -292,6 +292,7 @@ Inspector contents and sampling rules: [PS §10.2].
 | Drag on video, view zoomed in | Pan (Section 4.3) |
 | `Ctrl` + drag on video | Pan (alias, any zoom level above fit) |
 | Drag in the top band | Move window (native semantics) |
+| Drag on video at fit size, windowed | Move window (Windows' own move loop, owner change 29 Nov 2026). A press-release without movement is still a click. No effect in fullscreen. |
 | Wheel over video | **No action** by default |
 | Wheel over the volume control | Adjust volume |
 | Wheel over a playlist, inspector, menu or settings | Normal scrolling |
@@ -316,7 +317,7 @@ Wheel-to-volume over the video can be enabled in settings; it stays off by defau
 ### 4.3 Drag when zoomed
 
 - When the view is zoomed beyond fit, a plain left-drag on the video pans. A press-release without movement is still a click.
-- At fit or smaller, a plain drag does nothing (no accidental window moves from the video area).
+- At fit or smaller, a plain drag moves the window once it passes the system drag distance (owner change, 29 Nov 2026; this replaces "a plain drag does nothing"). Fullscreen drags do nothing.
 - Pan is clamped so the image can't be lost completely.
 
 ### 4.4 Precision touchpad
@@ -335,10 +336,14 @@ Wheel-to-volume over the video can be enabled in settings; it stays off by defau
 | Double-tap in the middle third | Toggle fullscreen (state restoration only if the first tap changed playback, Section 4.2) |
 | Double-tap in the left or right third | `Back` / `Forward` once (5 s), with the same state restoration. Each further tap on that side within the double-tap time continues the streak with another step, and the title shows the running total ("Back 15 s"). After the streak ends, a single tap is play/pause again. |
 | Drag the title bar's text or empty area | Move the window (Windows' own move loop) |
+| One-finger vertical swipe on the left half of a playing picture | System display brightness, up to raise. The same setting as the Windows brightness slider; it stays after the player closes. Built-in displays only; elsewhere a hint says it is unavailable. |
+| One-finger vertical swipe on the right half of a playing picture | Player volume, up to raise. |
 | Long press | Context menu |
 | Pinch | Zoom |
 | Two-finger drag when zoomed | Pan |
 | Drag on timeline | Scrub with preview; slide the finger up for half, quarter and fine rates |
+
+A swipe counts once the finger leaves the system drag rectangle and the motion is mostly vertical (at least 1.5 times the horizontal distance). The side is where the finger landed. The full 0–100 range spans three quarters of the window height. A hint shows the level while the finger moves: the volume sent to the player, or the brightness Windows confirmed. Swipes never tap, seek, toggle fullscreen or open the menu. A second finger ends the swipe and starts a pinch.
 
 Touch targets follow Windows touch-target guidance and grow in the touch layout. Touch never hides the controls while a finger is down.
 
@@ -350,6 +355,10 @@ Touch targets follow Windows touch-target guidance and grow in the touch layout.
 - In clean view (`H`), ordinary pointer movement doesn't restore the UI; `H` again or `Esc` does.
 - Never hide the pointer while it's over controls or text.
 - Transitions are short and event-driven. No repaint once hidden. Respect the reduced-motion setting.
+
+### 4.7 Taskbar thumbnail buttons
+
+Hovering the player's taskbar button shows five buttons under the thumbnail: Previous file, Back 5 seconds, Play/Pause, Forward 5 seconds and Next file. Each runs the same registry command as its keyboard shortcut and is unavailable exactly when that command is. Play/Pause shows Pause only while playing. Glyphs match the dock and follow the taskbar's light or dark theme. An elevated player gets no buttons, because Windows blocks the shell's messages to it.
 
 ---
 

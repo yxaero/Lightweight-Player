@@ -1,0 +1,122 @@
+﻿[
+    {
+        "build":  "before",
+        "round":  1,
+        "scenario":  "playing, controls hidden",
+        "cpu":  0.18
+    },
+    {
+        "build":  "before",
+        "round":  1,
+        "scenario":  "playing, dock visible (pointer on dock)",
+        "cpu":  3.18
+    },
+    {
+        "build":  "before",
+        "round":  1,
+        "scenario":  "playing, pointer moving over picture",
+        "cpu":  6.23
+    },
+    {
+        "build":  "before",
+        "round":  1,
+        "scenario":  "paused, pointer outside",
+        "cpu":  0
+    },
+    {
+        "build":  "before",
+        "round":  1,
+        "scenario":  "playing, minimized",
+        "cpu":  2.78
+    },
+    {
+        "build":  "after",
+        "round":  1,
+        "scenario":  "playing, controls hidden",
+        "cpu":  0
+    },
+    {
+        "build":  "after",
+        "round":  1,
+        "scenario":  "playing, dock visible (pointer on dock)",
+        "cpu":  3.89
+    },
+    {
+        "build":  "after",
+        "round":  1,
+        "scenario":  "playing, pointer moving over picture",
+        "cpu":  4.66
+    },
+    {
+        "build":  "after",
+        "round":  1,
+        "scenario":  "paused, pointer outside",
+        "cpu":  0
+    },
+    {
+        "build":  "after",
+        "round":  1,
+        "scenario":  "playing, minimized",
+        "cpu":  0.19
+    },
+    {
+        "build":  "before",
+        "round":  2,
+        "scenario":  "playing, controls hidden",
+        "cpu":  0.36
+    },
+    {
+        "build":  "before",
+        "round":  2,
+        "scenario":  "playing, dock visible (pointer on dock)",
+        "cpu":  4.47
+    },
+    {
+        "build":  "before",
+        "round":  2,
+        "scenario":  "playing, pointer moving over picture",
+        "cpu":  5.27
+    },
+    {
+        "build":  "before",
+        "round":  2,
+        "scenario":  "paused, pointer outside",
+        "cpu":  0
+    },
+    {
+        "build":  "before",
+        "round":  2,
+        "scenario":  "playing, minimized",
+        "cpu":  2.63
+    },
+    {
+        "build":  "after",
+        "round":  2,
+        "scenario":  "playing, controls hidden",
+        "cpu":  0.18
+    },
+    {
+        "build":  "after",
+        "round":  2,
+        "scenario":  "playing, dock visible (pointer on dock)",
+        "cpu":  2.61
+    },
+    {
+        "build":  "after",
+        "round":  2,
+        "scenario":  "playing, pointer moving over picture",
+        "cpu":  4.09
+    },
+    {
+        "build":  "after",
+        "round":  2,
+        "scenario":  "paused, pointer outside",
+        "cpu":  0
+    },
+    {
+        "build":  "after",
+        "round":  2,
+        "scenario":  "playing, minimized",
+        "cpu":  0.56
+    }
+]

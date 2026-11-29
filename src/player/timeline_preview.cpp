@@ -70,7 +70,8 @@ void TimelinePreview::show(HWND rail, UINT dpi, const PlayerState &state, const 
                         uint64_t(state.captureWidth) * state.captureHeight <= 4096ULL * 2304 &&
                         !state.buffering && !underPressure && !batterySaver_;
     const auto clock = timeLabel(target);
-    const bool changed = !visible_ || clock_ != clock || fraction_ != fraction;
+    const bool renamed = !visible_ || clock_ != clock;
+    const bool changed = renamed || fraction_ != fraction;
     clock_ = clock;
     fraction_ = fraction;
     bool repaint = changed;
@@ -94,7 +95,8 @@ void TimelinePreview::show(HWND rail, UINT dpi, const PlayerState &state, const 
             state.duration, binSeconds);
         repaint = true;
     }
-    if (changed)
+    // The accessible name follows the shown time, not every pixel of pointer movement.
+    if (renamed)
         SetWindowTextW(window_, (L"Preview at " + clock_).c_str());
     visible_ = true;
     if (repaint) {

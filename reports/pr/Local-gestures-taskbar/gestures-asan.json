@@ -1,0 +1,72 @@
+{
+    "utc":  "2026-11-29T15:13:07.0253642Z",
+    "windows":  "10.0.26300.0",
+    "release":  "DE38E7EA77053F294CBC83C08B2A1251925C51BC86D162471A8AD136912C046B",
+    "observer":  "DCF5B013A9B505A8306E720D93BA5B8B6C3BAFE7D96B5B5342AA8622A8812C2B",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "acceptance":  "3C723D7B4B39EFDE2B193AE94444ED04CACFE822A15281658BF327651FD398E3",
+    "cases":  [
+                  {
+                      "id":  "MOUSE-DRAG-PICTURE",
+                      "status":  "FAIL",
+                      "reason":  "Generated player\u0027s pointer target is not exposed."
+                  },
+                  {
+                      "id":  "MOUSE-CLICK-KEPT",
+                      "status":  "FAIL",
+                      "reason":  "Generated player\u0027s pointer target is not exposed."
+                  },
+                  {
+                      "id":  "MOUSE-DRAG-FULLSCREEN",
+                      "status":  "FAIL",
+                      "reason":  "Fullscreen precondition missing."
+                  },
+                  {
+                      "id":  "TOUCH-VOLUME",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "TOUCH-BRIGHTNESS",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "TOUCH-GESTURES-KEPT",
+                      "status":  "FAIL",
+                      "reason":  "The player is not exposed at the touch point."
+                  },
+                  {
+                      "id":  "TASKBAR-ROUTING",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "TASKBAR-BUTTONS",
+                      "status":  "PASS"
+                  }
+              ],
+    "evidence":  {
+                     "volume":  {
+                                    "start":  100,
+                                    "afterDown":  61,
+                                    "afterUp":  80,
+                                    "hint":  [
+                                                 true,
+                                                 true
+                                             ]
+                                },
+                     "brightness":  {
+                                        "start":  60,
+                                        "after":  31,
+                                        "direction":  "down",
+                                        "hint":  true,
+                                        "responsive":  true
+                                    },
+                     "taskbarCheck":  {
+                                          "exit":  0,
+                                          "glyphSheet":  "E1DA0422863E36311041FC6155792C3D342D299898AF99E71242BB4E6E9D97ED"
+                                      }
+                 },
+    "generatedSha256":  "2A54E1BD774859EF3A4A32646897205127BBBA5CCCF18F667DB49D12A89FCAE7",
+    "dpi":  168,
+    "status":  "FAIL",
+    "brightnessRestored":  60
+}

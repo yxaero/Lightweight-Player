@@ -186,26 +186,45 @@ void HintToast::present(BYTE alpha) {
     alpha_ = alpha;
     POINT source{0, 0};
     BLENDFUNCTION blend{AC_SRC_OVER, 0, alpha, AC_SRC_ALPHA};
-    UpdateLayeredWindow(window_, nullptr, &position_, &size_, memory_, &source, 0, &blend, ULW_ALPHA);
+    // Fade steps change only opacity and position. Reuse the uploaded surface instead of copying it again.
+    if (uploaded_ &&
+        UpdateLayeredWindow(window_, nullptr, &position_, nullptr, nullptr, nullptr, 0, &blend, ULW_ALPHA))
+        return;
+    uploaded_ = UpdateLayeredWindow(window_, nullptr, &position_, &size_, memory_, &source, 0, &blend,
+                                    ULW_ALPHA) != FALSE;
 }
 
 void HintToast::show(const std::wstring &text, const std::wstring &keys, const std::wstring &trail,
                      POINT center, UINT dpi, bool allowGlass, DWORD holdMs) {
     if (!window_ || (text.empty() && keys.empty()))
         return;
-    text_ = text;
-    keys_ = keys;
-    trail_ = trail;
     RECT bounds{};
     const int margin = theme::px(4, dpi);
     if (!GetClientRect(owner_, &bounds))
         return;
     MapWindowPoints(owner_, nullptr, reinterpret_cast<POINT *>(&bounds), 2);
     InflateRect(&bounds, -margin, -margin);
-    if (!render(dpi, allowGlass, bounds.right - bounds.left) || size_.cx > bounds.right - bounds.left ||
+    const int maxWidth = bounds.right - bounds.left;
+    // Repeated identical hints (a held key, a gesture) skip the font, measure and draw work.
+    const bool same = memory_ && phase_ != Phase::Hidden && text == text_ && keys == keys_ &&
+                      trail == trail_ && dpi == renderedDpi_ && allowGlass == renderedGlass_ &&
+                      maxWidth == renderedWidth_;
+    if (!same) {
+        text_ = text;
+        keys_ = keys;
+        trail_ = trail;
+        uploaded_ = false;
+        renderedDpi_ = 0;
+    }
+    if ((!same && !render(dpi, allowGlass, maxWidth)) || size_.cx > bounds.right - bounds.left ||
         size_.cy > bounds.bottom - bounds.top) {
         hide();
         return;
+    }
+    if (!same) {
+        renderedDpi_ = dpi;
+        renderedGlass_ = allowGlass;
+        renderedWidth_ = maxWidth;
     }
     position_ = {std::clamp(center.x - size_.cx / 2, bounds.left, bounds.right - size_.cx),
                  std::clamp(center.y - size_.cy / 2, bounds.top, bounds.bottom - size_.cy)};

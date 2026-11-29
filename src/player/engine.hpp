@@ -186,6 +186,9 @@ class Engine {
     // source: embedded track choice and "<video>.<code>.srt" sidecars. Invalid tags are ignored.
     void setSubtitleLanguage(std::wstring language);
     void setViewTransform(ViewTransform view);
+    // Whether the window shows the playback position (dock, preview or inspector). While false, position-only
+    // changes reach the window about once a second instead of every 120 ms; the snapshot stays current.
+    void setPositionInterest(bool interested);
     bool capture(bool toClipboard, bool includeSubtitles, std::wstring directory = {});
     void subtitle(SubtitleAction action, std::wstring text = {}, int track = 0);
     void audio(AudioAction action, int track = 0);

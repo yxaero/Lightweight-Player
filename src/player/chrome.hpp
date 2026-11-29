@@ -54,4 +54,9 @@ bool paintAlpha(BYTE *pixels, Layer layer, int width, int height, UINT dpi, cons
 // Painting caches GDI+ fonts and string formats. Call before GdiplusShutdown.
 void releasePaintCache();
 
+// Glyphs for the Windows taskbar thumbnail buttons, drawn with the dock's strokes.
+enum class TaskbarGlyph { PreviousFile, Back, Play, Pause, Forward, NextFile };
+// A top-down 32-bit BGRA square with straight alpha, as icon color bitmaps expect.
+bool paintTaskbarGlyph(BYTE *pixels, int size, TaskbarGlyph glyph, COLORREF ink);
+
 } // namespace lp::ui

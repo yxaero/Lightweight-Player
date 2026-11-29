@@ -1302,6 +1302,7 @@ struct Engine::Impl {
     bool workerFinished = false;
     UINT shutdownMessage = 0;
     ULONGLONG lastNotice = 0;
+    bool positionInterest = true; // Guarded by mutex; see Engine::setPositionInterest.
     uint64_t generation = 0;
     uint64_t runtimeRevision = 1;
     RuntimeStatus runtimeStatus = RuntimeStatus::Checking;
@@ -1431,7 +1432,7 @@ struct Engine::Impl {
         // window message and repaint per decoded frame just to advance its slider.
         const auto now = GetTickCount64();
         if (!positionOnly || s.paused || std::abs(previousPosition - s.position) > 1 ||
-            now - lastNotice >= 120) {
+            now - lastNotice >= (positionInterest ? 120u : 1000u)) {
             lastNotice = now;
             notifyLocked();
         }
@@ -3075,6 +3076,14 @@ void Engine::changeRate(RateCommand command) {
     Work w{Action::Rate};
     w.rate = command;
     impl_->queue(std::move(w));
+}
+void Engine::setPositionInterest(bool interested) {
+    std::lock_guard lock(impl_->mutex);
+    if (impl_->positionInterest == interested)
+        return;
+    impl_->positionInterest = interested;
+    if (interested)
+        impl_->notifyLocked(); // Deliver the freshest position as soon as it becomes visible.
 }
 void Engine::setVolume(double v) {
     if (std::isfinite(v))

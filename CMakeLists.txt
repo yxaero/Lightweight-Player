@@ -40,7 +40,8 @@ if(WIN32)
         src/player/thumbnail_proxy.cpp src/player/thumbnail_decoder.cpp src/player/mp4_frame_times.cpp
         src/player/shortcuts.cpp src/player/shortcut_files.cpp src/player/shortcut_editor.cpp
         src/player/engine.cpp src/player/resume_store.cpp src/player/settings_directory.cpp
-        src/player/capture.cpp src/player/components.cpp src/player/accessibility.cpp src/player/player.rc)
+        src/player/capture.cpp src/player/components.cpp src/player/accessibility.cpp
+        src/player/screen_brightness.cpp src/player/taskbar_buttons.cpp src/player/player.rc)
     target_include_directories(lightweight_player PRIVATE src/player)
     set_property(SOURCE src/player/player.rc APPEND PROPERTY OBJECT_DEPENDS
         "${CMAKE_CURRENT_SOURCE_DIR}/src/player/player.manifest")
@@ -48,7 +49,7 @@ if(WIN32)
     target_compile_definitions(lightweight_player PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN UNICODE _UNICODE
         _WIN32_WINNT=0x0A00 LP_MPV_SHA256="${player_runtime_hash}" LP_MPV_VERSION="${player_runtime_version}")
     target_link_libraries(lightweight_player PRIVATE probe_core player_direct_url gdiplus dwmapi gdi32 user32 comctl32 uxtheme
-        comdlg32 shell32 ole32 oleaut32 strmiids uuid advapi32 bcrypt uiautomationcore windowscodecs xmllite shlwapi mpr)
+        comdlg32 shell32 ole32 oleaut32 strmiids uuid advapi32 bcrypt uiautomationcore windowscodecs xmllite shlwapi mpr wbemuuid)
     if(MSVC)
         # The resource file supplies the complete asInvoker application manifest.
         target_link_options(lightweight_player PRIVATE /MANIFEST:NO)
@@ -166,6 +167,21 @@ if(BUILD_TESTING)
             UNICODE _UNICODE _WIN32_WINNT=0x0A00)
         target_link_libraries(test_player_avc_format PRIVATE probe_core shlwapi)
         add_test(NAME player_avc_format COMMAND test_player_avc_format)
+        add_executable(test_player_swipe_level tests/native/test_player_swipe_level.cpp)
+        target_compile_definitions(test_player_swipe_level PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN
+            UNICODE _UNICODE _WIN32_WINNT=0x0A00)
+        target_include_directories(test_player_swipe_level PRIVATE src/player)
+        target_link_libraries(test_player_swipe_level PRIVATE probe_core)
+        add_test(NAME player_swipe_level COMMAND test_player_swipe_level)
+        # Needs an interactive desktop with Explorer's taskbar, so it is run by the UI harness, not CTest.
+        add_executable(test_player_taskbar_buttons EXCLUDE_FROM_ALL tests/native/test_player_taskbar_buttons.cpp
+            src/player/taskbar_buttons.cpp src/player/chrome.cpp ${player_theme_sources})
+        target_compile_definitions(test_player_taskbar_buttons PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN
+            UNICODE _UNICODE _WIN32_WINNT=0x0A00)
+        target_include_directories(test_player_taskbar_buttons PRIVATE src/player)
+        target_link_options(test_player_taskbar_buttons PRIVATE -municode)
+        target_link_libraries(test_player_taskbar_buttons PRIVATE probe_core gdiplus dwmapi gdi32 user32 comctl32
+            uxtheme shell32 ole32 oleaut32 uuid advapi32)
         add_executable(test_player_thumbnail_decoder EXCLUDE_FROM_ALL tests/native/test_player_thumbnail_decoder.cpp
             src/player/thumbnail_decoder.cpp src/player/engine.cpp src/player/resume_store.cpp
             src/player/settings_directory.cpp src/player/mp4_frame_times.cpp src/player/capture.cpp)

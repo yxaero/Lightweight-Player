@@ -904,4 +904,51 @@ bool paintAlpha(BYTE *pixels, Layer layer, int width, int height, UINT dpi, cons
     g.Flush(FlushIntentionSync);
     return g.GetLastStatus() == Ok;
 }
+bool paintTaskbarGlyph(BYTE *pixels, int size, TaskbarGlyph glyph, COLORREF ink) {
+    if (!pixels || size <= 0 || size > 256)
+        return false;
+    Bitmap image(size, size, size * 4, PixelFormat32bppARGB, pixels);
+    if (image.GetLastStatus() != Ok)
+        return false;
+    Graphics g(&image);
+    if (g.GetLastStatus() != Ok)
+        return false;
+    g.Clear(Color(0, 0, 0, 0));
+    g.SetPageUnit(UnitPixel);
+    g.SetSmoothingMode(SmoothingModeAntiAlias8x8);
+    g.SetPixelOffsetMode(PixelOffsetModeHalf);
+    // The dock glyphs fit a 20-unit square; scale that square to the icon.
+    const float unit = static_cast<float>(size) / 20.0f;
+    g.ScaleTransform(unit, unit);
+    const Box box{0, 0, 20, 20};
+    const float x = middleX(box), y = middleY(box);
+    const Ink c = argb(ink);
+    View v;
+    v.hasMedia = true;
+    switch (glyph) {
+    case TaskbarGlyph::Play:
+    case TaskbarGlyph::Pause:
+        v.paused = glyph == TaskbarGlyph::Play;
+        icon(g, Action::PlayPause, box, c, v);
+        break;
+    case TaskbarGlyph::Back:
+        icon(g, Action::Back, box, c, v);
+        break;
+    case TaskbarGlyph::Forward:
+        icon(g, Action::Forward, box, c, v);
+        break;
+    case TaskbarGlyph::PreviousFile:
+        rounded(g, {x - 6.5f, y - 6.0f, 2.4f, 12.0f}, 1, c);
+        polygon(g, std::array{PointF{x + 6.0f, y - 6.0f}, PointF{x - 3.0f, y}, PointF{x + 6.0f, y + 6.0f}},
+                c);
+        break;
+    case TaskbarGlyph::NextFile:
+        rounded(g, {x + 4.1f, y - 6.0f, 2.4f, 12.0f}, 1, c);
+        polygon(g, std::array{PointF{x - 6.0f, y - 6.0f}, PointF{x + 3.0f, y}, PointF{x - 6.0f, y + 6.0f}},
+                c);
+        break;
+    }
+    g.Flush(FlushIntentionSync);
+    return g.GetLastStatus() == Ok;
+}
 } // namespace lp::ui

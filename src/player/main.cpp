@@ -12,11 +12,14 @@
 #include "player_theme.hpp"
 #include "playlist_panel.hpp"
 #include "popup_menu.hpp"
+#include "screen_brightness.hpp"
 #include "share_path.hpp"
 #include "shortcut_editor.hpp"
 #include "shortcut_files.hpp"
 #include "speed_panel.hpp"
 #include "subtitle_language.hpp"
+#include "swipe_level.hpp"
+#include "taskbar_buttons.hpp"
 #include "time_label.hpp"
 #include "timeline_preview.hpp"
 #include "touch.hpp"
@@ -62,7 +65,10 @@ constexpr UINT fitWindow = WM_APP + 5;
 constexpr UINT playerShutdownReady = WM_APP + 6;
 constexpr UINT taskReady = WM_APP + 7;
 constexpr UINT presentChrome = WM_APP + 8;
-constexpr UINT_PTR chromeTimer = 1, taskTimer = 2, feedbackTimer = 3, shutdownTimer = 4;
+constexpr UINT brightnessReady = WM_APP + 9; // ScreenBrightness result; see screen_brightness.hpp.
+constexpr UINT_PTR chromeTimer = 1, taskTimer = 2, feedbackTimer = 3, shutdownTimer = 4, taskbarTimer = 5;
+// Taskbar buttons are built this long after Explorer reports the button, off the start-up path.
+constexpr UINT taskbarDelayMs = 700;
 // Hover polling: fast while the pointer can interact, slower while it rests outside the window or idles
 // over a picture with hidden bars. Minimized, hidden and cloaked windows do not poll.
 constexpr UINT hoverActiveMs = 140, hoverIdleMs = 280, hoverAwayMs = 500;
@@ -337,6 +343,27 @@ struct App {
     lp::ui::FineScrub fineScrub;
     double scrubRateShown = 1;
     lp::ui::HintToast hint;
+    // One-finger vertical swipes over the picture: brightness on the left, volume on the right.
+    lp::ui::SwipeKind swipe = lp::ui::SwipeKind::None;
+    lp::ui::TouchPoint swipeStart{};
+    double swipeAnchorY{}, swipeY{}, swipeBase{};
+    bool swipeBased{}; // The level the swipe starts from is known.
+    int swipeLast = -1;
+    ULONGLONG brightnessSwipeEnded{};
+    std::unique_ptr<lp::ScreenBrightness> brightness;
+    void swipeMove(lp::ui::TouchPoint point);
+    void endSwipe();
+    void brightnessResult(WPARAM result, LPARAM packed);
+    unsigned brightnessSwipeId{}; // Tags brightness requests; see ScreenBrightness::tag().
+    std::wstring canvasMessage;   // Message last painted on the canvas while no source is loaded.
+    // Mouse drag on a loaded picture moves the window.
+    bool dragPicture(POINT at);
+    // Taskbar thumbnail buttons (taskbar_buttons.hpp).
+    lp::TaskbarButtons taskbar;
+    UINT taskbarCreated{};
+    lp::TaskbarModel taskbarModel() const;
+    unsigned taskbarBits = ~0u; // Availability and play state last sent; see updateTaskbar().
+    void updateTaskbar();
     void showHint(const std::wstring &text, int keysOf = 0, const std::wstring &trail = {},
                   bool nearDock = false);
     void beginScrub(double fraction, double x);
@@ -382,6 +409,10 @@ struct App {
     ULONGLONG pointerMovedAt{};
     std::array<Backbuffer, static_cast<size_t>(Layer::RateBadge) + 1> buffers{};
     std::optional<TransportKey> paintedTransport;
+    // Minimized windows paint nothing. Their planes are marked stale and repainted once on restore.
+    bool minimized{};
+    bool positionInterest = true; // Last value sent to Engine::setPositionInterest.
+    void updatePositionInterest();
     std::optional<ControlTextKey> appliedText;
     std::optional<RegionKey> titleRegion;
     SIZE dockRegion{}, badgeRegion{};
@@ -592,6 +623,7 @@ void App::clearContacts() {
     if (preview)
         preview->hide();
     contacts.reset();
+    endSwipe();
     firstContact = 0;
     setPressed(Action::None);
     touchRestore = false;
@@ -621,9 +653,168 @@ void App::resetSourceView(bool keepUrlPanel) {
     desiredView = {};
     pinchStart = {};
 }
+void App::endSwipe() {
+    if (swipe == lp::ui::SwipeKind::Brightness)
+        brightnessSwipeEnded = GetTickCount64(); // The last brightness result may still arrive.
+    swipe = lp::ui::SwipeKind::None;
+}
+// Bilibili-style levels: the side where the finger landed picks brightness or volume once the motion is
+// clearly vertical. Up raises the level. A full range takes three quarters of the window height.
+void App::swipeMove(lp::ui::TouchPoint point) {
+    using lp::ui::SwipeKind;
+    if (popup) {
+        // A long press opened the menu. The finger now belongs to the menu, not to a level.
+        endSwipe();
+        return;
+    }
+    const auto box = client(window);
+    swipeY = point.y;
+    if (swipe == SwipeKind::Pending) {
+        const double dragX = std::max(dip(8, dpi), GetSystemMetricsForDpi(SM_CXDRAG, dpi));
+        const double dragY = std::max(dip(8, dpi), GetSystemMetricsForDpi(SM_CYDRAG, dpi));
+        swipe = lp::ui::classifySwipe(swipeStart, point, width(box), dragX, dragY);
+        if (swipe == SwipeKind::Pending || swipe == SwipeKind::None)
+            return;
+        touchRestore = false;
+        swipeLast = -1;
+        swipeAnchorY = point.y;
+        swipeBased = false;
+        if (swipe == SwipeKind::Volume) {
+            if (volumeLocked()) {
+                feedback(passthroughVolumeNotice);
+                swipe = SwipeKind::None;
+                return;
+            }
+            swipeBase = view.volume;
+            swipeBased = true;
+        } else if (brightness) {
+            // Windows may have changed the brightness since the last swipe. Start from its current level.
+            // Results carry this swipe's number, so a late answer to an earlier swipe is ignored.
+            brightness->refresh(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), ++brightnessSwipeId);
+        }
+    }
+    if (!swipeBased)
+        return;
+    const double travel = std::max<double>(dip(200, dpi), height(box) * 0.75);
+    const int level = lp::ui::swipeLevel(swipeBase, swipeAnchorY, point.y, travel);
+    if (level == swipeLast)
+        return;
+    swipeLast = level;
+    if (swipe == SwipeKind::Volume) {
+        if (volumeLocked()) {
+            // Passthrough started during the swipe. The receiver owns volume from here on.
+            feedback(passthroughVolumeNotice);
+            endSwipe();
+            return;
+        }
+        // Continuous values take the volume slider's path, as a slider drag does.
+        view.volume = level;
+        engine->setVolume(level);
+        invalidateTransport(); // Repaints only when the visible slider changes.
+        showHint(L"Volume " + std::to_wstring(level) + L"%" + (state.muted ? L" (muted)" : L""));
+    } else if (brightness) {
+        // The hint follows the level Windows confirms; see brightnessResult().
+        brightness->set(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), level, brightnessSwipeId);
+    }
+}
+void App::brightnessResult(WPARAM result, LPARAM packed) {
+    // Only the current or just-finished brightness swipe may show a result.
+    if (lp::ScreenBrightness::tag(packed) != brightnessSwipeId)
+        return;
+    const int level = lp::ScreenBrightness::level(packed);
+    const bool brightnessSwipe = swipe == lp::ui::SwipeKind::Brightness;
+    if (!brightnessSwipe && GetTickCount64() - brightnessSwipeEnded > 1500)
+        return;
+    if (result == lp::ScreenBrightness::Level) {
+        if (brightnessSwipe && !swipeBased) {
+            // Start from the reported level at the finger's current position, so nothing jumps.
+            swipeBase = level;
+            swipeAnchorY = swipeY;
+            swipeLast = level;
+            swipeBased = true;
+        }
+        showHint(L"Brightness " + std::to_wstring(level) + L"%");
+        return;
+    }
+    showHint(result == lp::ScreenBrightness::Unavailable ? L"Brightness can't be changed on this display"
+                                                         : L"Windows didn't change the brightness");
+    if (brightnessSwipe)
+        swipe = lp::ui::SwipeKind::None; // One message per swipe.
+}
+bool App::dragPicture(POINT at) {
+    if (fullscreen || (std::abs(at.x - clickPoint.x) < GetSystemMetricsForDpi(SM_CXDRAG, dpi) &&
+                       std::abs(at.y - clickPoint.y) < GetSystemMetricsForDpi(SM_CYDRAG, dpi)))
+        return false;
+    // A picture larger than the window (zoomed, or Actual size) keeps plain drags for panning
+    // (KEYBOARD_SHORTCUTS 4.3). Pan availability is exactly "beyond fit" in either direction.
+    for (const int pan : {panLeft, panUp})
+        if (const auto *entry = find(pan); entry && !unavailable(*entry))
+            return false;
+    videoPressed = false;
+    restoreClick = false;
+    ReleaseCapture();
+    RECT frame{};
+    // The drag threshold has already been crossed. Keep the press point under the pointer. Maximized and
+    // snapped windows are left to the move loop, which restores their earlier size as a title drag does.
+    if (!IsZoomed(window) && !arranged(window) && GetWindowRect(window, &frame))
+        SetWindowPos(window, nullptr, frame.left + at.x - clickPoint.x, frame.top + at.y - clickPoint.y, 0, 0,
+                     SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+    POINT cursor{};
+    GetCursorPos(&cursor);
+    // Windows' own move loop, as for the title bar: snapping, drag to restore, and Esc to cancel.
+    SendMessageW(window, WM_SYSCOMMAND, SC_MOVE | HTCAPTION, MAKELPARAM(cursor.x, cursor.y));
+    return true;
+}
+lp::TaskbarModel App::taskbarModel() const {
+    const auto available = [this](int item) {
+        const auto *entry = find(item);
+        return entry && !unavailable(*entry);
+    };
+    const auto label = [](int item) {
+        const auto *entry = find(item);
+        return entry ? std::wstring(entry->label) : std::wstring{};
+    };
+    lp::TaskbarInputs in;
+    in.previous = previousFile;
+    in.back = seekBack;
+    in.playPause = playPause;
+    in.forward = seekNext;
+    in.next = nextFile;
+    in.previousTip = label(previousFile);
+    in.backTip = label(seekBack);
+    in.forwardTip = label(seekNext);
+    in.nextTip = label(nextFile);
+    in.previousAvailable = available(previousFile);
+    in.backAvailable = available(seekBack);
+    in.playAvailable = available(playPause);
+    in.forwardAvailable = available(seekNext);
+    in.nextAvailable = available(nextFile);
+    in.playing = state.loaded && !state.paused && !state.eof;
+    return lp::taskbarModel(in);
+}
+// Runs on every state change. Six flags decide whether the taskbar needs new buttons, so steady playback
+// costs a few comparisons and no allocation.
+void App::updateTaskbar() {
+    if (!taskbar.active())
+        return;
+    const auto available = [this](int item) {
+        const auto *entry = find(item);
+        return entry && !unavailable(*entry);
+    };
+    const bool playing = state.loaded && !state.paused && !state.eof;
+    const unsigned bits = (available(previousFile) ? 1u : 0u) | (available(seekBack) ? 2u : 0u) |
+                          (available(playPause) ? 4u : 0u) | (available(seekNext) ? 8u : 0u) |
+                          (available(nextFile) ? 16u : 0u) | (playing ? 32u : 0u);
+    if (bits == taskbarBits)
+        return;
+    // Remember the flags only once Windows took the update, so a refused one is retried.
+    if (taskbar.update(taskbarModel()))
+        taskbarBits = bits;
+}
 void App::touchHold(DWORD time) {
     if (popup || !contacts.hold(time))
         return;
+    endSwipe(); // The held finger opens the menu; it must not become a level change afterwards.
     touchRestore = false;
     contextPoint = touchOrigin;
     PostMessageW(window, runCommand, id(Action::OpenMenu), 0);
@@ -637,6 +828,7 @@ bool App::pointerMessage(UINT message, WPARAM wp) {
         contacts.cancel(contact);
         if (contact == firstContact) {
             firstContact = 0;
+            endSwipe();
             setPressed(Action::None);
             if (scrubbing && view.touch) {
                 scrubbing = false;
@@ -653,6 +845,7 @@ bool App::pointerMessage(UINT message, WPARAM wp) {
         contacts.cancel(contact);
         if (contact == firstContact) {
             firstContact = 0;
+            endSwipe();
             setPressed(Action::None);
             if (scrubbing) {
                 scrubbing = false;
@@ -681,6 +874,11 @@ bool App::pointerMessage(UINT message, WPARAM wp) {
             restoreClick = false;
             SetFocus(window);
             setPressed(target.action);
+            // A finger on the playing picture may become a brightness or volume swipe.
+            swipe = target.picture && target.action == Action::None && videoOnScreen()
+                        ? lp::ui::SwipeKind::Pending
+                        : lp::ui::SwipeKind::None;
+            swipeStart = point;
         }
         const lp::ui::TouchLimits limits{
             static_cast<double>(std::max(dip(8, dpi), GetSystemMetricsForDpi(SM_CXDRAG, dpi))),
@@ -714,6 +912,7 @@ bool App::pointerMessage(UINT message, WPARAM wp) {
                 setSlider(target.action, at, false);
             }
         } else {
+            endSwipe(); // A second finger starts a pinch, never a level change.
             setPressed(Action::None);
             if (contacts.transform())
                 pinchStart = desiredView;
@@ -731,6 +930,8 @@ bool App::pointerMessage(UINT message, WPARAM wp) {
     contacts.move(contact, point);
     const bool single = contacts.single(contact) && contact == firstContact;
     const bool dragging = single && scrubbing && slider(touchTarget.action);
+    if (single && !dragging && swipe != lp::ui::SwipeKind::None)
+        swipeMove(point);
     const int railPixels = std::max(1, width(touchTarget.screenBounds) - 1);
     double fraction =
         dragging ? static_cast<double>(screen.x - touchTarget.screenBounds.left) / railPixels : 0;
@@ -761,6 +962,7 @@ bool App::pointerMessage(UINT message, WPARAM wp) {
     const auto tap = contacts.up(contact, point, info.dwTime, inside);
     if (contact == firstContact) {
         firstContact = 0;
+        endSwipe();
         setPressed(Action::None);
     }
     if (dragging)
@@ -1127,6 +1329,10 @@ bool App::init() {
     }
     preview = std::make_unique<lp::ui::TimelinePreview>(window, instance, previewReady);
     hint.create(window, instance);
+    brightness = std::make_unique<lp::ScreenBrightness>(window, brightnessReady);
+    // Explorer broadcasts this when the taskbar button exists, including after Explorer restarts. An
+    // elevated player does not receive it from the unelevated shell and keeps no thumbnail buttons.
+    taskbarCreated = RegisterWindowMessageW(L"TaskbarButtonCreated");
     folderScanner =
         std::make_unique<lp::FolderScanner>([target = window] { PostMessageW(target, folderReady, 0, 0); });
     playlist.create(window, [this](size_t index) { selectFile(index); }, [this] { playlist.hide(); });
@@ -1174,6 +1380,8 @@ void App::draw(HWND w, Layer l, HDC dc, const RECT *part) {
 void App::compose(HWND w, Layer layer) {
     auto &buffer = buffers[static_cast<size_t>(layer)];
     buffer.pending = false;
+    if (minimized)
+        return;
     const auto style = GetWindowLongPtrW(w, GWL_EXSTYLE);
     if (!(style & WS_EX_LAYERED) || !IsWindowVisible(w))
         return;
@@ -1441,7 +1649,18 @@ void App::showBars(bool title, bool transport) {
     if (!transportVisible && preview)
         preview->hide();
     updateRateBadge();
+    updatePositionInterest();
     scheduleHover(); // Visible bars need the interactive rate for auto-hide without waiting a slow tick.
+}
+// The engine sends position-only updates at full rate only while something on screen shows the position.
+void App::updatePositionInterest() {
+    const bool interested =
+        engine && !minimized &&
+        (transportVisible || scrubbing || (preview && preview->visible()) || inspector.visible());
+    if (!engine || interested == positionInterest)
+        return;
+    positionInterest = interested;
+    engine->setPositionInterest(interested);
 }
 void App::updateRateBadge() {
     const bool show = videoOnScreen() && !view.rate.empty() && state.speed != 1 && !transportVisible;
@@ -1610,12 +1829,19 @@ void App::invalidatePlane(HWND plane) {
                                              : Layer::Canvas;
     auto &buffer = buffers[static_cast<size_t>(layer)];
     buffer.valid = false;
-    if (!buffer.pending && (GetWindowLongPtrW(plane, GWL_EXSTYLE) & WS_EX_LAYERED))
-        buffer.pending = PostMessageW(plane == rateBadge ? window : plane, presentChrome, 0, 0) != FALSE;
+    if (minimized)
+        return; // Restoring repaints every plane; see WM_SIZE.
+    if (GetWindowLongPtrW(plane, GWL_EXSTYLE) & WS_EX_LAYERED) {
+        // UpdateLayeredWindow supplies every visible pixel of this plane. Its child controls exist for
+        // input and accessibility; repainting them would never reach the screen.
+        if (!buffer.pending)
+            buffer.pending = PostMessageW(plane == rateBadge ? window : plane, presentChrome, 0, 0) != FALSE;
+        return;
+    }
     RedrawWindow(plane, nullptr, nullptr, RDW_INVALIDATE | RDW_ALLCHILDREN);
 }
 void App::invalidateTransport() {
-    if (!transportVisible || !bottom) {
+    if (!transportVisible || !bottom || minimized) {
         paintedTransport.reset(); // Re-showing the dock must paint the current state.
         return;
     }
@@ -1660,7 +1886,7 @@ std::wstring markerLabel(std::optional<double> seconds) {
 void App::refresh() {
     if (!engine)
         return;
-    auto before = state;
+    auto before = std::move(state);
     state = engine->state();
     urlPanel.update(state);
     if (!state.loading && (!state.decoderChanging || state.videoGeometry.aspect() > 0)) {
@@ -1697,7 +1923,8 @@ void App::refresh() {
     view.seekable = state.seekable && state.duration > 0;
     if (!scrubbing) {
         view.position = state.position;
-        view.volume = state.volume;
+        if (swipe != lp::ui::SwipeKind::Volume)
+            view.volume = state.volume;
     }
     view.duration = state.duration;
     if (view.range != state.range || view.partialUrl != state.partialUrl ||
@@ -1814,12 +2041,18 @@ void App::refresh() {
         layout();
     }
     invalidateTransport();
-    if (canvasChanged || !state.loaded)
+    // While nothing is loaded the canvas shows only its message (opening, download progress, errors).
+    // Repainting the full-window artwork on every engine notification would be wasted.
+    if (canvasChanged || (!state.loaded && view.message != canvasMessage)) {
+        canvasMessage = view.message;
         invalidatePlane(canvas);
+    }
     // The embedded video window belongs to the renderer. Check for edge hover even on a still frame.
     scheduleHover();
     if (inspector.visible())
         inspector.update(state, view.decoderLabel);
+    updateTaskbar();
+    updatePositionInterest();
     if (state.audioStallNotice != before.audioStallNotice && !state.audioStallMessage.empty())
         feedback(state.audioStallMessage);
     else if (state.resumeNotice != before.resumeNotice && !state.resumeMessage.empty())
@@ -3070,7 +3303,7 @@ void App::setSlider(Action action, double fraction, bool commit) {
         if (commit)
             engine->setVolume(view.volume);
     }
-    invalidatePlane(bottom);
+    invalidateTransport(); // Repaints only when the playhead pixel, clock or volume changes.
 }
 void App::adjust(Control &b, int step) {
     if (b.action == Action::Seek)
@@ -3235,6 +3468,12 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
     }
     if (a->pointerMessage(m, wp) || a->compatibilityMouse(m, wp))
         return 0;
+    if (a->taskbarCreated && m == a->taskbarCreated) {
+        // Explorer sends this right after the window first appears. Building the buttons takes several
+        // milliseconds of COM and icon work, so do it once playback has had its start.
+        SetTimer(w, taskbarTimer, taskbarDelayMs, nullptr);
+        return 0;
+    }
     switch (m) {
     case WM_NCCALCSIZE:
         return 0;
@@ -3246,6 +3485,7 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
     case WM_SYSCOLORCHANGE:
     case WM_DWMCOMPOSITIONCHANGED:
     case WM_SETTINGCHANGE:
+        a->taskbar.themeChanged();
         if (a->top && a->bottom) {
             a->updateAppearance();
             a->layout();
@@ -3382,6 +3622,14 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
         return 0;
     case WM_SIZE:
         a->hint.hide();
+        {
+            const bool restored = a->minimized && wp != SIZE_MINIMIZED;
+            a->minimized = wp == SIZE_MINIMIZED;
+            if (restored)
+                for (HWND plane : {a->top, a->bottom, a->rateBadge, a->canvas})
+                    a->invalidatePlane(plane);
+            a->updatePositionInterest();
+        }
         // The player's own edge drags fit while sizing. Any other restored resize may leave thin bars.
         if (wp == SIZE_RESTORED && !a->interactiveMove)
             a->trimPending = true;
@@ -3410,6 +3658,13 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
     case WM_ERASEBKGND:
         return TRUE;
     case WM_TIMER:
+        if (wp == taskbarTimer) {
+            KillTimer(w, taskbarTimer);
+            a->taskbar.created(w, a->taskbarModel());
+            a->taskbarBits = ~0u;
+            a->updateTaskbar();
+            return 0;
+        }
         if (wp == shutdownTimer) {
             // Fallback for a lost completion message, with a hard deadline so close always finishes.
             if (!a->engine || !a->engine->requestShutdown(playerShutdownReady) ||
@@ -3434,6 +3689,8 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
         a->tasks();
         return 0;
     case WM_MOUSEMOVE:
+        if (a->videoPressed && (wp & MK_LBUTTON) && a->dragPicture({GET_X_LPARAM(lp), GET_Y_LPARAM(lp)}))
+            return 0;
         a->tick();
         return 0;
     case WM_LBUTTONDOWN: {
@@ -3528,6 +3785,11 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
         return 0;
     }
     case WM_COMMAND:
+        if (HIWORD(wp) == THBN_CLICKED) {
+            // A taskbar thumbnail button. Its identifier is the registry command it represents.
+            a->command(LOWORD(wp));
+            return 0;
+        }
         if (HIWORD(wp) == BN_CLICKED) {
             const int item = reinterpret_cast<HWND>(lp) == a->rateBadge ? speedMenu : LOWORD(wp);
             a->command(item);
@@ -3555,6 +3817,10 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
         return 0;
     case folderReady:
         a->acceptFolder();
+        a->updateTaskbar();
+        return 0;
+    case brightnessReady:
+        a->brightnessResult(wp, lp);
         return 0;
     case previewReady:
         if (a->preview)

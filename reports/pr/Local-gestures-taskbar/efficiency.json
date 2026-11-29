@@ -1,0 +1,92 @@
+﻿[
+    {
+        "firstPictureMs":  416,
+        "playerCpuPercent":  0.62,
+        "privateMB":  4.6,
+        "handles":  323,
+        "threads":  15,
+        "build":  "old",
+        "run":  1
+    },
+    {
+        "firstPictureMs":  478,
+        "playerCpuPercent":  0.62,
+        "privateMB":  4.9,
+        "handles":  335,
+        "threads":  15,
+        "build":  "new",
+        "run":  1
+    },
+    {
+        "firstPictureMs":  441,
+        "playerCpuPercent":  0.16,
+        "privateMB":  4.8,
+        "handles":  335,
+        "threads":  15,
+        "build":  "new",
+        "run":  2
+    },
+    {
+        "firstPictureMs":  437,
+        "playerCpuPercent":  0.31,
+        "privateMB":  4.7,
+        "handles":  323,
+        "threads":  15,
+        "build":  "old",
+        "run":  2
+    },
+    {
+        "firstPictureMs":  473,
+        "playerCpuPercent":  0.47,
+        "privateMB":  4.7,
+        "handles":  323,
+        "threads":  15,
+        "build":  "old",
+        "run":  3
+    },
+    {
+        "firstPictureMs":  439,
+        "playerCpuPercent":  0.16,
+        "privateMB":  4.8,
+        "handles":  335,
+        "threads":  15,
+        "build":  "new",
+        "run":  3
+    },
+    {
+        "firstPictureMs":  453,
+        "playerCpuPercent":  0,
+        "privateMB":  4.9,
+        "handles":  335,
+        "threads":  15,
+        "build":  "new",
+        "run":  4
+    },
+    {
+        "firstPictureMs":  417,
+        "playerCpuPercent":  0,
+        "privateMB":  4.6,
+        "handles":  323,
+        "threads":  15,
+        "build":  "old",
+        "run":  4
+    },
+    {
+        "firstPictureMs":  491,
+        "playerCpuPercent":  1.41,
+        "privateMB":  4.7,
+        "handles":  323,
+        "threads":  15,
+        "build":  "old",
+        "run":  5
+    },
+    {
+        "firstPictureMs":  449,
+        "playerCpuPercent":  0.31,
+        "privateMB":  4.9,
+        "handles":  335,
+        "threads":  15,
+        "build":  "new",
+        "run":  5
+    }
+]

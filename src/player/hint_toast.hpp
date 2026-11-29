@@ -43,6 +43,10 @@ class HintToast {
     bool animate_{};
     ULONGLONG phaseStart_ = 0, holdUntil_ = 0;
     BYTE alpha_ = 0;
+    // What the surface was last rendered from, so an unchanged hint only extends its hold.
+    UINT renderedDpi_ = 0;
+    bool renderedGlass_{}, uploaded_{};
+    int renderedWidth_ = 0;
 };
 
 } // namespace lp::ui
