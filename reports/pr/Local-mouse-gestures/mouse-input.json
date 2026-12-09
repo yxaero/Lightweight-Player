@@ -1,0 +1,108 @@
+{
+    "utc":  "2026-12-09T11:38:01.8576368Z",
+    "windows":  "10.0.26300.0",
+    "release":  "E06F114B5D2A47EE701B7B60E5FAA01F06C3A51432B4ADEBC099CA9AAF11A285",
+    "observer":  "89D09B438562E9CB324FF830840128EAC1CB2C678C304F7BBCCA50ECCAD74E95",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "baseline":  false,
+    "acceptance":  "309464D7AB58181E227214136434254B9782B431DE78CC9510062E2DF762BA2E",
+    "harness":  "934014CA7ED4D20A7FBBF96C5F2CF213C20960C45443F43EC244BD155F6C19B9",
+    "input":  "B46EA8E3931C8DE607C8DCB8E138A9848313D62686AEE1DB4C04221154BE8218",
+    "delivery":  "desktop mouse input",
+    "cases":  [
+                  {
+                      "id":  "MOUSE-CONTEXT",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "MOUSE-WHEEL",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "MOUSE-VERTICAL-VOLUME",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "MOUSE-SHUTTLE",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "MOUSE-CANCEL",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "MOUSE-PLAY-RESTORE",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "MOUSE-SHUTTLE-NEUTRAL",
+                      "status":  "PASS"
+                  }
+              ],
+    "observations":  {
+                         "wheel":  {
+                                       "start":  55,
+                                       "quarter":  55,
+                                       "detent":  60,
+                                       "restored":  55
+                                   },
+                         "vertical":  {
+                                          "start":  40,
+                                          "peak":  73,
+                                          "sideways":  73,
+                                          "end":  29,
+                                          "capture":  [
+                                                          true,
+                                                          true,
+                                                          true
+                                                      ],
+                                          "clientHeight":  945
+                                      },
+                         "shuttle":  [
+                                         {
+                                             "offset":  0.07,
+                                             "start":  500,
+                                             "heldStart":  501,
+                                             "heldEnd":  510,
+                                             "released":  510,
+                                             "stable":  510,
+                                             "heldMs":  1066
+                                         },
+                                         {
+                                             "offset":  0.32,
+                                             "start":  499,
+                                             "heldStart":  514,
+                                             "heldEnd":  755,
+                                             "released":  759,
+                                             "stable":  759,
+                                             "heldMs":  1067
+                                         },
+                                         {
+                                             "offset":  -0.26,
+                                             "start":  500,
+                                             "heldStart":  490,
+                                             "heldEnd":  343,
+                                             "released":  334,
+                                             "stable":  334,
+                                             "heldMs":  1059
+                                         }
+                                     ],
+                         "cancel":  {
+                                        "cancelled":  511,
+                                        "heldAfterCancel":  511
+                                    },
+                         "resume":  {
+                                        "first":  549,
+                                        "last":  554
+                                    },
+                         "neutral":  {
+                                         "entered":  541,
+                                         "lastNeutral":  561,
+                                         "afterForward":  568
+                                     }
+                     },
+    "status":  "PASS",
+    "generated":  "8476B693DA54C963D31EF2ACCAEA5880E145E0F4C21ED1ACD56206D5F5EA0135",
+    "dpi":  168,
+    "sourceIntact":  true
+}

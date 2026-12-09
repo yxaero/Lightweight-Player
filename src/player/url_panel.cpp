@@ -1,4 +1,5 @@
 #include "url_panel.hpp"
+#include "clipboard_address.hpp"
 #include "direct_url.hpp"
 #include "engine.hpp"
 #include "url_dialog.h"
@@ -9,14 +10,15 @@
 
 namespace lp::ui {
 namespace {
-constexpr wchar_t instructions[] = L"Direct HTTP(S) MP4 files play after the full download by default. "
-                                   L"Downloads are limited to 64 MiB and 30 seconds.";
-constexpr int addressLimit = 8192;
+constexpr wchar_t instructions[] =
+    L"RTMP/RTMPS plays live. HTTP(S) MP4 plays after the full download (64 MiB, 30 seconds).";
 } // namespace
 
 const wchar_t *downloadStatus(const PlayerState &state) {
     if (!state.remote || (!state.loading && !state.fetching))
         return nullptr;
+    if (state.liveStream)
+        return L"Connecting to live stream…";
     if (!state.fetching)
         return L"Opening downloaded video…";
     if (state.reconnecting)
@@ -130,12 +132,16 @@ void UrlPanel::layout(RECT bounds, UINT dpi) {
 }
 void UrlPanel::submit() {
     const int length = GetWindowTextLengthW(address_);
-    std::wstring address(static_cast<size_t>(length) + 1, L'\0');
-    address.resize(static_cast<size_t>(GetWindowTextW(address_, address.data(), length + 1)));
-    if (length > addressLimit || !validDirectUrl(address)) {
+    std::wstring address;
+    if (length > 0 && length <= addressLimit) {
+        address.resize(static_cast<size_t>(length) + 1);
+        address.resize(static_cast<size_t>(GetWindowTextW(address_, address.data(), length + 1)));
+    }
+    const bool live = validRtmpUrl(address);
+    if (!live && !validDirectUrl(address)) {
         errorStatus_ = true;
         SetDlgItemTextW(window_, IDC_URL_STATUS,
-                        L"Enter a direct HTTP or HTTPS MP4 address without a username or password.");
+                        L"Enter an RTMP, RTMPS or direct HTTP(S) MP4 link without a username or password.");
         SetFocus(address_);
         return;
     }
@@ -143,9 +149,9 @@ void UrlPanel::submit() {
     pending_ = true;
     errorStatus_ = false;
     reopenedDuringPartial_ = false;
-    SetDlgItemTextW(window_, IDC_URL_STATUS, L"Downloading video…");
+    SetDlgItemTextW(window_, IDC_URL_STATUS, live ? L"Connecting to live stream…" : L"Downloading video…");
     SetFocus(GetDlgItem(window_, IDCANCEL));
-    submit_(std::move(address), IsDlgButtonChecked(window_, IDC_URL_EARLY_PLAYBACK) == BST_CHECKED);
+    submit_(std::move(address), !live && IsDlgButtonChecked(window_, IDC_URL_EARLY_PLAYBACK) == BST_CHECKED);
 }
 void UrlPanel::update(const PlayerState &state) {
     if (!pending_ || !state.remote)
@@ -241,6 +247,11 @@ INT_PTR CALLBACK UrlPanel::dialogProc(HWND w, UINT m, WPARAM wp, LPARAM lp) try 
         case IDC_URL_ADDRESS:
             if (HIWORD(wp) == EN_CHANGE) {
                 const bool hasAddress = GetWindowTextLengthW(self->address_) > 0;
+                wchar_t prefix[9]{};
+                GetWindowTextW(self->address_, prefix, static_cast<int>(std::size(prefix)));
+                const bool stream =
+                    _wcsnicmp(prefix, L"rtmp://", 7) == 0 || _wcsnicmp(prefix, L"rtmps://", 8) == 0;
+                EnableWindow(GetDlgItem(w, IDC_URL_EARLY_PLAYBACK), !stream);
                 EnableWindow(GetDlgItem(w, IDOK), hasAddress);
                 EnableWindow(GetDlgItem(w, IDC_URL_CLEAR), hasAddress);
             }

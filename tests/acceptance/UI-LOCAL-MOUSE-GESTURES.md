@@ -1,0 +1,12 @@
+# Mouse wheel and right-button playback gestures
+
+Independent criteria for the owner's mouse-input change. The Windows player in `fixes` is the implementation under review. Initial status is NOT_TESTED. Use generated seekable video, the normal picture surface, real mouse messages and the player’s observed volume, position and playback state. Preserve the separate touch and taskbar contracts.
+
+| ID | Expected observation |
+| --- | --- |
+| MOUSE-WHEEL | Over the picture, an upward wheel detent raises player volume and a downward detent lowers it. Ordinary motion and partial detents do not cause full extra steps. Repeated detents clamp at the existing bounds, respect volume availability and do not seek. Modal, editable and scrolling controls keep their own input. |
+| MOUSE-VERTICAL | On right-button vertical drag, up raises and down lowers the selected level. The initial side chooses the target for the whole gesture. The right half controls player volume. The left uses Windows brightness for the player's current display when eligible, or player volume when brightness cannot be used. Desktop/no-touch fallback applies as specified by the owner. Verify classification for a controllable display and unavailable/desktop fallback separately. A late capability result cannot change a newer gesture or source. |
+| MOUSE-SHUTTLE | Right-button horizontal displacement toward the right advances through the source, and toward the left rewinds it. Holding a larger displacement for a comparable interval moves through more media than holding a small one. The gesture clamps to the media interval and releases without changing the prior pause/play choice or leaving a persistent speed. A nonseekable source must not begin an unintended seek. |
+| MOUSE-CONTEXT-CANCEL | A stationary or sub-threshold right click opens the ordinary menu once. A committed drag produces no context menu, including when the pointer returns near its origin. Predominant axis locks after threshold. Release or loss of capture, focus, or source stops repeated activity; stale work must not affect a replacement. Existing left clicks and transport controls remain operable. |
+
+Record hardware-dependent brightness separately from software routing. Never infer a physical monitor write from the machine model or API enumeration. Confirm volume and position with independent player readback. Preserve source bytes and timestamps. No owner media is needed.

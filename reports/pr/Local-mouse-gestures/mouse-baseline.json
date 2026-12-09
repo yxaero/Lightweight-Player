@@ -1,0 +1,72 @@
+{
+    "utc":  "2026-12-09T11:38:26.0595885Z",
+    "windows":  "10.0.26300.0",
+    "release":  "9FCE15B789EDDE3220840AC138B13D8325F40789DEE0ED6CF8A0CDB631A84F58",
+    "observer":  "1D061D16B5C14785DC7499808D9C3A7B974EE25D7AD7F87A34CEB68A3936D046",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "baseline":  true,
+    "acceptance":  "309464D7AB58181E227214136434254B9782B431DE78CC9510062E2DF762BA2E",
+    "harness":  "934014CA7ED4D20A7FBBF96C5F2CF213C20960C45443F43EC244BD155F6C19B9",
+    "input":  "B46EA8E3931C8DE607C8DCB8E138A9848313D62686AEE1DB4C04221154BE8218",
+    "delivery":  "desktop mouse input",
+    "cases":  [
+                  {
+                      "id":  "MOUSE-CONTEXT",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "MOUSE-WHEEL",
+                      "status":  "FAIL",
+                      "reason":  "Four quarter detents did not increase player volume."
+                  },
+                  {
+                      "id":  "MOUSE-VERTICAL-VOLUME",
+                      "status":  "FAIL",
+                      "reason":  "Right-half upward drag did not increase player volume."
+                  },
+                  {
+                      "id":  "MOUSE-SHUTTLE",
+                      "status":  "FAIL",
+                      "reason":  "A horizontal drag opened the context menu."
+                  },
+                  {
+                      "id":  "MOUSE-CANCEL",
+                      "status":  "FAIL",
+                      "reason":  "Shuttle did not start before cancellation."
+                  },
+                  {
+                      "id":  "MOUSE-PLAY-RESTORE",
+                      "status":  "FAIL",
+                      "reason":  "The released gesture did not resume ordinary playback speed."
+                  },
+                  {
+                      "id":  "MOUSE-SHUTTLE-NEUTRAL",
+                      "status":  "PASS"
+                  }
+              ],
+    "observations":  {
+                         "vertical":  {
+                                          "start":  55,
+                                          "peak":  null,
+                                          "sideways":  null,
+                                          "end":  null,
+                                          "capture":  [
+
+                                                      ],
+                                          "clientHeight":  945
+                                      },
+                         "resume":  {
+                                        "first":  509,
+                                        "last":  517
+                                    },
+                         "neutral":  {
+                                         "entered":  512,
+                                         "lastNeutral":  530,
+                                         "afterForward":  543
+                                     }
+                     },
+    "status":  "FAIL",
+    "generated":  "8476B693DA54C963D31EF2ACCAEA5880E145E0F4C21ED1ACD56206D5F5EA0135",
+    "dpi":  168,
+    "sourceIntact":  true
+}

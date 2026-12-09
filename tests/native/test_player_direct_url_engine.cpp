@@ -120,9 +120,47 @@ struct Host {
                 "source release signal failed");
         waitUntil([&] { return fs::exists(root / L"cleanup-seen.signal"); }, "staged source stayed live", 4s);
     }
+    void stalledLive(const std::string &phase) {
+        const auto start = Clock::now();
+        engine->openDirectUrl(L"rtmp" + base.substr(4) + L"live/test?marker=generated-only");
+        wait(
+            [&](const auto &s) {
+                return s.liveStream && s.remote && s.loading && !s.fetching && !s.seekable && !s.loaded &&
+                       s.title == L"RTMP live stream" && fs::exists(root / L"server-ready.signal");
+            },
+            "silent RTMP handshake not observed");
+        const auto releaseStart = Clock::now();
+        if (phase == "live-timeout") {
+            waitUntil(
+                [&] {
+                    const auto s = engine->state();
+                    return !s.loaded && !s.loading && !s.seekable && !s.error.empty() &&
+                           s.error.find(L"live stream") != s.error.npos &&
+                           s.error.find(L"marker") == s.error.npos && s.error.find(L"127.") == s.error.npos;
+                },
+                "silent RTMP source did not report a generic bounded error", 23s);
+        } else if (phase == "live-stop") {
+            stop();
+        } else {
+            local();
+            const auto until = Clock::now() + 500ms;
+            while (Clock::now() < until) {
+                pump();
+                const auto s = engine->state();
+                require(s.loaded && !s.liveStream && !s.remote && s.error.empty(),
+                        "stale RTMP result affected replacement");
+            }
+        }
+        const auto origin = phase == "live-timeout" ? start : releaseStart;
+        std::cout << "observedMs="
+                  << std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - origin).count()
+                  << '\n';
+    }
     void run(const std::string &phase) {
         require(!engine->state().rememberPositions, "fresh profile had history enabled");
-        if (phase == "local") {
+        if (phase == "live-timeout" || phase == "live-stop" || phase == "live-replace") {
+            stalledLive(phase);
+        } else if (phase == "local") {
             local();
         } else if (phase == "play") {
             engine->setRememberPositions(true);

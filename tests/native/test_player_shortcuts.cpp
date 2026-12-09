@@ -14,6 +14,16 @@ int main() {
     auto player = parseShortcuts(defaultShortcuts);
     check(player.error.empty() && player.profile.resolve(VK_LEFT, 0) == find(seekBack), "Player arrow");
     auto editor = changePreset(player.profile, true);
+    for (const auto *preset : {&player.profile, &editor.profile})
+        check(preset->resolve('V', Ctrl) == find(pasteUrl) && find(pasteUrl)->repeat == Repeat::Once,
+              "explicit paste-to-play in both playback presets");
+    const auto oldPaste = parseShortcuts(
+        R"({"schemaVersion":2,"preset":"player","overrides":{"capture.file.clean":["Ctrl+V"]}})",
+        ShortcutLoad::ExistingSettings);
+    check(oldPaste.error.empty() && oldPaste.profile.resolve('V', Ctrl) == find(saveFrame) &&
+              oldPaste.profile.keyLines(pasteUrl).empty() &&
+              parseShortcuts(oldPaste.profile.json).profile.resolve('V', Ctrl) == find(saveFrame),
+          "existing Ctrl+V assignment survives paste-to-play migration and reload");
     for (const auto *preset : {&player.profile, &editor.profile}) {
         unsigned key = '1';
         for (const auto command : {regularWindow, halfWindow, largeWindow, doubleWindow, fitWindowToScreen}) {

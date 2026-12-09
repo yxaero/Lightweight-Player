@@ -1,0 +1,18 @@
+# Independent mouse input review
+
+The December 9 candidate passed all seven desktop checks on the XPS at 168 DPI. The matching Release player hash begins with `E06F114B` and the disposable-settings observer hash begins with `89D09B43`. The observer used the same production input handlers and playback engine as the player. The generated 120-second clip retained its original hash and modification time. [Candidate receipt](mouse-input.json) · [Frozen criteria](../../../tests/acceptance/UI-LOCAL-MOUSE-GESTURES.md)
+
+The same fixture and input observer ran against a fresh Release build of committed baseline `f2f5990`. Five cases failed there. Plain wheel and upward right drag left player volume unchanged, and horizontal dragging opened the menu. The cancellation and playing-release checks also failed. The ordinary menu and neutral-no-backwards-jump checks passed. The neutral check alone cannot demonstrate that a jog actually started. [Baseline receipt](mouse-baseline.json)
+
+| Operation | Observed result |
+| --- | --- |
+| Wheel and volume limits | Player volume stayed at 55% after one quarter detent. Four quarters raised it to 60%, and one reverse detent restored 55%. Repeated full detents reached 100% and 0%. The paused position stayed fixed. |
+| Held vertical drag on the right | Upward motion took volume from 40% to 73%. Sideways motion retained 73%. Reversing down past the starting point took it to 29%. Windows reported capture by the player at all three checkpoints. |
+| Held horizontal drag | Over comparable intervals of 1.06–1.07 seconds, offsets of +7%, +32% and −26% of window width advanced at about +1.01×, +27.10× and −16.66×. Rates use the native timeline readback, which resolves one thousandth of the media duration. |
+| Release, cancellation and menus | All three paused jogs held their final position after release. A delivered Windows cancel message stopped an active jog at 511/1000 while the real button remained held. Normal playback resumed its existing rate after release. Moving forward after a neutral hold advanced from 561/1000 to 568/1000. Ordinary and sub-threshold right clicks opened the existing menu. Committed drags left it closed. |
+
+The harness verified foreground ownership and the exposed target before positioning the pointer. Windows delivered wheel and button transitions through `SendInput`. The test observed the player’s native volume and seek controls and playback button. While developing the harness, targeted window messages produced a false vertical failure because Windows generated a no-button hover during mouse capture. The final fixture uses ordinary desktop input for wheel, drag and release. The cancellation case explicitly delivers `WM_CANCELMODE`. [Harness](../../../tests/native/Test-LocalMouseGestures.ps1) · [Input observer](../../../tests/native/MouseGestureReviewInput.cs)
+
+The source review caught a jog-position error when a playing video returned to the neutral zone. The corrected handler samples the current engine position before leaving neutral. The brightness worker matches the player’s display path and exact WMI instance, checks its gesture tag before dispatch and drops obsolete replies. A provider call already in progress can finish while a new gesture starts. The UI can cancel future work without waiting for the provider.
+
+Physical panel writes, a second display, a touchless desktop, nonseekable camera input and receiver passthrough were outside this desktop input run. The associated capability tests, fallback policy and remaining gates are recorded separately. [Project verification](VERIFICATION.md)

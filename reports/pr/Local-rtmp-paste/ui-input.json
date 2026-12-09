@@ -1,0 +1,61 @@
+{
+    "utc":  "2026-12-09T11:51:43.3683355Z",
+    "windows":  "10.0.26300.0",
+    "status":  "PASS",
+    "release":  "44FA1631996EEB857E625592110FBDC8F2254D73B3901199315603C2BA302AFE",
+    "observer":  "0DEB9D78B2EB69287339FCC6BEBB531DF20F42856EEA88E9DC71E04115DE22DD",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "harness":  "E928AA0AA698DA31DEBEA91EEDAD2E85B047949D38B5FD507B4E7B3084F9BBB5",
+    "fixture":  "45CCAB542D8EB2B692688723091973943EEFF070DFD8821876CD26BD3D33A67D",
+    "origin":  "96F31BCE5A81D7CB035EF4E2202B6072F5D174C791C663C813CC639D683533FA",
+    "acceptance":  "4D0FBC7B0292DF9C86DE15F240AB5DDFD22E5444A8A25F17496FADC7057CCEE8",
+    "cases":  [
+                  {
+                      "id":  "RTMP-PANEL-LIVE",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RTMP-CLOSE",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RTMP-KEY-OPEN",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RTMP-INVALID-KEEPS-PLAYBACK",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RTMP-KEY-REPLACE",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "RTMP-TO-DIRECT-MP4",
+                      "status":  "PASS"
+                  }
+              ],
+    "observations":  {
+                         "panelColors":  [
+                                             "red",
+                                             "blue"
+                                         ],
+                         "pasteColors":  [
+                                             "red",
+                                             "blue"
+                                         ],
+                         "afterInvalid":  [
+                                              "blue",
+                                              "red"
+                                          ],
+                         "replacementColors":  [
+                                                   "red",
+                                                   "blue"
+                                               ],
+                         "directMp4":  {
+                                           "requests":  1,
+                                           "bytes":  4291,
+                                           "picture":  "lime"
+                                       }
+                     }
+}

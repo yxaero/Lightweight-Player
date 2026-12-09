@@ -318,6 +318,36 @@ void checkUntrustedLoopback(std::string_view portText) {
     std::cout << "WinHTTP reported a secure-connection failure before a response or staged media.\n";
 }
 void smoke(Bytes movie) {
+    for (const auto *url :
+         {L"rtmp://studio.local/live/camera", L"RTMP://[::1]:1935/solo",
+          L"rtmps://localhost/live/mp4:source?key=example%2Btoken", L"rtmp://host/live/a%20b"})
+        require(lp::validRtmpUrl(url) && !lp::validDirectUrl(url), "live stream classification");
+    for (const auto *url :
+         {L"rtmp://", L"rtmp://host", L"rtmp://host/?q=key", L"rtmp://user@host/live/t",
+          L"rtmp://host:0/live/t", L"rtmps://host:65536/live/t", L"rtmp://host/a%0ab", L"rtmp://host/a%5cb",
+          L"rtmp://host/a b", L"rtmp://host/a\nrtmp://other/b", L"rtmp://host/a#x", L"rtmp://host/a?key=%",
+          L"rtmpt://host/a", L"file:///video", L"rtmp://[bad]/a", L"https://host/movie.mp4",
+          L"rtmp://host/a\u2028b", L"rtmp://host/a\u2029b",
+          // Invisible characters copied with web or chat text.
+          L"rtmp://host/live/key\u00a0", L"rtmp://host/live/k\u200bey", L"rtmp://host/live?t=a\u202eb",
+          L"rtmp://host/live/key\ufeff", L"rtmp://host/live/key\u3000"})
+        require(!lp::validRtmpUrl(url), "invalid live stream address admitted");
+    // The whole UTF-8 address plus a 6-byte ":65535" port must fit FFmpeg's 1024-byte tcUrl and playpath
+    // buffers: at most 1017 bytes. "rtmp://host/" is 12 bytes.
+    require(lp::validRtmpUrl(L"rtmp://host/" + std::wstring(1005, L'a')) &&
+                !lp::validRtmpUrl(L"rtmp://host/" + std::wstring(1006, L'a')) &&
+                lp::validRtmpUrl(L"rtmp://host/" + std::wstring(335, L'\u4e00')) &&
+                !lp::validRtmpUrl(L"rtmp://host/" + std::wstring(336, L'\u4e00')) &&
+                !lp::validRtmpUrl(L"rtmp://host/" + std::wstring(1, static_cast<wchar_t>(0xd800u))),
+            "runtime UTF-8 address capacity");
+    // A signed token in the app segment lands in tcUrl, not only the playpath. A long host plus such a token
+    // fits the old path-only bound but would be cut short in tcUrl.
+    const std::wstring longHost =
+        std::wstring(60, L'h') + L"." + std::wstring(60, L'h') + L"." + std::wstring(60, L'h'); // 182 chars
+    require(
+        lp::validRtmpUrl(L"rtmp://" + longHost + L"/app?token=" + std::wstring(100, L'x') + L"/stream") &&
+            !lp::validRtmpUrl(L"rtmp://" + longHost + L"/app?token=" + std::wstring(900, L'x') + L"/stream"),
+        "token in tcUrl bounded");
     for (const auto *url : {L"http://127.0.0.1:8000/clip.mp4?q=token", L"https://localhost/movie",
                             L"HTTPS://[::1]:440/a%20b.mp4"})
         require(lp::validDirectUrl(url), "valid address rejected");
@@ -408,6 +438,13 @@ void vary(unsigned seconds) {
         auto url = L"http://localhost/file" + std::to_wstring(random()) + L".mp4?sample=" +
                    std::to_wstring(random());
         require(lp::validDirectUrl(url) && !lp::validDirectUrl(url + L"#fragment"), "URL variants");
+        const auto live = L"rtmp://localhost/live/" + std::to_wstring(random());
+        require(lp::validRtmpUrl(live) && !lp::validRtmpUrl(live + L"%0d") &&
+                    !lp::validRtmpUrl(L"rtmp://host:" + std::to_wstring(65536u + random() % 10000) + L"/a"),
+                "live URL variations");
+        auto mutated = live;
+        mutated[random() % mutated.size()] = static_cast<wchar_t>(random() % 65536);
+        (void)lp::validRtmpUrl(mutated);
         ++iterations;
     } while (iterations < 40 || std::chrono::steady_clock::now() < until);
     std::cout << "Generated input variations " << iterations << ", accepted " << accepted << '\n';

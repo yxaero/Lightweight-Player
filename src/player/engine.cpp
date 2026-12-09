@@ -46,6 +46,7 @@ constexpr ULONGLONG audioEscalateMs = 15000, audioRecoveredMs = 5000;
 // A replaced share runtime can stay in redirector I/O after its job closes. The next share open waits
 // for it without blocking the worker, up to the same budget as an open.
 constexpr ULONGLONG shareRetireWaitMs = 20000;
+constexpr ULONGLONG liveStallMs = 20000;
 
 using local::Handle;
 using local::localFile;
@@ -284,6 +285,7 @@ struct Session {
     std::optional<SeekTarget> activeSeek;
     SeekHistory seekHistory;
     std::optional<SeekHistoryAction> historyAction;
+    uint64_t historyGesture{};
     int settledSeekRequest = -1;
     bool seekAccepted{}, seekRestarted{};
     ULONGLONG seekDeadline = 0;
@@ -369,7 +371,8 @@ struct Session {
         }
     }
 
-    bool launch(const std::wstring &exe, HWND host, bool matroska, const std::wstring &shaderCache) {
+    bool launch(const std::wstring &exe, HWND host, bool matroska, const std::wstring &shaderCache,
+                bool liveStream) {
         if (!host || !readEvent || !writeEvent)
             return false;
         GUID guid{};
@@ -445,9 +448,20 @@ struct Session {
         args += matroska ? L" --demuxer=mkv --sub-demuxer=lavf --demuxer-mkv-subtitle-preroll=index"
                            L" --demuxer-mkv-subtitle-preroll-secs-index=120"
                          : L" --demuxer=lavf";
-        args += downloaded ? L" --demuxer-lavf-format=mov"
-                             L" --demuxer-lavf-o=protocol_whitelist=none,enable_drefs=0,use_absolute_path=0"
-                           : L" --demuxer-lavf-o=protocol_whitelist=none";
+        if (liveStream) {
+            // FFmpeg RTMP interprets "timeout" as a listen-mode option. Use its client I/O timeout
+            // and the engine's open deadline. Only the stream layer needs network access.
+            args +=
+                L" --network-timeout=0 --tls-verify=yes --cache-on-disk=no --cache-secs=2"
+                L" --stream-lavf-o=rw_timeout=12000000,rtmp_live=live,protocol_whitelist=[rtmp,rtmps,tls,tcp]"
+                L" --demuxer-lavf-format=flv --demuxer-lavf-o=protocol_whitelist=none"
+                L" --keep-open=no --force-media-title=Live --log-file=";
+        } else {
+            args += downloaded
+                        ? L" --demuxer-lavf-format=mov"
+                          L" --demuxer-lavf-o=protocol_whitelist=none,enable_drefs=0,use_absolute_path=0"
+                        : L" --demuxer-lavf-o=protocol_whitelist=none";
+        }
         // Default (both off): shared WASAPI with mpv's auto-safe channel policy, which follows the
         // Windows speaker configuration (5.1/7.1 PCM when Windows is set up that way).
         if (audioOutput.exclusive)
@@ -555,10 +569,11 @@ struct Session {
         pendingPause = value;
         return send({"set_property", "pause", value}, ControlRequest) && readBack("pause", pauseReadback);
     }
-    bool beginSeek(SeekTarget target, std::optional<SeekHistoryAction> history = {}) {
+    bool beginSeek(SeekTarget target, std::optional<SeekHistoryAction> history = {}, uint64_t gesture = 0) {
         witnessedFrame.reset();
         activeSeek = target;
         historyAction = history;
+        historyGesture = gesture;
         resumeRearm = resumeSuppressed && history.has_value();
         seekStarted = seekAccepted = seekRestarted = false;
         seekDeadline = GetTickCount64() + 20000;
@@ -609,6 +624,7 @@ struct Session {
 enum class Action {
     Open,
     OpenUrl,
+    OpenLive,
     Camera,
     Stop,
     RepeatFile,
@@ -628,8 +644,8 @@ enum class Action {
     Range
 };
 bool replacesSource(Action action) {
-    return action == Action::Open || action == Action::OpenUrl || action == Action::Camera ||
-           action == Action::Stop;
+    return action == Action::Open || action == Action::OpenUrl || action == Action::OpenLive ||
+           action == Action::Camera || action == Action::Stop;
 }
 struct Work {
     Action action;
@@ -641,6 +657,8 @@ struct Work {
     RateCommand rate = RateCommand::Reset;
     SeekTarget seek{};
     bool relativeSeek = false, earlyPlayback = false, networkShare = false;
+    bool relativeVolume = false;
+    uint64_t seekGesture{};
     SubtitleAction subtitle = SubtitleAction::Toggle;
     AudioAction audio = AudioAction::Next;
     FrameRequest capture{};
@@ -668,6 +686,7 @@ bool canMovePicture(const Work &w, const MediaRange &range) {
     switch (w.action) {
     case Action::Open:
     case Action::OpenUrl:
+    case Action::OpenLive:
     case Action::Camera:
     case Action::Stop:
     case Action::Seek:
@@ -1219,7 +1238,7 @@ void property(PlayerState &s, const std::string &name, const Json &v) {
     else if (name == "time-pos")
         s.position = v.is_number() ? v.get<double>() : 0;
     else if (name == "duration") {
-        if (!s.partialUrl)
+        if (!s.partialUrl && !s.liveStream)
             s.duration = v.is_number() ? v.get<double>() : 0;
     } else if (name == "volume" && v.is_number())
         s.volume = v.get<double>();
@@ -1232,7 +1251,7 @@ void property(PlayerState &s, const std::string &name, const Json &v) {
         if (s.speedKnown)
             s.speed = v.get<double>();
     } else if (name == "seekable")
-        s.seekable = v.is_boolean() && v.get<bool>();
+        s.seekable = !s.liveStream && v.is_boolean() && v.get<bool>();
     else if (name == "eof-reached") {
         const bool end = v.is_boolean() && v.get<bool>();
         s.waitingForDownload = s.partialUrl && end;
@@ -1442,6 +1461,8 @@ struct Engine::Impl {
         std::lock_guard lock(mutex);
         if (closing || !wake)
             return;
+        if ((w.action == Action::Volume || w.action == Action::Mute) && snapshot.passthroughActive)
+            return;
         if (w.action == Action::Range && marksPicture(w.range) && snapshot.loaded && snapshot.hasVideo) {
             // Bind a marker to the settled picture already delivered to the UI. A queued
             // step can complete after the keypress even on the same source generation.
@@ -1475,12 +1496,15 @@ struct Engine::Impl {
             snapshot.volume = desiredVolume;
             snapshot.muted = desiredMute;
             snapshot.camera = w.action == Action::Camera;
-            snapshot.remote = w.action == Action::OpenUrl;
+            snapshot.liveStream = w.action == Action::OpenLive;
+            snapshot.remote = w.action == Action::OpenUrl || snapshot.liveStream;
             snapshot.networkShare = w.action == Action::Open && w.networkShare && shareMediaPath(w.text);
-            snapshot.fetching = snapshot.remote;
+            snapshot.fetching = w.action == Action::OpenUrl;
             snapshot.loading = w.action != Action::Stop;
             snapshot.decoderChanging = snapshot.loading;
-            if (snapshot.remote)
+            if (snapshot.liveStream)
+                snapshot.title = L"RTMP live stream";
+            else if (snapshot.remote)
                 snapshot.title = L"Network video";
             else if (snapshot.camera)
                 snapshot.title = w.cameraLabel.empty() ? L"Camera" : w.cameraLabel;
@@ -1519,8 +1543,11 @@ struct Engine::Impl {
                 return;
             if (commands.size() >= 64)
                 return;
-            if (w.action == Action::Volume)
+            if (w.action == Action::Volume) {
+                if (w.relativeVolume)
+                    w.number = std::clamp(desiredVolume + w.number, 0.0, 100.0);
                 desiredVolume = w.number;
+            }
             if (w.action == Action::Policy)
                 desiredPolicy = w.policy;
             if (w.action == Action::Mute) {
@@ -1544,7 +1571,9 @@ struct Engine::Impl {
             if (!w.text.empty() && w.text.find_first_of(L":\r\n") == w.text.npos &&
                 w.text.find(L'\0') == w.text.npos)
                 source = L"av://dshow:video=" + w.text;
-        } else if (session.downloaded)
+        } else if (w.action == Action::OpenLive)
+            source = w.text;
+        else if (session.downloaded)
             source = session.downloaded->path().native();
         else if (s.networkShare) {
             // The scanner has verified the explicit selection. The disposable runtime owns blocking reads.
@@ -1578,7 +1607,7 @@ struct Engine::Impl {
             retiringShare.reset();
         }
         if (!session.launch(exe, host, !camera && !s.remote && !s.networkShare && indexedMatroska(source),
-                            shaderCache)) {
+                            shaderCache, s.liveStream)) {
             s.error = L"Could not start the verified playback engine.";
             return false;
         }
@@ -1814,7 +1843,7 @@ struct Engine::Impl {
         }
         if (w.action == Action::Seek && s.seekable)
             return s.remote ? session->beginSeek(w.seek)
-                            : session->beginSeek(w.seek, SeekHistoryAction::Record);
+                            : session->beginSeek(w.seek, SeekHistoryAction::Record, w.seekGesture);
         if (w.action == Action::History && s.seekable && !s.camera) {
             const bool redo = w.number != 0;
             const auto dest = session->seekHistory.target(redo);
@@ -2005,7 +2034,8 @@ struct Engine::Impl {
                         session.seekAckRequest = session.requestId();
                         if (session.historyAction) {
                             session.settledSeekRequest = session.requestId();
-                            session.seekHistory.begin(session.settledSeekRequest, *session.historyAction, at);
+                            session.seekHistory.begin(session.settledSeekRequest, *session.historyAction, at,
+                                                      session.historyGesture);
                         }
                         if (!session.send({"seek", target, "absolute+exact"}, session.seekAckRequest))
                             return false;
@@ -2079,8 +2109,12 @@ struct Engine::Impl {
                 return false;
             }
             if (req == LoadRequest && err != "success") {
-                s.error = s.remote ? L"Could not open the downloaded MP4. Try another direct video address."
-                                   : L"The playback engine could not open this source.";
+                if (s.liveStream)
+                    s.error = L"Could not open the live stream. Check the playback address and connection.";
+                else
+                    s.error = s.remote
+                                  ? L"Could not open the downloaded MP4. Try another direct video address."
+                                  : L"The playback engine could not open this source.";
                 return false;
             }
             if (req == TrackRequest)
@@ -2213,7 +2247,7 @@ struct Engine::Impl {
                 if (event == "file-loaded" && !session.subtitleSource.empty() &&
                     !session.send({"get_property", "track-list"}, SidecarTracksRequest))
                     return false;
-                if (!session.promoting && (!s.camera || event == "playback-restart")) {
+                if (!session.promoting && (!(s.camera || s.liveStream) || event == "playback-restart")) {
                     s.loading = false;
                     s.loaded = true;
                 }
@@ -2225,6 +2259,13 @@ struct Engine::Impl {
                     return false;
             } else if (event == "end-file") {
                 const auto why = line.value("reason", "");
+                if (s.liveStream) {
+                    s.error =
+                        s.playbackStarted && why == "eof"
+                            ? L"The live stream ended. Paste its address again to reconnect."
+                            : L"Could not play the live stream. Check the playback address and connection.";
+                    return false;
+                }
                 if (why == "error" || why == "unknown" || why == "redirect") {
                     if (s.remote)
                         s.error = L"Could not play the downloaded MP4. Try another direct video address.";
@@ -2693,7 +2734,27 @@ struct Engine::Impl {
                 }
                 timeout = std::min(timeout, static_cast<DWORD>(session->positionDeadline - now));
             }
-            if (session) {
+            if (session && s.liveStream && s.loaded) {
+                const auto now = GetTickCount64();
+                if (s.paused || !session->watchSince || s.position != session->watchPosition) {
+                    session->watchSince = now;
+                    session->watchPosition = s.position;
+                }
+                if (!s.paused) {
+                    const auto elapsed = now - session->watchSince;
+                    if (elapsed >= liveStallMs) {
+                        s.error =
+                            L"The live stream stopped sending media. Paste its address again to reconnect.";
+                        failed();
+                        publishState();
+                        continue;
+                    }
+                    timeout = std::min(timeout, static_cast<DWORD>(liveStallMs - elapsed));
+                } else {
+                    // A long pause is intentional. Start a new progress interval on resume.
+                    session->watchSince = 0;
+                }
+            } else if (session) {
                 const auto now = GetTickCount64();
                 if (session->pingDeadline && now >= session->pingDeadline) {
                     // The runtime process is alive but no longer answers its control channel.
@@ -2924,11 +2985,16 @@ struct Engine::Impl {
                 s.error = L"The timeline took too long to update. Try a different position.";
                 SetEvent(wake.get());
             } else {
-                if (r == WAIT_TIMEOUT)
-                    s.error = s.networkShare ? L"The network file took too long to open. Check the share "
-                                               L"connection and try again."
-                                             : L"The source took too long to open. Close other capture apps "
-                                               L"or try another file.";
+                if (r == WAIT_TIMEOUT) {
+                    if (s.liveStream)
+                        s.error = L"The live stream took too long to open. Check the address and try again.";
+                    else
+                        s.error = s.networkShare
+                                      ? L"The network file took too long to open. Check the share "
+                                        L"connection and try again."
+                                      : L"The source took too long to open. Close other capture apps "
+                                        L"or try another file.";
+                }
                 failed();
             }
             publishState();
@@ -2964,6 +3030,10 @@ std::shared_ptr<void> lockThumbnailRuntime(std::wstring &path) {
     std::wstring error;
     auto file = verifyRuntime(path, status, error);
     return file ? std::make_shared<Handle>(std::move(file)) : nullptr;
+}
+double Engine::position() const {
+    std::lock_guard lock(impl_->mutex);
+    return impl_->snapshot.position;
 }
 PlayerState Engine::state() const {
     std::lock_guard lock(impl_->mutex);
@@ -3043,7 +3113,15 @@ void Engine::open(std::wstring path, bool selectedShare) {
     impl_->queue(std::move(work));
 }
 void Engine::openDirectUrl(std::wstring url, bool earlyPlayback) {
-    Work open{Action::OpenUrl, std::move(url)};
+    const bool live = validRtmpUrl(url);
+    if (!live && !validDirectUrl(url))
+        return;
+    if (live) {
+        // URI schemes are case-insensitive but the runtime's protocol lookup expects lowercase.
+        const auto colon = url.find(L':');
+        url.replace(0, colon, colon == 4 ? L"rtmp" : L"rtmps");
+    }
+    Work open{live ? Action::OpenLive : Action::OpenUrl, std::move(url)};
     open.earlyPlayback = earlyPlayback;
     impl_->queue(std::move(open));
 }
@@ -3055,9 +3133,12 @@ void Engine::togglePause() { impl_->queue({Action::Pause}); }
 void Engine::toggleFileRepeat() { impl_->queue({Action::RepeatFile}); }
 void Engine::setPaused(bool p) { impl_->queue({Action::SetPause, {}, p ? 1.0 : 0.0}); }
 void Engine::seekHistory(bool redo) { impl_->queue({Action::History, {}, redo ? 1.0 : 0.0}); }
-void Engine::seek(double s) {
-    if (std::isfinite(s))
-        impl_->queue({Action::Seek, {}, s});
+void Engine::seek(double s, uint64_t gesture) {
+    if (std::isfinite(s)) {
+        Work w{Action::Seek, {}, s};
+        w.seekGesture = gesture;
+        impl_->queue(std::move(w));
+    }
 }
 void Engine::seekBy(double seconds) {
     if (std::isfinite(seconds)) {
@@ -3088,6 +3169,13 @@ void Engine::setPositionInterest(bool interested) {
 void Engine::setVolume(double v) {
     if (std::isfinite(v))
         impl_->queue({Action::Volume, {}, std::clamp(v, 0.0, 100.0)});
+}
+void Engine::changeVolume(double points) {
+    if (std::isfinite(points)) {
+        Work w{Action::Volume, {}, points};
+        w.relativeVolume = true;
+        impl_->queue(std::move(w));
+    }
 }
 void Engine::toggleMute() { impl_->queue({Action::Mute}); }
 void Engine::subtitle(SubtitleAction action, std::wstring text, int track) {

@@ -1,7 +1,10 @@
 #include "screen_brightness.hpp"
+#include "mouse_brightness_policy.hpp"
 
 #include <objbase.h>
 #include <oleauto.h>
+#include <powerbase.h>
+#include <setupapi.h>
 #include <wbemidl.h>
 
 #include <algorithm>
@@ -10,6 +13,7 @@
 #include <mutex>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <thread>
 #include <utility>
 #include <vector>
@@ -85,35 +89,36 @@ class Wmi {
     void reset() {
         signature_.reset();
         services_.reset();
-        paths_.clear();
+        instance_.clear();
+        methodPath_.clear();
     }
 
-    Outcome current(int &level) {
-        Com<IEnumWbemClassObject> rows;
-        if (!query(L"SELECT CurrentBrightness FROM WmiMonitorBrightness WHERE Active=TRUE", rows))
+    Outcome select(const std::wstring &device, int &level) {
+        instance_.clear();
+        methodPath_.clear();
+        std::wstring name;
+        Com<IWbemClassObject> reading, method;
+        auto found =
+            find(L"SELECT InstanceName, CurrentBrightness FROM WmiMonitorBrightness WHERE Active=TRUE",
+                 device, true, reading, name);
+        if (found != Outcome::Done)
+            return found;
+        std::wstring exact;
+        found =
+            find(L"SELECT * FROM WmiMonitorBrightnessMethods WHERE Active=TRUE", name, false, method, exact);
+        if (found != Outcome::Done)
+            return found;
+        Variant path;
+        if (!getString(method.p, L"__PATH", path))
             return failed();
-        Com<IWbemClassObject> row;
-        ULONG count = 0;
-        const HRESULT next = rows->Next(enumerationTimeoutMs, 1, row.out(), &count);
-        if (next == WBEM_S_FALSE && !count)
+        instance_ = std::move(name);
+        methodPath_ = path.value.bstrVal;
+        return readLevel(reading.p, level);
+    }
+
+    Outcome set(int requested, int &actual) {
+        if (methodPath_.empty())
             return Outcome::NoPanel;
-        if (next != WBEM_S_NO_ERROR || !count)
-            return failed();
-        Variant value;
-        if (FAILED(row->Get(L"CurrentBrightness", 0, &value.value, nullptr, nullptr)) ||
-            FAILED(VariantChangeType(&value.value, &value.value, 0, VT_I4)))
-            return failed();
-        level = std::clamp(static_cast<int>(value.value.lVal), 0, 100);
-        return Outcome::Done;
-    }
-
-    // Sets every active built-in panel. Laptops have one; the method is per panel instance.
-    Outcome set(int level) {
-        if (paths_.empty()) {
-            const auto found = findPaths();
-            if (found != Outcome::Done)
-                return found;
-        }
         if (!signature_) {
             Com<IWbemClassObject> methods;
             Bstr name(L"WmiMonitorBrightnessMethods");
@@ -121,26 +126,42 @@ class Wmi {
                 FAILED(methods->GetMethod(L"WmiSetBrightness", 0, signature_.out(), nullptr)) || !signature_)
                 return failed();
         }
-        Bstr method(L"WmiSetBrightness");
-        bool any = false;
-        for (const auto &path : paths_) {
-            Com<IWbemClassObject> input;
-            if (FAILED(signature_->SpawnInstance(0, input.out())))
-                return failed();
-            Variant timeout, brightness;
-            timeout.value.vt = VT_I4;
-            timeout.value.lVal = 0;
-            brightness.value.vt = VT_UI1;
-            brightness.value.bVal = static_cast<BYTE>(std::clamp(level, 0, 100));
-            if (FAILED(input->Put(L"Timeout", 0, &timeout.value, 0)) ||
-                FAILED(input->Put(L"Brightness", 0, &brightness.value, 0)))
-                return failed();
-            Bstr object(path.c_str());
-            if (SUCCEEDED(
-                    services_->ExecMethod(object.value, method.value, 0, nullptr, input.p, nullptr, nullptr)))
-                any = true;
+        Com<IWbemClassObject> input, output;
+        if (FAILED(signature_->SpawnInstance(0, input.out())))
+            return failed();
+        Variant timeout, brightness;
+        timeout.value.vt = VT_I4;
+        timeout.value.lVal = 0;
+        brightness.value.vt = VT_UI1;
+        brightness.value.bVal = static_cast<BYTE>(requested);
+        if (FAILED(input->Put(L"Timeout", 0, &timeout.value, 0)) ||
+            FAILED(input->Put(L"Brightness", 0, &brightness.value, 0)))
+            return failed();
+        Bstr object(methodPath_.c_str()), method(L"WmiSetBrightness");
+        if (FAILED(services_->ExecMethod(object.value, method.value, 0, nullptr, input.p, output.out(),
+                                         nullptr)))
+            return failed();
+        // Some Windows providers declare no output parameters. Always read the actual panel back.
+        if (output) {
+            Variant code;
+            const auto hr = output->Get(L"ReturnValue", 0, &code.value, nullptr, nullptr);
+            if (hr != static_cast<HRESULT>(WBEM_E_NOT_FOUND)) {
+                if (FAILED(hr))
+                    return failed();
+                if (code.value.vt == VT_BOOL) {
+                    if (code.value.boolVal == VARIANT_FALSE)
+                        return failed();
+                } else if (FAILED(VariantChangeType(&code.value, &code.value, 0, VT_UI4)) ||
+                           code.value.ulVal != 0)
+                    return failed();
+            }
         }
-        return any ? Outcome::Done : failed();
+        Com<IWbemClassObject> reading;
+        std::wstring name;
+        const auto found =
+            find(L"SELECT InstanceName, CurrentBrightness FROM WmiMonitorBrightness WHERE Active=TRUE",
+                 instance_, false, reading, name);
+        return found == Outcome::Done ? readLevel(reading.p, actual) : found;
     }
 
   private:
@@ -148,51 +169,95 @@ class Wmi {
         reset();
         return Outcome::Error;
     }
-    bool query(const wchar_t *text, Com<IEnumWbemClassObject> &rows) {
-        Bstr language(L"WQL"), statement(text);
-        return SUCCEEDED(services_->ExecQuery(language.value, statement.value,
-                                              WBEM_FLAG_FORWARD_ONLY | WBEM_FLAG_RETURN_IMMEDIATELY, nullptr,
-                                              rows.out()));
+    static bool getString(IWbemClassObject *row, const wchar_t *key, Variant &value) {
+        return SUCCEEDED(row->Get(key, 0, &value.value, nullptr, nullptr)) && value.value.vt == VT_BSTR &&
+               value.value.bstrVal && *value.value.bstrVal;
     }
-    Outcome findPaths() {
-        Com<IEnumWbemClassObject> rows;
-        if (!query(L"SELECT __PATH FROM WmiMonitorBrightnessMethods WHERE Active=TRUE", rows))
+    Outcome readLevel(IWbemClassObject *row, int &level) {
+        Variant value;
+        if (FAILED(row->Get(L"CurrentBrightness", 0, &value.value, nullptr, nullptr)) ||
+            FAILED(VariantChangeType(&value.value, &value.value, 0, VT_I4)) || value.value.lVal < 0 ||
+            value.value.lVal > 100)
             return failed();
-        for (int i = 0; i < 8; ++i) {
+        level = static_cast<int>(value.value.lVal);
+        return Outcome::Done;
+    }
+    // Select only a unique instance. WMI appends a numeric instance suffix to the PnP device ID.
+    Outcome find(const wchar_t *sql, const std::wstring &id, bool allowSuffix, Com<IWbemClassObject> &match,
+                 std::wstring &name) {
+        Com<IEnumWbemClassObject> rows;
+        Bstr language(L"WQL"), statement(sql);
+        if (FAILED(services_->ExecQuery(language.value, statement.value,
+                                        WBEM_FLAG_FORWARD_ONLY | WBEM_FLAG_RETURN_IMMEDIATELY, nullptr,
+                                        rows.out())))
+            return failed();
+        for (int i = 0; i < 64; ++i) {
             Com<IWbemClassObject> row;
-            ULONG count = 0;
-            const HRESULT next = rows->Next(enumerationTimeoutMs, 1, row.out(), &count);
-            if (next == WBEM_S_FALSE && !count)
-                break;
-            if (next != WBEM_S_NO_ERROR || !count)
+            ULONG count{};
+            const auto hr = rows->Next(enumerationTimeoutMs, 1, row.out(), &count);
+            if (hr == WBEM_S_FALSE && !count)
+                return match ? Outcome::Done : Outcome::NoPanel;
+            if (hr != WBEM_S_NO_ERROR || !count)
                 return failed();
-            Variant path;
-            if (SUCCEEDED(row->Get(L"__PATH", 0, &path.value, nullptr, nullptr)) &&
-                path.value.vt == VT_BSTR && path.value.bstrVal)
-                paths_.emplace_back(path.value.bstrVal);
+            Variant identity;
+            if (!getString(row.p, L"InstanceName", identity))
+                return failed();
+            const std::wstring_view candidate(identity.value.bstrVal);
+            if (candidate.size() < id.size() || _wcsnicmp(candidate.data(), id.c_str(), id.size()) != 0)
+                continue;
+            const auto suffix = candidate.substr(id.size());
+            if (!suffix.empty() && (!allowSuffix || suffix.front() != L'_' || suffix.size() == 1 ||
+                                    suffix.find_first_not_of(L"0123456789", 1) != std::wstring_view::npos))
+                continue;
+            if (match)
+                return Outcome::NoPanel;
+            match.p = std::exchange(row.p, nullptr);
+            name = candidate;
         }
-        return paths_.empty() ? Outcome::NoPanel : Outcome::Done;
+        return Outcome::NoPanel;
     }
 
     Com<IWbemServices> services_;
     Com<IWbemClassObject> signature_;
-    std::vector<std::wstring> paths_;
+    std::wstring instance_, methodPath_;
 };
 
-} // namespace
+std::wstring deviceInstance(const wchar_t *path) {
+    struct DeviceSet {
+        HDEVINFO handle = SetupDiCreateDeviceInfoList(nullptr, nullptr);
+        ~DeviceSet() {
+            if (handle != INVALID_HANDLE_VALUE)
+                SetupDiDestroyDeviceInfoList(handle);
+        }
+    } devices;
+    SP_DEVICE_INTERFACE_DATA iface{};
+    iface.cbSize = sizeof(iface);
+    if (devices.handle == INVALID_HANDLE_VALUE ||
+        !SetupDiOpenDeviceInterfaceW(devices.handle, path, 0, &iface))
+        return {};
+    SP_DEVINFO_DATA device{};
+    device.cbSize = sizeof(device);
+    DWORD required{};
+    // SetupAPI fills the owning device even for the size-only interface detail query.
+    if (!SetupDiGetDeviceInterfaceDetailW(devices.handle, &iface, nullptr, 0, &required, &device) &&
+        GetLastError() != ERROR_INSUFFICIENT_BUFFER)
+        return {};
+    wchar_t id[MAX_PATH]{};
+    return SetupDiGetDeviceInstanceIdW(devices.handle, &device, id, MAX_PATH, nullptr) ? id : L"";
+}
 
-bool builtInDisplay(HMONITOR monitor) {
+std::wstring panelForDisplay(HMONITOR monitor) {
     MONITORINFOEXW info{};
     info.cbSize = sizeof(info);
     if (!monitor || !GetMonitorInfoW(monitor, &info))
-        return false;
+        return {};
     std::vector<DISPLAYCONFIG_PATH_INFO> paths;
     std::vector<DISPLAYCONFIG_MODE_INFO> modes;
     LONG status = ERROR_INSUFFICIENT_BUFFER;
     for (int attempt = 0; attempt < 3 && status == ERROR_INSUFFICIENT_BUFFER; ++attempt) {
         UINT32 pathCount = 0, modeCount = 0;
         if (GetDisplayConfigBufferSizes(QDC_ONLY_ACTIVE_PATHS, &pathCount, &modeCount) != ERROR_SUCCESS)
-            return false;
+            return {};
         paths.resize(pathCount);
         modes.resize(modeCount);
         status = QueryDisplayConfig(QDC_ONLY_ACTIVE_PATHS, &pathCount, paths.data(), &modeCount, modes.data(),
@@ -200,7 +265,8 @@ bool builtInDisplay(HMONITOR monitor) {
         paths.resize(pathCount);
     }
     if (status != ERROR_SUCCESS)
-        return false;
+        return {};
+    std::wstring panel;
     for (const auto &path : paths) {
         DISPLAYCONFIG_SOURCE_DEVICE_NAME source{};
         source.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_SOURCE_NAME;
@@ -215,71 +281,106 @@ bool builtInDisplay(HMONITOR monitor) {
         case DISPLAYCONFIG_OUTPUT_TECHNOLOGY_DISPLAYPORT_EMBEDDED:
         case DISPLAYCONFIG_OUTPUT_TECHNOLOGY_UDI_EMBEDDED:
         case DISPLAYCONFIG_OUTPUT_TECHNOLOGY_LVDS:
-            return true;
-        default:
             break;
+        default:
+            return {};
         }
+        DISPLAYCONFIG_TARGET_DEVICE_NAME target{};
+        target.header.type = DISPLAYCONFIG_DEVICE_INFO_GET_TARGET_NAME;
+        target.header.size = sizeof(target);
+        target.header.adapterId = path.targetInfo.adapterId;
+        target.header.id = path.targetInfo.id;
+        if (!panel.empty() || DisplayConfigGetDeviceInfo(&target.header) != ERROR_SUCCESS)
+            return {};
+        panel = deviceInstance(target.monitorDevicePath);
+        if (panel.empty())
+            return {};
     }
-    return false;
+    return panel;
 }
+
+} // namespace
 
 // Shared with the worker so a worker stuck inside a WMI call can be left behind at exit without
 // touching freed memory.
 struct ScreenBrightness::Shared {
+    struct Request {
+        HMONITOR monitor{};
+        unsigned tag{};
+        std::optional<int> level;
+        bool mouseRefresh{};
+    };
     HWND window{};
     UINT message{};
     std::mutex mutex;
     std::condition_variable wake;
+    std::optional<Request> pending;
     HMONITOR monitor{};
-    bool refresh{}, stop{}, started{}, finished{};
-    std::optional<int> level;
     unsigned tag{};
+    bool stop{}, started{}, finished{};
 
-    void post(WPARAM result, int value, unsigned forTag) const {
+    bool current(const Request &req) const { return !stop && monitor == req.monitor && tag == req.tag; }
+    void postLocked(Outcome outcome, int value, unsigned forTag) const {
+        const WPARAM result = outcome == Outcome::Done      ? Level
+                              : outcome == Outcome::NoPanel ? Unavailable
+                                                            : Failed;
         PostMessageW(window, message, result,
                      static_cast<LPARAM>((static_cast<ULONG_PTR>(forTag) << 8) |
                                          static_cast<ULONG_PTR>(value & 0xff)));
-    }
-
-    static WPARAM result(Outcome outcome) {
-        return outcome == Outcome::Done ? Level : outcome == Outcome::NoPanel ? Unavailable : Failed;
     }
 
     static void run(std::shared_ptr<Shared> self) {
         const HRESULT com = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
         {
             Wmi wmi;
+            std::wstring selected;
+            unsigned selectedTag{};
             for (;;) {
-                HMONITOR monitor{};
-                std::optional<int> level;
-                bool refresh = false;
-                unsigned tag = 0;
+                Request req;
                 {
                     std::unique_lock lock(self->mutex);
-                    self->wake.wait(lock, [&] { return self->stop || self->refresh || self->level; });
+                    self->wake.wait(lock, [&] { return self->stop || self->pending; });
                     if (self->stop)
                         break;
-                    monitor = self->monitor;
-                    level = std::exchange(self->level, std::nullopt);
-                    refresh = std::exchange(self->refresh, false);
-                    tag = self->tag;
+                    req = *self->pending;
+                    self->pending.reset();
                 }
-                if (!builtInDisplay(monitor)) {
-                    self->post(Unavailable, 0, tag);
+                // Only a new mouse gesture needs the platform check. A successful baseline binds
+                // subsequent writes to the same tagged panel in the usual way.
+                if (req.mouseRefresh &&
+                    mouseUsesVolumeOnBothSides(PowerDeterminePlatformRoleEx(POWER_PLATFORM_ROLE_V2),
+                                               GetSystemMetrics(SM_DIGITIZER))) {
+                    selected.clear();
+                    std::lock_guard lock(self->mutex);
+                    if (self->current(req))
+                        self->postLocked(Outcome::NoPanel, 0, req.tag);
                     continue;
                 }
-                if (!wmi.connect()) {
-                    self->post(Failed, 0, tag);
-                    continue;
+                const auto panel = panelForDisplay(req.monitor);
+                Outcome outcome = Outcome::NoPanel;
+                int value{};
+                if (!panel.empty()) {
+                    if (FAILED(com) || !wmi.connect()) {
+                        outcome = Outcome::Error;
+                    } else if (!req.level) {
+                        selected.clear();
+                        outcome = wmi.select(panel, value);
+                        if (outcome == Outcome::Done) {
+                            selected = panel;
+                            selectedTag = req.tag;
+                        }
+                    } else if (selected == panel && selectedTag == req.tag) {
+                        {
+                            std::lock_guard lock(self->mutex);
+                            if (!self->current(req) || self->pending)
+                                continue;
+                        }
+                        outcome = wmi.set(*req.level, value);
+                    }
                 }
-                if (level) {
-                    const auto outcome = wmi.set(*level);
-                    self->post(result(outcome), outcome == Outcome::Done ? *level : 0, tag);
-                } else if (refresh) {
-                    int value = 0;
-                    const auto outcome = wmi.current(value);
-                    self->post(result(outcome), value, tag);
-                }
+                std::lock_guard lock(self->mutex);
+                if (self->current(req))
+                    self->postLocked(outcome, value, req.tag);
             }
         }
         if (SUCCEEDED(com))
@@ -306,27 +407,32 @@ ScreenBrightness::~ScreenBrightness() {
     shared_->wake.wait_for(lock, std::chrono::milliseconds(300), [this] { return shared_->finished; });
 }
 
+void ScreenBrightness::cancel() {
+    std::lock_guard lock(shared_->mutex);
+    shared_->monitor = nullptr;
+    shared_->pending.reset();
+}
+
 void ScreenBrightness::refresh(HMONITOR monitor, unsigned tag) { request(monitor, -1, tag); }
+void ScreenBrightness::refreshForMouse(HMONITOR monitor, unsigned tag) { request(monitor, -1, tag, true); }
 void ScreenBrightness::set(HMONITOR monitor, int level, unsigned tag) {
     request(monitor, std::clamp(level, 0, 100), tag);
 }
 
-void ScreenBrightness::request(HMONITOR monitor, int level, unsigned tag) {
+void ScreenBrightness::request(HMONITOR monitor, int level, unsigned tag, bool mouseRefresh) {
     std::lock_guard lock(shared_->mutex);
     if (shared_->stop)
         return;
     shared_->monitor = monitor;
     shared_->tag = tag;
-    if (level >= 0)
-        shared_->level = level;
-    else
-        shared_->refresh = true;
+    shared_->pending =
+        Shared::Request{monitor, tag, level >= 0 ? std::optional<int>(level) : std::nullopt, mouseRefresh};
     if (!shared_->started) {
         try {
             std::thread(Shared::run, shared_).detach();
             shared_->started = true;
         } catch (...) {
-            shared_->post(Failed, 0, tag);
+            shared_->postLocked(Outcome::Error, 0, tag);
             return;
         }
     }

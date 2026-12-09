@@ -200,6 +200,7 @@ Input rules (capture behavior is in [PS §10.1]):
 | `Ctrl+W`, `Ctrl+J` | `media.open_camera` | Open the camera chooser. Selecting a video input starts its live preview. |
 | `Ctrl+Shift+O` | `media.open_folder` | Open a folder as a media sequence |
 | `Ctrl+U` | `media.open_url` | In-canvas URL entry |
+| `Ctrl+V` on the player | `media.paste_url` | Open one copied RTMP/RTMPS live playback address or direct HTTP(S) MP4. Pasting in an editable field inserts text. An existing custom binding takes precedence when upgrading. |
 | `Page Up` / `Page Down` | `media.previous` / `media.next` | Previous / next file |
 | `Ctrl+P` | `playlist.toggle` | In-canvas playlist |
 | `Ctrl+Shift+W` | `media.close` | Close the current media and keep the player open. |
@@ -293,8 +294,9 @@ Inspector contents and sampling rules: [PS §10.2].
 | `Ctrl` + drag on video | Pan (alias, any zoom level above fit) |
 | Drag in the top band | Move window (native semantics) |
 | Drag on video at fit size, windowed | Move window (Windows' own move loop, owner change 29 Nov 2026). A press-release without movement is still a click. No effect in fullscreen. |
-| Wheel over video | **No action** by default |
-| Wheel over the volume control | Adjust volume |
+| Wheel over video or the volume control | Change player volume by 5 percentage points per detent. Partial detents accumulate. |
+| Hold the right button on the picture and drag vertically | Up raises the level and down lowers it. The starting half determines the control for the gesture. Left adjusts the Windows brightness of a controllable built-in panel. Right adjusts player volume. Either side adjusts volume if brightness is unavailable. |
+| Hold the right button on the picture and drag horizontally | Scan forward to the right or rewind to the left. Distance from the starting point controls the rate. Holding the pointer in place continues scanning. Release to finish with the previous play/pause state. |
 | Wheel over a playlist, inspector, menu or settings | Normal scrolling |
 | `Ctrl+Wheel` over video | Zoom around the pointer |
 | Hover / drag / release on timeline | Preview / live preview / committed accurate seek [PS §4.4] |
@@ -303,7 +305,7 @@ Inspector contents and sampling rules: [PS §10.2].
 | Click on a visible control | Run that control's command only; never also toggles the video |
 | Drop files | Open media, folder or playlist |
 
-Wheel-to-volume over the video can be enabled in settings; it stays off by default.
+An ordinary right click still opens the context menu. A committed right-button drag keeps its original axis until release. On a desktop or workstation without a ready touchscreen, both halves control volume. A laptop can use brightness with a mouse even if it has no touchscreen.
 
 ### 4.2 Click and double-click arbitration
 
@@ -322,7 +324,7 @@ Wheel-to-volume over the video can be enabled in settings; it stays off by defau
 
 ### 4.4 Precision touchpad
 
-- Two-finger scroll over the video: no action (wheel-volume off).
+- Two-finger vertical scroll over the video changes player volume when the touchpad sends wheel input.
 - Pinch: Windows delivers precision-touchpad pinch to most apps as `Ctrl+Wheel` by default, so it should map to zoom automatically. **Verify on the XPS 13.** If the app later adopts DirectManipulation, keep the same zoom semantics.
 - One-finger click-drag when zoomed: pan (Section 4.3).
 - Three- and four-finger gestures belong to Windows and are never intercepted.
@@ -477,7 +479,7 @@ User configuration stores the preset name and overrides only. Missing commands i
     "overlayAutoHideMs": 2000,
     "clickAction": "playPause",
     "doubleClickFullscreen": true,
-    "wheelVolumeEnabled": false,
+    "wheelVolumeEnabled": true,
     "sideButtonsSeekSeconds": 5
   },
   "seek": { "fineSeconds": 1, "shortSeconds": 5, "longSeconds": 30 },

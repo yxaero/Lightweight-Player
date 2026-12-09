@@ -12,7 +12,7 @@
 | D04 | Extra history 64/128/256 MiB for Eco/Balanced/Reference; actual allocated bytes, separate DPB, measure | Prior review recommended smaller budgets; replaces amendment 192/512 MB | ARCHITECTURE §6 |
 | D05 | Sony sidecar/proxy association; source provenance; coded signal color tags not blindly overridden; LUT suggestion only | A6 + clarification | PRODUCT_SPEC §10.3 |
 | D06 | Real-world speed = capture/encoded rate when actual conforming is proven; 120→24 = 5×; ordinary native 120p = 1×; unsupported >8× reported | Prior review correction | PRODUCT_SPEC §4.2; KEYBOARD_SHORTCUTS §3.3 references |
-| D07 | Player/Editor presets, J/K/L/I/O, Ctrl+S file, Ctrl+C clipboard, Tab context; reserve AI combos; wheel off except volume control | Keyboard v1.2 | KEYBOARD_SHORTCUTS |
+| D07 | Player/Editor presets, J/K/L/I/O, Ctrl+S file, Ctrl+C clipboard, Tab context; reserve AI combos; wheel over picture or volume control adjusts player volume (owner request, 9 Dec 2026) | Keyboard v1.2 with owner mouse update | KEYBOARD_SHORTCUTS |
 | D08 | Restore recorded pre-click state only if first action changed it and no superseding command; no blind toggle on reveal-only tap | Prior review correction; extra generation safety | KEYBOARD_SHORTCUTS §4.2 |
 | D09 | Shared half-open range; invalid active range suspends; EOS boundary includes final frame; trim P1 Fast first, Exact only after open-GOP/consumer tests; no unqualified end-accuracy guarantee | A/B amendments + prior review | PRODUCT_SPEC §4.3/10.4 |
 | D10 | M2 private V0.5 narrowed review build, all P0 still V1.0; M3 includes network and full fidelity, M5 AI | A5 and subsequent sequencing | ROADMAP |

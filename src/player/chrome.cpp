@@ -713,7 +713,9 @@ void paintTransport(Graphics &g, const Layout &l, float w, float h, const View &
         auto pos = transportTime(v.hasMedia ? v.position : 0);
         label(g, pos, l.clock, 11.5f, v.hasMedia ? paper : disabled, StringAlignmentNear, false, true);
         auto endClock = l.endClock;
-        auto dur = v.hasMedia && v.duration > 0 ? transportTime(v.duration) : std::wstring(L"--:--");
+        auto dur = v.liveStream                   ? std::wstring(L"Live")
+                   : v.hasMedia && v.duration > 0 ? transportTime(v.duration)
+                                                  : std::wstring(L"--:--");
         if (v.partialUrl) {
             dur = timeLabel(v.availableUntil);
             const std::wstring_view detail = v.waitingForDownload ? L"Waiting" : L"Available";

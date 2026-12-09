@@ -1,0 +1,36 @@
+{
+    "status":  "PASS",
+    "utc":  "2026-12-09T13:00:02.2479231Z",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "harness":  "E9D3ADC0906AE43796C985A3A2443285545A25BD2373ECB642AF8AE803917513",
+    "windows":  "10.0.26300.0",
+    "trustStoreChanged":  false,
+    "cases":  [
+                  {
+                      "case":  "untrusted",
+                      "tlsHandshake":  false,
+                      "applicationBytes":  0,
+                      "status":  "PASS"
+                  },
+                  {
+                      "case":  "wrong-hostname",
+                      "tlsHandshake":  false,
+                      "applicationBytes":  0,
+                      "status":  "PASS"
+                  },
+                  {
+                      "case":  "trusted",
+                      "tlsHandshake":  true,
+                      "applicationBytes":  1537,
+                      "status":  "PASS"
+                  }
+              ],
+    "encryptedDecode":  {
+                            "status":  "PASS",
+                            "scope":  "pinned headless runtime with fixture-only CA",
+                            "decodedRedFrames":  18,
+                            "decodedBlueFrames":  12,
+                            "width":  320,
+                            "height":  180
+                        }
+}

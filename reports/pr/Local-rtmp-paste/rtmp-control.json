@@ -1,0 +1,33 @@
+{
+    "status":  "PASS",
+    "utc":  "2026-12-09T11:50:30.9679109Z",
+    "windows":  "10.0.26300.0",
+    "release":  "44FA1631996EEB857E625592110FBDC8F2254D73B3901199315603C2BA302AFE",
+    "observer":  "48980E4B01B46042EB9B3031EDBCD92B15450BE6D2C928E4B0F1D11FBABFD4D3",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "harness":  "7287DB31F0656457437DB5B87B5E58685DBEDEAB268C0CBECF5C01CFBA81F70D",
+    "cases":  [
+                  {
+                      "phase":  "live-stop",
+                      "observedMs":  16,
+                      "socketReleased":  true,
+                      "survivingRuntime":  0,
+                      "status":  "PASS"
+                  },
+                  {
+                      "phase":  "live-replace",
+                      "observedMs":  975,
+                      "socketReleased":  true,
+                      "survivingRuntime":  0,
+                      "status":  "PASS"
+                  },
+                  {
+                      "phase":  "live-timeout",
+                      "observedMs":  12388,
+                      "socketReleased":  true,
+                      "survivingRuntime":  0,
+                      "status":  "PASS"
+                  }
+              ],
+    "generated":  "105F5E46639E8E5EC503E0D057F1F16B92ED5EE619DDF1E8EA2FF8B0C1035E3B"
+}

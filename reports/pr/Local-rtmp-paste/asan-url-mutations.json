@@ -1,0 +1,12 @@
+﻿{
+    "date":  "2026-12-09",
+    "machine":  "XPS Windows x64",
+    "windows":  "10.0.26300.0",
+    "binary":  "1CCC4A5C27EF7DC304FDE115B7985E24538F3A2D2F8E1A33FC4BF9A5D4FA2091",
+    "configuration":  "Debug with AddressSanitizer",
+    "status":  "PASS",
+    "seconds":  300,
+    "iterations":  2141367,
+    "covers":  "Direct MP4 metadata and HTTP/RTMP address validation including signed path mutations",
+    "runtimeExternalTraffic":  false
+}

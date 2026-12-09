@@ -1,0 +1,52 @@
+{
+    "status":  "PASS",
+    "utc":  "2026-12-09T11:49:32.5999172Z",
+    "windows":  "10.0.26300.0",
+    "shipping":  "44FA1631996EEB857E625592110FBDC8F2254D73B3901199315603C2BA302AFE",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "harness":  "977EC46EF4DB50E69EC671FFB693936E0DD2DDED30E27A28D47D623CC32891DF",
+    "cases":  [
+                  {
+                      "phase":  "local",
+                      "status":  "PASS",
+                      "monitoredRequests":  0,
+                      "stageFilesRemaining":  0
+                  },
+                  {
+                      "phase":  "replace",
+                      "status":  "PASS",
+                      "monitoredRequests":  1,
+                      "stageFilesRemaining":  0
+                  },
+                  {
+                      "phase":  "stop",
+                      "status":  "PASS",
+                      "monitoredRequests":  1,
+                      "stageFilesRemaining":  0
+                  },
+                  {
+                      "phase":  "exit",
+                      "status":  "PASS",
+                      "monitoredRequests":  1,
+                      "stageFilesRemaining":  0
+                  },
+                  {
+                      "phase":  "play",
+                      "status":  "PASS",
+                      "monitoredRequests":  1,
+                      "stageFilesRemaining":  0
+                  },
+                  {
+                      "phase":  "replace-complete",
+                      "status":  "PASS",
+                      "monitoredRequests":  1,
+                      "stageFilesRemaining":  0
+                  },
+                  {
+                      "phase":  "exit-complete",
+                      "status":  "PASS",
+                      "monitoredRequests":  1,
+                      "stageFilesRemaining":  0
+                  }
+              ]
+}

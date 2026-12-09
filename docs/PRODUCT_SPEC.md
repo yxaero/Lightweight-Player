@@ -596,7 +596,7 @@ See [ROADMAP.md](ROADMAP.md). The original amendment estimates are archived; Lon
 
 ### 11.2 UX and reliability
 
-`Ctrl+U` opens a compact URL panel inside the video canvas. Allow paste, clear and submit. Distinguish direct video URL, playlist manifest, live stream and local network file. No automatic fetching of arbitrary clipboard contents.
+`Ctrl+U` opens a compact URL panel inside the video canvas. Allow paste, clear and submit. On the player surface, an explicit `Ctrl+V` opens one supported playback URL from the clipboard, including an RTMP or RTMPS live address. In an editable field, paste edits the text. Distinguish direct video URL, playlist manifest, live stream and local network file. No automatic fetching of arbitrary clipboard contents.
 
 - Provide bounded adaptive buffering, reconnect with capped backoff, cancellation, connection and read timeouts, and useful errors (offline, forbidden, not found, malformed manifest, unsupported format, etc.).
 - Expose live indicator and buffered range. Only allow seek, A-B loop, thumbnails and speed control when the source and buffer support them; distinguish a DVR window from a fully seekable file.

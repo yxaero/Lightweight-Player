@@ -1,0 +1,38 @@
+{
+    "utc":  "2026-12-09T11:56:51.5632600Z",
+    "windows":  "10.0.26300.0",
+    "release":  "44FA1631996EEB857E625592110FBDC8F2254D73B3901199315603C2BA302AFE",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "reader":  "8B5210520136C29B969E164E71379A27B5DBDB24B6A05D97EC8BC4176E261449",
+    "harness":  "658249C53D4EF4F8F768FD0932274B044760384EAF8B4752DDA4843D21309889",
+    "stationUi":  "0EEEADDB5FE00000E091083D0772800F42F8D2D67EDB4055E420E2FE2CFD6FA4",
+    "isolation":  "A fresh CWF_CREATE_ONLY window station on a separate login token. Station name differed from the interactive station and WSF_VISIBLE was clear before clipboard access.",
+    "sharedClipboard":  "SKIPPED; CountClipboardFormats was nonzero. No owner formats were read or changed.",
+    "live":  {
+                 "status":  "PASS",
+                 "normalRelease":  true,
+                 "privateWin32UnicodeClipboard":  true,
+                 "input":  "WM_KEYDOWN delivered on a private attached thread input queue with Ctrl modifier",
+                 "editorReceivedOnlyGeneratedText":  true,
+                 "emptyPlayerDecodedH264":  true,
+                 "loopbackTcpEstablished":  true
+             },
+    "tests":  [
+                  {
+                      "configuration":  "Release",
+                      "sha256":  "56300757B8A303DCCC298A8102BE3497EA616274905DFBAF5025AEC82B0AE840",
+                      "status":  "PASS",
+                      "output":  [
+                                     "PASS isolated Windows Unicode clipboard, whitespace, stale selection, multiline and size limit"
+                                 ]
+                  },
+                  {
+                      "configuration":  "Debug",
+                      "sha256":  "7829CA82A18FBE3F8DAB4E9FFF45BFCB5CB4C27DE41E484B23D916574BB8E77A",
+                      "status":  "PASS",
+                      "output":  [
+                                     "PASS isolated Windows Unicode clipboard, whitespace, stale selection, multiline and size limit"
+                                 ]
+                  }
+              ]
+}

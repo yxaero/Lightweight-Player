@@ -115,6 +115,7 @@ enum Id {
     largeWindow,
     doubleWindow,
     fitWindowToScreen,
+    pasteUrl,
 };
 
 struct Entry {
@@ -129,6 +130,7 @@ struct Entry {
 inline constexpr Entry entries[] = {
     {openMedia, "media.open_file", L"Open file", 'O', Ctrl, Availability::Always, Repeat::Once},
     {openUrl, "media.open_url", L"Open URL…", 'U', Ctrl, Availability::Always, Repeat::Once},
+    {pasteUrl, "media.paste_url", L"Paste and play URL", 'V', Ctrl, Availability::Always, Repeat::Once},
     {openFolder, "media.open_folder", L"Open folder…", 'O', Ctrl + Shift, Availability::Always, Repeat::Once},
     {previousFile, "media.previous", L"Previous file", VK_PRIOR, 0, Availability::PreviousFile, Repeat::Once},
     {nextFile, "media.next", L"Next file", VK_NEXT, 0, Availability::NextFile, Repeat::Once},

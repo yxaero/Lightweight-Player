@@ -18,6 +18,7 @@ struct DirectUrlLimits {
 };
 
 bool validDirectUrl(std::wstring_view url);
+bool validRtmpUrl(std::wstring_view url);
 bool selfContainedDirectMp4(HANDLE file, const std::function<bool()> &cancelled);
 bool strongDirectUrlEtag(std::wstring_view value);
 bool matchesDirectUrlRange(std::wstring_view value, uint64_t offset, uint64_t total);

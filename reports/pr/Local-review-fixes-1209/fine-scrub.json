@@ -1,0 +1,56 @@
+{
+    "case":  "HC-SCRUB",
+    "status":  "PASS",
+    "utc":  "2026-12-09T13:01:19.5813874Z",
+    "windows":  "10.0.26300.0",
+    "player":  "15F8AAABFA44D545CE72B59723488227E5B114D2874DB9F28E6FBEB3E1DCF87A",
+    "observer":  "59772A7599BE16BB6AD18BB3E77EA13BE459CC6187B47E304E01D3D70D029ACC",
+    "clientAreaAnimation":  true,
+    "highContrast":  false,
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "fixture":  "5A5F3338A57F5917CBE4237139AB9BCC2F5046B5BEAC9062EF2A92C54EC4ABA6",
+    "durationSeconds":  30,
+    "test":  "4CFD098D1B7B529D4D68925DFCC454FBD9B32149FEB3DAC25E340893C4447C94",
+    "observerWindows":  "C2BB67678FCDF8CE8C959F93AA0CB1B6123694F0AD612DD56A560F819D6D6735",
+    "acceptance":  "16C8EDDE0F99F73037A5F57157ACCF6A47611177AE12569DB5DA3AE0EAD3A427",
+    "input":  [
+                  {
+                      "mode":  "mouse",
+                      "pressedFraction":  0.37033084311632869,
+                      "movedFraction":  0.83030949839914625,
+                      "verticalDip":  82,
+                      "expectedRate":  0.5,
+                      "initial":  11.11,
+                      "afterBandChange":  11.11,
+                      "expected":  18.009605122732125,
+                      "preview":  18.01,
+                      "released":  18.03,
+                      "hintVisibleWidthPx":  283,
+                      "targetedPaint":  {
+                                            "darkFraction":  0.8328,
+                                            "paleFraction":  0.057
+                                        },
+                      "hintExpired":  true,
+                      "paused":  true
+                  },
+                  {
+                      "mode":  "Windows-injected touch",
+                      "pressedFraction":  0.23052294557097119,
+                      "movedFraction":  0.7097118463180363,
+                      "verticalDip":  139,
+                      "expectedRate":  0.25,
+                      "initial":  6.916,
+                      "afterBandChange":  6.916,
+                      "expected":  10.509605122732124,
+                      "preview":  10.51,
+                      "released":  10.53,
+                      "hintVisibleWidthPx":  323,
+                      "targetedPaint":  {
+                                            "darkFraction":  0.8234,
+                                            "paleFraction":  0.0612
+                                        },
+                      "hintExpired":  true,
+                      "paused":  true
+                  }
+              ]
+}

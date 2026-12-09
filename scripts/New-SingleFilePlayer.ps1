@@ -5,7 +5,7 @@ param(
     [Parameter(Mandatory)][string]$BuildDirectory,
     [Parameter(Mandatory)][string]$MpvPath,
     [Parameter(Mandatory)][string]$OutputPath,
-    [string]$PlayerVerification = (Join-Path $PSScriptRoot '../reports/pr/Local-fullscreen-timeline/report.json')
+    [string]$PlayerVerification = (Join-Path $PSScriptRoot '../reports/pr/Local-rtmp-paste/report.json')
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path

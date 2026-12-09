@@ -59,5 +59,21 @@ int main() {
         complete(Action::Redo, i, i + 1);
     }
     check(!history.target(true), "redo ends at newest entry");
+    history = {};
+    complete(Action::Record, 0, 10);
+    for (int i = 10; i < 80; ++i) {
+        history.begin(++id, Action::Record, i, 7);
+        history.complete(id, i + 1);
+    }
+    check(history.target(false) == 10, "one held shuttle is one history entry");
+    complete(Action::Undo, 80, 10);
+    check(history.target(false) == 0 && history.target(true) == 80, "shuttle preserves prior history");
+    complete(Action::Redo, 10, 80);
+    history.begin(++id, Action::Record, 80, 8);
+    history.complete(id, 81);
+    check(history.target(false) == 80, "new button press starts another jump");
+    history.begin(++id, Action::Record, 81, 8);
+    history.complete(id, 80);
+    check(history.target(false) == 10, "returning exactly to start removes a no-op shuttle");
     return failures ? 1 : 0;
 }

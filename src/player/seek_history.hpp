@@ -3,6 +3,7 @@
 #include <array>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <optional>
 
 namespace lp {
@@ -22,12 +23,12 @@ class SeekHistory {
         return {};
     }
 
-    void begin(int request, SeekHistoryAction action, double from) {
+    void begin(int request, SeekHistoryAction action, double from, std::uint64_t gesture = 0) {
         pending_.reset();
         if (request < 0 || !std::isfinite(from) || from < 0 ||
             (action != SeekHistoryAction::Record && !target(action == SeekHistoryAction::Redo)))
             return;
-        pending_ = Pending{request, action, from};
+        pending_ = Pending{request, action, from, gesture};
     }
 
     void cancel() { pending_.reset(); }
@@ -44,12 +45,22 @@ class SeekHistory {
         } else if (move.action == SeekHistoryAction::Redo) {
             ++applied_;
         } else {
+            // Repeated seeks while one mouse button is held are a single undoable navigation.
+            if (move.gesture && applied_ && applied_ == size_) {
+                auto &last = jumps_[(first_ + applied_ - 1) % capacity];
+                if (last.gesture == move.gesture) {
+                    last.after = arrived;
+                    if (std::abs(arrived - last.before) < 0.000001)
+                        size_ = --applied_;
+                    return;
+                }
+            }
             // A new committed seek drops the redo branch. A full history drops its oldest jump.
             if (applied_ == capacity) {
                 first_ = (first_ + 1) % capacity;
                 --applied_;
             }
-            jumps_[(first_ + applied_) % capacity] = {move.from, arrived};
+            jumps_[(first_ + applied_) % capacity] = {move.from, arrived, move.gesture};
             size_ = ++applied_;
         }
     }
@@ -57,11 +68,13 @@ class SeekHistory {
   private:
     struct Jump {
         double before, after;
+        std::uint64_t gesture;
     };
     struct Pending {
         int request;
         SeekHistoryAction action;
         double from;
+        std::uint64_t gesture;
     };
     const Jump &entry(size_t index) const { return jumps_[(first_ + index) % capacity]; }
     std::array<Jump, capacity> jumps_{};

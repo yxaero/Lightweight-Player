@@ -92,7 +92,8 @@ std::wstring describe(const PlayerState &s, const std::wstring &decoder, Inspect
         out += L"   ";
         out += value;
     };
-    field(L"Type", s.remote         ? L"Network video"
+    field(L"Type", s.liveStream     ? L"Live network stream"
+                   : s.remote       ? L"Network video"
                    : s.networkShare ? L"Network share"
                    : s.camera       ? L"Live camera"
                                     : L"Local file");

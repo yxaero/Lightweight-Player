@@ -89,6 +89,7 @@ struct PlayerState {
     std::wstring resumeMessage;
     bool buffering = false, reconnecting = false;
     bool remote = false, fetching = false, partialUrl = false, waitingForDownload = false;
+    bool liveStream = false;
     bool networkShare = false;
     double availableUntil = 0;
     int videoTrack = 0;
@@ -157,6 +158,7 @@ class Engine {
     Engine(const Engine &) = delete;
     Engine &operator=(const Engine &) = delete;
     PlayerState state() const;
+    double position() const;
     void recheckRuntime();
     void setRememberPositions(bool enabled);
     void toggleRememberPositions();
@@ -169,13 +171,14 @@ class Engine {
     void togglePause();
     void toggleFileRepeat();
     void setPaused(bool paused);
-    void seek(double seconds);
+    void seek(double seconds, uint64_t gesture = 0);
     void seekBy(double seconds);
     void seekHistory(bool redo);
     void frameStep(bool forward);
     void range(RangeCommand command);
     void changeRate(RateCommand command);
     void setVolume(double value);
+    void changeVolume(double points);
     void toggleMute();
     void setPolicy(DecodePolicy policy);
     // Stores the preference. It takes effect for the next opened source; reopenCurrent() applies it now.

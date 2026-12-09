@@ -26,6 +26,8 @@ Pinch to zoom and drag with two fingers to move around a zoomed frame. Press **Z
 | Action | Control |
 | --- | --- |
 | Open a local file | Ctrl+O or drag and drop |
+| Paste a playback link | Copy a complete RTMP or RTMPS playback address, focus the player and press **Ctrl+V**. Playback starts immediately when the stream is available. **Menu → Paste and play URL** does the same. Pasting a direct HTTP(S) MP4 link opens it with the existing download behavior. |
+| Enter a live address manually | Press **Ctrl+U**, paste the address in the URL field and choose **Open**. The dock shows **Live** for RTMP streams. Press **Ctrl+Shift+W** to disconnect. |
 | Open a direct MP4 address | Press **Ctrl+U**, enter a direct HTTP or HTTPS address and choose **Open**. By default the player waits for the full download. Select **Play available part early** to watch and seek through the first three seconds of eligible fast-start, constant-frame-rate, video-only H.264 files. The timeline shows the last available picture. After the download finishes, playback continues from your position, including when paused. Other supported MP4s open after downloading. Reopen **Ctrl+U** and choose **Cancel** to stop a pending download. [Early playback](reports/pr/Local-direct-url-progressive/VERIFICATION.md) |
 | Interrupted downloads | **Reconnecting download…** means the player is requesting the missing bytes. Recovery requires a server that supports byte ranges and identifies the file version. The total download limit is 64 MiB and 30 seconds. [Reconnect checks](reports/pr/Local-direct-url-recovery/VERIFICATION.md) |
 | Play a selection of local files | Select several files in **Ctrl+O** or drop them together. **Ctrl+P** opens the playlist inside the picture. Choose a row and press **Enter** or **Play selected**. With the list closed, **Page Up** and **Page Down** move through the selected files in order. Opening a single file returns to folder navigation. |
@@ -40,7 +42,9 @@ Pinch to zoom and drag with two fingers to move around a zoomed frame. Press **Z
 | Repeat the current file | Press **R** or choose **Playback → Repeat current file**. The check mark shows when repeat is on. An active A/B range takes priority. Opening another file starts with repeat off. |
 | Mark a range | Pause on a frame. **I** sets In and **O** sets the exclusive Out. **A** sets the same In point and **B** sets Out and enables looping. |
 | Use the marked range | **Shift+B** toggles looping, **Shift+I** or **Shift+O** jumps to a marker, and **Ctrl+L** clears both. Menu → Review range shows both times and their duration. Choose **Set Out to end of file** to include the final picture. |
-| Change volume or mute | Up or Down, or M |
+| Change volume or mute | Scroll over the picture or volume control, or press Up or Down. Each wheel notch changes player volume by 5 percentage points. Press M to mute. |
+| Change brightness or volume with the mouse | Hold the right button on the picture and drag up to raise the level or down to lower it. Start on the left for Windows brightness on a supported built-in display. Start on the right for player volume. Both sides adjust volume on a touchless desktop or a display without usable brightness control. |
+| Scan through a video | Hold the right button and drag horizontally. Move right to go forward or left to rewind. Moving farther from the starting point increases the rate. Release to stop scanning. A right click opens the menu. |
 | Switch audio tracks | Press **Shift+M** to cycle, or choose a named track under **Menu → Audio**. |
 | See video information | Press **Caps Lock** on the video or **Ctrl+I** for compact information. **Ctrl+Shift+I** opens detailed media information. **Tab** moves focus through the playback controls. |
 | Adjust audio timing | **Ctrl+Shift+[** advances audio by 100 ms. **Ctrl+Shift+]** delays it by 100 ms. **Ctrl+Shift+backslash** resets the offset. |

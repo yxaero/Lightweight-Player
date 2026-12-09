@@ -1,0 +1,95 @@
+{
+    "utc":  "2026-12-09T13:00:08.5738651Z",
+    "windows":  "10.0.26300.0",
+    "release":  "15F8AAABFA44D545CE72B59723488227E5B114D2874DB9F28E6FBEB3E1DCF87A",
+    "observer":  "59772A7599BE16BB6AD18BB3E77EA13BE459CC6187B47E304E01D3D70D029ACC",
+    "runtime":  "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "acceptance":  "3C723D7B4B39EFDE2B193AE94444ED04CACFE822A15281658BF327651FD398E3",
+    "cases":  [
+                  {
+                      "id":  "MOUSE-DRAG-PICTURE",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "MOUSE-CLICK-KEPT",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "MOUSE-DRAG-FULLSCREEN",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "TOUCH-VOLUME",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "TOUCH-BRIGHTNESS",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "TOUCH-GESTURES-KEPT",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "TASKBAR-ROUTING",
+                      "status":  "PASS"
+                  },
+                  {
+                      "id":  "TASKBAR-BUTTONS",
+                      "status":  "PASS"
+                  }
+              ],
+    "evidence":  {
+                     "mouseDrag":  {
+                                       "pointer":  [
+                                                       80,
+                                                       48
+                                                   ],
+                                       "window":  [
+                                                      80,
+                                                      48
+                                                  ],
+                                       "sizeKept":  true,
+                                       "playState":  [
+                                                         "Pause",
+                                                         "Pause"
+                                                     ]
+                                   },
+                     "doubleClickPlayState":  "Pause",
+                     "volume":  {
+                                    "start":  100,
+                                    "afterDown":  61,
+                                    "afterUp":  80,
+                                    "hint":  [
+                                                 true,
+                                                 true
+                                             ]
+                                },
+                     "brightness":  {
+                                        "start":  63,
+                                        "after":  31,
+                                        "direction":  "down",
+                                        "hint":  true,
+                                        "responsive":  true
+                                    },
+                     "horizontal":  {
+                                        "volume":  [
+                                                       80,
+                                                       80
+                                                   ],
+                                        "brightness":  [
+                                                           31,
+                                                           31
+                                                       ],
+                                        "playState":  "Pause"
+                                    },
+                     "taskbarCheck":  {
+                                          "exit":  0,
+                                          "glyphSheet":  "E1DA0422863E36311041FC6155792C3D342D299898AF99E71242BB4E6E9D97ED"
+                                      }
+                 },
+    "generatedSha256":  "2A54E1BD774859EF3A4A32646897205127BBBA5CCCF18F667DB49D12A89FCAE7",
+    "dpi":  168,
+    "status":  "PASS",
+    "brightnessRestored":  63
+}

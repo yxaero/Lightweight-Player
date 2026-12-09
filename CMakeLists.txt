@@ -35,7 +35,8 @@ if(WIN32)
     add_executable(lightweight_player WIN32 src/player/main.cpp src/player/chrome.cpp ${player_theme_sources}
         src/player/popup_menu.cpp
         src/player/navigation.cpp src/player/navigation_names.cpp src/player/playlist_panel.cpp
-        src/player/inspector.cpp src/player/url_panel.cpp src/player/notice_dialog.cpp src/player/speed_panel.cpp
+        src/player/inspector.cpp src/player/url_panel.cpp src/player/clipboard_address.cpp
+        src/player/notice_dialog.cpp src/player/speed_panel.cpp
         src/player/timeline_preview.cpp src/player/hint_toast.cpp src/player/thumbnail_service.cpp
         src/player/thumbnail_proxy.cpp src/player/thumbnail_decoder.cpp src/player/mp4_frame_times.cpp
         src/player/shortcuts.cpp src/player/shortcut_files.cpp src/player/shortcut_editor.cpp
@@ -49,7 +50,7 @@ if(WIN32)
     target_compile_definitions(lightweight_player PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN UNICODE _UNICODE
         _WIN32_WINNT=0x0A00 LP_MPV_SHA256="${player_runtime_hash}" LP_MPV_VERSION="${player_runtime_version}")
     target_link_libraries(lightweight_player PRIVATE probe_core player_direct_url gdiplus dwmapi gdi32 user32 comctl32 uxtheme
-        comdlg32 shell32 ole32 oleaut32 strmiids uuid advapi32 bcrypt uiautomationcore windowscodecs xmllite shlwapi mpr wbemuuid)
+        comdlg32 shell32 ole32 oleaut32 strmiids uuid advapi32 bcrypt uiautomationcore windowscodecs xmllite shlwapi mpr wbemuuid setupapi powrprof)
     if(MSVC)
         # The resource file supplies the complete asInvoker application manifest.
         target_link_options(lightweight_player PRIVATE /MANIFEST:NO)
@@ -137,10 +138,22 @@ if(BUILD_TESTING)
         add_executable(test_player_chrome_print EXCLUDE_FROM_ALL ${resume_ui_sources}
             tests/native/test_player_chrome_print.cpp)
         set_target_properties(resume_ui_observer PROPERTIES OUTPUT_NAME "resume-ui-observer")
+        set(rtmp_paste_sources ${resume_ui_sources})
+        list(REMOVE_ITEM rtmp_paste_sources src/player/clipboard_address.cpp)
+        add_executable(rtmp_paste_observer WIN32 EXCLUDE_FROM_ALL ${rtmp_paste_sources}
+            tests/native/rtmp_fixture_clipboard.cpp)
+        set_target_properties(rtmp_paste_observer PROPERTIES OUTPUT_NAME "rtmp-paste-observer")
+        add_executable(test_player_rtmp_clipboard tests/native/test_player_rtmp_clipboard.cpp
+            src/player/clipboard_address.cpp)
+        target_compile_definitions(test_player_rtmp_clipboard PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN
+            UNICODE _UNICODE _WIN32_WINNT=0x0A00)
+        target_link_libraries(test_player_rtmp_clipboard PRIVATE probe_core user32)
+        add_test(NAME player_rtmp_clipboard COMMAND test_player_rtmp_clipboard)
+        set_tests_properties(player_rtmp_clipboard PROPERTIES SKIP_RETURN_CODE 77)
         foreach(property IN ITEMS INCLUDE_DIRECTORIES COMPILE_DEFINITIONS LINK_LIBRARIES LINK_OPTIONS)
             get_target_property(resume_ui_property lightweight_player ${property})
             if(resume_ui_property)
-                set_property(TARGET resume_ui_observer test_player_chrome_print PROPERTY
+                set_property(TARGET resume_ui_observer test_player_chrome_print rtmp_paste_observer PROPERTY
                     ${property} "${resume_ui_property}")
             endif()
         endforeach()
@@ -173,6 +186,12 @@ if(BUILD_TESTING)
         target_include_directories(test_player_swipe_level PRIVATE src/player)
         target_link_libraries(test_player_swipe_level PRIVATE probe_core)
         add_test(NAME player_swipe_level COMMAND test_player_swipe_level)
+        add_executable(test_player_brightness_target tests/native/test_player_brightness_target.cpp
+            src/player/screen_brightness.cpp)
+        target_compile_definitions(test_player_brightness_target PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN
+            UNICODE _UNICODE _WIN32_WINNT=0x0A00)
+        target_link_libraries(test_player_brightness_target PRIVATE probe_core setupapi wbemuuid ole32 oleaut32 user32 powrprof)
+        add_test(NAME player_brightness_target COMMAND test_player_brightness_target)
         # Needs an interactive desktop with Explorer's taskbar, so it is run by the UI harness, not CTest.
         add_executable(test_player_taskbar_buttons EXCLUDE_FROM_ALL tests/native/test_player_taskbar_buttons.cpp
             src/player/taskbar_buttons.cpp src/player/chrome.cpp ${player_theme_sources})

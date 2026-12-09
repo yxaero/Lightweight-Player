@@ -118,6 +118,8 @@ std::wstring ShortcutProfile::label(Id command) const {
 }
 namespace {
 unsigned defaultGeneration(Id command) {
+    if (command == pasteUrl)
+        return 12;
     if (command >= regularWindow && command <= fitWindowToScreen)
         return 11;
     if (command == openUrl)
@@ -219,12 +221,12 @@ ShortcutResult parseProfile(const std::string &text, ShortcutLoad load,
     // active on upgrade, and make the resulting profile valid for editing and export.
     std::wstring notice;
     for (Id command :
-         {openFolder,       previousFile,   nextFile,         rangeSetA,         rangeSetB,    rangeToggle,
-          rangeClear,       rangeSetIn,     rangeSetOut,      rangeGotoIn,       rangeGotoOut, repeatFile,
-          actualSize,       undoSeek,       redoSeek,         audioNext,         audioEarlier, audioLater,
-          audioReset,       togglePlaylist, compactInspector, detailedInspector, aiCaptions,   aiTranslation,
-          aiBilingual,      openUrl,        regularWindow,    halfWindow,        largeWindow,  doubleWindow,
-          fitWindowToScreen}) {
+         {openFolder,        previousFile,   nextFile,         rangeSetA,         rangeSetB,    rangeToggle,
+          rangeClear,        rangeSetIn,     rangeSetOut,      rangeGotoIn,       rangeGotoOut, repeatFile,
+          actualSize,        undoSeek,       redoSeek,         audioNext,         audioEarlier, audioLater,
+          audioReset,        togglePlaylist, compactInspector, detailedInspector, aiCaptions,   aiTranslation,
+          aiBilingual,       openUrl,        regularWindow,    halfWindow,        largeWindow,  doubleWindow,
+          fitWindowToScreen, pasteUrl}) {
         const auto *entry = find(command);
         const std::string name(entry->name);
         if (doc["overrides"].contains(name) || command == restoring)

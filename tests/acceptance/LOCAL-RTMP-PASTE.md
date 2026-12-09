@@ -1,0 +1,13 @@
+# Explicit paste-to-play and RTMP streams
+
+Independent preimplementation criteria for the owner's requested NET-03 live RTMP playback and KB-01 explicit paste action. Initial execution status is NOT_TESTED. Existing HTTP(S) direct MP4 behavior and native editing in URL fields remain covered by [the direct URL contract](LOCAL-DIRECT-URL.md). [Network requirements](../../docs/PRODUCT_SPEC.md#11-network-and-streaming-playback) · [Privacy requirements](../../docs/SECURITY_AND_RELEASE.md)
+
+| Case | Required observation |
+| --- | --- |
+| RTMP-PASTE | One explicit Ctrl+V from the empty player or playback surface opens a single supported network address from Unicode clipboard text and starts playing without an intervening panel or confirmation. Repeat while playing to replace the source. Normal paste into the URL editor and other text inputs only edits text. Starting the player or changing clipboard content alone does not contact the monitored endpoint. |
+| RTMP-LIVE | The pinned runtime receives a generated live RTMP feed. Observe decoded content or changing presented pictures while the publisher is still sending. The URL panel can explicitly submit the same kind of address. Observe the live state independently from mere URL parsing, connection, or the presence of a decoder name. |
+| RTMP-CONTROL | Live playback is responsive to Close and replacement. A late response or failure from an old stream cannot replace the current source. A broken or unreachable stream gives useful bounded feedback. Seek and duration match actual availability. |
+| RTMP-INPUT | A malformed address, unsupported scheme, oversized or multiline content cannot start a stream or replace a playing item. Direct HTTP(S) MP4 still uses its existing validated download path. The application performs no ambient clipboard monitoring, default network connection or background retry after closing. |
+| RTMP-PRIVACY | Use synthetic path/query markers. Ordinary title, errors, process arguments, persistent history and reports must not expose the full playback address or stream key. Only deliberate text editing may display the address. Run clipboard tests on an isolated clipboard or use explicit owner-approved access that preserves their clipboard. Record any unobserved privacy sink. |
+
+Use generated media and a loopback source on the Windows runner. Establish actual picture playback before concluding RTMP works. Separate transport, command routing, and real clipboard coverage. Record fixture and player identities, exact measured outcomes, any unmet criteria and hardware or test-environment limits. Public RTMP services, private stream keys, the owner's clipboard text and source footage are unnecessary.

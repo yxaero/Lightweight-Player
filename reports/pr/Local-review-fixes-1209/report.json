@@ -1,0 +1,38 @@
+{
+    "title": "Review fixes for the 9 December mouse and RTMP work",
+    "utc": "2026-12-09T13:30:00Z",
+    "status": "PASS_WITH_EXCEPTIONS",
+    "scope": "Local Windows preview",
+    "machine": "XPS Windows x64, Intel Core Ultra 7 355, built-in touchscreen",
+    "os": "10.0.26300.0",
+    "release": "15F8AAABFA44D545CE72B59723488227E5B114D2874DB9F28E6FBEB3E1DCF87A",
+    "runtime": "3EA89FE7A4284B25DFF3C72E1BDE83E27324C90CFC4A074FE679293D19EE7C85",
+    "previousRelease": "44FA1631996EEB857E625592110FBDC8F2254D73B3901199315603C2BA302AFE",
+    "acceptance": ["tests/acceptance/UI-LOCAL-MOUSE-GESTURES.md", "tests/acceptance/LOCAL-RTMP-PASTE.md"],
+    "review": "Fixes drafted and verified by the implementer after two independent read-only reviews. Independent review of the fixes pending.",
+    "builds": [
+        {"configuration": "Release", "asan": false, "passed": 40, "skipped": 2, "failed": 0, "skippedTests": ["player_rtmp_clipboard", "player_frame_clipboard_isolated"]},
+        {"configuration": "Debug", "asan": true, "passed": 40, "skipped": 2, "failed": 0, "skippedTests": ["player_rtmp_clipboard", "player_frame_clipboard_isolated"]}
+    ],
+    "fixes": [
+        {"id": "SCAN-END-PAUSE", "severity": "medium", "status": "PASS", "evidence": "mouse-gestures.json MOUSE-SHUTTLE-END; without fix: mouse-gestures-without-fix.json (paused at 794 per mille)"},
+        {"id": "BRIGHTNESS-WRITE-FAILURE", "severity": "medium", "status": "NOT_TESTED", "evidence": "code inspection; a WMI write failure could not be induced"},
+        {"id": "INVISIBLE-ADDRESS-CHARACTERS", "severity": "low", "status": "PASS", "evidence": "test_player_direct_url"},
+        {"id": "RTMP-TCURL-LENGTH", "severity": "low", "status": "PASS", "evidence": "test_player_direct_url boundary and tcUrl cases"},
+        {"id": "URL-PANEL-CANCEL-PASTE", "severity": "low", "status": "NOT_TESTED", "evidence": "code inspection"},
+        {"id": "WHEEL-REVERSAL", "severity": "low", "status": "PASS", "evidence": "test_player_swipe_level"}
+    ],
+    "suites": [
+        {"suite": "Test-LocalMouseGestures -CheckPanelBrightness", "status": "PASS", "cases": 9, "evidence": "mouse-gestures.json"},
+        {"suite": "Test-LocalRtmpPaste", "status": "PASS", "cases": 6, "evidence": "rtmp-paste.json"},
+        {"suite": "Test-RtmpControl", "status": "PASS", "cases": 3, "evidence": "rtmp-control.json"},
+        {"suite": "Test-RtmpCertificate", "status": "PASS", "cases": 3, "evidence": "rtmps-certificate.json"},
+        {"suite": "Test-LocalGestures -TaskbarCheck", "status": "PASS", "cases": 8, "evidence": "gestures.json"},
+        {"suite": "Test-LocalDockControls", "status": "PASS", "cases": 8, "evidence": "dock-controls.json"},
+        {"suite": "Test-LocalDockControls -FullscreenTimeline", "status": "PASS", "cases": 10, "evidence": "fullscreen-timeline.json"},
+        {"suite": "Test-LocalReviewFixes", "status": "PASS", "cases": 4, "evidence": "review-fixes.json"},
+        {"suite": "Test-LocalFineScrub", "status": "PASS", "evidence": "fine-scrub.json"}
+    ],
+    "openFromReview": ["stale clock after a short neutral pause in a fast scan", "released-drag state on coarse brightness panels", "hung clipboard owner disables paste silently", "live audio-device stall reported as stream failure", "no OpenClipboard retry"],
+    "gates": {"G0": "PASS", "G1": "BLOCKED (D3D debug-layer and live-object evidence)", "G2": "NOT_TESTED", "G3": "NOT_TESTED"}
+}

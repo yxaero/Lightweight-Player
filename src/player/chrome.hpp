@@ -32,7 +32,7 @@ enum class Layer { Canvas, Title, Transport, RateBadge };
 
 struct View {
     bool hasMedia{}, paused{}, muted{}, fullscreen{}, maximized{}, seekable{}, hasVideo{};
-    bool partialUrl{}, waitingForDownload{};
+    bool partialUrl{}, waitingForDownload{}, liveStream{};
     double position{}, duration{}, availableUntil{}, volume{100};
     MediaRange range;
     std::wstring title, decoderLabel, message, notice, rate;

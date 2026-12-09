@@ -9,10 +9,6 @@
 
 namespace lp {
 
-// True when the monitor is driven by a built-in panel (laptop or tablet screen). Windows exposes
-// brightness control through WMI only for those.
-bool builtInDisplay(HMONITOR monitor);
-
 // Reads and sets the Windows brightness of a built-in display on a worker thread through the WMI
 // WmiMonitorBrightness classes, which back the Windows brightness slider. The change is system-wide
 // and persists, like the slider. The worker starts on the first request.
@@ -35,12 +31,16 @@ class ScreenBrightness {
     ScreenBrightness &operator=(const ScreenBrightness &) = delete;
 
     void refresh(HMONITOR monitor, unsigned tag);
+    // Mouse input uses volume on a desktop without a touchscreen, even if its panel can be adjusted.
+    void refreshForMouse(HMONITOR monitor, unsigned tag);
+    // Discard queued work and suppress replies from the cancelled gesture.
+    void cancel();
     // Only the latest pending level is applied. Earlier ones are dropped while a call is in progress.
     void set(HMONITOR monitor, int level, unsigned tag);
 
   private:
     struct Shared;
-    void request(HMONITOR monitor, int level, unsigned tag);
+    void request(HMONITOR monitor, int level, unsigned tag, bool mouseRefresh = false);
     std::shared_ptr<Shared> shared_;
 };
 

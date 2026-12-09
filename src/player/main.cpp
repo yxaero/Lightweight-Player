@@ -1,8 +1,10 @@
 #include "accessibility.hpp"
 #include "chrome.hpp"
+#include "clipboard_address.hpp"
 #include "commands.hpp"
 #include "components.hpp"
 #include "corner_metrics.hpp"
+#include "direct_url.hpp"
 #include "engine.hpp"
 #include "fine_scrub.hpp"
 #include "hint_toast.hpp"
@@ -67,6 +69,7 @@ constexpr UINT taskReady = WM_APP + 7;
 constexpr UINT presentChrome = WM_APP + 8;
 constexpr UINT brightnessReady = WM_APP + 9; // ScreenBrightness result; see screen_brightness.hpp.
 constexpr UINT_PTR chromeTimer = 1, taskTimer = 2, feedbackTimer = 3, shutdownTimer = 4, taskbarTimer = 5;
+constexpr UINT_PTR mouseSeekTimer = 6;
 // Taskbar buttons are built this long after Explorer reports the button, off the start-up path.
 constexpr UINT taskbarDelayMs = 700;
 // Hover polling: fast while the pointer can interact, slower while it rests outside the window or idles
@@ -276,7 +279,7 @@ template <class Paint> void bufferedItem(const DRAWITEMSTRUCT &item, Paint paint
 // Everything the transport dock paints. Engine updates that leave this unchanged do not repaint the dock.
 struct TransportKey {
     bool hasMedia{}, paused{}, muted{}, seekable{}, hasVideo{}, partialUrl{}, waiting{}, touch{}, locked{};
-    bool fullscreen{};
+    bool fullscreen{}, liveStream{};
     long long clock{}, duration{}, railPixel{}, availablePixel{};
     int volume{};
     lp::MediaRange range;
@@ -349,13 +352,36 @@ struct App {
     double swipeAnchorY{}, swipeY{}, swipeBase{};
     bool swipeBased{}; // The level the swipe starts from is known.
     int swipeLast = -1;
-    ULONGLONG brightnessSwipeEnded{};
+    bool touchBrightnessReleased{};
     std::unique_ptr<lp::ScreenBrightness> brightness;
     void swipeMove(lp::ui::TouchPoint point);
-    void endSwipe();
+    void endSwipe(bool released = false);
     void brightnessResult(WPARAM result, LPARAM packed);
     unsigned brightnessSwipeId{}; // Tags brightness requests; see ScreenBrightness::tag().
-    std::wstring canvasMessage;   // Message last painted on the canvas while no source is loaded.
+    HMONITOR touchBrightnessMonitor{};
+    enum class RightDrag { None, Pending, Level, Seek, Unavailable };
+    struct {
+        RightDrag drag = RightDrag::None;
+        bool held{}, suppressUp{};
+        POINT start{}, at{};
+        HMONITOR monitor{};
+        lp::ui::MouseDragLevel level;
+        double seekPosition{}, velocity{};
+        bool resume{}; // The scan started during playback; see keepScanPlaying().
+        int lastLevel = -1;
+        ULONGLONG seekTick{};
+    } right;
+    lp::ui::WheelDetents wheel;
+    uint64_t seekGesture{};
+    bool startRightDrag(POINT at);
+    void moveRightDrag(POINT at);
+    bool releaseRightDrag(POINT at);
+    void cancelRightDrag();
+    void updateRightLevel();
+    void updateRightSeek();
+    void keepScanPlaying();
+    void volumeGesture(int level);
+    std::wstring canvasMessage; // Message last painted on the canvas while no source is loaded.
     // Mouse drag on a loaded picture moves the window.
     bool dragPicture(POINT at);
     // Taskbar thumbnail buttons (taskbar_buttons.hpp).
@@ -392,6 +418,9 @@ struct App {
     std::wstring currentPath;
     Background<lp::CameraList> cameras;
     unsigned cameraRevision{};
+    Background<std::wstring> pastedAddress;
+    std::optional<DWORD> requestedPaste;
+    DWORD readingPaste{};
     Background<std::wstring> repair;
     lp::ui::ShortcutProfile shortcuts = lp::ui::parseShortcuts(lp::ui::defaultShortcuts).profile;
     Background<lp::ui::ShortcutResult> keyJob;
@@ -489,7 +518,7 @@ struct App {
     void tasks();
     void invalidateTransport();
     void setAudioOutput(lp::AudioOutputSettings);
-    void command(int);
+    void command(int, int steps = 1);
     const wchar_t *unavailable(const Entry &) const;
     void feedback(std::wstring);
     void framing(int, std::optional<POINT> = {}, double steps = 1);
@@ -497,6 +526,8 @@ struct App {
     void addSpeedItems(Popup &) const;
     void open(const std::wstring &);
     void openFiles(std::vector<std::wstring>);
+    void startPasteRead();
+    void playUrl(std::wstring, bool earlyPlayback, bool keepPanel);
     void selectFile(size_t);
     void refreshPlaylist(bool opening = false);
     void playFile(const std::wstring &);
@@ -507,7 +538,7 @@ struct App {
     void cameraMenu(const lp::CameraList &);
     void showMenu(Action);
     void updateSlider(Control &, int, bool);
-    void setSlider(Action, double, bool);
+    void setSlider(Action, double, bool, uint64_t gesture = 0);
     void previewAt(double);
     TouchTarget targetAt(POINT);
     bool emptyCanvasCaption(POINT);
@@ -527,7 +558,9 @@ struct App {
 // modal loop has returned.
 class ModalScope {
   public:
-    explicit ModalScope(App &app) : app_(app), previous_(std::exchange(app.popup, true)) {}
+    explicit ModalScope(App &app) : app_(app), previous_(std::exchange(app.popup, true)) {
+        app_.requestedPaste.reset();
+    }
     ~ModalScope() {
         app_.popup = previous_;
         if (!previous_) {
@@ -566,7 +599,7 @@ void App::modalEnded() {
         PostMessageW(window, WM_CLOSE, 0, 0);
         return;
     }
-    if (keyJob.ready() || repair.ready() || cameras.ready())
+    if (keyJob.ready() || repair.ready() || cameras.ready() || pastedAddress.ready())
         PostMessageW(window, taskReady, 0, 0);
 }
 
@@ -620,6 +653,8 @@ bool App::emptyCanvasCaption(POINT screen) {
 }
 
 void App::clearContacts() {
+    cancelRightDrag();
+    wheel = {};
     if (preview)
         preview->hide();
     contacts.reset();
@@ -653,9 +688,178 @@ void App::resetSourceView(bool keepUrlPanel) {
     desiredView = {};
     pinchStart = {};
 }
-void App::endSwipe() {
-    if (swipe == lp::ui::SwipeKind::Brightness)
-        brightnessSwipeEnded = GetTickCount64(); // The last brightness result may still arrive.
+bool App::startRightDrag(POINT at) {
+    if (popup || closing || contacts.active() || videoPressed || GetCapture())
+        return false;
+    POINT screen = at;
+    ClientToScreen(window, &screen);
+    cancelRightDrag();
+    right.suppressUp = false;
+    if (!targetAt(screen).picture)
+        return false;
+    SetFocus(window);
+    SetCapture(window);
+    if (GetCapture() != window)
+        return false;
+    right = {};
+    right.held = true;
+    right.suppressUp = true;
+    right.drag = RightDrag::Pending;
+    right.start = right.at = at;
+    right.monitor = MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST);
+    right.level = {brightness && at.x < width(client(window)) / 2.0, view.volume};
+    endSwipe(); // A released touch may still be waiting for its brightness read.
+    return true;
+}
+
+void App::cancelRightDrag() {
+    if (right.drag == RightDrag::Level && right.level.usesPanel()) {
+        ++brightnessSwipeId;
+        if (brightness)
+            brightness->cancel();
+    }
+    const bool captured = right.held && GetCapture() == window;
+    const bool suppressUp = right.suppressUp;
+    if (right.drag == RightDrag::Seek)
+        KillTimer(window, mouseSeekTimer);
+    right = {};
+    right.suppressUp = suppressUp;
+    if (captured)
+        ReleaseCapture();
+}
+
+void App::volumeGesture(int level) {
+    setSlider(Action::Volume, level / 100.0, true);
+    showHint(L"Volume " + std::to_wstring(level) + L"%" + (state.muted ? L" (muted)" : L""));
+}
+
+void App::updateRightLevel() {
+    if (!right.level.usesPanel() && volumeLocked()) {
+        feedback(passthroughVolumeNotice);
+        right.drag = RightDrag::Unavailable;
+        return;
+    }
+    const double travel = std::max<double>(dip(200, dpi), height(client(window)) * 0.75);
+    const auto level = right.level.at(right.start.y, right.at.y, travel);
+    if (!level || right.lastLevel == *level)
+        return;
+    right.lastLevel = *level;
+    if (right.level.usesPanel())
+        brightness->set(right.monitor, *level, brightnessSwipeId);
+    else
+        volumeGesture(*level);
+}
+
+void App::moveRightDrag(POINT at) {
+    if (!right.held)
+        return;
+    if (popup || !videoOnScreen() || GetCapture() != window ||
+        MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST) != right.monitor) {
+        cancelRightDrag();
+        return;
+    }
+    const auto box = client(window);
+    const double dx = double(at.x) - right.start.x;
+    const double threshold = dip(8, dpi);
+    right.at = at;
+    if (right.drag == RightDrag::Pending) {
+        const auto axis = lp::ui::mouseDragAxis(dx, double(at.y) - right.start.y, threshold);
+        if (axis == lp::ui::MouseDragAxis::Pending)
+            return;
+        if (axis == lp::ui::MouseDragAxis::Horizontal) {
+            if (!view.seekable || state.camera || !SetTimer(window, mouseSeekTimer, 90, nullptr)) {
+                right.drag = RightDrag::Unavailable;
+                return;
+            }
+            right.drag = RightDrag::Seek;
+            right.resume = !state.paused && !state.eof;
+            ++seekGesture;
+        } else {
+            right.drag = RightDrag::Level;
+            if (right.level.usesPanel())
+                brightness->refreshForMouse(right.monitor, ++brightnessSwipeId);
+        }
+    }
+    if (right.drag == RightDrag::Seek) {
+        const double velocity = lp::ui::shuttleVelocity(dx, width(box), threshold);
+        // Playback continues in the neutral zone. Resume scrubbing from the current clock.
+        if (right.velocity == 0 && velocity != 0) {
+            right.seekPosition = engine->position();
+            right.seekTick = GetTickCount64();
+        }
+        right.velocity = velocity;
+    } else if (right.drag == RightDrag::Level)
+        updateRightLevel();
+}
+
+void App::updateRightSeek() {
+    if (right.drag != RightDrag::Seek || !right.held)
+        return;
+    if (!view.seekable || state.camera || popup || GetFocus() != window || GetCapture() != window) {
+        cancelRightDrag();
+        return;
+    }
+    if (right.velocity == 0)
+        return;
+    const auto now = GetTickCount64();
+    const double seconds = std::min<ULONGLONG>(now - right.seekTick, 250) / 1000.0;
+    right.seekTick = now;
+    const double end = state.partialUrl ? std::min(state.duration, state.availableUntil) : state.duration;
+    const double target = std::clamp(right.seekPosition + seconds * right.velocity, 0.0, end);
+    if (target != right.seekPosition) {
+        right.seekPosition = target;
+        setSlider(Action::Seek, target / state.duration, true, seekGesture);
+        keepScanPlaying();
+    }
+}
+
+// Reaching the end of a local file pauses it (keep-open). A scan that started during playback and then moves
+// back from the end, or is released short of it, continues playing instead of staying paused there.
+void App::keepScanPlaying() {
+    const double end = state.partialUrl ? std::min(state.duration, state.availableUntil) : state.duration;
+    if (right.resume && right.seekTick && (state.paused || state.eof) && right.seekPosition < end - 0.25)
+        engine->setPaused(false);
+}
+
+bool App::releaseRightDrag(POINT at) {
+    if (!right.suppressUp)
+        return false;
+    right.suppressUp = false;
+    if (!right.held)
+        return true;
+    moveRightDrag(at);
+    if (!right.held)
+        return true;
+    if (right.drag == RightDrag::Seek) {
+        updateRightSeek();
+        KillTimer(window, mouseSeekTimer);
+        keepScanPlaying();
+    }
+    const bool menu = right.drag == RightDrag::Pending;
+    right.held = false;
+    // A quick vertical drag can finish before the baseline or first write arrives. Keep its tag
+    // until that reply, but invalidate it on any subsequent gesture, source change or focus loss.
+    if (right.drag != RightDrag::Level || !right.level.usesPanel())
+        right.drag = RightDrag::None;
+    if (GetCapture() == window)
+        ReleaseCapture();
+    if (menu) {
+        ClientToScreen(window, &at);
+        contextPoint = at;
+        command(id(Action::OpenMenu));
+    }
+    return true;
+}
+
+void App::endSwipe(bool released) {
+    if (released && swipe == lp::ui::SwipeKind::Brightness) {
+        touchBrightnessReleased = true;
+    } else if (swipe == lp::ui::SwipeKind::Brightness || touchBrightnessReleased) {
+        ++brightnessSwipeId;
+        touchBrightnessReleased = false;
+        if (brightness)
+            brightness->cancel();
+    }
     swipe = lp::ui::SwipeKind::None;
 }
 // Bilibili-style levels: the side where the finger landed picks brightness or volume once the motion is
@@ -690,7 +894,9 @@ void App::swipeMove(lp::ui::TouchPoint point) {
         } else if (brightness) {
             // Windows may have changed the brightness since the last swipe. Start from its current level.
             // Results carry this swipe's number, so a late answer to an earlier swipe is ignored.
-            brightness->refresh(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), ++brightnessSwipeId);
+            touchBrightnessMonitor = MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST);
+            swipeAnchorY = swipeStart.y;
+            brightness->refresh(touchBrightnessMonitor, ++brightnessSwipeId);
         }
     }
     if (!swipeBased)
@@ -708,13 +914,13 @@ void App::swipeMove(lp::ui::TouchPoint point) {
             return;
         }
         // Continuous values take the volume slider's path, as a slider drag does.
-        view.volume = level;
-        engine->setVolume(level);
-        invalidateTransport(); // Repaints only when the visible slider changes.
-        showHint(L"Volume " + std::to_wstring(level) + L"%" + (state.muted ? L" (muted)" : L""));
+        volumeGesture(level);
     } else if (brightness) {
         // The hint follows the level Windows confirms; see brightnessResult().
-        brightness->set(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), level, brightnessSwipeId);
+        if (MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST) == touchBrightnessMonitor)
+            brightness->set(touchBrightnessMonitor, level, brightnessSwipeId);
+        else
+            endSwipe();
     }
 }
 void App::brightnessResult(WPARAM result, LPARAM packed) {
@@ -722,24 +928,66 @@ void App::brightnessResult(WPARAM result, LPARAM packed) {
     if (lp::ScreenBrightness::tag(packed) != brightnessSwipeId)
         return;
     const int level = lp::ScreenBrightness::level(packed);
+    if (right.drag == RightDrag::Level && right.level.usesPanel()) {
+        if (MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST) != right.monitor || !videoOnScreen() ||
+            popup || GetFocus() != window) {
+            cancelRightDrag();
+            return;
+        }
+        if (result != lp::ScreenBrightness::Level) {
+            if (brightness)
+                brightness->cancel();
+            ++brightnessSwipeId;
+            if (right.level.awaitingPanel()) {
+                // No usable panel for this display: the whole drag controls volume instead.
+                right.level.panelResult(std::nullopt);
+                right.lastLevel = -1;
+                updateRightLevel();
+                if (!right.held)
+                    right.drag = RightDrag::None;
+            } else {
+                // The drag already adjusts brightness. Keep its target for the whole gesture: stop here
+                // rather than turning the rest of the movement into a volume jump.
+                showHint(L"Windows didn't change the brightness");
+                right.drag = right.held ? RightDrag::Unavailable : RightDrag::None;
+            }
+        } else if (right.level.awaitingPanel()) {
+            right.level.panelResult(level);
+            right.lastLevel = level;
+            updateRightLevel();
+            if (!right.held && right.lastLevel == level)
+                right.drag = RightDrag::None;
+        } else {
+            showHint(L"Brightness " + std::to_wstring(level) + L"%");
+            if (!right.held && right.lastLevel == level)
+                right.drag = RightDrag::None;
+        }
+        return;
+    }
     const bool brightnessSwipe = swipe == lp::ui::SwipeKind::Brightness;
-    if (!brightnessSwipe && GetTickCount64() - brightnessSwipeEnded > 1500)
+    if ((!brightnessSwipe && !touchBrightnessReleased) ||
+        MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST) != touchBrightnessMonitor)
         return;
     if (result == lp::ScreenBrightness::Level) {
-        if (brightnessSwipe && !swipeBased) {
-            // Start from the reported level at the finger's current position, so nothing jumps.
+        if (!swipeBased) {
+            // Include motion while the WMI baseline read was in flight, even for a short released swipe.
             swipeBase = level;
-            swipeAnchorY = swipeY;
-            swipeLast = level;
             swipeBased = true;
+            const double travel = std::max<double>(dip(200, dpi), height(client(window)) * 0.75);
+            swipeLast = lp::ui::swipeLevel(level, swipeAnchorY, swipeY, travel);
+            if (swipeLast != level) {
+                brightness->set(touchBrightnessMonitor, swipeLast, brightnessSwipeId);
+                return;
+            }
         }
+        if (!brightnessSwipe && swipeLast == level)
+            touchBrightnessReleased = false;
         showHint(L"Brightness " + std::to_wstring(level) + L"%");
         return;
     }
     showHint(result == lp::ScreenBrightness::Unavailable ? L"Brightness can't be changed on this display"
                                                          : L"Windows didn't change the brightness");
-    if (brightnessSwipe)
-        swipe = lp::ui::SwipeKind::None; // One message per swipe.
+    endSwipe();
 }
 bool App::dragPicture(POINT at) {
     if (fullscreen || (std::abs(at.x - clickPoint.x) < GetSystemMetricsForDpi(SM_CXDRAG, dpi) &&
@@ -862,6 +1110,9 @@ bool App::pointerMessage(UINT message, WPARAM wp) {
     ScreenToClient(window, &local);
     const lp::ui::TouchPoint point{static_cast<double>(local.x), static_cast<double>(local.y)};
     if (message == WM_POINTERDOWN) {
+        cancelRightDrag();
+        if (!contacts.active())
+            endSwipe();
         const auto target = targetAt(screen);
         const bool first = !contacts.active();
         if (first) {
@@ -962,7 +1213,7 @@ bool App::pointerMessage(UINT message, WPARAM wp) {
     const auto tap = contacts.up(contact, point, info.dwTime, inside);
     if (contact == firstContact) {
         firstContact = 0;
-        endSwipe();
+        endSwipe(true);
         setPressed(Action::None);
     }
     if (dragging)
@@ -1054,6 +1305,12 @@ LRESULT controlProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp, DWORD_PTR ref) {
     auto &a = *b.app;
     if (a.pointerMessage(m, wp) || a.compatibilityMouse(m))
         return 0;
+    if (m == WM_MOUSEWHEEL) {
+        const POINT screen{GET_X_LPARAM(lp), GET_Y_LPARAM(lp)};
+        // A focused native timeline must not consume wheel messages intended for the picture.
+        if (b.action != Action::Seek || WindowFromPoint(screen) != w)
+            return SendMessageW(a.window, m, wp, lp);
+    }
     LRESULT object{};
     if (m == WM_GETOBJECT &&
         lp::accessibility::getObject(w, wp, lp, slider(b.action), b.action == Action::Seek, object))
@@ -1241,8 +1498,9 @@ LRESULT planeProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
         return 1;
     if (m == WM_COMMAND || m == WM_HSCROLL || m == WM_MOUSEWHEEL || m == WM_MOUSEMOVE)
         return SendMessageW(a->window, m, wp, lp);
-    if (layer == Layer::Canvas && (m == WM_LBUTTONDOWN || m == WM_LBUTTONUP || m == WM_LBUTTONDBLCLK ||
-                                   m == WM_CONTEXTMENU || m == WM_XBUTTONUP))
+    if (layer == Layer::Canvas &&
+        (m == WM_LBUTTONDOWN || m == WM_LBUTTONUP || m == WM_LBUTTONDBLCLK || m == WM_RBUTTONDOWN ||
+         m == WM_RBUTTONDBLCLK || m == WM_RBUTTONUP || m == WM_CONTEXTMENU || m == WM_XBUTTONUP))
         return SendMessageW(a->window, m, wp, lp);
     if (layer == Layer::Transport && m == WM_LBUTTONDOWN && a->volumeLocked()) {
         // Disabled Mute/Volume controls pass their clicks to the dock. Explain why they do not respond.
@@ -1865,6 +2123,7 @@ void App::invalidateTransport() {
                      view.touch,
                      view.volumeLocked,
                      view.fullscreen,
+                     view.liveStream,
                      seconds(view.position),
                      view.partialUrl ? std::llround(view.availableUntil * 1000) : seconds(view.duration),
                      pixel(view.position),
@@ -1888,6 +2147,8 @@ void App::refresh() {
         return;
     auto before = std::move(state);
     state = engine->state();
+    if (right.drag != RightDrag::None && !videoOnScreen())
+        cancelRightDrag();
     urlPanel.update(state);
     if (!state.loading && (!state.decoderChanging || state.videoGeometry.aspect() > 0)) {
         const auto geometry = state.loaded && state.hasVideo && !state.stillImageTrack ? state.videoGeometry
@@ -1917,13 +2178,15 @@ void App::refresh() {
                                before.fetching != state.fetching ||
                                before.reconnecting != state.reconnecting || before.error != state.error;
     view.hasMedia = state.loaded;
+    view.liveStream = state.loaded && state.liveStream;
     view.paused = state.paused || state.eof;
     view.muted = state.muted;
     view.hasVideo = state.hasVideo;
     view.seekable = state.seekable && state.duration > 0;
     if (!scrubbing) {
         view.position = state.position;
-        if (swipe != lp::ui::SwipeKind::Volume)
+        if (swipe != lp::ui::SwipeKind::Volume &&
+            !(right.drag == RightDrag::Level && !right.level.usesPanel()))
             view.volume = state.volume;
     }
     view.duration = state.duration;
@@ -2238,7 +2501,8 @@ const wchar_t *App::unavailable(const Entry &entry) const {
     case Availability::ResumeSettings:
         return state.resumeSettingsReady ? nullptr : L"Saved position settings are unavailable.";
     case Availability::Source:
-        return loaded || state.loading || state.remote || pendingFolderId || !currentPath.empty()
+        return loaded || state.loading || state.remote || pendingFolderId || requestedPaste ||
+                       !currentPath.empty()
                    ? nullptr
                    : L"No source is open.";
     case Availability::PreviousFile:
@@ -2524,6 +2788,7 @@ void App::open(const std::wstring &path) {
 }
 void App::openFiles(std::vector<std::wstring> paths) {
     if (!paths.empty()) {
+        requestedPaste.reset();
         pendingNeighbor.reset();
         folderRequest = paths.size() == 1 ? FolderRequest::SingleFile : FolderRequest::ExplicitList;
         pendingFolderId = folderScanner->requestFiles(std::move(paths));
@@ -2554,6 +2819,7 @@ void App::refreshPlaylist(bool opening) {
 void App::selectFile(size_t index) {
     if (index >= folder.names.size())
         return;
+    requestedPaste.reset();
     pendingNeighbor = index;
     if (!folder.paths.empty()) {
         folderRequest = FolderRequest::ExplicitItem;
@@ -2668,6 +2934,21 @@ void App::cameraMenu(const lp::CameraList &list) {
         engine->camera(device.selector, device.label);
     }
 }
+void App::startPasteRead() {
+    readingPaste = *requestedPaste;
+    if (!pastedAddress.start(
+            window, [sequence = readingPaste] { return lp::ui::readClipboardAddress(sequence); },
+            std::wstring{})) {
+        requestedPaste.reset();
+        feedback(L"Could not read the clipboard. Try Paste and play URL again.");
+    }
+}
+void App::playUrl(std::wstring url, bool earlyPlayback, bool keepPanel) {
+    requestedPaste.reset();
+    clearFolder();
+    resetSourceView(keepPanel);
+    engine->openDirectUrl(std::move(url), earlyPlayback);
+}
 // Handles finished background jobs. Workers post taskReady; this runs from that posted message, never
 // from inside a timer callback, and defers while a menu or dialog is open (ModalScope reposts on exit).
 void App::tasks() {
@@ -2681,6 +2962,17 @@ void App::tasks() {
         return;
     }
     KillTimer(window, taskTimer);
+    if (auto result = pastedAddress.take(); result && requestedPaste) {
+        if (*requestedPaste != readingPaste) {
+            startPasteRead();
+        } else {
+            requestedPaste.reset();
+            if (lp::validDirectUrl(*result) || lp::validRtmpUrl(*result))
+                playUrl(std::move(*result), false, false);
+            else
+                feedback(L"Copy one RTMP, RTMPS or direct HTTP(S) MP4 link, then paste again.");
+        }
+    }
     if (auto result = keyJob.take()) {
         if (result->error.empty()) {
             shortcuts = std::move(result->profile);
@@ -2752,6 +3044,7 @@ void App::showMenu(Action anchorAction) {
         };
         menu.add(id(Action::Open), keyLabel(openMedia, L"Open file\u2026"));
         menu.add(openUrl, keyLabel(openUrl, find(openUrl)->label));
+        menu.add(pasteUrl, keyLabel(pasteUrl, find(pasteUrl)->label));
         menu.add(openFolder, keyLabel(openFolder, find(openFolder)->label));
         menu.add(chooseCamera, keyLabel(chooseCamera, L"Open camera\u2026"));
         menu.add(closeFile, keyLabel(closeFile, L"Close current source"),
@@ -2845,11 +3138,12 @@ void App::showMenu(Action anchorAction) {
     } else if (selected && revision == sourceRevision)
         command(selected);
 }
-void App::command(int item) {
+void App::command(int item, int steps) {
     // The window is hidden and waiting for engine shutdown. A late queued command must not open dialogs
     // owned by it, which the shutdown deadline would destroy underneath their modal loops.
     if (closing)
         return;
+    cancelRightDrag();
     if (item == aiCaptions || item == aiTranslation || item == aiBilingual) {
         feedback(std::wstring(find(item)->label) + L": Not available");
         return;
@@ -2868,17 +3162,21 @@ void App::command(int item) {
             return;
         }
     }
+    if (item == pasteUrl) {
+        requestedPaste = GetClipboardSequenceNumber();
+        if (!pastedAddress.busy())
+            startPasteRead();
+        return;
+    }
     if (item == openUrl) {
+        requestedPaste.reset();
         inspector.hide();
         playlist.hide();
         const bool shown = urlPanel.show(
             window, state,
-            [this](std::wstring url, bool earlyPlayback) {
-                clearFolder();
-                resetSourceView(true);
-                engine->openDirectUrl(std::move(url), earlyPlayback);
-            },
+            [this](std::wstring url, bool earlyPlayback) { playUrl(std::move(url), earlyPlayback, true); },
             [this] {
+                requestedPaste.reset(); // Cancel is a source choice too; a pending paste must not start.
                 clearFolder();
                 resetSourceView();
                 engine->stop();
@@ -3030,7 +3328,7 @@ void App::command(int item) {
         return;
     }
     if (item == volumeDown || item == volumeUp) {
-        engine->setVolume(state.volume + (item == volumeUp ? 5 : -5));
+        engine->changeVolume((item == volumeUp ? 5.0 : -5.0) * steps);
         return;
     }
     if (item >= audioNext && item <= audioReset) {
@@ -3122,6 +3420,7 @@ void App::command(int item) {
         return;
     }
     if (item == chooseCamera) {
+        requestedPaste.reset();
         if (!cameras.busy()) {
             cameraRevision = sourceRevision;
             if (!cameras.start(window, lp::enumerateCameras,
@@ -3131,6 +3430,7 @@ void App::command(int item) {
         return;
     }
     if (item == closeFile) {
+        requestedPaste.reset();
         clearFolder();
         localMessage.clear();
         resetSourceView();
@@ -3281,7 +3581,7 @@ void App::previewAt(double fraction) {
         preview->show(control(Action::Seek)->hwnd, dpi, state, currentPath, fraction,
                       GetTickCount64() < deferPreviewUntil);
 }
-void App::setSlider(Action action, double fraction, bool commit) {
+void App::setSlider(Action action, double fraction, bool commit, uint64_t gesture) {
     restoreClick = false;
     touchRestore = false;
     double ratio = std::clamp(fraction, 0.0, 1.0);
@@ -3291,7 +3591,7 @@ void App::setSlider(Action action, double fraction, bool commit) {
             view.position = std::min(view.position, state.availableUntil);
         if (commit) {
             preview->hide();
-            engine->seek(view.position);
+            engine->seek(view.position, gesture);
             if (state.partialUrl && state.duration > 0)
                 SendMessageW(control(Action::Seek)->hwnd, TBM_SETPOS, FALSE,
                              static_cast<LPARAM>(view.position * 1000 / state.duration));
@@ -3352,6 +3652,10 @@ void App::tab(bool backward) {
     }
 }
 bool App::key(UINT vk, bool ctrl, bool shift, bool alt, bool repeat) {
+    if (right.held && vk == VK_ESCAPE) {
+        cancelRightDrag();
+        return true;
+    }
     if (popup || (GetKeyState(VK_LWIN) & 0x8000) || (GetKeyState(VK_RWIN) & 0x8000))
         return false;
     auto focus = GetFocus();
@@ -3591,6 +3895,7 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
         }
         return DefWindowProcW(w, m, wp, lp);
     case WM_DISPLAYCHANGE:
+        a->cancelRightDrag();
         if (a->fullscreen && !IsIconic(w)) {
             if (const auto r = fullscreenBounds(MonitorFromWindow(w, MONITOR_DEFAULTTONEAREST)))
                 SetWindowPos(w, nullptr, r->left, r->top, width(*r), height(*r),
@@ -3618,6 +3923,9 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
         return 0;
     }
     case WM_MOVE:
+        if (a->right.drag != App::RightDrag::None &&
+            a->right.monitor != MonitorFromWindow(w, MONITOR_DEFAULTTONEAREST))
+            a->cancelRightDrag();
         a->hint.hide(); // A hint is positioned over the picture; do not leave it behind.
         return 0;
     case WM_SIZE:
@@ -3658,6 +3966,10 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
     case WM_ERASEBKGND:
         return TRUE;
     case WM_TIMER:
+        if (wp == mouseSeekTimer) {
+            a->updateRightSeek();
+            return 0;
+        }
         if (wp == taskbarTimer) {
             KillTimer(w, taskbarTimer);
             a->taskbar.created(w, a->taskbarModel());
@@ -3689,11 +4001,19 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
         a->tasks();
         return 0;
     case WM_MOUSEMOVE:
+        if (a->right.held) {
+            if (wp & MK_RBUTTON)
+                a->moveRightDrag({GET_X_LPARAM(lp), GET_Y_LPARAM(lp)});
+            else
+                a->cancelRightDrag();
+            return 0;
+        }
         if (a->videoPressed && (wp & MK_LBUTTON) && a->dragPicture({GET_X_LPARAM(lp), GET_Y_LPARAM(lp)}))
             return 0;
         a->tick();
         return 0;
     case WM_LBUTTONDOWN: {
+        a->cancelRightDrag();
         a->keyboardFocus = false;
         a->view.focus = Action::None;
         SetFocus(w);
@@ -3720,7 +4040,21 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
         }
         return 0;
     }
+    case WM_RBUTTONDOWN:
+    case WM_RBUTTONDBLCLK:
+        if (a->startRightDrag({GET_X_LPARAM(lp), GET_Y_LPARAM(lp)}))
+            return 0;
+        return DefWindowProcW(w, m, wp, lp);
+    case WM_RBUTTONUP:
+        if (a->releaseRightDrag({GET_X_LPARAM(lp), GET_Y_LPARAM(lp)}))
+            return 0;
+        return DefWindowProcW(w, m, wp, lp);
+    case WM_KILLFOCUS:
+        a->cancelRightDrag();
+        return DefWindowProcW(w, m, wp, lp);
     case WM_CAPTURECHANGED:
+        if (a->right.held)
+            a->cancelRightDrag();
         a->videoPressed = false;
         return 0;
     case WM_CANCELMODE:
@@ -3748,16 +4082,24 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
     case WM_MOUSEWHEEL: {
         POINT point{GET_X_LPARAM(lp), GET_Y_LPARAM(lp)};
         HWND hover = WindowFromPoint(point);
+        if (a->popup || GetAncestor(hover, GA_ROOT) != w || a->playlist.owns(hover) ||
+            a->inspector.owns(hover) || a->urlPanel.owns(hover) || a->speedPanel.owns(hover))
+            return DefWindowProcW(w, m, wp, lp);
         if ((GET_KEYSTATE_WPARAM(wp) & (MK_CONTROL | MK_SHIFT)) == MK_CONTROL && a->videoOnScreen() &&
-            GetAncestor(hover, GA_ROOT) == w && GET_WHEEL_DELTA_WPARAM(wp)) {
+            GET_WHEEL_DELTA_WPARAM(wp)) {
             ScreenToClient(a->video, &point);
             const double steps = static_cast<double>(GET_WHEEL_DELTA_WPARAM(wp)) / WHEEL_DELTA;
             a->framing(steps > 0 ? zoomIn : zoomOut, point, std::abs(steps));
             return 0;
         }
-        if ((hover == a->control(Action::Volume)->hwnd || hover == a->control(Action::Mute)->hwnd) &&
-            GET_WHEEL_DELTA_WPARAM(wp) != 0 && a->state.loaded)
-            a->adjust(*a->control(Action::Volume), GET_WHEEL_DELTA_WPARAM(wp) > 0 ? 1 : -1);
+        const auto target = a->targetAt(point);
+        if (a->state.loaded && !GET_KEYSTATE_WPARAM(wp) && !(GetKeyState(VK_MENU) & 0x8000) &&
+            (target.layer == Layer::Canvas || target.action == Action::Volume ||
+             target.action == Action::Mute)) {
+            const int steps = a->wheel.take(GET_WHEEL_DELTA_WPARAM(wp));
+            if (steps)
+                a->command(steps > 0 ? volumeUp : volumeDown, std::abs(steps));
+        }
         return 0;
     }
     case WM_DROPFILES: {
@@ -3827,6 +4169,8 @@ LRESULT mainProcImpl(HWND w, UINT m, WPARAM wp, LPARAM lp) {
             a->preview->ready();
         return 0;
     case WM_CLOSE:
+        a->requestedPaste.reset();
+        a->cancelRightDrag();
         if (a->popup) {
             // Never destroy the window under a running menu or dialog. Close the menu and finish the
             // request when the modal loop has returned.

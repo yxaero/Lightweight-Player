@@ -50,6 +50,35 @@ int main() {
     check(swipeLevel(0, 400, 397, 600) == 1, "rounded");
     check(swipeLevel(70, 400, 300, 0) == 100, "zero travel is safe");
 
+    using lp::ui::mouseDragAxis;
+    using lp::ui::MouseDragAxis;
+    using lp::ui::shuttleVelocity;
+    check(mouseDragAxis(-7, 7, 8) == MouseDragAxis::Pending, "right click jitter");
+    check(mouseDragAxis(25, 11, 8) == MouseDragAxis::Horizontal, "right drag chooses seek");
+    check(mouseDragAxis(8, -25, 8) == MouseDragAxis::Vertical, "right drag chooses level");
+    const double slow = shuttleVelocity(80, 1000, 8), fast = shuttleVelocity(300, 1000, 8);
+    check(slow > 0 && fast > slow && shuttleVelocity(-300, 1000, 8) == -fast, "symmetric shuttle rates");
+    check(shuttleVelocity(-7, 1000, 8) == 0 && shuttleVelocity(7, 1000, 8) == 0, "neutral at anchor");
+    check(shuttleVelocity(10000, 1000, 8) == 64 && shuttleVelocity(-1000, 5, 8) == -64,
+          "shuttle bounded outside the window");
+    lp::ui::WheelDetents wheel;
+    check(wheel.take(60) == 0 && wheel.take(-30) == 0 && wheel.take(90) == 1, "precise wheel deltas");
+    check(wheel.take(-300) == -2 && wheel.take(-60) == -1, "wheel burst and retained remainder");
+    lp::ui::WheelDetents reversal;
+    check(reversal.take(100) == 0 && reversal.take(-120) == -1 && reversal.take(-60) == 0 &&
+              reversal.take(120) == 1,
+          "a full notch the other way is never swallowed");
+    lp::ui::MouseDragLevel left(true, 40), right(false, 40);
+    check(!left.at(400, 280, 600) && right.at(400, 280, 600) == 60, "right volume while left awaits panel");
+    left.panelResult(15);
+    check(left.usesPanel() && left.at(400, 280, 600) == 35, "left uses current panel baseline");
+    left.panelResult(std::nullopt);
+    check(!left.usesPanel() && left.at(400, 280, 600) == 60,
+          "failed panel write falls back to original volume");
+    lp::ui::MouseDragLevel quickLeft(true, 40);
+    quickLeft.panelResult(std::nullopt);
+    check(quickLeft.at(400, 460, 600) == 30, "unavailable panel uses the final downward displacement");
+
     // Taskbar model: order, glyphs, enabled states and play/pause wording.
     lp::TaskbarInputs in;
     in.previous = 1;

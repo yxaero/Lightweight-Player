@@ -1,0 +1,39 @@
+# Paste-to-play and RTMP live video
+
+Local preview for the owner's 9 December 2026 request. Copy a complete RTMP or RTMPS playback address, focus the player and press **Ctrl+V**. The menu also has **Paste and play URL**. **Ctrl+U** opens the editable URL panel. **Ctrl+Shift+W** closes the current stream. Direct HTTP(S) MP4 links retain their existing download behavior. The updated clipboard command is available in both shortcut presets and respects an existing custom Ctrl+V binding. [Acceptance criteria](../../../tests/acceptance/LOCAL-RTMP-PASTE.md) · [Machine-readable test results](report.json)
+
+## Implementation review
+
+1. **Requirements.** NET-03 covers live RTMP playback, KB-01 covers the explicit paste action, and NET-02 covers the existing direct-MP4 route. Both the keyboard command and menu reach the same submission path. Native edit controls retain paste semantics. The live clock says **Live**, and seeking is disabled for this live profile. [Keyboard reference](../../../docs/KEYBOARD_SHORTCUTS.md) · [Independent code review](CODE_REVIEW.md)
+2. **Environment and limits.** The XPS used the repository's pinned Windows x64 compiler, dependencies and mpv runtime. Tests used generated media and loopback listeners. Public streaming services, private accounts, WAN loss and private user addresses were outside this run.
+3. **Errors and fallback.** A malformed paste leaves the current source playing. A disconnected or stalled live source reports an error using a generic description. Paste the address again to reconnect. Explicit HTTP(S) MP4 input retains its original WinHTTP validation, staging and size limits.
+4. **Threading.** The UI records the clipboard sequence on explicit paste. The Windows text read runs on a worker. Playback connection, IO and decoding run off the UI thread. A system notification or clipboard change alone does not submit a URL.
+5. **Bounds.** Clipboard text is capped at 8,192 UTF-16 units with a bounded terminator search. The RTMP path and query must fit the pinned FFmpeg handler's 1,024-byte buffer including its terminator. The playback profile has a two-second cache target, in-memory demux budgets of 48 MiB forward and 16 MiB backward, a 12-second read/write timeout and an engine deadline while opening or awaiting forward progress. A user pause suspends the progress deadline.
+6. **Cancellation and privacy.** One clipboard read can run at a time, and the latest explicit intent supersedes an earlier one. Source switching, close and exit invalidate old playback work. The RTMP address goes to the child over the inherited control pipe. The title and diagnostics use a generic description and remote sources are excluded from resume history. The live profile verifies TLS, forces FLV demuxing and disables disk caching. Application-level sharing and full-machine traffic auditing remain separate verification tasks.
+7. **Verification changes.** Independent acceptance criteria preceded production edits. New cases exercise actual Windows Unicode clipboard reads on an isolated station, shortcut migration, URL input and network lifecycle. The test-only observer uses an isolated settings path and a generated clipboard provider. There is no test switch in the player. The local FFmpeg publisher generates red/blue frames and silent AAC audio. [Loopback publisher](../../../tests/native/Start-RtmpTestStream.ps1)
+8. **Remaining review items.** The clipboard-busy and invalid-text cases share a generic hint. The user can repeat Ctrl+V. The tests exercise the selected playback protocols and fixtures; support for an individual service also depends on that service providing a readable playback URL. [Code review](CODE_REVIEW.md)
+
+## Runtime checks
+
+The production player on this XPS rendered alternating red and blue pictures from the live FFmpeg publisher after explicit submission through the URL panel. Closing the source disconnected the publisher. In a separate hidden engine check, an accepted connection that sent no RTMP response failed after 12.388 seconds. Explicit stop reset the engine in 16 ms. Replacing the silent source with a generated local video, including a 500 ms observation period, took 975 ms. All three checks observed socket release and zero surviving player-owned runtime processes. [Engine checks](rtmp-control.json)
+
+The seven existing HTTP engine regression cases passed, including playback, stop during transfer, replacement during or after transfer, and exit. The local-only control made zero requests to the monitored endpoint. RTMPS handshake checks rejected an untrusted certificate and a trusted certificate with the wrong hostname. A test-scoped CA with the correct hostname allowed the RTMP handshake. Windows trust settings were unchanged. [HTTP regression](direct-http-regression.json) · [TLS checks](rtmps-certificates.json)
+
+On an isolated Windows station the production EXE received Ctrl+V, opened a real CF_UNICODETEXT address and connected to the generated RTMP origin. The normal desktop clipboard was already populated, so the owner-authorized empty-only test skipped it without reading or modifying its contents. Six foreground UI cases passed, including alternating live pictures, invalid paste preserving playback, replacing one stream with another and moving from RTMP to a direct HTTP MP4. The foreground keyboard cases used a test-only clipboard reader. [Independent input review](INPUT_REVIEW.md) · [Foreground results](ui-input.json)
+
+In a separate fresh player process on the isolated station, Ctrl+V in the native URL field inserted exactly the generated address and left the field open. Submitting was a separate action. [Real Windows clipboard and production EXE](private-clipboard.json)
+
+The pinned headless runtime also decoded 30 frames from the encrypted fixture with a test-scoped CA, including 18 red and 12 blue frames. Under AddressSanitizer the parser tests ran 2,141,367 generated variations in five minutes. [Encrypted decode](rtmps-certificates.json) · [Mutation test](asan-url-mutations.json)
+
+The 37,943,296-byte standalone player was built twice with matching SHA-256. Its cold launch, playback, missing-cache recovery and altered-cache recovery passed. The project shortcut and the portable EXE were updated with verified artifacts. The prior native version remains installed. [Single-file tests](single-file.json) · [Delivery record](delivery.json)
+
+| Gate | Status | Evidence |
+| --- | --- | --- |
+| G0 | PASS | Release and Debug with AddressSanitizer built with warnings treated as errors. Both suites reported zero failures. In each normal desktop run, both isolated clipboard tests returned skip code 77. The new address reader also ran independently in both configurations on a login that permits a fresh private station. |
+| G1, full project | BLOCKED | The scoped clipboard, network, UI, parser and package checks ran. A full-project D3D debug-layer and live-object run is outstanding. |
+| G2 | NOT_TESTED | Broader hardware, service interoperability, milestone testing and owner approval remain open. |
+| G3 | NOT_TESTED | Local preview delivery. Release and codec distribution sign-off remain open. |
+
+## Reproducing the checks
+
+Build the canonical `fixes` source tree in Release and Debug/ASan following `scripts/Build-Phase0.ps1`. Run `ctest --test-dir <build> --output-on-failure`. To reproduce the actual clipboard reader test, run `test_player_rtmp_clipboard.exe` in a login that can create a fresh noninteractive window station. A restricted station returns skip code 77. To repeat the network checks, use the locked FFmpeg bin directory and a private temporary folder. The publisher serves one reader per invocation on 127.0.0.1. [Windows clipboard test](../../../tests/native/test_player_rtmp_clipboard.cpp) · [Media tool lock](../../../scripts/phase0-media-tools.json)

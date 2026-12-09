@@ -1,4 +1,5 @@
 #include "direct_url.hpp"
+#include "clipboard_address.hpp"
 #include "direct_url_prefix.hpp"
 #include "local_file.hpp"
 #include "mp4_boxes.hpp"
@@ -134,6 +135,28 @@ bool validAuthority(std::wstring_view name) {
     }
     return number && number <= 65535;
 }
+bool validUrlText(std::wstring_view url, size_t path, std::wstring *decodedPath) {
+    const auto query = url.find(L'?');
+    for (size_t i = 0; i < url.size(); ++i) {
+        wchar_t c = url[i];
+        // Invisible characters copied from web or chat text would reach the server as raw UTF-8.
+        if (c <= 32 || (c >= 127 && c <= 159) || c == L'\u2028' || c == L'\u2029' || c == L'\\' ||
+            c == L'#' || ui::invisibleAddressCharacter(c))
+            return false;
+        const auto here = i;
+        if (c == L'%') {
+            if (i + 2 >= url.size() || hex(url[i + 1]) < 0 || hex(url[i + 2]) < 0)
+                return false;
+            c = static_cast<wchar_t>(16 * hex(url[i + 1]) + hex(url[i + 2]));
+            if (c < 32 || c == 127 || c == L'\\')
+                return false;
+            i += 2;
+        }
+        if (decodedPath && here >= path && here < query)
+            decodedPath->push_back(c);
+    }
+    return true;
+}
 std::optional<Address> parse(std::wstring_view url) {
     if (url.empty() || url.size() > 8192)
         return {};
@@ -144,26 +167,9 @@ std::optional<Address> parse(std::wstring_view url) {
     const auto start = scheme + 3;
     const auto path = url.find_first_of(L"/?", start);
     const auto authority = url.substr(start, path == url.npos ? url.npos : path - start);
-    if (!validAuthority(authority))
-        return {};
     std::wstring decodedPath;
-    const auto query = url.find(L'?');
-    for (size_t i = 0; i < url.size(); ++i) {
-        wchar_t c = url[i];
-        if (c <= 32 || (c >= 127 && c <= 159) || c == L'\\' || c == L'#')
-            return {};
-        const auto here = i;
-        if (c == L'%') {
-            if (i + 2 >= url.size() || hex(url[i + 1]) < 0 || hex(url[i + 2]) < 0)
-                return {};
-            c = static_cast<wchar_t>(16 * hex(url[i + 1]) + hex(url[i + 2]));
-            if (c < 32 || c == 127 || c == L'\\')
-                return {};
-            i += 2;
-        }
-        if (here >= path && here < query)
-            decodedPath.push_back(c);
-    }
+    if (!validAuthority(authority) || !validUrlText(url, path, &decodedPath))
+        return {};
     const auto dot = decodedPath.find_last_of(L'.');
     if (dot != decodedPath.npos) {
         const auto ext = std::wstring_view(decodedPath).substr(dot);
@@ -749,6 +755,27 @@ DirectUrlResult download(const std::wstring &url, DirectUrlLimits limits, HANDLE
 } // namespace
 
 bool validDirectUrl(std::wstring_view url) { return parse(url).has_value(); }
+bool validRtmpUrl(std::wstring_view url) {
+    if (url.size() > 8192)
+        return false;
+    const auto scheme = url.find(L"://");
+    if (scheme == url.npos ||
+        (!equal(url.substr(0, scheme), L"rtmp") && !equal(url.substr(0, scheme), L"rtmps")))
+        return false;
+    const auto start = scheme + 3;
+    const auto path = url.find_first_of(L"/?", start);
+    if (path == url.npos || url[path] != L'/' || path + 1 == url.size() || url[path + 1] == L'?' ||
+        !validAuthority(url.substr(start, path - start)) || !validUrlText(url, path, nullptr))
+        return false;
+    // The pinned FFmpeg RTMP handler keeps the playpath and the connect tcUrl
+    // (scheme://host:port/app, where app may carry a signed query) in 1024-byte buffers that include
+    // the terminator. Bound the whole address plus an explicit ":65535" port it may add, so neither
+    // can be truncated and a token is never sent cut short.
+    constexpr int addedPort = 6;
+    const int bytes = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, url.data(),
+                                          static_cast<int>(url.size()), nullptr, 0, nullptr, nullptr);
+    return bytes > 0 && bytes + addedPort < 1024;
+}
 bool strongDirectUrlEtag(std::wstring_view value) {
     if (value.size() < 2 || value.size() > 254 || value.front() != L'"' || value.back() != L'"')
         return false;
